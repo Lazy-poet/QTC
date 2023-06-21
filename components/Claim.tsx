@@ -240,6 +240,7 @@ function Claim({ setReady, data }: ClaimProps) {
                   email: details.email,
                   user_ip: userIp,
                   estimated_total: amount,
+                  domain: "https://ppitaxreview.co.uk"
                 },
                 {
                   // upserting with these options creates new entry if email doesn't exist or merge existing fields if it does
