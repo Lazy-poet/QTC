@@ -15,8 +15,8 @@ const nextConfig = {
     defaultLocale: "en",
   },
   // assetPrefix: process.env.NODE_ENV === "development" ? "https://work-from-home-2.vercel.app" : 'https://ppi.claimingmadeeasy.com',
-publicRuntimeConfig: {
-site: {
+  publicRuntimeConfig: {
+    site: {
       name: "Claiming Made Easy",
       url:
         process.env.NODE_ENV === "development"
@@ -54,26 +54,27 @@ site: {
     );
 
     // Upload source maps on production build
-    config.plugins.push(
-      new BugsnagBuildReporterPlugin(
-        {
+    if (process.env.NODE_ENV === "production") {
+      config.plugins.push(
+        new BugsnagBuildReporterPlugin(
+          {
+            apiKey: "2e8864db5e70f2fd27e9b539354a1270",
+            appVersion: buildId,
+            releaseStage: process.env.NODE_ENV,
+          },
+          { logLevel: "debug" }
+        ),
+        new BugsnagSourceMapUploaderPlugin({
           apiKey: "2e8864db5e70f2fd27e9b539354a1270",
           appVersion: buildId,
-          releaseStage: process.env.NODE_ENV,
-        },
-        { logLevel: "debug" }
-      ),
-      new BugsnagSourceMapUploaderPlugin({
-        apiKey: "2e8864db5e70f2fd27e9b539354a1270",
-        appVersion: buildId,
-        overwrite: true,
-        publicPath:
-          process.env.NODE_ENV === "production"
-            ? "https://askheector.co.uk/_next/"
-            : "http://localhost:3000/_next/",
-      })
-    );
-
+          overwrite: true,
+          publicPath:
+            process.env.NODE_ENV === "production"
+              ? "https://ppitaxreview.co.uk/_next/"
+              : "http://localhost:3000/_next/",
+        })
+      );
+    }
     return config;
   },
 
