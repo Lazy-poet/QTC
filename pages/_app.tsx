@@ -1,14 +1,18 @@
 import "@/styles/globals.css";
 import { start } from "@/libs/bugsnag";
+import Bugsnag from "@bugsnag/js";
+
 import "core-js";
 import type { AppProps } from "next/app";
 import { ValueProvider } from "@/contexts/ValueContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
-import { useEffect } from "react";
+import React, { useEffect } from "react";
 import getConfig from "next/config";
 
 start();
-
+export const ErrorBoundary = Bugsnag.isStarted()
+  ? Bugsnag.getPlugin("react")!.createErrorBoundary(React)
+  : () => null;
 export default function App({ Component, pageProps }: AppProps) {
   const { publicRuntimeConfig } = getConfig();
 
@@ -23,7 +27,9 @@ export default function App({ Component, pageProps }: AppProps) {
   return (
     <ValueProvider>
       <ThemeProvider>
-        <Component {...pageProps} />
+        <ErrorBoundary>
+          <Component {...pageProps} />
+        </ErrorBoundary>
       </ThemeProvider>
     </ValueProvider>
   );

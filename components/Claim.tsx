@@ -21,6 +21,7 @@ import dynamic from "next/dynamic";
 import Spinner from "./Spinner";
 import { nanoid } from "nanoid";
 import { Earnings } from "@/components/steps/Income";
+import Bugsnag from "@bugsnag/js";
 
 const Contact = dynamic(() => import("@/components/steps/Contact"), {
   loading: () => <Spinner />,
@@ -138,240 +139,266 @@ function Claim({ setReady, data }: ClaimProps) {
   };
 
   const nextStep = async () => {
-    switch (step) {
-      case STEP.EARNINGS:
-        setFirstEvents({ ...firstEvents, earnings: false });
-        if (
-          userData.earnings?.length &&
-          userData.earnings !== Earnings.MoreThan50271
-        ) {
-          const valueChanged = userData.earnings !== dbData.earnings;
-          if ((userEmail || linkCode) && valueChanged) {
-            const { data, error } = await supabase
-              .from("PPI_Claim_Form")
-              .update({
-                earnings: userData.earnings,
-              })
-              .match(userEmail ? { email: userEmail } : { link_code: linkCode })
-              .select();
-            if (data?.length && (data[0].signatureData || data[0].insurance)) {
-              await updateSecondaryTable({
-                ...data[0],
-              });
-              setDbData(data[0]);
-            }
-          }
-          setStep(STEP.PAYOUTS);
-        }
-        break;
-      case STEP.PAYOUTS:
-        setFirstEvents({ ...firstEvents, amount: false });
-        console.log(amount);
-        if (amount && Number(amount?.replace(/,/g, "")) >= 100) {
-          const valueChanged = amount !== dbData.estimated_total;
-          if ((userEmail || linkCode) && valueChanged) {
-            const { data, error } = await supabase
-              .from("PPI_Claim_Form")
-              .update({
-                estimated_total: amount,
-              })
-              .match(userEmail ? { email: userEmail } : { link_code: linkCode })
-              .select();
-            if (data?.length && (data[0].signatureData || data[0].insurance)) {
-              await updateSecondaryTable({
-                ...data[0],
-              });
-              setDbData(data[0]);
-            }
-          }
-          setShowLoadingPage(true);
-          setTimeout(() => {
-            setShowLoadingPage(false);
-            setStep(STEP.CONTACT);
-          }, 3000);
-        }
-        break;
-      case STEP.CONTACT:
-        setFirstEvents({
-          ...firstEvents,
-          phone: false,
-          email: false,
-          postCode: false,
-          address: false,
-        });
-        const { insurance, signatureData, ...details } = userData;
-        if (
-          Utils.isObjectFilled(details, [
-            "phone",
-            "email",
-            "postCode",
-            "address",
-          ]) &&
-          Utils.validateEmail(details.email) &&
-          isValid(userData.postCode) &&
-          details.phone.length === 11 &&
-          details.phone.startsWith("07")
-        ) {
-          const formattedDetails = Utils.formatUserDetails(details);
-          if (Utils.hasObjectValueChanged(formattedDetails, dbData)) {
-            // if email has changed, copy current data to new row, otherwise only update changed fields
-            delete dbData.id;
-            const diff =
-              details.email === userEmail
-                ? Utils.getObjectDifference(dbData, formattedDetails)
-                : Utils.getObjectDifference(
-                    {},
-                    { ...dbData, insurance: null, ...formattedDetails }
-                  ); // strip out empty fields;
-            // set a new link_code either if there isnt an existing one or when user email has changed
-            const link_code = linkCode
-              ? details.email !== userEmail
-                ? nanoid(9)
-                : linkCode
-              : nanoid(9);
-            const { data, error } = await supabase
-              .from("PPI_Claim_Form")
-              .upsert(
-                {
-                  ...utmParams,
-                  ...diff,
-                  link_code,
-                  link: `https://ppitaxreview.co.uk?c=${link_code}`,
-                  email: details.email,
-                  user_ip: userIp,
-                  estimated_total: amount,
-                  domain: "https://ppitaxreview.co.uk"
-                },
-                {
-                  // upserting with these options creates new entry if email doesn't exist or merge existing fields if it does
-                  ignoreDuplicates: false,
-                  onConflict: "email",
-                }
-              )
-              .select();
-
-            if (data?.[0]) {
-              setDbData(data[0]);
-              if (data[0].signatureData || data[0].insurance) {
+    try {
+      switch (step) {
+        case STEP.EARNINGS:
+          setFirstEvents({ ...firstEvents, earnings: false });
+          if (
+            userData.earnings?.length &&
+            userData.earnings !== Earnings.MoreThan50271
+          ) {
+            const valueChanged = userData.earnings !== dbData.earnings;
+            if ((userEmail || linkCode) && valueChanged) {
+              const { data, error } = await supabase
+                .from("PPI_Claim_Form")
+                .update({
+                  earnings: userData.earnings,
+                })
+                .match(
+                  userEmail ? { email: userEmail } : { link_code: linkCode }
+                )
+                .select();
+              if (
+                data?.length &&
+                (data[0].signatureData || data[0].insurance)
+              ) {
                 await updateSecondaryTable({
                   ...data[0],
                 });
+                setDbData(data[0]);
               }
-              setUserEmail(details.email);
-              setLinkCode(link_code);
             }
+            setStep(STEP.PAYOUTS);
           }
-          setStep(STEP.SIGNATURE);
-        }
-        break;
-      case STEP.SIGNATURE:
-        setFirstEvents({
-          ...firstEvents,
-          signatureData: false,
-          signatureTermsChecked: false,
-        });
-        if (userData.signatureData && signatureTermsChecked) {
-          if (userData.signatureData !== dbData.signatureData) {
-            const signatureUrlPrefix =
-              "https://zkfqakvzqywbqfuvgyzt.supabase.co/storage/v1/object/public/signatures/";
+          break;
+        case STEP.PAYOUTS:
+          setFirstEvents({ ...firstEvents, amount: false });
+          console.log(amount);
+          if (amount && Number(amount?.replace(/,/g, "")) >= 100) {
+            const valueChanged = amount !== dbData.estimated_total;
+            if ((userEmail || linkCode) && valueChanged) {
+              const { data, error } = await supabase
+                .from("PPI_Claim_Form")
+                .update({
+                  estimated_total: amount,
+                })
+                .match(
+                  userEmail ? { email: userEmail } : { link_code: linkCode }
+                )
+                .select();
+              if (
+                data?.length &&
+                (data[0].signatureData || data[0].insurance)
+              ) {
+                await updateSecondaryTable({
+                  ...data[0],
+                });
+                setDbData(data[0]);
+              }
+            }
+            setShowLoadingPage(true);
+            setTimeout(() => {
+              setShowLoadingPage(false);
+              setStep(STEP.CONTACT);
+            }, 3000);
+          }
+          break;
+        case STEP.CONTACT:
+          setFirstEvents({
+            ...firstEvents,
+            phone: false,
+            email: false,
+            postCode: false,
+            address: false,
+          });
+          const { insurance, signatureData, ...details } = userData;
+          if (
+            Utils.isObjectFilled(details, [
+              "phone",
+              "email",
+              "postCode",
+              "address",
+            ]) &&
+            Utils.validateEmail(details.email) &&
+            isValid(userData.postCode) &&
+            details.phone.length === 11 &&
+            details.phone.startsWith("07")
+          ) {
+            const formattedDetails = Utils.formatUserDetails(details);
+            if (Utils.hasObjectValueChanged(formattedDetails, dbData)) {
+              // if email has changed, copy current data to new row, otherwise only update changed fields
+              delete dbData.id;
+              const diff =
+                details.email === userEmail
+                  ? Utils.getObjectDifference(dbData, formattedDetails)
+                  : Utils.getObjectDifference(
+                      {},
+                      { ...dbData, insurance: null, ...formattedDetails }
+                    ); // strip out empty fields;
+              // set a new link_code either if there isnt an existing one or when user email has changed
+              const link_code = linkCode
+                ? details.email !== userEmail
+                  ? nanoid(9)
+                  : linkCode
+                : nanoid(9);
+              const { data, error } = await supabase
+                .from("PPI_Claim_Form")
+                .upsert(
+                  {
+                    ...utmParams,
+                    ...diff,
+                    link_code,
+                    link: `https://ppitaxreview.co.uk?c=${link_code}`,
+                    email: details.email,
+                    user_ip: userIp,
+                    estimated_total: amount,
+                    domain: "https://ppitaxreview.co.uk",
+                  },
+                  {
+                    // upserting with these options creates new entry if email doesn't exist or merge existing fields if it does
+                    ignoreDuplicates: false,
+                    onConflict: "email",
+                  }
+                )
+                .select();
 
-            const { data: sigData } = await supabase.storage
-              .from("signatures")
-              .upload(
-                `claim-form/${+new Date()}.png`,
-                await base64ToFile(userData.signatureData)
+              if (data?.[0]) {
+                setDbData(data[0]);
+                if (data[0].signatureData || data[0].insurance) {
+                  await updateSecondaryTable({
+                    ...data[0],
+                  });
+                }
+                setUserEmail(details.email);
+                setLinkCode(link_code);
+              }
+            }
+            setStep(STEP.SIGNATURE);
+          }
+          break;
+        case STEP.SIGNATURE:
+          setFirstEvents({
+            ...firstEvents,
+            signatureData: false,
+            signatureTermsChecked: false,
+          });
+          if (userData.signatureData && signatureTermsChecked) {
+            if (userData.signatureData !== dbData.signatureData) {
+              const signatureUrlPrefix =
+                "https://zkfqakvzqywbqfuvgyzt.supabase.co/storage/v1/object/public/signatures/";
+
+              const { data: sigData } = await supabase.storage
+                .from("signatures")
+                .upload(
+                  `claim-form/${+new Date()}.png`,
+                  await base64ToFile(userData.signatureData)
+                );
+
+              const { data, error } = await supabase
+                .from("PPI_Claim_Form")
+                .update({
+                  signatureData: userData.signatureData,
+                  signatureUrl: signatureUrlPrefix + sigData?.path,
+                })
+                .match({ email: userEmail })
+                .select();
+              if (data?.length) {
+                setDbData(data[0]);
+                await updateSecondaryTable(data[0]);
+              }
+            }
+            setStep(STEP.INSURANCE);
+          }
+          break;
+        case STEP.INSURANCE:
+          setFirstEvents({ ...firstEvents, insurance: false });
+
+          if (userData.insurance && isNino(userData.insurance)) {
+            if (userData.insurance !== dbData.insurance) {
+              const { data } = await supabase
+                .from("PPI_Claim_Form")
+                .update({ insurance: userData.insurance })
+                .match({ email: userEmail })
+                .select();
+
+              if (data?.length) {
+                setDbData(data[0]);
+                await updateSecondaryTable(data[0]);
+              }
+            }
+            setStep(STEP.REFUNDS);
+          }
+          break;
+        case STEP.REFUNDS:
+          setTaxYears({
+            ...taxYears,
+            firstEvents: Object.keys(TAX_YEARS).reduce((obj, key) => {
+              obj[key] = false;
+              return obj;
+            }, {} as Record<string, boolean>),
+          });
+          // check if at least one tax year is filled
+          const can_proceed = Object.keys(TAX_YEARS).some(
+            (key) => !!taxYears.tax_years[key]
+          );
+          if (can_proceed) {
+            // default other fields to 0
+            const updatedTaxYears = Object.keys(TAX_YEARS).reduce(
+              (obj, key) => {
+                obj[key] = taxYears.tax_years[key] || "0.00";
+                return obj;
+              },
+              {} as Record<string, string>
+            );
+            const totalTaxYears = Object.keys(TAX_YEARS).reduce(
+              (sum, key) =>
+                sum + Number(updatedTaxYears[key].replace(/,/g, "")),
+              0
+            );
+            setTaxYears({ ...taxYears, tax_years: updatedTaxYears });
+            if (
+              Utils.hasObjectValueChanged(
+                updatedTaxYears,
+                dbData.tax_years || {}
+              )
+            ) {
+              const estimated_total_difference = Math.max(
+                totalTaxYears,
+                Number(amount.replace(/,/g, ""))
               );
 
-            const { data, error } = await supabase
-              .from("PPI_Claim_Form")
-              .update({
-                signatureData: userData.signatureData,
-                signatureUrl: signatureUrlPrefix + sigData?.path,
-              })
-              .match({ email: userEmail })
-              .select();
-            if (data?.length) {
-              setDbData(data[0]);
-              await updateSecondaryTable(data[0]);
+              const tax_data = {
+                ...updatedTaxYears,
+                tax_years: updatedTaxYears,
+                estimated_total_difference,
+                completed: true,
+              };
+              const { data } = await supabase
+                .from("PPI_Claim_Form")
+                .update(tax_data)
+                .match({ link_code: linkCode })
+                .select();
+              if (data?.[0]) {
+                await updateSecondaryTable(data[0]);
+                setDbData(data[0]);
+              }
             }
+            setStep(STEP.ALL_DONE);
           }
-          setStep(STEP.INSURANCE);
-        }
-        break;
-      case STEP.INSURANCE:
-        setFirstEvents({ ...firstEvents, insurance: false });
-
-        if (userData.insurance && isNino(userData.insurance)) {
-          if (userData.insurance !== dbData.insurance) {
-            const { data } = await supabase
-              .from("PPI_Claim_Form")
-              .update({ insurance: userData.insurance })
-              .match({ email: userEmail })
-              .select();
-
-            if (data?.length) {
-              setDbData(data[0]);
-              await updateSecondaryTable(data[0]);
-            }
-          }
-          setStep(STEP.REFUNDS);
-        }
-        break;
-      case STEP.REFUNDS:
-        setTaxYears({
-          ...taxYears,
-          firstEvents: Object.keys(TAX_YEARS).reduce((obj, key) => {
-            obj[key] = false;
-            return obj;
-          }, {} as Record<string, boolean>),
-        });
-        // check if at least one tax year is filled
-        const can_proceed = Object.keys(TAX_YEARS).some(
-          (key) => !!taxYears.tax_years[key]
-        );
-        if (can_proceed) {
-          // default other fields to 0
-          const updatedTaxYears = Object.keys(TAX_YEARS).reduce((obj, key) => {
-            obj[key] = taxYears.tax_years[key] || "0.00";
-            return obj;
-          }, {} as Record<string, string>);
-          const totalTaxYears = Object.keys(TAX_YEARS).reduce(
-            (sum, key) => sum + Number(updatedTaxYears[key].replace(/,/g, "")),
-            0
-          );
-          setTaxYears({ ...taxYears, tax_years: updatedTaxYears });
-          if (
-            Utils.hasObjectValueChanged(updatedTaxYears, dbData.tax_years || {})
-          ) {
-            const estimated_total_difference = Math.max(
-              totalTaxYears,
-              Number(amount.replace(/,/g, ""))
-            );
-
-            const tax_data = {
-              ...updatedTaxYears,
-              tax_years: updatedTaxYears,
-              estimated_total_difference,
-              completed: true,
-            };
-            const { data } = await supabase
-              .from("PPI_Claim_Form")
-              .update(tax_data)
-              .match({ link_code: linkCode })
-              .select();
-            if (data?.[0]) {
-              await updateSecondaryTable(data[0]);
-              setDbData(data[0]);
-            }
-          }
-          setStep(STEP.ALL_DONE);
-        }
-        break;
-      case STEP.ALL_DONE:
-        setReady(false);
-        break;
-      default:
-        break;
+          break;
+        case STEP.ALL_DONE:
+          setReady(false);
+          break;
+        default:
+          break;
+      }
+    } catch (e: any) {
+      console.log("Notify bugsnag of error", e.message);
+      Bugsnag.notify(e, function (event) {
+        event.severity = "error";
+        event.context = "step error";
+        event.addMetadata("step", { step: Object.keys(STEP)[step] });
+      });
     }
     document.getElementById("btnNext")?.blur();
     window.scrollTo({ top: 0, behavior: "smooth" });

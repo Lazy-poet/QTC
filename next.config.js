@@ -45,6 +45,7 @@ const nextConfig = {
   transpilePackages: ["pdfjs-dist"],
   productionBrowserSourceMaps: true,
   webpack(config, { buildId, isServer, webpack }) {
+    console.log("webpack node env", process.env.NODE_ENV);
     config.plugins.push(
       new webpack.DefinePlugin({
         // Define the build id so that it can be accessed in the client when reporting errors
@@ -55,6 +56,7 @@ const nextConfig = {
 
     // Upload source maps on production build
     if (process.env.NODE_ENV === "production") {
+      console.log("Update bugsnag sourcemaps");
       config.plugins.push(
         new BugsnagBuildReporterPlugin(
           {
