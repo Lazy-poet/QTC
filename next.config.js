@@ -59,14 +59,14 @@ const nextConfig = {
       config.plugins.push(
         new BugsnagBuildReporterPlugin(
           {
-            apiKey: "2e8864db5e70f2fd27e9b539354a1270",
+            apiKey: "857999de070c4fcaac40c4167de2aa54",
             appVersion: buildId,
             releaseStage: process.env.NODE_ENV,
           },
           { logLevel: "debug" }
         ),
         new BugsnagSourceMapUploaderPlugin({
-          apiKey: "2e8864db5e70f2fd27e9b539354a1270",
+          apiKey: "857999de070c4fcaac40c4167de2aa54",
           appVersion: buildId,
           overwrite: true,
           publicPath:
