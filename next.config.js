@@ -44,7 +44,7 @@ const nextConfig = {
   },
   transpilePackages: ["pdfjs-dist"],
   productionBrowserSourceMaps: true,
-  webpack(config, { buildId, isServer, webpack }) {
+  webpack(config, { buildId, isServer, webpack, dev }) {
     config.plugins.push(
       new webpack.DefinePlugin({
         // Define the build id so that it can be accessed in the client when reporting errors
@@ -54,7 +54,8 @@ const nextConfig = {
     );
 
     // Upload source maps on production build
-    if (process.env.NODE_ENV === "production") {
+    if (!dev) {
+      config.devtool = isServer ? false : "source-map";
       console.log("Updating bugsnag sourcemaps");
       config.plugins.push(
         new BugsnagBuildReporterPlugin(
@@ -69,10 +70,9 @@ const nextConfig = {
           apiKey: "857999de070c4fcaac40c4167de2aa54",
           appVersion: buildId,
           overwrite: true,
-          publicPath:
-            process.env.NODE_ENV === "production"
-              ? "https://ppitaxreview.co.uk/_next/"
-              : "http://localhost:3000/_next/",
+          publicPath: !dev
+            ? "https://ppitaxreview.co.uk/_next/"
+            : "http://localhost:3000/_next/",
         })
       );
     }
