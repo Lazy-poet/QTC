@@ -24,7 +24,7 @@ const Payouts = () => {
         id="grand-total"
         label="How much PPI did you get back?"
         errorClass={`${
-          Number(amount?.replace(/,/g, "")) >= 100
+          Number(amount?.replace(/,/g, "")) >= 10
             ? "success"
             : firstEvents.amount
             ? ""
@@ -35,12 +35,12 @@ const Payouts = () => {
             ? "This can be an estimate"
             : !amount
             ? "Please enter the total PPI refund amount"
-            : Number(amount?.replace(/,/g, "")) < 100
-            ? "Please enter at least £100"
+            : Number(amount?.replace(/,/g, "")) < 10
+            ? "Please enter at least £10"
             : "This can be an estimate"
         }
         helperClass={`${
-          Number(amount?.replace(/,/g, "")) >= 100 || firstEvents.amount
+          Number(amount?.replace(/,/g, "")) >= 10 || firstEvents.amount
             ? ""
             : "error"
         }`}
