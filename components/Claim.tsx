@@ -87,6 +87,8 @@ function Claim({ setReady, data }: ClaimProps) {
 
   const [utmParams, setUtmParams] = useState({} as Record<string, string>);
 
+  const TABLE_NAME =
+    +userData.year > 1992 ? "PPI_Claim_Form_1993_2005" : "PPI_Claim_Form";
   // Step5
   const handleTaxYearsChange = (key: string, value: string) => {
     setTaxYears({
@@ -152,7 +154,7 @@ function Claim({ setReady, data }: ClaimProps) {
           const valueChanged = userData.earnings !== dbData.earnings;
           if ((userEmail || linkCode) && valueChanged) {
             const { data, error } = await supabase
-              .from("PPI_Claim_Form")
+              .from(TABLE_NAME)
               .update({
                 earnings: userData.earnings,
               })
@@ -177,7 +179,7 @@ function Claim({ setReady, data }: ClaimProps) {
           const valueChanged = amount !== dbData.estimated_total;
           if ((userEmail || linkCode) && valueChanged) {
             const { data, error } = await supabase
-              .from("PPI_Claim_Form")
+              .from(TABLE_NAME)
               .update({
                 estimated_total: amount,
               })
@@ -239,7 +241,7 @@ function Claim({ setReady, data }: ClaimProps) {
                 : linkCode
               : nanoid(9);
             const { data, error } = await supabase
-              .from("PPI_Claim_Form")
+              .from(TABLE_NAME)
               .upsert(
                 {
                   ...utmParams,
@@ -295,7 +297,7 @@ function Claim({ setReady, data }: ClaimProps) {
               );
 
             const { data, error } = await supabase
-              .from("PPI_Claim_Form")
+              .from(TABLE_NAME)
               .update({
                 signatureData: userData.signatureData,
                 signatureUrl: signatureUrlPrefix + sigData?.path,
@@ -319,7 +321,7 @@ function Claim({ setReady, data }: ClaimProps) {
         if (userData.insurance && isNino(userData.insurance)) {
           if (userData.insurance !== dbData.insurance) {
             const { data, error } = await supabase
-              .from("PPI_Claim_Form")
+              .from(TABLE_NAME)
               .update({ insurance: userData.insurance })
               .match({ email: userEmail })
               .select();
@@ -373,7 +375,7 @@ function Claim({ setReady, data }: ClaimProps) {
               completed: true,
             };
             const { data, error } = await supabase
-              .from("PPI_Claim_Form")
+              .from(TABLE_NAME)
               .update(tax_data)
               .match({ link_code: linkCode })
               .select();
