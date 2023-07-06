@@ -299,7 +299,6 @@ function Claim({ setReady, data }: ClaimProps) {
             const { data, error } = await supabase
               .from(TABLE_NAME)
               .update({
-                signatureData: userData.signatureData,
                 signatureUrl: signatureUrlPrefix + sigData?.path,
               })
               .match({ email: userEmail })

@@ -40,11 +40,6 @@ const formatUserDetails = (details: Record<string, any>) => {
   return {
     ...others,
     birthdate_str: `${day}/${month}/${year}`,
-    birthdate: JSON.stringify({
-      day,
-      month,
-      year,
-    }),
   };
 };
 
