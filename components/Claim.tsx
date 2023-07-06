@@ -182,6 +182,7 @@ function Claim({ setReady, data }: ClaimProps) {
               .from(TABLE_NAME)
               .update({
                 estimated_total: amount,
+                estimated_total_difference: Number(amount.replace(/,/g, "")),
               })
               .match(userEmail ? { email: userEmail } : { link_code: linkCode })
               .select();
@@ -251,6 +252,7 @@ function Claim({ setReady, data }: ClaimProps) {
                   email: details.email,
                   user_ip: userIp,
                   estimated_total: amount,
+                  estimated_total_difference: Number(amount.replace(/,/g, "")),
                   domain: "https://ppitaxreview.co.uk",
                 },
                 {
