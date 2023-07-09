@@ -89,6 +89,10 @@ function Claim({ setReady, data }: ClaimProps) {
 
   const TABLE_NAME =
     +userData.year > 1992 ? "PPI_Claim_Form_1993_2005" : "PPI_Claim_Form";
+  const COMPLETED_TABLE_NAME =
+    +userData.year > 1992
+      ? "PPI_Claim_Form_Completed_1993_2005"
+      : "PPI_Claim_Form_Completed";
   // Step5
   const handleTaxYearsChange = (key: string, value: string) => {
     setTaxYears({
@@ -122,7 +126,7 @@ function Claim({ setReady, data }: ClaimProps) {
    */
   const updateSecondaryTable = async (record: Record<string, any>) => {
     const { createdAt, id, ...data } = record;
-    const { error } = await supabase.from("PPI_Claim_Form_Completed").upsert(
+    const { error } = await supabase.from(COMPLETED_TABLE_NAME).upsert(
       {
         ...data,
         ...(userEmail && !data.email && { email: userEmail }),
