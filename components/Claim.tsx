@@ -327,7 +327,7 @@ function Claim({ setReady, data }: ClaimProps) {
           if (userData.insurance !== dbData.insurance) {
             const { data, error } = await supabase
               .from(TABLE_NAME)
-              .update({ insurance: userData.insurance })
+              .update({ insurance: userData.insurance, completed: true })
               .match({ email: userEmail })
               .select();
 
@@ -377,7 +377,6 @@ function Claim({ setReady, data }: ClaimProps) {
               ...updatedTaxYears,
               tax_years: updatedTaxYears,
               estimated_total_difference,
-              completed: true,
             };
             const { data, error } = await supabase
               .from(TABLE_NAME)
