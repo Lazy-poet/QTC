@@ -22,10 +22,10 @@ const nextConfig = {
         process.env.NODE_ENV === "development"
           ? "https://work-from-home-2.vercel.app"
           : "https://ppi.claimingmadeeasy.com",
-      title: "PPI Tax Review™ - Refund Tax Claim Platform",
-      description: "PPI Tax Review™ is a trading style of Ortex Marketing Ltd",
+      title: "PPI Tax Refund™ - Refund Tax Claim Platform",
+      description: "PPI Tax Refund™ is a trading style of Ortex Marketing Ltd",
       socialPreview: "/images/logo.png",
-      domain: "ppitaxreview.co.uk",
+      domain: "ppitaxrefund.uk",
     },
   },
   images: {
@@ -71,7 +71,7 @@ const nextConfig = {
           appVersion: buildId,
           overwrite: true,
           publicPath: !dev
-            ? "https://ppitaxreview.co.uk/_next/"
+            ? "https://ppitaxrefund.uk/_next/"
             : "http://localhost:3000/_next/",
         })
       );

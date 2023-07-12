@@ -16,7 +16,7 @@ const Logo = (props: Props) => {
           className="w-9 h-9 sm:w-12 sm:h-12 "
           alt="Logo"
         />
-      <span className="text-lg sm:text-xl lg:text-2xl">PPI Tax Review™</span>
+      <span className="text-lg sm:text-xl lg:text-2xl">PPI Tax Refund™</span>
     </Link>
   );
 };

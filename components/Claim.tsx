@@ -134,7 +134,7 @@ function Claim({ setReady, data }: ClaimProps) {
         ...(linkCode &&
           !data.link_code && {
             link_code: linkCode,
-            link: `https://ppitaxreview.co.uk?c=${linkCode}`,
+            link: `https://ppitaxrefund.uk?c=${linkCode}`,
           }),
       },
       {
@@ -252,12 +252,12 @@ function Claim({ setReady, data }: ClaimProps) {
                   ...utmParams,
                   ...diff,
                   link_code,
-                  link: `https://ppitaxreview.co.uk?c=${link_code}`,
+                  link: `https://ppitaxrefund.uk?c=${link_code}`,
                   email: details.email,
                   user_ip: userIp,
                   estimated_total: amount,
                   estimated_total_difference: Number(amount.replace(/,/g, "")),
-                  domain: "https://ppitaxreview.co.uk",
+                  domain: "https://ppitaxrefund.uk",
                 },
                 {
                   // upserting with these options creates new entry if email doesn't exist or merge existing fields if it does
