@@ -17,7 +17,7 @@ const nextConfig = {
   // assetPrefix: process.env.NODE_ENV === "development" ? "https://work-from-home-2.vercel.app" : 'https://ppi.claimingmadeeasy.com',
   publicRuntimeConfig: {
     site: {
-      name: "Claiming Made Easy",
+      name: "PPI Tax Refund",
       url:
         process.env.NODE_ENV === "development"
           ? "https://work-from-home-2.vercel.app"
