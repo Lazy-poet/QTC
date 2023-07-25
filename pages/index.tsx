@@ -16,6 +16,9 @@ import Features from "@/components/Features";
 import Layout from "@/components/Layout";
 import Loading from "@/components/Loading";
 import LoadScripts from "@/components/Scripts";
+import { TAX_YEARS } from "@/components/steps/Refunds";
+import { parse } from "postcode";
+import utils from "@/libs/utils";
 
 const Claim = dynamic(() => import("@/components/Claim"), {
   loading: () => (
@@ -42,9 +45,78 @@ export default function Home(props: HomeProps) {
     ready,
     setReady,
     showLoadingPage,
+    setUserData,
+    setFirstEvents,
+    firstEvents,
+    setTaxYears,
   } = useSystemValues();
 
   const router = useRouter();
+  const getPrevData = async (data: Array<DBData>) => {
+    if (!data?.length) {
+      return;
+    }
+    let dob = { day: "", month: "", year: "" };
+    if (data?.[0].birthdate) {
+      dob =
+        typeof data?.[0].birthdate === "string"
+          ? JSON.parse(data?.[0]?.birthdate)
+          : data?.[0].birthdate;
+    } else if (data?.[0].birthdate_str) {
+      const separator = data[0].birthdate_str.includes("/")
+        ? "/"
+        : data[0].birthdate_str.includes("-")
+        ? "-"
+        : " ";
+      const [day, month, year] = data?.[0].birthdate_str.split(separator);
+      dob = { day, month, year };
+    }
+    let signatureData = "";
+    if (data[0].signatureUrl) {
+      signatureData = await utils.getBase64Image(data[0].signatureUrl);
+    }
+    /* update the form data with existing user data */
+
+    setUserData({
+      firstName: data?.[0]?.firstName ? data?.[0].firstName : "",
+      lastName: data?.[0].lastName ? data?.[0].lastName : "",
+      email: data?.[0].email ? data?.[0].email : "",
+      postCode: data?.[0].postCode
+        ? (parse(data?.[0].postCode).postcode as string)
+        : "",
+      address: data?.[0].address ? data?.[0].address : "",
+      day: dob.day,
+      month: dob.month,
+      year: dob.year,
+      phone: data?.[0]?.phone || "",
+      signatureData,
+      earnings: data?.[0]?.earnings || "",
+      insurance: data?.[0]?.insurance || "",
+    });
+
+    setFirstEvents(
+      (Object.keys(firstEvents) as (keyof typeof firstEvents)[]).reduce(
+        (obj, ev) => {
+          obj[ev] = false;
+          return obj;
+        },
+        {} as typeof firstEvents
+      )
+    );
+    setTaxYears({
+      tax_years: Object.keys(TAX_YEARS).reduce((obj, key) => {
+        obj[key] = data?.[0]?.tax_years?.[key];
+        return obj;
+      }, {} as Record<string, string>),
+      // if a key in tax_years has been previously filled, set its firstEvent to false and vice-versa
+
+      firstEvents: Object.keys(TAX_YEARS).reduce((obj, key) => {
+        obj[key] = !data?.[0]?.tax_years?.[key];
+        return obj;
+      }, {} as Record<string, boolean>),
+    });
+  };
+
   useEffect(() => {
     if (router.query.c && !props.link_code) {
       router.push("/");
@@ -61,6 +133,7 @@ export default function Home(props: HomeProps) {
       const { userIp } = await (await fetch("/api/ip")).json();
       setUserIp(userIp);
       if (props.link_code) {
+        await getPrevData(props.data);
         await supabase
           .from("PPI_Claim_Form")
           .update({

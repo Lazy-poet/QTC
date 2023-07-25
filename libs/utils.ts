@@ -64,6 +64,25 @@ function isCookieSupported() {
     return false;
   }
 }
+const getBase64Image = async (url: string): Promise<string> => {
+  return await new Promise((resolve) => {
+    const img = document.createElement("img");
+    img.src = url;
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = img.width;
+      canvas.height = img.height;
+      const ctx = canvas.getContext("2d");
+      ctx?.drawImage(img, 0, 0);
+      const dataURL = canvas.toDataURL("image/png");
+      resolve(dataURL);
+    };
+    img.onerror = () => {
+      resolve("");
+    };
+  });
+};
 
 export default {
   validateEmail,
@@ -73,4 +92,5 @@ export default {
   getObjectDifference,
   formatUserDetails,
   isCookieSupported,
+  getBase64Image,
 };

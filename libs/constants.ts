@@ -27,7 +27,6 @@ export type DBData = {
   postCode: string;
   address: string;
   birthdate: string;
-  signatureData: string;
   insurance: string;
   utm_source: string;
   utm_medium: string;

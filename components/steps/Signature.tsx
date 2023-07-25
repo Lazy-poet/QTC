@@ -57,7 +57,7 @@ const Signature = () => {
   };
   useEffect(() => {
     const signatureData = userData.signatureData;
-    if (signatureData && Object.keys(signatureData).length !== 0) {
+    if (signatureData) {
       (async () => {
         const dataUrl =
           theme === THEME.DARK
