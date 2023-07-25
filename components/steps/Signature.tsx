@@ -188,7 +188,7 @@ const Signature = () => {
             className="text-blue-600 dark:text-blue-500 hover:underline"
             onClick={(e) => {
               e.preventDefault();
-              openPdf("terms-of-service.pdf");
+              openPdf("terms.pdf");
             }}
           >
             terms & conditions
