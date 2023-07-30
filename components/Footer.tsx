@@ -23,21 +23,10 @@ const Footer = () => {
                 className="hover:underline"
                 onClick={(e) => {
                   e.preventDefault();
-                  openPdf("terms-of-service.pdf");
-                }}
-              >
-                Terms & Conditions{" "}
-              </a>
-              |{" "}
-              <a
-                href="#"
-                className="hover:underline"
-                onClick={(e) => {
-                  e.preventDefault();
                   openPdf("privacy-policy.pdf");
                 }}
               >
-                Privacy Policy
+                Terms, Conditions & Privacy.{" "}
               </a>
             </span>
           </p>
