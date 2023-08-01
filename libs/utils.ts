@@ -49,7 +49,7 @@ const formatUserDetails = (details: Record<string, any>) => {
  */
 function isCookieSupported() {
   try {
-    var cookieEnabled = navigator.cookieEnabled ? true : false;
+    var cookieEnabled = navigator.cookieEnabled;
 
     if (typeof navigator.cookieEnabled == "undefined" && !cookieEnabled) {
       document.cookie = "testcookie";

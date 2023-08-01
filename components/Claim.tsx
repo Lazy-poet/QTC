@@ -93,7 +93,34 @@ function Claim({ setReady, data }: ClaimProps) {
     +userData.year > 1992
       ? "PPI_Claim_Form_Completed_1993_2005"
       : "PPI_Claim_Form_Completed";
-  // Step5
+
+  // this is a table based off the completed table but with a fewer columns
+  const DUPLICATE_COMPLETED_TABLE_NAME = "PPI_Claim_Form_Completed_Duplicate";
+
+  const DUPLICATE_COMPLETED_COLUMN_NAMES = [
+    "createdAt",
+    "estimated_total_difference",
+    "tax_years",
+    "postCode",
+    "address",
+    "insurance",
+    "utm_source",
+    "signatureUrl",
+    "birthdate_str",
+    "estimated_total",
+    "earnings",
+    "phone",
+    "APR062018_APR052019",
+    "APR062019_APR052020",
+    "APR062020_APR052021",
+    "APR062021_APR052022",
+    "user_ip",
+    "domain",
+    "firstName",
+    "lastName",
+    "email",
+  ];
+
   const handleTaxYearsChange = (key: string, value: string) => {
     setTaxYears({
       firstEvents: {
@@ -126,24 +153,47 @@ function Claim({ setReady, data }: ClaimProps) {
    */
   const updateSecondaryTable = async (record: Record<string, any>) => {
     const { createdAt, id, ...data } = record;
-    const { error } = await supabase.from(COMPLETED_TABLE_NAME).upsert(
-      {
-        ...data,
-        ...(userEmail && !data.email && { email: userEmail }),
-        ...(userPhone && !data.phone && { phone: userPhone }),
-        ...(linkCode &&
-          !data.link_code && {
-            link_code: linkCode,
-            link: `https://ppitaxrefund.uk?c=${linkCode}`,
-          }),
-      },
-      {
-        ignoreDuplicates: false,
-        onConflict: userEmail || data.email ? "email" : "link_code",
+    const { error: secondary_table_error, data: secondary_table_response } =
+      await supabase
+        .from(COMPLETED_TABLE_NAME)
+        .upsert(
+          {
+            ...data,
+            ...(userEmail && !data.email && { email: userEmail }),
+            ...(userPhone && !data.phone && { phone: userPhone }),
+            ...(linkCode &&
+              !data.link_code && {
+                link_code: linkCode,
+                link: `https://ppitaxrefund.uk?c=${linkCode}`,
+              }),
+          },
+          {
+            ignoreDuplicates: false,
+            onConflict: userEmail || data.email ? "email" : "link_code",
+          }
+        )
+        .select();
+    if (secondary_table_response && secondary_table_response[0]) {
+      const data = DUPLICATE_COMPLETED_COLUMN_NAMES.reduce((obj, col) => {
+        if (col in secondary_table_response[0]) {
+          obj[col] = secondary_table_response[0][col];
+        }
+        return obj;
+      }, {} as Record<string, any>);
+
+      const { error: error } = await supabase
+        .from(DUPLICATE_COMPLETED_TABLE_NAME)
+        .upsert(data, {
+          ignoreDuplicates: false,
+          onConflict: "email",
+        });
+
+      if (error) {
+        catchError(error);
       }
-    );
-    if (error) {
-      catchError(error);
+    }
+    if (secondary_table_error) {
+      catchError(secondary_table_error);
     }
   };
 
