@@ -35,6 +35,15 @@ const getObjectDifference = (
   return result;
 };
 
+const excludeEmptyFields = (obj: Record<string, any>) => {
+  return Object.keys(obj).reduce((result, item) => {
+    if (obj[item] !== null && obj[item] !== "") {
+      result[item] = obj[item];
+    }
+    return result;
+  }, {} as Record<string, any>);
+};
+
 const formatUserDetails = (details: Record<string, any>) => {
   const { day, month, year, ...others } = details;
   return {
@@ -84,7 +93,7 @@ const getBase64Image = async (url: string): Promise<string> => {
   });
 };
 
-export default {
+const exports = {
   validateEmail,
   validatePAYE,
   hasObjectValueChanged,
@@ -93,4 +102,7 @@ export default {
   formatUserDetails,
   isCookieSupported,
   getBase64Image,
+  excludeEmptyFields,
 };
+
+export default exports;

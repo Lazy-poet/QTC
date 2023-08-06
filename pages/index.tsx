@@ -19,7 +19,14 @@ import LoadScripts from "@/components/Scripts";
 import { TAX_YEARS } from "@/components/steps/Refunds";
 import { parse } from "postcode";
 import utils from "@/libs/utils";
+import {
+  mobileVendor,
+  mobileModel,
+  isMobile,
+  isTablet,
+} from "react-device-detect";
 
+const deviceType = isMobile ? "mobile" : isTablet ? "tablet" : "desktop";
 const Claim = dynamic(() => import("@/components/Claim"), {
   loading: () => (
     <div className="w-screen h-screen bg-white dark:bg-gray-800 flex items-center justify-center text-gray-600 dark:text-white ">
@@ -49,6 +56,7 @@ export default function Home(props: HomeProps) {
     setFirstEvents,
     firstEvents,
     setTaxYears,
+    setDevice,
   } = useSystemValues();
 
   const router = useRouter();
@@ -128,7 +136,7 @@ export default function Home(props: HomeProps) {
       setUserEmail(props.data[0].email);
       setUserPhone(props.data[0].phone);
     }
-
+    setDevice(`${mobileVendor} ${mobileModel} (${deviceType})`);
     (async () => {
       const { userIp } = await (await fetch("/api/ip")).json();
       setUserIp(userIp);

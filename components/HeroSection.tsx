@@ -8,11 +8,26 @@ import Trustpilot from "./Trustpilot";
 import InputHelper from "./InputHelper";
 import TempDetails from "./TempDetails";
 import Image from "next/image";
+import Utils from "../libs/utils";
+import supabase from "utils/client";
 const HeroSection: React.FC<{
   handleStart: () => void;
 }> = ({ handleStart }) => {
-  const { ready, userData, setUserData, firstEvents, setFirstEvents } =
-    useSystemValues();
+  const {
+    ready,
+    userData,
+    setUserData,
+    firstEvents,
+    setFirstEvents,
+    dbData,
+    updateSecondaryTable,
+    TABLE_NAME,
+    catchError,
+    utmParams,
+    setDbData,
+    setUserEmail,
+    device,
+  } = useSystemValues();
   const [Dates, setDates] = useState<string[]>([]);
   const [Months, setMonths] = useState<string[]>([
     "Jan",
@@ -52,7 +67,7 @@ const HeroSection: React.FC<{
     userData.day &&
     userData.month &&
     userData.year;
-  const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
+  const handleClick = async (e: MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     setFirstEvents({
       ...firstEvents,
@@ -68,6 +83,35 @@ const HeroSection: React.FC<{
         top: 0,
         behavior: "smooth",
       });
+    }
+
+    if (userData.email) {
+      const formattedDetails = Utils.formatUserDetails(
+        Utils.excludeEmptyFields(userData)
+      );
+      if (Utils.hasObjectValueChanged(formattedDetails, dbData)) {
+        const { data, error } = await supabase
+          .from(TABLE_NAME)
+          .upsert(
+            { ...utmParams, ...formattedDetails, device },
+            {
+              ignoreDuplicates: false,
+              onConflict: "email",
+            }
+          )
+          .select();
+
+        if (data?.[0]) {
+          if (data[0].signatureUrl) {
+            await updateSecondaryTable(data[0]);
+          }
+          setDbData(data[0]);
+          setUserEmail(userData.email);
+        }
+        if (error) {
+          catchError(error);
+        }
+      }
     }
     handleStart();
   };

@@ -1,5 +1,4 @@
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
-import { useRouter } from "next/router";
 import ProgressBar from "@/components/ProgressBar";
 import { STEP, DBData } from "@/libs/constants";
 import Title from "@/components/Title";
@@ -21,7 +20,6 @@ import dynamic from "next/dynamic";
 import Spinner from "./Spinner";
 import { nanoid } from "nanoid";
 import { Earnings } from "@/components/steps/Income";
-import Bugsnag from "@bugsnag/js";
 
 const Contact = dynamic(() => import("@/components/steps/Contact"), {
   loading: () => <Spinner />,
@@ -58,8 +56,6 @@ export const calculateOurFee = (value: number) => {
   return +((value / 100) * feePercentage).toFixed(2);
 };
 function Claim({ setReady, data }: ClaimProps) {
-  const router = useRouter();
-
   const {
     amount,
     taxYears,
@@ -79,47 +75,15 @@ function Claim({ setReady, data }: ClaimProps) {
     userData,
     setUserData,
     signatureTermsChecked,
-
+    step,
+    setStep,
+    updateSecondaryTable,
+    catchError,
     setShowLoadingPage,
+    TABLE_NAME,
+    utmParams,
+    device
   } = useSystemValues();
-
-  const [step, setStep] = useState<STEP>(STEP.EARNINGS);
-
-  const [utmParams, setUtmParams] = useState({} as Record<string, string>);
-
-  const TABLE_NAME =
-    +userData.year > 1992 ? "PPI_Claim_Form_1993_2005" : "PPI_Claim_Form";
-  const COMPLETED_TABLE_NAME =
-    +userData.year > 1992
-      ? "PPI_Claim_Form_Completed_1993_2005"
-      : "PPI_Claim_Form_Completed";
-
-  // this is a table based off the completed table but with a fewer columns
-  const DUPLICATE_COMPLETED_TABLE_NAME = "PPI_Claim_Form_Completed_Duplicate";
-
-  const DUPLICATE_COMPLETED_COLUMN_NAMES = [
-    "createdAt",
-    "estimated_total_difference",
-    "tax_years",
-    "postCode",
-    "address",
-    "insurance",
-    "utm_source",
-    "signatureUrl",
-    "birthdate_str",
-    "estimated_total",
-    "earnings",
-    "phone",
-    "APR062018_APR052019",
-    "APR062019_APR052020",
-    "APR062020_APR052021",
-    "APR062021_APR052022",
-    "user_ip",
-    "domain",
-    "firstName",
-    "lastName",
-    "email",
-  ];
 
   const handleTaxYearsChange = (key: string, value: string) => {
     setTaxYears({
@@ -145,55 +109,6 @@ function Claim({ setReady, data }: ClaimProps) {
       setReady(false);
     } else {
       setStep((step) => step - 1);
-    }
-  };
-
-  /**
-   * This function updates the PPI_Claim_Form_Completed table with data from the primary table after the user has completed the signature step
-   */
-  const updateSecondaryTable = async (record: Record<string, any>) => {
-    const { createdAt, id, ...data } = record;
-    const { error: secondary_table_error, data: secondary_table_response } =
-      await supabase
-        .from(COMPLETED_TABLE_NAME)
-        .upsert(
-          {
-            ...data,
-            ...(userEmail && !data.email && { email: userEmail }),
-            ...(userPhone && !data.phone && { phone: userPhone }),
-            ...(linkCode &&
-              !data.link_code && {
-                link_code: linkCode,
-                link: `https://ppitaxrefund.uk?c=${linkCode}`,
-              }),
-          },
-          {
-            ignoreDuplicates: false,
-            onConflict: userEmail || data.email ? "email" : "link_code",
-          }
-        )
-        .select();
-    if (secondary_table_response && secondary_table_response[0]) {
-      const data = DUPLICATE_COMPLETED_COLUMN_NAMES.reduce((obj, col) => {
-        if (col in secondary_table_response[0]) {
-          obj[col] = secondary_table_response[0][col];
-        }
-        return obj;
-      }, {} as Record<string, any>);
-
-      const { error: error } = await supabase
-        .from(DUPLICATE_COMPLETED_TABLE_NAME)
-        .upsert(data, {
-          ignoreDuplicates: false,
-          onConflict: "email",
-        });
-
-      if (error) {
-        catchError(error);
-      }
-    }
-    if (secondary_table_error) {
-      catchError(secondary_table_error);
     }
   };
 
@@ -308,6 +223,7 @@ function Claim({ setReady, data }: ClaimProps) {
                   estimated_total: amount,
                   estimated_total_difference: Number(amount.replace(/,/g, "")),
                   domain: "https://ppitaxrefund.uk",
+                  device,
                 },
                 {
                   // upserting with these options creates new entry if email doesn't exist or merge existing fields if it does
@@ -451,32 +367,11 @@ function Claim({ setReady, data }: ClaimProps) {
     document.getElementById("btnNext")?.blur();
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
-  const catchError = (e: any) => {
-    Bugsnag.notify(new Error(e.message), function (event) {
-      event.severity = "error";
-      event.context = "Step Error";
-      event.addMetadata("step", { step: Object.keys(STEP)[step] });
-    });
-  };
+
   useEffect(() => {
     // always scroll to top on step change
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [step]);
-
-  useEffect(() => {
-    if (!!router.query) {
-      let utmParams: any = {};
-      Object.keys(router.query).forEach((key) => {
-        if (key.startsWith("utm_")) {
-          utmParams[key] = router.query[key];
-        }
-        if (key === "s") {
-          utmParams["utm_source"] = router.query[key];
-        }
-        setUtmParams(utmParams);
-      });
-    }
-  }, [router.query, router]);
 
   return (
     <section>
