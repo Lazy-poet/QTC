@@ -9,7 +9,7 @@ const Logo = (props: Props) => {
   return (
     <Link
       href="/"
-      className=" flex justify-start items-center text-2xl font-semibold text-gray-900 dark:text-white gap-1  flex-1 sm:gap-2"
+      className=" flex justify-start items-center text-2xl font-semibold text-gray-900 dark:text-white gap-1   sm:gap-2"
     >
         <Image
           src={Img}

@@ -43,12 +43,12 @@ const Layout = ({ children, ...customMeta }: LayoutProps) => {
         <link
           rel="apple-touch-icon"
           sizes="120x120"
-          href="/images/favicon120.png"
+          href="/images/favicon120.jpg"
         />
         <link
           rel="apple-touch-icon"
           sizes="152x152"
-          href="/images/favicon152.png"
+          href="/images/favicon152.jpg"
         />
         {/* Twitter */}
         <meta
