@@ -23,7 +23,7 @@ const Footer = () => {
                 className="hover:underline"
                 onClick={(e) => {
                   e.preventDefault();
-                  openPdf("privacy-policy.pdf");
+                  openPdf("terms-condition.pdf");
                 }}
               >
                 Terms, Conditions & Privacy.{" "}
@@ -33,7 +33,7 @@ const Footer = () => {
           <span className="w-full text-gray-500 sm:text-center dark:text-gray-400">
             © 2023&nbsp;
             <Link href="/" className="hover:underline">
-            PPI Tax Refund™
+              PPI Tax Refund™
             </Link>
             . All Rights Reserved.
           </span>
