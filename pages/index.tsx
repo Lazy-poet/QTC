@@ -25,6 +25,7 @@ import {
   isMobile,
   isTablet,
 } from "react-device-detect";
+import Faq from "@/components/Faq";
 
 const deviceType = isMobile ? "mobile" : isTablet ? "tablet" : "desktop";
 const Claim = dynamic(() => import("@/components/Claim"), {
@@ -172,6 +173,7 @@ export default function Home(props: HomeProps) {
               <Features />
               {/* <ReviewSection /> */}
               <Testimonials />
+              <Faq />
             </>
           )}
         </div>
