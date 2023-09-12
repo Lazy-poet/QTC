@@ -60,7 +60,7 @@ export const SIDE_INFO = [
 
 export const NEXT_BUTTON_TEXTS = [
   "Next",
-  "Check My Eligibility",
+  "Check my eligibility",
   "Next",
   "Next",
   "Next",

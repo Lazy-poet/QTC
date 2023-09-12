@@ -34,9 +34,9 @@ const Payouts = () => {
           firstEvents.amount
             ? "This can be an estimate"
             : !amount
-            ? "Please enter the total PPI refund amount"
+            ? "Please enter at least 2 characters"
             : Number(amount?.replace(/,/g, "")) < 10
-            ? "Please enter at least £10"
+            ? "Please enter at least 2 characters"
             : "This can be an estimate"
         }
         helperClass={`${
