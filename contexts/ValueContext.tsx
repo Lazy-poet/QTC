@@ -143,6 +143,9 @@ const useValue = () => {
         if (key === "s") {
           utmParams["utm_source"] = router.query[key];
         }
+        if (key === "open-pdf") {
+          openPdf(`${router.query[key] as string}.pdf`);
+        }
         setUtmParams(utmParams);
       });
     }

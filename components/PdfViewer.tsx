@@ -8,16 +8,22 @@ import { defaultLayoutPlugin } from "@react-pdf-viewer/default-layout";
 import "@react-pdf-viewer/core/lib/styles/index.css";
 import "@react-pdf-viewer/default-layout/lib/styles/index.css";
 import { useSystemValues } from "@/contexts/ValueContext";
-
+import { useRouter } from "next/router";
 export default function PdfViewer() {
-  const { fileURL, setFileURL } = useSystemValues();
+  const { fileURL, setFileURL, setUtmParams } = useSystemValues();
+  const router = useRouter();
+
   const defaultLayoutPluginInstance = defaultLayoutPlugin();
   return (
     <Dialog
       fullWidth={true}
       maxWidth="xl"
       open={!!fileURL}
-      onClose={() => setFileURL(null)}
+      onClose={() => {
+        setFileURL(null);
+        delete router.query["open-pdf"];
+        router.push({ pathname: router.pathname, query: router.query });
+      }}
       PaperProps={{
         style: {
           minHeight: "90%",
@@ -28,7 +34,11 @@ export default function PdfViewer() {
       <DialogTitle>
         <IconButton
           aria-label="close"
-          onClick={() => setFileURL(null)}
+          onClick={() => {
+            setFileURL(null);
+            delete router.query["open-pdf"];
+            router.push({ pathname: router.pathname, query: router.query });
+          }}
           sx={{
             position: "absolute",
             right: -5,
