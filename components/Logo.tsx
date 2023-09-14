@@ -13,7 +13,7 @@ const Logo = (props: Props) => {
     >
         <Image
           src={Img}
-          className="w-10 h-10 sm:w-14 sm:h-14 "
+          className="w-14 h-14 sm:w-[70px] sm:h-[70px] "
           alt="Logo"
         />
       <span className="text-lg sm:text-xl lg:text-2xl">PPI Tax Refund™</span>

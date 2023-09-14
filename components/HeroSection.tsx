@@ -397,7 +397,7 @@ const HeroSection: React.FC<{
                       <div />
                       <div className="block">
                         <div className="w-full font-semibold text-center text-lg">
-                          Claim it back
+                          Get Started
                         </div>
                         <div className="w-full flex flex-row justify-center items-center">
                           <div className="flex justify-center items-center space-x-2 ">
