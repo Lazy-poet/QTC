@@ -10,6 +10,8 @@ import TempDetails from "./TempDetails";
 import Image from "next/image";
 import Utils from "../libs/utils";
 import supabase from "utils/client";
+import CTAImage from "@/public/images/tax-refund-hmrc.jpeg";
+
 const HeroSection: React.FC<{
   handleStart: () => void;
 }> = ({ handleStart }) => {
@@ -478,6 +480,61 @@ const HeroSection: React.FC<{
               </div>
             </figcaption>
           </figure>
+        </div>
+      </section>
+      <section className="bg-white dark:bg-gray-900">
+        <div className="gap-8 items-center py-8 px-4 mx-auto max-w-screen-xl xl:gap-16 md:grid md:grid-cols-2 sm:py-16 lg:px-6">
+          <Image src={CTAImage} className="w-full h-full object-cover" alt="" />
+          <div className="mt-4 md:mt-0">
+            <h2 className="mb-4 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white">
+              Did you know that if you&apos;ve received a PPI payout within the
+              last five years, you could be owed a tax refund based on the
+              statutory interest paid by law?
+            </h2>
+            <p className="mb-6 font-light text-gray-500 md:text-lg dark:text-gray-400">
+              We specialise in helping customers like you claim back the money
+              you&apos;re owed - and our process is simple, fast, and completely
+              free.
+              <br />
+              <br />
+              If you were awarded statutory interest as part of your PPI
+              compensation, you could also be entitled to a tax refund on that
+              interest. Statutory interest is an amount set by law, meant to
+              compensate you for the time you spent without your money and for
+              any financial harm you may have suffered as a result of the
+              mis-selling of PPI.
+              <br />
+              <br />
+              By claiming a tax refund on your PPI payout, you could potentially
+              earn back thousands of pounds that you may not have even realised
+              you were owed. And with us, the process is fast, easy, and
+              completely free - so you can rest assured that you&apos;re getting
+              back what&apos;s rightfully yours.
+            </p>
+            <button
+              onClick={() =>
+                window.scrollTo({
+                  top: 0,
+                  behavior: "smooth",
+                })
+              }
+              className="inline-flex items-center text-white text-white bg-[#00A400] hover:bg-[#00A100] focus:ring-4 focus:ring-green-300 rounded-lg dark:bg-[#00A400] dark:hover:bg-[#00A100] dark:focus:ring-green-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center"
+            >
+              Get started
+              <svg
+                className="ml-2 -mr-1 w-5 h-5"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </button>
+          </div>
         </div>
       </section>
     </>
