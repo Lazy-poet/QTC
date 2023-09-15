@@ -164,9 +164,8 @@ const HeroSection: React.FC<{
             Claim Your PPI Tax Refund Today!
           </h1>
           <p className="mb-8 lg:mb-10 text-lg font-normal text-gray-500 lg:text-xl text-center sm:px-16 xl:px-24 dark:text-gray-400">
-            Now you can see if you qualify for a tax refund in 60
-            seconds…Guaranteed! – simply enter your details below to get
-            started!
+            Now you can see if you qualify for a tax refund in 60 seconds…
+            <i>Guaranteed!</i> – simply enter your details below to get started!
           </p>
           {!ready && (
             <div className="mt-2 mb-10">
