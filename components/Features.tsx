@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Feature1 from "@/public/images/feature-1.png";
-import Feature2 from "@/public/images/feature-2.png";
+import Feature2 from "@/public/images/feature-2.svg";
 import Feature3 from "@/public/images/feature-3.png";
 import Feature4 from "@/public/images/feature-4.png";
 

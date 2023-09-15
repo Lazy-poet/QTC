@@ -81,7 +81,7 @@ const Faq = () => {
   return (
     <section className="bg-white dark:bg-gray-900 relative z-20">
       <div className="py-8 px-4 mx-auto max-w-screen-xl sm:py-16 lg:px-6 ">
-        <h2 className="mb-6 lg:mb-8 text-3xl lg:text-4xl tracking-tight font-extrabold text-center text-gray-900 dark:text-white">
+        <h2 className="mb-6 lg:mb-8 text-4xl tracking-tight font-extrabold text-center text-gray-900 dark:text-white">
           Frequently asked questions
         </h2>
         <div className="mx-auto max-w-screen-md">
