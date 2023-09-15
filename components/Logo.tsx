@@ -11,11 +11,11 @@ const Logo = (props: Props) => {
       href="/"
       className=" flex justify-start items-center text-2xl font-semibold text-gray-900 dark:text-white gap-1   sm:gap-2"
     >
-        <Image
-          src={Img}
-          className="w-14 h-14 sm:w-[70px] sm:h-[70px] "
-          alt="Logo"
-        />
+      <Image
+        src={Img}
+        className="w-14 h-14 sm:w-[70px] sm:h-[70px] "
+        alt="Logo"
+      />
       <span className="text-lg sm:text-xl lg:text-2xl">PPI Tax Refund™</span>
     </Link>
   );
