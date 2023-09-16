@@ -12,7 +12,7 @@ const SslSecure = (props: Props) => {
         align="center"
       />
       <Image
-        className="w-28 md:w-32 mt-5 mx-auto sm:mx-0"
+        className="w-28 md:w-32 mt-5 sm:mx-0"
         src={SslImg}
         alt="Secure"
       />

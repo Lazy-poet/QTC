@@ -2,13 +2,20 @@ import Link from "next/link";
 import React from "react";
 import Img from "../public/images/favicon.png";
 import Image from "next/image";
+import { useSystemValues } from "@/contexts/ValueContext";
+import { STEP } from "@/libs/constants";
 
 type Props = {};
 
 const Logo = (props: Props) => {
+  const { setReady, setStep } = useSystemValues();
   return (
     <Link
       href="/"
+      onClick={() => {
+        setReady(false);
+        setStep(STEP.EARNINGS)
+      }}
       className=" flex justify-start items-center text-2xl font-semibold text-gray-900 dark:text-white gap-1   sm:gap-2"
     >
       <Image
