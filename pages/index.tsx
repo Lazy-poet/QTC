@@ -174,6 +174,29 @@ export default function Home(props: HomeProps) {
               {/* <ReviewSection /> */}
               <Testimonials />
               <Faq />
+              <section className="bg-white dark:bg-gray-900">
+                <div className="py-8 px-4 mx-auto max-w-screen-xl sm:py-16 lg:px-6">
+                  <div className="mx-auto max-w-screen-sm text-center">
+                    <h2 className="mb-4 text-4xl tracking-tight font-extrabold leading-tight text-gray-900 dark:text-white">
+                      Claim back whats rightfully yours
+                    </h2>
+                    <p className="mb-6 font-light text-gray-500 dark:text-gray-400 md:text-lg">
+                      Join thousands of other successful claimants today
+                    </p>
+                    <button
+                      onClick={() =>
+                        window.scrollTo({
+                          top: 0,
+                          behavior: "smooth",
+                        })
+                      }
+                      className="text-white bg-[#00A400] hover:bg-[#00A100] focus:ring-4 focus:ring-green-300 rounded-lg dark:bg-[#00A400] dark:hover:bg-[#00A100] dark:focus:ring-green-800  font-medium rounded-lg text-sm px-5 py-2.5 mr-2 mb-2 focus:outline-none"
+                    >
+                      Get started
+                    </button>
+                  </div>
+                </div>
+              </section>
             </>
           )}
         </div>

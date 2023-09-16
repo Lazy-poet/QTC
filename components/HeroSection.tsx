@@ -486,29 +486,30 @@ const HeroSection: React.FC<{
           <Image src={CTAImage} className="w-full h-full object-cover" alt="" />
           <div className="mt-4 md:mt-0">
             <h2 className="mb-4 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white">
-              Did you know that if you&apos;ve received a PPI payout within the
-              last five years, you could be owed a tax refund based on the
-              statutory interest paid by law?
+              If you&apos;ve received a PPI payout in the last five years, you
+              might qualify for a tax refund
             </h2>
             <p className="mb-6 font-light text-gray-500 md:text-lg dark:text-gray-400">
-              We specialise in helping customers like you claim back the money
-              you&apos;re owed - and our process is simple, fast, and completely
-              free.
+              If you&apos;ve received a PPI payout in the last five years, you
+              might qualify for a tax refund On 6 April 2016, the government
+              introduced the Personal Savings Allowance (PSA) rules, enabling
+              individuals with savings to earn up to £1,000 in interest
+              annually, completely tax-free.
               <br />
               <br />
-              If you were awarded statutory interest as part of your PPI
-              compensation, you could also be entitled to a tax refund on that
-              interest. Statutory interest is an amount set by law, meant to
-              compensate you for the time you spent without your money and for
-              any financial harm you may have suffered as a result of the
-              mis-selling of PPI.
+              The statutory interest component of your PPI payout serves as
+              compensation for the time during which you were without access to
+              your funds and for any financial losses you may have incurred due
+              to the mis-selling of PPI.
               <br />
               <br />
-              By claiming a tax refund on your PPI payout, you could potentially
-              earn back thousands of pounds that you may not have even realised
-              you were owed. And with us, the process is fast, easy, and
-              completely free - so you can rest assured that you&apos;re getting
-              back what&apos;s rightfully yours.
+              It&apos;s important to note that statutory interest is classified
+              as savings interest, making it eligible for inclusion within the
+              Personal Savings Allowance (PSA) scheme.
+              <br />
+              <br />
+              We can help you claim back whats rightfully yours - and our
+              process is simple, fast, and completely free
             </p>
             <button
               onClick={() =>
