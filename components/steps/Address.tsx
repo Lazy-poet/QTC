@@ -189,7 +189,7 @@ const Address = () => {
           ) : addressList.length === 0 ? (
             <InputHelper text="Click the button to find your address" error />
           ) : (
-            <InputHelper text="If successful, we need your address to send the cheque for your refund. We do not use this information to send any paperwork" />
+            <InputHelper text="If successful, we need your address to send the cheque for your refund. <strong>We do not use this information to send any paperwork</strong>" />
           )}
         </div>
         {addressList?.length > 0 ? (
