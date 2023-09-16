@@ -178,7 +178,7 @@ export default function Home(props: HomeProps) {
                 <div className="py-8 px-4 mx-auto max-w-screen-xl sm:py-16 lg:px-6">
                   <div className="mx-auto max-w-screen-md text-center">
                     <h2 className="mb-4 text-4xl tracking-tight font-extrabold leading-tight text-gray-900 dark:text-white">
-                      Claim back whats rightfully yours
+                      Claim back what&apos;s rightfully yours
                     </h2>
                     <p className="mb-6 font-light text-gray-500 dark:text-gray-400 md:text-lg">
                       Join thousands of other successful claimants today
