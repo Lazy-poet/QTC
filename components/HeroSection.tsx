@@ -490,11 +490,9 @@ const HeroSection: React.FC<{
               might qualify for a tax refund
             </h2>
             <p className="mb-6 font-light text-gray-500 md:text-lg dark:text-gray-400">
-              If you&apos;ve received a PPI payout in the last five years, you
-              might qualify for a tax refund On 6 April 2016, the government
-              introduced the Personal Savings Allowance (PSA) rules, enabling
-              individuals with savings to earn up to £1,000 in interest
-              annually, completely tax-free.
+              On 6 April 2016, the government introduced the Personal Savings
+              Allowance (PSA) rules, enabling individuals with savings to earn
+              up to £1,000 in interest annually, completely tax-free.
               <br />
               <br />
               The statutory interest component of your PPI payout serves as
