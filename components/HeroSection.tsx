@@ -491,17 +491,11 @@ const HeroSection: React.FC<{
             </h2>
             <p className="mb-6 font-light text-gray-500 md:text-lg dark:text-gray-400">
               On 6 April 2016, the government introduced the Personal Savings
-              Allowance (PSA) rules, enabling individuals with savings to earn
-              up to £1,000 in interest annually, completely tax-free.
+              Allowance (PSA) rules, enabling individuals to earn up to £1,000
+              in interest annually, completely tax-free.
               <br />
               <br />
-              The statutory interest component of your PPI payout serves as
-              compensation for the time during which you were without access to
-              your funds and for any financial losses you may have incurred due
-              to the mis-selling of PPI.
-              <br />
-              <br />
-              It&apos;s important to note that statutory interest is classified
+              The statutory interest component of your PPI payout is classified
               as savings interest, making it eligible for inclusion within the
               Personal Savings Allowance (PSA) scheme.
               <br />
