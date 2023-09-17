@@ -491,18 +491,19 @@ const HeroSection: React.FC<{
             </h2>
             <p className="mb-3 font-light text-gray-500 md:text-lg dark:text-gray-400">
               On 6 April 2016, the government introduced the Personal Savings
-              Allowance (PSA) rules, enabling individuals to earn up to £1,000
-              in interest annually, completely tax-free.
+              Allowance (PSA) rules, allowing individuals to earn up to £1,000
+              in savings interest annually, completely tax-free.
             </p>
             <p className="mb-3 font-light text-gray-500 md:text-lg dark:text-gray-400">
-              The statutory interest component of your PPI payout is classified
-              as savings interest, making it eligible for inclusion within the
-              Personal Savings Allowance (PSA) scheme.
+              The statutory interest component of your PPI payout falls under
+              the category of savings interest, making it eligible for inclusion
+              within the Personal Savings Allowance (PSA) scheme.
             </p>
 
             <p className="mb-6 font-light text-gray-500 md:text-lg dark:text-gray-400">
-              We can help you claim back whats rightfully yours - and our
-              process is simple, fast, and completely free
+              We&apos;re here to assist you in claiming what&apos;s rightfully yours, and
+              our process is simple, fast, and backed by our no-win, no-fee
+              guarantee.
             </p>
             <button
               onClick={() =>
