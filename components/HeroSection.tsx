@@ -445,7 +445,7 @@ const HeroSection: React.FC<{
           <figure className="max-w-screen-md mx-auto">
             <svg
               className="h-12 mx-auto mb-3 text-gray-400 dark:text-gray-600"
-              viewBox="0 0 24 27"
+              viewBox="0 0 24 27" 
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
             >
@@ -494,11 +494,9 @@ const HeroSection: React.FC<{
               Allowance (PSA) rules, enabling individuals to earn up to £1,000
               in interest annually, completely tax-free.
               <br />
-              <br />
               The statutory interest component of your PPI payout is classified
               as savings interest, making it eligible for inclusion within the
               Personal Savings Allowance (PSA) scheme.
-              <br />
               <br />
               We can help you claim back whats rightfully yours - and our
               process is simple, fast, and completely free
