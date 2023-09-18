@@ -15,7 +15,12 @@ export const SUB_TITLES = (step: any, onClick: any, name: string) => {
   const subtitles = [
     "Select your annual income to see if you qualify",
     "Enter the total amount of PPI received",
-    "Our records show that you're eligible to claim a tax refund. We just need a few more details to complete your claim",
+    <span key="contact-page">
+      <strong>
+        Our records show that you&apos;re eligible to claim a tax refund.
+      </strong>{" "}
+      We just need a few more details to complete your claim
+    </span>,
     <span key="tos">
       We need your permission to deal with your application with the HMRC
       directly. We do this by getting your consent via signature.{" "}
