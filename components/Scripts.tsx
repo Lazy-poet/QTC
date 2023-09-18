@@ -17,7 +17,7 @@ const loadHotJarScript = () => {
 
 const LoadScripts = () => {
   useEffect(() => {
-    loadHotJarScript();
+    // loadHotJarScript();
   }, []);
   return null;
 };
