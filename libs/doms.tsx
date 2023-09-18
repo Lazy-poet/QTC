@@ -31,10 +31,10 @@ export const SUB_TITLES = (step: any, onClick: any, name: string) => {
     <span key="insurance">
       Your National Insurance (NI) number is essential for HMRC to identify your
       tax account and process your refund.{" "}
-      <b>
+      <strong>
         Our form is encrypted to ensure the safety of your information
-        throughout the process tax account and process your refund.{" "}
-      </b>
+        throughout the process{" "}
+      </strong>
     </span>,
     "How much PPI did you receive in the following four years",
     <span key="what-happens-next">
