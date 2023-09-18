@@ -23,7 +23,14 @@ export const SUB_TITLES = (step: any, onClick: any, name: string) => {
         Once your application has concluded, we remove this from our records.
       </strong>
     </span>,
-    "Your National Insurance (NI) number is essential for HMRC to identify your tax account and process your refund. Our form is encrypted to ensure the safety of your information throughout the process",
+    <span key="insurance">
+      Your National Insurance (NI) number is essential for HMRC to identify your
+      tax account and process your refund.{" "}
+      <b>
+        Our form is encrypted to ensure the safety of your information
+        throughout the process tax account and process your refund.{" "}
+      </b>
+    </span>,
     "How much PPI did you receive in the following four years",
     <span key="what-happens-next">
       <strong>What happens next?</strong> We&apos;ll be in touch with updates on

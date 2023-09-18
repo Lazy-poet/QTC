@@ -487,22 +487,22 @@ const HeroSection: React.FC<{
           <div className="mt-4 md:mt-0">
             <h2 className="mb-4 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white">
               If you&apos;ve received a PPI payout in the last five years, you
-              might qualify for a tax refund
+              may qualify for a tax refund
             </h2>
             <p className="mb-3 font-light text-gray-500 md:text-lg dark:text-gray-400">
               On 6 April 2016, the government introduced the Personal Savings
-              Allowance (PSA) rules, allowing individuals to earn up to £1,000
+              Allowance (PSA) rules, enabling individuals to earn up to £1,000
               in savings interest annually, completely tax-free.
             </p>
             <p className="mb-3 font-light text-gray-500 md:text-lg dark:text-gray-400">
-              The statutory interest component of your PPI payout falls under
-              the category of savings interest, making it eligible for inclusion
-              within the Personal Savings Allowance (PSA) scheme.
+              The statutory interest component of your PPI payout is classified
+              as savings interest, making it eligible for inclusion within the
+              Personal Savings Allowance (PSA) scheme.
             </p>
 
             <p className="mb-6 font-light text-gray-500 md:text-lg dark:text-gray-400">
-              We&apos;re here to assist you in claiming what&apos;s rightfully yours, and
-              our process is simple, fast, and backed by our no-win, no-fee
+              We can help you claim back what&apos;s rightfully yours - and our
+              process is simple, fast, and backed by our no-win, no-fee
               guarantee.
             </p>
             <button
