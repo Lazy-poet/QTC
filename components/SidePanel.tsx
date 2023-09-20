@@ -1,5 +1,4 @@
 import { STEP } from "@/libs/constants";
-import { SIDE_INFO } from "@/libs/doms";
 import Image from "next/image";
 const SideItem = ({ info }: { info: string }) => {
   return (

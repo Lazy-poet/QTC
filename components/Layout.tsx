@@ -4,7 +4,6 @@ import { useRouter } from "next/router";
 import Footer from "./Footer";
 import dynamic from "next/dynamic";
 import MarketingBanner from "./MarketingBanner";
-import { useSystemValues } from "@/contexts/ValueContext";
 
 const Header = dynamic(() => import("@/components/Header"), {
   ssr: false,
@@ -43,12 +42,12 @@ const Layout = ({ children, ...customMeta }: LayoutProps) => {
         <link
           rel="apple-touch-icon"
           sizes="120x120"
-          href="/images/favicon120.jpg"
+          href="/images/favicon120.png"
         />
         <link
           rel="apple-touch-icon"
           sizes="152x152"
-          href="/images/favicon152.jpg"
+          href="/images/favicon120.png"
         />
         {/* Twitter */}
         <meta

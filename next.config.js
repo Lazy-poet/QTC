@@ -75,6 +75,13 @@ const nextConfig = {
             : "http://localhost:3000/_next/",
         })
       );
+      if (!isServer) {
+        // Enable optimization only for production client bundles
+        config.optimization.splitChunks = {
+          chunks: "all",
+          name: "common",
+        };
+      }
     }
     return config;
   },

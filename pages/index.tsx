@@ -1,11 +1,9 @@
-import { useEffect, useState, lazy, Suspense } from "react";
+import { useEffect } from "react";
 import { DBData } from "@/libs/constants";
 import supabase from "utils/client";
 import { useSystemValues } from "@/contexts/ValueContext";
 import HeroSection from "@/components/HeroSection";
-// import ReviewSection from "@/components/ReviewSection";
 import Testimonials from "@/components/Testimonials";
-// import Banner from "@/components/Banner";
 import { GetServerSidePropsContext } from "next";
 import Spinner from "@/components/Spinner";
 import dynamic from "next/dynamic";
@@ -15,7 +13,6 @@ import { Worker } from "@react-pdf-viewer/core";
 import Features from "@/components/Features";
 import Layout from "@/components/Layout";
 import Loading from "@/components/Loading";
-import LoadScripts from "@/components/Scripts";
 import { TAX_YEARS } from "@/components/steps/Refunds";
 import { parse } from "postcode";
 import utils from "@/libs/utils";
@@ -158,7 +155,7 @@ export default function Home(props: HomeProps) {
       <Layout>
         <div className="relative">
           {/* <Banner />  */}
-          <LoadScripts />
+          {/* <LoadScripts /> */}
           <PdfViewer />
           {showLoadingPage && <Loading />}
           {ready ? (

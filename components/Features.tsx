@@ -18,6 +18,7 @@ const Features = (props: Props) => {
             href="https://www.itv.com/thismorning/articles/did-you-know-you-can-get-ppi-payout-tax-back"
             target="__blank"
             className="block py-12 px-8 text-center bg-gray-50 rounded dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700"
+            aria-label="ITV logo"
           >
             <Image
               src={Feature1}
@@ -29,6 +30,7 @@ const Features = (props: Props) => {
             href="https://www.dailymail.co.uk/news/article-8610431/New-PPI-gold-rush-Ruling-hidden-fees-spark-millions-fresh-payout-claims.html"
             target="__blank"
             className="block py-12 px-8 text-center bg-gray-50 rounded dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700"
+            aria-label="Daily Mail logo"
           >
             <Image
               src={Feature2}
@@ -40,6 +42,7 @@ const Features = (props: Props) => {
             href="https://www.mirror.co.uk/money/martin-lewis-tells-millions-brits-21425465"
             target="__blank"
             className="block py-12 px-8 text-center bg-gray-50 rounded dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700"
+            aria-label="Mirror logo"
           >
             <Image
               src={Feature3}
@@ -51,6 +54,7 @@ const Features = (props: Props) => {
             href="https://www.bbc.co.uk/news/business-15701101"
             target="__blank"
             className="block py-12 px-8 text-center bg-gray-50 rounded dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700"
+            aria-label="BBC logo"
           >
             <Image
               src={Feature4}

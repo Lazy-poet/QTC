@@ -1,6 +1,5 @@
 import Trustpilot from "./Trustpilot";
 import { useSystemValues } from "@/contexts/ValueContext";
-import Image from "next/image";
 const MarketingBanner = () => {
   const { ready } = useSystemValues();
   return (
