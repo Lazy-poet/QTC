@@ -3,7 +3,7 @@ export const PERCENTS = [9, 18, 54, 72, 83, 91, 100];
 export const TITLES = [
   (name?: string) => "Your income",
   (name?: string) => "Your PPI refund(s)",
-  (name?: string) => `Its good news ${name}!`,
+  (name?: string) => `Great News, ${name}!`,
   (name?: string) => "Your signature",
   (name?: string) => "Confirm your identity",
   (name?: string) => "Your PPI refund(s)",
@@ -16,16 +16,14 @@ export const SUB_TITLES = (step: any, onClick: any, name: string) => {
     "Select your annual income to see if you qualify",
     "Enter the total amount of PPI received",
     <span key="contact-page">
-      <strong>
-        Our records show that you&apos;re eligible to claim a tax refund.
-      </strong>{" "}
-      We just need a few more details to complete your claim
+      <strong>Our records show that you qualify for a tax refund. </strong> But,
+      if you want to claim your tax refund, you must provide your personal
+      details.
     </span>,
     <span key="tos">
-      We need your permission to deal with your application with the HMRC
-      directly. We do this by getting your consent via signature.{" "}
+      Your signature grants us authority to act on your behalf.{" "}
       <strong>
-        Once your application has concluded, we remove this from our records.
+        Our authority will be removed once your claim is concluded.
       </strong>
     </span>,
     <span key="insurance">

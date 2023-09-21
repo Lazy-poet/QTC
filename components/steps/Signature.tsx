@@ -127,10 +127,7 @@ const Signature = () => {
           </div>
         </div>
         {firstEvents.signatureData || userData.signatureData ? (
-          <InputHelper
-            text='Take your time to make your signature accurate. You can start again
-            as many times as you like by pressing "Clear"'
-          />
+          <InputHelper text='Please ensure your signature is accurate. You can start again by pressing "Clear"' />
         ) : (
           <InputHelper text="Please sign in the box provided" error />
         )}
