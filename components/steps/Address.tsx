@@ -183,13 +183,13 @@ const Address = () => {
             </button>
           </div>
           {firstEvents.postCode ? (
-            <InputHelper text="If successful, we need your address to send the cheque for your refund. We do not use this information to send any paperwork" />
+            <InputHelper text="Enter a UK postcode to search for your address. <strong>We do not use this information to send any paperwork</strong>" />
           ) : !(data.postCode && isValid(data.postCode)) ? (
             <InputHelper text="Please enter a valid postcode" error />
           ) : addressList.length === 0 ? (
             <InputHelper text="Click the button to find your address" error />
           ) : (
-            <InputHelper text="If successful, we need your address to send the cheque for your refund. <strong>We do not use this information to send any paperwork</strong>" />
+            <InputHelper text="Enter a UK postcode to search for your address. <strong>We do not use this information to send any paperwork</strong>" />
           )}
         </div>
         {addressList?.length > 0 ? (
