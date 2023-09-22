@@ -65,12 +65,12 @@ export const SIDE_INFO = [
 ];
 
 export const NEXT_BUTTON_TEXTS = [
-  "Next",
+  "Continue",
   "Check my eligibility",
-  "Next",
-  "Next",
-  "Next",
-  "Complete My Claim",
+  "Continue",
+  "Continue",
+  "Continue",
+  "Complete my claim",
 ];
 
 export const NEXT_BUTTON_TIMERS = [

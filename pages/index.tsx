@@ -189,7 +189,7 @@ export default function Home(props: HomeProps) {
                       }
                       className=" px-6 py-3.5 text-base font-medium text-white bg-[#00A400] hover:bg-[#00A100] focus:ring-4 focus:ring-green-300 rounded-lg dark:bg-[#00A400] dark:hover:bg-[#00A100] dark:focus:ring-green-800 rounded-lg mr-2 mb-2 focus:outline-none"
                     >
-                      Get started
+                      Start now
                     </button>
                   </div>
                 </div>

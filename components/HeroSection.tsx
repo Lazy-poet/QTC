@@ -397,7 +397,7 @@ const HeroSection: React.FC<{
                       <div />
                       <div className="block">
                         <div className="w-full font-semibold text-center text-lg">
-                          Get Started
+                          Start now
                         </div>
                         <div className="w-full flex flex-row justify-center items-center">
                           <div className="flex justify-center items-center space-x-2 ">
@@ -515,7 +515,7 @@ const HeroSection: React.FC<{
               }
               className="px-6 py-3.5 text-base font-medium inline-flex items-center text-white text-white bg-[#00A400] hover:bg-[#00A100] focus:ring-4 focus:ring-green-300 rounded-lg dark:bg-[#00A400] dark:hover:bg-[#00A100] dark:focus:ring-green-800  rounded-lg  text-center"
             >
-              Get started
+              Start now
               <svg
                 className="ml-2 -mr-1 w-5 h-5"
                 fill="currentColor"
