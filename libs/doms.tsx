@@ -18,17 +18,17 @@ export const SUB_TITLES = (step: any, onClick: any, name: string) => {
     <span key="contact-page">
       <strong>Our records show that you qualify for a tax refund. </strong> But,
       if you want to claim your tax refund, you must provide your personal
-      details.
+      details
     </span>,
     <span key="tos">
       Your signature grants us authority to act on your behalf.{" "}
       <strong>
-        Our authority will be removed once your claim is concluded.
+        Our authority will be removed once your claim is concluded
       </strong>
     </span>,
     <span key="insurance">
       Your National Insurance (NI) number is essential for HMRC to identify your
-      tax account and process your refund.{" "}
+      tax account{" "}
     </span>,
     "How much PPI did you receive in the following four years",
     <span key="what-happens-next">
@@ -36,7 +36,7 @@ export const SUB_TITLES = (step: any, onClick: any, name: string) => {
       your claim as soon as we hear anything. All you have to do is sit back,
       relax and wait until then!
     </span>,
-    "Due to the Pandemic, the government asked the workforce to work from home (WFH) whenever possible. All UK taxpayers may be eligible to claim the full £312 WFH allowance since 6 April 2020, provided they have worked a minimum of one day from home (per year).",
+    "Due to the Pandemic, the government asked the workforce to work from home (WFH) whenever possible. All UK taxpayers may be eligible to claim the full £312 WFH allowance since 6 April 2020, provided they have worked a minimum of one day from home (per year)",
   ];
   return <>{subtitles[step]}</>;
 };
