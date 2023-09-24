@@ -1,11 +1,12 @@
 import { useSystemValues } from "@/contexts/ValueContext";
 import InputHelper from "../InputHelper";
-import { ChangeEvent } from "react";
+import { ChangeEvent, useState } from "react";
 
 const isNino = require("is-national-insurance-number");
 
 const Insurance = () => {
   const { userData, firstEvents, handleFormChange } = useSystemValues();
+  const [showInput, setShowInput] = useState(false);
 
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     //accept only letters and numbers
@@ -29,12 +30,57 @@ const Insurance = () => {
             : "error"
         }`}
       >
-        <label
-          htmlFor="insurance"
-          className="block mb-2 text-lg font-bold text-gray-900 dark:text-white"
-        >
-          National Insurance (NI) number
-        </label>
+        <div className="flex justify-between items-center">
+          <label
+            htmlFor="insurance"
+            className="block mb-2 text-lg font-bold text-gray-900 dark:text-white"
+          >
+            National Insurance number
+          </label>
+          <div
+            className="flex gap-2 items-center mb-2 cursor-pointer font-semibold text-gray-900 dark:text-white"
+            onClick={() => {
+              setShowInput(!showInput);
+            }}
+          >
+            {showInput ? (
+              <svg
+                className="w-5 h-5 text-gray-800 dark:text-white"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 20 18"
+              >
+                <path
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M1.933 10.909A4.357 4.357 0 0 1 1 9c0-1 4-6 9-6m7.6 3.8A5.068 5.068 0 0 1 19 9c0 1-3 6-9 6-.314 0-.62-.014-.918-.04M2 17 18 1m-5 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                />
+              </svg>
+            ) : (
+              <svg
+                className="w-5 h-5 text-gray-800 dark:text-white"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 20 14"
+              >
+                <g
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                >
+                  <path d="M10 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+                  <path d="M10 13c4.97 0 9-2.686 9-6s-4.03-6-9-6-9 2.686-9 6 4.03 6 9 6Z" />
+                </g>
+              </svg>
+            )}
+            {showInput ? "Hide" : "Show"}
+          </div>
+        </div>
         <div className="flex">
           <div className="icon-input w-full">
             <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
@@ -57,7 +103,7 @@ const Insurance = () => {
               </svg>
             </div>
             <input
-              type="text"
+              type={showInput ? "text" : "password"}
               name="insurance"
               id="insurance"
               placeholder="e.g. AB123456C"
