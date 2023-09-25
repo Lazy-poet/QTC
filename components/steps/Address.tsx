@@ -19,6 +19,8 @@ const Address = () => {
     setUserData,
   } = useSystemValues();
 
+  const [postCodeFocus, setPostCodeFocus] = useState(false);
+
   const clearAddresses = () => {
     setSelectedAddress("");
     setAddressList([]);
@@ -125,6 +127,8 @@ const Address = () => {
                 data.postCode &&
                 isValid(data.postCode)
               ? "success"
+              : postCodeFocus
+              ? ""
               : "error"
           }`}
         >
@@ -165,6 +169,8 @@ const Address = () => {
                   : data.postCode
               }
               onChange={(e) => handleInputChange(e)}
+              onFocus={() => setPostCodeFocus(true)}
+              onBlur={() => setPostCodeFocus(false)}
             />
             <button
               type="button"
@@ -184,7 +190,7 @@ const Address = () => {
           </div>
           {firstEvents.postCode ? (
             <InputHelper text="Enter a UK postcode to search for your address. <strong>We do not use this information to send any paperwork</strong>" />
-          ) : !(data.postCode && isValid(data.postCode)) ? (
+          ) : !postCodeFocus && !(data.postCode && isValid(data.postCode)) ? (
             <InputHelper text="Please enter a valid postcode" error />
           ) : addressList.length === 0 ? (
             <InputHelper text="Click the button to find your address" error />
