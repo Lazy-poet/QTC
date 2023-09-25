@@ -7,12 +7,14 @@ const isNino = require("is-national-insurance-number");
 const Insurance = () => {
   const { userData, firstEvents, handleFormChange } = useSystemValues();
   const [showInput, setShowInput] = useState(false);
+  const [focused, setFocused] = useState(false);
 
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     //accept only letters and numbers
     let { name, value } = e.target;
     value = value.toUpperCase().trim();
-    const regex = new RegExp("^[a-zA-Z0-9]+$");
+
+    const regex = /^[A-Z]{0,2}$|^[A-Z]{2}\d{1,6}$|^[A-Z]{2}\d{6}[A-Z]{1}$/;
     if (value.length && !regex.test(value)) {
       return;
     }
@@ -27,6 +29,8 @@ const Insurance = () => {
             ? ""
             : userData.insurance && isNino(userData.insurance)
             ? "success"
+            : focused
+            ? ""
             : "error"
         }`}
       >
@@ -89,6 +93,7 @@ const Insurance = () => {
                 className={`w-5 h-5 text-gray-500 dark:text-gray-400 ${
                   !firstEvents.insurance &&
                   !(userData.insurance && isNino(userData.insurance)) &&
+                  !focused &&
                   "error"
                 }`}
                 fill="currentColor"
@@ -112,6 +117,8 @@ const Insurance = () => {
               maxLength={9}
               value={userData.insurance}
               onChange={handleInputChange}
+              onFocus={() => setFocused(true)}
+              onBlur={() => setFocused(false)}
             />
             <span className="form-icon"></span>
           </div>
@@ -121,7 +128,7 @@ const Insurance = () => {
             text="You can find your NI number on your payslip, P60, or any letters
             sent to you by HMRC relating to tax and benefits."
           />
-        ) : !userData.insurance || !isNino(userData.insurance) ? (
+        ) : (!userData.insurance || !isNino(userData.insurance)) && !focused ? (
           <InputHelper
             text="Please provide a valid National Insurance (NI) number"
             error
