@@ -1,15 +1,12 @@
 import { useSystemValues } from "@/contexts/ValueContext";
-import { ChangeEvent } from "react";
+import { ChangeEvent, useState } from "react";
 import CustomCurrencyField from "../CustomCurrencyField";
 
 const Payouts = () => {
-  const {
-    firstEvents,
-    setFirstEvents,
-    amount,
-    setClaimValue,
-    setAmount,
-  } = useSystemValues();
+  const { firstEvents, setFirstEvents, amount, setClaimValue, setAmount } =
+    useSystemValues();
+
+  const [inputFocused, setInputFocused] = useState(false);
 
   const calculateClaimFromAmount = (value: string) => {
     value = value.replace(/,/g, "");
@@ -26,21 +23,19 @@ const Payouts = () => {
         errorClass={`${
           Number(amount?.replace(/,/g, "")) >= 10
             ? "success"
-            : firstEvents.amount
+            : firstEvents.amount || inputFocused
             ? ""
             : "error"
         }`}
         helperText={
-          firstEvents.amount
-            ? "This can be an estimate"
-            : !amount
-            ? "Please enter at least 2 characters"
-            : Number(amount?.replace(/,/g, "")) < 10
+          !inputFocused && (!amount || Number(amount?.replace(/,/g, "")) < 10)
             ? "Please enter at least 2 characters"
             : "This can be an estimate"
         }
         helperClass={`${
-          Number(amount?.replace(/,/g, "")) >= 10 || firstEvents.amount
+          Number(amount?.replace(/,/g, "")) >= 10 ||
+          firstEvents.amount ||
+          inputFocused
             ? ""
             : "error"
         }`}
@@ -49,6 +44,8 @@ const Payouts = () => {
           setAmount(e.target.value);
           calculateClaimFromAmount(e.target.value);
         }}
+        onBlur={() => setInputFocused(false)}
+        onFocus={() => setInputFocused(true)}
       />
     </div>
   );

@@ -384,7 +384,7 @@ function Claim({ setReady, data }: ClaimProps) {
 
             <Title step={step} onClick={openPdf} />
 
-            {step === STEP.CONTACT && <Contact handleOpen={openPdf} />}
+            {step === STEP.CONTACT && <Contact />}
             {step === STEP.PAYOUTS && <Payouts />}
             {step === STEP.EARNINGS && <Income />}
             {step === STEP.SIGNATURE && <Signature />}

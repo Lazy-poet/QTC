@@ -46,10 +46,18 @@ const HeroSection: React.FC<{
     "Dec",
   ]);
   const [Years, setYears] = useState<string[]>([]);
+  const [inputFocused, setInputFocused] = useState({
+    firstName: false,
+    lastName: false,
+    day: false,
+    month: false,
+    year: false,
+  });
   const handleMUISelectChange = (e: SelectChangeEvent) => {
     const value = e.target.value;
     handleFormChange(e.target.name, value);
   };
+
   useEffect(() => {
     const _dates = [];
     for (let d = 1; d <= 31; d++) {
@@ -123,19 +131,10 @@ const HeroSection: React.FC<{
       ...userData,
       [key]: value,
     });
-    if (key === "day" || key === "month" || key === "year") {
-      setFirstEvents({
-        ...firstEvents,
-        day: false,
-        month: false,
-        year: false,
-      });
-    } else {
-      setFirstEvents({
-        ...firstEvents,
-        [key]: false,
-      });
-    }
+    setFirstEvents({
+      ...firstEvents,
+      [key]: false,
+    });
   };
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     let { name, value } = e.target;
@@ -154,6 +153,8 @@ const HeroSection: React.FC<{
   };
   const handleInputBlur = (e: React.FocusEvent<HTMLInputElement>) => {
     let { name, value } = e.target;
+    setInputFocused({ ...inputFocused, [name]: false });
+    if (!value) return;
     value = value.replace(/\-$/g, "").replace(/\s+$/g, "");
     handleFormChange(name, value);
   };
@@ -180,6 +181,8 @@ const HeroSection: React.FC<{
                   ? ""
                   : userData.firstName.length > 1
                   ? "success"
+                  : inputFocused.firstName
+                  ? ""
                   : "error"
               }`}
             >
@@ -199,6 +202,9 @@ const HeroSection: React.FC<{
                   required
                   maxLength={64}
                   value={userData.firstName}
+                  onFocus={() =>
+                    setInputFocused({ ...inputFocused, firstName: true })
+                  }
                   onBlur={handleInputBlur}
                   onChange={handleInputChange}
                   autoComplete="given-name"
@@ -207,10 +213,11 @@ const HeroSection: React.FC<{
               </div>
               {firstEvents.firstName ? (
                 ""
-              ) : !userData.firstName ? (
+              ) : !userData.firstName && !inputFocused.firstName ? (
                 <InputHelper text="Please let us know your first name" error />
               ) : (
-                userData.firstName.length === 1 && (
+                userData.firstName.length === 1 &&
+                !inputFocused.firstName && (
                   <InputHelper text="Please enter a valid name" error />
                 )
               )}
@@ -221,6 +228,8 @@ const HeroSection: React.FC<{
                   ? ""
                   : userData.lastName.length > 1
                   ? "success"
+                  : inputFocused.lastName
+                  ? ""
                   : "error"
               }`}
             >
@@ -241,6 +250,9 @@ const HeroSection: React.FC<{
                   maxLength={64}
                   value={userData.lastName}
                   onBlur={handleInputBlur}
+                  onFocus={() =>
+                    setInputFocused({ ...inputFocused, lastName: true })
+                  }
                   onChange={handleInputChange}
                   autoComplete="family-name"
                 />
@@ -248,10 +260,11 @@ const HeroSection: React.FC<{
               </div>
               {firstEvents.lastName ? (
                 ""
-              ) : !userData.lastName ? (
+              ) : !userData.lastName && !inputFocused.lastName ? (
                 <InputHelper text="Please let us know your last name" error />
               ) : (
-                userData.lastName.length === 1 && (
+                userData.lastName.length === 1 &&
+                !inputFocused.lastName && (
                   <InputHelper text="Please enter a valid name" error />
                 )
               )}
@@ -263,6 +276,10 @@ const HeroSection: React.FC<{
                     ? ""
                     : userData.day && userData.month && userData.year
                     ? "success"
+                    : inputFocused.day ||
+                      inputFocused.month ||
+                      inputFocused.year
+                    ? ""
                     : "error"
                 }`}
               >
@@ -278,7 +295,13 @@ const HeroSection: React.FC<{
                 <div className="grid gap-5 grid-cols-2 sm:col-span-2">
                   <div
                     className={
-                      firstEvents.day ? "" : userData.day ? "success" : "error"
+                      firstEvents.day
+                        ? ""
+                        : userData.day
+                        ? "success"
+                        : inputFocused.day
+                        ? ""
+                        : "error"
                     }
                   >
                     <div className="icon-input">
@@ -291,6 +314,12 @@ const HeroSection: React.FC<{
                           onChange={(e) => handleMUISelectChange(e)}
                           displayEmpty
                           IconComponent={ExpandMoreIcon}
+                          onFocus={() =>
+                            setInputFocused({ ...inputFocused, day: true })
+                          }
+                          onBlur={() =>
+                            setInputFocused({ ...inputFocused, day: false })
+                          }
                         >
                           <MenuItem value="" disabled>
                             Day
@@ -305,7 +334,7 @@ const HeroSection: React.FC<{
                         <span className="form-icon"></span>
                       </FormControl>
                     </div>
-                    {!userData.day && !firstEvents.day && (
+                    {!userData.day && !firstEvents.day && !inputFocused.day && (
                       <InputHelper text="Select day of birth" error />
                     )}
                   </div>
@@ -315,6 +344,8 @@ const HeroSection: React.FC<{
                         ? ""
                         : userData.month
                         ? "success"
+                        : inputFocused.month
+                        ? ""
                         : "error"
                     }
                   >
@@ -326,6 +357,12 @@ const HeroSection: React.FC<{
                           className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                           value={userData.month}
                           onChange={(e) => handleMUISelectChange(e)}
+                          onFocus={() =>
+                            setInputFocused({ ...inputFocused, month: true })
+                          }
+                          onBlur={() =>
+                            setInputFocused({ ...inputFocused, month: false })
+                          }
                           displayEmpty
                           IconComponent={ExpandMoreIcon}
                         >
@@ -345,15 +382,23 @@ const HeroSection: React.FC<{
                         <span className="form-icon"></span>
                       </FormControl>
                     </div>
-                    {!userData.month && !firstEvents.month && (
-                      <InputHelper text="Select month of birth" error />
-                    )}
+                    {!userData.month &&
+                      !firstEvents.month &&
+                      !inputFocused.month && (
+                        <InputHelper text="Select month of birth" error />
+                      )}
                   </div>
                 </div>
 
                 <div
                   className={
-                    firstEvents.year ? "" : userData.year ? "success" : "error"
+                    firstEvents.year
+                      ? ""
+                      : userData.year
+                      ? "success"
+                      : inputFocused.year
+                      ? ""
+                      : "error"
                   }
                 >
                   <div className="icon-input">
@@ -364,6 +409,12 @@ const HeroSection: React.FC<{
                         className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                         value={userData.year}
                         onChange={(e) => handleMUISelectChange(e)}
+                        onFocus={() =>
+                          setInputFocused({ ...inputFocused, year: true })
+                        }
+                        onBlur={() =>
+                          setInputFocused({ ...inputFocused, year: false })
+                        }
                         displayEmpty
                         IconComponent={ExpandMoreIcon}
                       >
@@ -380,9 +431,11 @@ const HeroSection: React.FC<{
                       <span className="form-icon"></span>
                     </FormControl>
                   </div>
-                  {!userData.year && !firstEvents.year && (
-                    <InputHelper text="Select year of birth" error />
-                  )}
+                  {!userData.year &&
+                    !firstEvents.year &&
+                    !inputFocused.year && (
+                      <InputHelper text="Select year of birth" error />
+                    )}
                 </div>
               </div>
             </div>

@@ -2,16 +2,19 @@ import Utils from "../../libs/utils";
 import { useSystemValues } from "@/contexts/ValueContext";
 import Address from "./Address";
 import InputHelper from "../InputHelper";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
-const Details = (props: any) => {
-  const { handleOpen } = props;
+const Details = () => {
   const {
     userData: data,
     firstEvents,
     handleFormChange,
     titleRef,
   } = useSystemValues();
+  const [inputFocused, setInputFocused] = useState({
+    email: false,
+    phone: false,
+  });
 
   useEffect(() => {
     const ref = titleRef.current;
@@ -40,7 +43,11 @@ const Details = (props: any) => {
       <div className="grid gap-5 mt-6 mb-5 sm:grid-cols-2">
         <div
           className={`form-group sm:col-span-2 ${
-            firstEvents.phone ? "" : isPhoneValid ? "success" : "error"
+            firstEvents.phone || inputFocused.phone
+              ? ""
+              : isPhoneValid
+              ? "success"
+              : "error"
           }`}
         >
           <label
@@ -58,7 +65,11 @@ const Details = (props: any) => {
                   viewBox="0 0 20 20"
                   fill="currentColor"
                   className={`w-5 h-5 text-gray-500 dark:text-gray-400 ${
-                    !(firstEvents.phone || isPhoneValid) && "error"
+                    !(
+                      firstEvents.phone ||
+                      isPhoneValid ||
+                      inputFocused.phone
+                    ) && "error"
                   }`}
                   xmlns="http://www.w3.org/2000/svg"
                 >
@@ -75,11 +86,17 @@ const Details = (props: any) => {
                 maxLength={64}
                 value={data.phone}
                 onChange={(e) => handleInputChange(e)}
+                onFocus={() =>
+                  setInputFocused({ ...inputFocused, phone: true })
+                }
+                onBlur={() =>
+                  setInputFocused({ ...inputFocused, phone: false })
+                }
               />
               <span className="form-icon"></span>
             </div>
           </div>
-          {firstEvents.phone || isPhoneValid ? (
+          {firstEvents.phone || isPhoneValid || inputFocused.phone ? (
             <InputHelper text="We need this so we can keep you updated on your claim by sms" />
           ) : (
             <InputHelper text=" Please enter a valid mobile number." error />
@@ -87,7 +104,7 @@ const Details = (props: any) => {
         </div>
         <div
           className={`form-group sm:col-span-2 ${
-            firstEvents.email
+            firstEvents.email || inputFocused.email
               ? ""
               : data.email && Utils.validateEmail(data.email)
               ? "success"
@@ -106,8 +123,11 @@ const Details = (props: any) => {
                 <svg
                   aria-hidden="true"
                   className={`w-5 h-5 text-gray-500 dark:text-gray-400 ${
-                    !(firstEvents.email || Utils.validateEmail(data.email)) &&
-                    "error"
+                    !(
+                      firstEvents.email ||
+                      Utils.validateEmail(data.email) ||
+                      inputFocused.email
+                    ) && "error"
                   }`}
                   fill="currentColor"
                   viewBox="0 0 20 20"
@@ -127,11 +147,19 @@ const Details = (props: any) => {
                 maxLength={64}
                 value={data.email}
                 onChange={(e) => handleInputChange(e)}
+                onFocus={() =>
+                  setInputFocused({ ...inputFocused, email: true })
+                }
+                onBlur={() =>
+                  setInputFocused({ ...inputFocused, email: false })
+                }
               />
               <span className="form-icon"></span>
             </div>
           </div>
-          {firstEvents.email || Utils.validateEmail(data.email) ? (
+          {firstEvents.email ||
+          Utils.validateEmail(data.email) ||
+          inputFocused.email ? (
             <InputHelper>
               We need this so we can keep you updated on your claim by email
             </InputHelper>
