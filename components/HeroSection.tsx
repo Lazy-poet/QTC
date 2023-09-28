@@ -203,7 +203,7 @@ const HeroSection: React.FC<{
                   maxLength={64}
                   value={userData.firstName}
                   onFocus={() =>
-                    setInputFocused({ ...inputFocused, firstName: true })
+                    setInputFocused((prev) => ({ ...prev, firstName: true }))
                   }
                   onBlur={handleInputBlur}
                   onChange={handleInputChange}
@@ -251,7 +251,7 @@ const HeroSection: React.FC<{
                   value={userData.lastName}
                   onBlur={handleInputBlur}
                   onFocus={() =>
-                    setInputFocused({ ...inputFocused, lastName: true })
+                    setInputFocused((prev) => ({ ...prev, lastName: true }))
                   }
                   onChange={handleInputChange}
                   autoComplete="family-name"
@@ -315,14 +315,14 @@ const HeroSection: React.FC<{
                           displayEmpty
                           IconComponent={ExpandMoreIcon}
                           onFocus={() =>
-                            setInputFocused({ ...inputFocused, day: true })
+                            setInputFocused((prev) => ({ ...prev, day: true }))
                           }
                           onBlur={() =>
                             setInputFocused({ ...inputFocused, day: false })
                           }
                         >
                           <MenuItem value="" disabled>
-                            Day
+                            Select...
                           </MenuItem>
                           {Dates &&
                             Dates.map((item: string, index: number) => (
@@ -334,8 +334,10 @@ const HeroSection: React.FC<{
                         <span className="form-icon"></span>
                       </FormControl>
                     </div>
-                    {!userData.day && !firstEvents.day && !inputFocused.day && (
+                    {!userData.day && !firstEvents.day && !inputFocused.day ? (
                       <InputHelper text="Select day of birth" error />
+                    ) : (
+                      <InputHelper text="Day" />
                     )}
                   </div>
                   <div
@@ -358,7 +360,10 @@ const HeroSection: React.FC<{
                           value={userData.month}
                           onChange={(e) => handleMUISelectChange(e)}
                           onFocus={() =>
-                            setInputFocused({ ...inputFocused, month: true })
+                            setInputFocused((prev) => ({
+                              ...prev,
+                              month: true,
+                            }))
                           }
                           onBlur={() =>
                             setInputFocused({ ...inputFocused, month: false })
@@ -367,7 +372,7 @@ const HeroSection: React.FC<{
                           IconComponent={ExpandMoreIcon}
                         >
                           <MenuItem value="" disabled>
-                            Month
+                            Select...
                           </MenuItem>
                           {Months &&
                             Months.map((item: string, index: number) => (
@@ -383,10 +388,12 @@ const HeroSection: React.FC<{
                       </FormControl>
                     </div>
                     {!userData.month &&
-                      !firstEvents.month &&
-                      !inputFocused.month && (
-                        <InputHelper text="Select month of birth" error />
-                      )}
+                    !firstEvents.month &&
+                    !inputFocused.month ? (
+                      <InputHelper text="Select month of birth" error />
+                    ) : (
+                      <InputHelper text="Month" />
+                    )}
                   </div>
                 </div>
 
@@ -410,7 +417,7 @@ const HeroSection: React.FC<{
                         value={userData.year}
                         onChange={(e) => handleMUISelectChange(e)}
                         onFocus={() =>
-                          setInputFocused({ ...inputFocused, year: true })
+                          setInputFocused((prev) => ({ ...prev, year: true }))
                         }
                         onBlur={() =>
                           setInputFocused({ ...inputFocused, year: false })
@@ -419,7 +426,7 @@ const HeroSection: React.FC<{
                         IconComponent={ExpandMoreIcon}
                       >
                         <MenuItem value="" disabled>
-                          Year
+                          Select...
                         </MenuItem>
                         {Years &&
                           Years.map((item: string, index: number) => (
@@ -431,11 +438,11 @@ const HeroSection: React.FC<{
                       <span className="form-icon"></span>
                     </FormControl>
                   </div>
-                  {!userData.year &&
-                    !firstEvents.year &&
-                    !inputFocused.year && (
-                      <InputHelper text="Select year of birth" error />
-                    )}
+                  {!userData.year && !firstEvents.year && !inputFocused.year ? (
+                    <InputHelper text="Select year of birth" error />
+                  ) : (
+                    <InputHelper text="Year" />
+                  )}
                 </div>
               </div>
             </div>
