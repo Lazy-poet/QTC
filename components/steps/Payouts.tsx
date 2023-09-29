@@ -28,7 +28,9 @@ const Payouts = () => {
             : "error"
         }`}
         helperText={
-          !inputFocused && (!amount || Number(amount?.replace(/,/g, "")) < 10)
+          !firstEvents.amount &&
+          !inputFocused &&
+          (!amount || Number(amount?.replace(/,/g, "")) < 10)
             ? "Please enter at least 2 characters"
             : "This can be an estimate"
         }
