@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, ChangeEvent, FocusEvent } from "react";
 import { FormControl, MenuItem, Select } from "@mui/material";
 import { SelectChangeEvent } from "@mui/material/Select";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
@@ -16,7 +16,10 @@ const Address = () => {
     userData: data,
     handleFormChange,
     firstEvents,
+    setFirstEvents,
     setUserData,
+    useManualAddr,
+    setUseManualAddr,
   } = useSystemValues();
 
   const [postCodeFocus, setPostCodeFocus] = useState(false);
@@ -119,151 +122,178 @@ const Address = () => {
   return (
     <>
       <div className="grid gap-5 my-5 sm:grid-cols-2">
-        <div
-          className={`form-group sm:col-span-2 ${
-            firstEvents.postCode
-              ? ""
-              : addressList.length > 0 &&
-                data.postCode &&
-                isValid(data.postCode)
-              ? "success"
-              : postCodeFocus
-              ? ""
-              : "error"
-          }`}
-        >
-          <label
-            htmlFor="postCode"
-            className="block mb-2 text-lg font-bold text-gray-900 dark:text-white"
-          >
-            Postcode
-          </label>
-          <div className="relative">
-            <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-              <svg
-                aria-hidden="true"
-                className="w-5 h-5 text-gray-500 dark:text-gray-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
+        {useManualAddr ? (
+          <ManualAddress />
+        ) : (
+          <>
+            {" "}
+            {!selectedAddress && (
+              <div
+                className={`form-group sm:col-span-2 ${
+                  firstEvents.postCode && !data.postCode
+                    ? ""
+                    : addressList.length > 0 &&
+                      data.postCode &&
+                      isValid(data.postCode)
+                    ? "success"
+                    : postCodeFocus
+                    ? ""
+                    : "error"
+                }`}
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                ></path>
-              </svg>
-            </div>
-            <input
-              type="text"
-              id="postCode"
-              name="postCode"
-              className=" block w-full p-4 pl-10 sm:text-lg text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-              placeholder="e.g. CH5 3UZ"
-              required
-              value={
-                isValid(data.postCode)
-                  ? (parse(data.postCode).postcode as string)
-                  : data.postCode
-              }
-              onChange={(e) => handleInputChange(e)}
-              onFocus={() => setPostCodeFocus(true)}
-              onBlur={() => setPostCodeFocus(false)}
-            />
-            <button
-              type="button"
-              className={`${
-                showPulse ? "search-pulse" : ""
-              } absolute right-2.5 bottom-2.5 text-white bg-slate-900 hover:bg-slate-950 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-slate-900 dark:hover:bg-slate-950 dark:focus:ring-blue-800`}
-              onClick={() => {
-                searchAddressByPostcode(data.postCode);
-                if (showPulse) {
-                  // pulse should disappear after addresses have been fetched
-                  setShowPulse(false);
-                }
-              }}
-            >
-              Find My Address
-            </button>
-          </div>
-          {firstEvents.postCode ? (
-            <InputHelper text="Enter a UK postcode to search for your address. <strong>We do not use this information to send any paperwork</strong>" />
-          ) : !postCodeFocus && !(data.postCode && isValid(data.postCode)) ? (
-            <InputHelper text="Please enter a valid postcode" error />
-          ) : addressList.length === 0 ? (
-            <InputHelper text="Click the button to find your address" error />
-          ) : (
-            <InputHelper text="Enter a UK postcode to search for your address. <strong>We do not use this information to send any paperwork</strong>" />
-          )}
-        </div>
-        {addressList?.length > 0 ? (
-          <div
-            className={`form-group max-w-full sm:col-span-2 ${
-              firstEvents.address ? "" : isAddressValid ? "success" : "error"
-            }`}
-          >
-            <label
-              htmlFor="address"
-              className="block mb-2 text-lg font-bold text-gray-900 dark:text-white"
-            >
-              Address
-            </label>
-            <div className="icon-input">
-              <FormControl className="w-full mui-select">
-                <Select
-                  id="address"
-                  name="address"
-                  className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                  value={data.address}
-                  onChange={(e) => handleMUISelectChange(e)}
-                  displayEmpty
-                  IconComponent={ExpandMoreIcon}
+                <label
+                  htmlFor="postCode"
+                  className="block mb-2 text-lg font-bold text-gray-900 dark:text-white"
                 >
-                  <MenuItem value="" disabled>
-                    Choose from the list of addresses
-                  </MenuItem>
-                  {addressList.map((item: any, index: number) => (
-                    <MenuItem
-                      key={index}
-                      value={item.suggestion.substr(
-                        0,
-                        item.suggestion.lastIndexOf(",")
-                      )}
+                  Postcode
+                </label>
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                    <svg
+                      aria-hidden="true"
+                      className="w-5 h-5 text-gray-500 dark:text-gray-400"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
                     >
-                      {item.suggestion.substr(
-                        0,
-                        item.suggestion.lastIndexOf(",")
-                      )}
-                    </MenuItem>
-                  ))}
-                </Select>
-                <span className="form-icon"></span>
-              </FormControl>
-            </div>
-            {!firstEvents.address && !data.address && (
-              <InputHelper
-                text="Please select your address from the list"
-                error
-              />
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                      ></path>
+                    </svg>
+                  </div>
+                  <input
+                    type="text"
+                    id="postCode"
+                    name="postCode"
+                    className=" block w-full p-4 pl-10 sm:text-lg text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                    placeholder="e.g. CH5 3UZ"
+                    required
+                    value={
+                      isValid(data.postCode)
+                        ? (parse(data.postCode).postcode as string)
+                        : data.postCode
+                    }
+                    onChange={(e) => handleInputChange(e)}
+                    onFocus={() => setPostCodeFocus(true)}
+                    onBlur={() => setPostCodeFocus(false)}
+                  />
+                  <button
+                    type="button"
+                    className={`${
+                      showPulse ? "search-pulse" : ""
+                    } absolute right-2.5 bottom-2.5 text-white bg-slate-900 hover:bg-slate-950 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-slate-900 dark:hover:bg-slate-950 dark:focus:ring-blue-800`}
+                    onClick={() => {
+                      searchAddressByPostcode(data.postCode);
+                      if (showPulse) {
+                        // pulse should disappear after addresses have been fetched
+                        setShowPulse(false);
+                      }
+                    }}
+                  >
+                    Find My Address
+                  </button>
+                </div>
+                {firstEvents.postCode ? (
+                  <InputHelper text="Enter a UK postcode to search for your address. <strong>We do not use this information to send any paperwork</strong>" />
+                ) : !postCodeFocus &&
+                  !(data.postCode && isValid(data.postCode)) ? (
+                  <InputHelper text="Please enter a valid postcode" error />
+                ) : addressList.length === 0 ? (
+                  <InputHelper
+                    text="Click the button to find your address"
+                    error
+                  />
+                ) : (
+                  <InputHelper text="Enter a UK postcode to search for your address. <strong>We do not use this information to send any paperwork</strong>" />
+                )}
+
+                <div
+                  className="cursor-pointer mt-0.5 w-fit text-sm text-gray-500 dark:text-gray-400 border-b border-gray-400 dark:border-gray-400 py-1"
+                  onClick={() => {
+                    setUseManualAddr(true);
+                    setFirstEvents((prev) => ({ ...prev, postCode: true }));
+                  }}
+                >
+                  or enter your address manually instead
+                </div>
+              </div>
             )}
-          </div>
-        ) : null}
-        {selectedAddress && (
-          <blockquote className="sm:col-span-2 p-4 border-l-4 border-gray-300 bg-gray-50 dark:border-gray-500 dark:bg-gray-800">
-            {selectedAddress.split(",").map((address, i) => (
-              <p
-                key={i}
-                className="sm:text-lg leading-relaxed text-gray-900 dark:text-white"
+            {!selectedAddress && data.postCode && addressList?.length > 0 ? (
+              <div
+                className={`form-group max-w-full sm:col-span-2 ${
+                  firstEvents.address
+                    ? ""
+                    : isAddressValid
+                    ? "success"
+                    : "error"
+                }`}
               >
-                {address}
-              </p>
-            ))}
-            <p className="sm:text-lg leading-relaxed text-gray-900 dark:text-white">
-              {data.postCode}
-            </p>
-          </blockquote>
+                <label
+                  htmlFor="address"
+                  className="block mb-2 text-lg font-bold text-gray-900 dark:text-white"
+                >
+                  Address
+                </label>
+                <div className="icon-input">
+                  <FormControl className="w-full mui-select">
+                    <Select
+                      id="address"
+                      name="address"
+                      className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                      value={data.address}
+                      onChange={(e) => handleMUISelectChange(e)}
+                      displayEmpty
+                      IconComponent={ExpandMoreIcon}
+                    >
+                      <MenuItem value="" disabled>
+                        Choose from the list of addresses
+                      </MenuItem>
+                      {addressList.map((item: any, index: number) => (
+                        <MenuItem
+                          key={index}
+                          value={item.suggestion.substr(
+                            0,
+                            item.suggestion.lastIndexOf(",")
+                          )}
+                        >
+                          {item.suggestion.substr(
+                            0,
+                            item.suggestion.lastIndexOf(",")
+                          )}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                    <span className="form-icon"></span>
+                  </FormControl>
+                </div>
+                {!firstEvents.address && !data.address && (
+                  <InputHelper
+                    text="Please select your address from the list"
+                    error
+                  />
+                )}
+              </div>
+            ) : null}
+            {selectedAddress && (
+              <blockquote className="sm:col-span-2 p-4 border-l-4 border-gray-300 bg-gray-50 dark:border-gray-500 dark:bg-gray-800">
+                {selectedAddress.split(",").map((address, i) => (
+                  <p
+                    key={i}
+                    className="sm:text-lg leading-relaxed text-gray-900 dark:text-white"
+                  >
+                    {address}
+                  </p>
+                ))}
+                <p className="sm:text-lg leading-relaxed text-gray-900 dark:text-white">
+                  {data.postCode}
+                </p>
+              </blockquote>
+            )}
+          </>
         )}
       </div>
       {!!addressList?.length && (
@@ -294,4 +324,199 @@ const Address = () => {
   );
 };
 
+const ManualAddress = () => {
+  const [inputFocused, setInputFocused] = useState({
+    addressLine1: false,
+    addressLine2: false,
+    townOrCity: false,
+    postCode: false,
+  });
+  const {
+    firstEvents,
+    manualAddr,
+    setManualAddr,
+    setFirstEvents,
+    setUseManualAddr,
+    setUserData,
+    setShowPulse,
+  } = useSystemValues();
+
+  const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
+    let { name: key, value } = e.target;
+    if (key === "postCode") {
+      value = value.substr(0, 8).replace(".", "");
+      if (isValid(value.trim())) {
+        value = parse(value.trim()).postcode!;
+      }
+    }
+    setManualAddr((prev) => ({
+      ...prev,
+      [key]: value,
+    }));
+
+    setFirstEvents((prev) => ({
+      ...prev,
+      [key]: false,
+    }));
+  };
+
+  const handleInputFocus = (e: FocusEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setInputFocused((prev) => ({ ...prev, [name]: true }));
+  };
+  const handleInputBlur = (e: FocusEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setInputFocused((prev) => ({ ...prev, [name]: false }));
+  };
+  const cleanup = () => {
+    setFirstEvents((prev) => ({
+      ...prev,
+      addressLine1: true,
+      addressLine2: true,
+      townOrCity: true,
+      postCode: true,
+    }));
+    setManualAddr((prev) => ({
+      addressLine1: "",
+      addressLine2: "",
+      townOrCity: "",
+      postCode: "",
+    }));
+    setUserData((prev) => ({ ...prev, postCode: "", address: "" }));
+    setShowPulse(false);
+  };
+  return (
+    <>
+      <div
+        className={`form-group sm:col-span-2 ${
+          firstEvents.addressLine1 || inputFocused.addressLine1
+            ? ""
+            : manualAddr.addressLine1
+            ? "success"
+            : "error"
+        }`}
+      >
+        <label
+          htmlFor="addressLine1"
+          className="block mb-2 text-lg font-bold text-gray-900 dark:text-white"
+        >
+          Address line 1
+        </label>
+        <div className="relative">
+          <input
+            type="text"
+            id="addressLine1"
+            name="addressLine1"
+            className=" block w-full p-4 sm:text-lg text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            // placeholder="e.g. CH5 3UZ"
+            required
+            value={manualAddr.addressLine1}
+            onChange={(e) => handleInputChange(e)}
+            onFocus={handleInputFocus}
+            onBlur={handleInputBlur}
+          />
+        </div>
+      </div>
+      <div
+        className={`form-group sm:col-span-2 ${
+          firstEvents.addressLine2 || inputFocused.addressLine2
+            ? ""
+            : manualAddr.addressLine2
+            ? "success"
+            : ""
+        }`}
+      >
+        <label
+          htmlFor="addressLine2"
+          className="block mb-2 text-lg font-bold text-gray-900 dark:text-white"
+        >
+          Address line 2
+        </label>
+        <div className="relative">
+          <input
+            type="text"
+            id="addressLine2"
+            name="addressLine2"
+            className=" block w-full p-4 sm:text-lg text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            // placeholder="e.g. CH5 3UZ"
+            required
+            value={manualAddr.addressLine2}
+            onChange={(e) => handleInputChange(e)}
+            onFocus={handleInputFocus}
+            onBlur={handleInputBlur}
+          />
+        </div>
+      </div>
+      <div
+        className={`form-group sm:col-span-2 ${
+          firstEvents.townOrCity || inputFocused.townOrCity
+            ? ""
+            : manualAddr.townOrCity
+            ? "success"
+            : "error"
+        }`}
+      >
+        <label
+          htmlFor="townOrCity"
+          className="block mb-2 text-lg font-bold text-gray-900 dark:text-white"
+        >
+          Town or city
+        </label>
+        <div className="relative">
+          <input
+            type="text"
+            id="townOrCity"
+            name="townOrCity"
+            className=" block w-full p-4 sm:text-lg text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            // placeholder="e.g. CH5 3UZ"
+            required
+            value={manualAddr.townOrCity}
+            onChange={(e) => handleInputChange(e)}
+            onFocus={handleInputFocus}
+            onBlur={handleInputBlur}
+          />
+        </div>
+      </div>
+      <div
+        className={`form-group sm:col-span-2 ${
+          firstEvents.postCode || inputFocused.postCode
+            ? ""
+            : manualAddr.postCode && isValid(manualAddr.postCode)
+            ? "success"
+            : "error"
+        }`}
+      >
+        <label
+          htmlFor="postCode"
+          className="block mb-2 text-lg font-bold text-gray-900 dark:text-white"
+        >
+          Postcode
+        </label>
+        <div className="relative">
+          <input
+            type="text"
+            id="postCode"
+            name="postCode"
+            className=" block w-full p-4 sm:text-lg text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            placeholder="e.g. CH5 3UZ"
+            required
+            value={manualAddr.postCode}
+            onChange={(e) => handleInputChange(e)}
+            onFocus={handleInputFocus}
+            onBlur={handleInputBlur}
+          />
+        </div>
+        <div
+          className="cursor-pointer mt-0.5 w-fit text-sm text-gray-500 dark:text-gray-400 border-b border-gray-400 dark:border-gray-400 py-1"
+          onClick={() => {
+            cleanup();
+            setUseManualAddr(false);
+          }}
+        >
+          Try the lookup again
+        </div>
+      </div>
+    </>
+  );
+};
 export default Address;

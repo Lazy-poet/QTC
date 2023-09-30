@@ -29,9 +29,15 @@ export type UserData = {
   insurance: string;
 };
 
+export type ManualAddr = {
+  addressLine1: string;
+  addressLine2?: string;
+  townOrCity: string;
+  postCode: string;
+};
 export type FirstEvents = {
   [key in keyof UserData]: boolean;
-} & {
+} & { [key in keyof ManualAddr]: boolean } & {
   amount: boolean;
   signatureTermsChecked: boolean;
 };
@@ -87,8 +93,17 @@ const useValue = () => {
     insurance: true,
     amount: true,
     signatureTermsChecked: true,
+    addressLine1: true,
+    townOrCity: true,
   });
+  const [manualAddr, setManualAddr] = useState({
+    addressLine1: "",
+    addressLine2: "",
+    townOrCity: "",
+    postCode: "",
+  } as ManualAddr);
 
+  const [useManualAddr, setUseManualAddr] = useState(false);
   const [taxYears, setTaxYears] = useState<any>({
     firstEvents: {
       APR062018_APR052019: true,
@@ -277,6 +292,10 @@ const useValue = () => {
     setUtmParams,
     device,
     setDevice,
+    manualAddr,
+    setManualAddr,
+    useManualAddr,
+    setUseManualAddr,
   };
 };
 
@@ -318,6 +337,8 @@ interface Value {
   setReady: Dispatch<SetStateAction<boolean>>;
   userData: UserData;
   setUserData: Dispatch<SetStateAction<UserData>>;
+  manualAddr: ManualAddr;
+  setManualAddr: Dispatch<SetStateAction<ManualAddr>>;
   firstEvents: FirstEvents;
   setFirstEvents: Dispatch<SetStateAction<FirstEvents>>;
   showLoadingPage: boolean;
@@ -335,6 +356,8 @@ interface Value {
   setUtmParams: Dispatch<SetStateAction<Record<string, string>>>;
   device: string;
   setDevice: Dispatch<SetStateAction<string>>;
+  useManualAddr: boolean;
+  setUseManualAddr: Dispatch<SetStateAction<boolean>>;
 }
 
 export const ValueContext = createContext({} as Value);

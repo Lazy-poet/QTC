@@ -82,7 +82,9 @@ function Claim({ setReady, data }: ClaimProps) {
     setShowLoadingPage,
     TABLE_NAME,
     utmParams,
-    device
+    device,
+    useManualAddr,
+    manualAddr,
   } = useSystemValues();
 
   const handleTaxYearsChange = (key: string, value: string) => {
@@ -178,9 +180,25 @@ function Claim({ setReady, data }: ClaimProps) {
           phone: false,
           email: false,
           postCode: false,
-          address: false,
+          ...(useManualAddr
+            ? { addressLine1: false, townOrCity: false }
+            : { address: false }),
         });
         const { insurance, signatureData, ...details } = userData;
+        if (useManualAddr) {
+          const { addressLine1, addressLine2, townOrCity, postCode } =
+            manualAddr;
+          if (!addressLine1 || !townOrCity) {
+            details.address = ""; //prevent proceeding
+          } else {
+            Object.assign(details, {
+              address: `${addressLine1}, ${
+                addressLine2 ? addressLine2 + ", " : ""
+              }${townOrCity}`,
+              postCode,
+            });
+          }
+        }
         if (
           Utils.isObjectFilled(details, [
             "phone",
@@ -189,7 +207,7 @@ function Claim({ setReady, data }: ClaimProps) {
             "address",
           ]) &&
           Utils.validateEmail(details.email) &&
-          isValid(userData.postCode) &&
+          isValid(details.postCode) &&
           details.phone.length === 11 &&
           details.phone.startsWith("07")
         ) {
