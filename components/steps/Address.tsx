@@ -296,7 +296,7 @@ const Address = () => {
           </>
         )}
       </div>
-      {!!addressList?.length && (
+      {!!addressList?.length && !useManualAddr && (
         <div
           onClick={clearAddresses}
           className="flex gap-2 items-center text-gray-500 dark:text-gray-400 cursor-pointer"
