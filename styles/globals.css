@@ -64,7 +64,7 @@ select:focus,
 .error select:focus,
 .error .mui-select .MuiInputBase-root:focus {
   background: #f9fafb !important;
-  border: 1px solid #1c64f2 !important;
+  border: 2px solid #1c64f2 !important;
   font-style: normal;
   font-weight: 400;
   color: #6b7280 !important;
@@ -107,7 +107,7 @@ select:focus + .form-icon {
 .success select,
 .success .mui-select .MuiInputBase-root {
   background-color: #f3faf7 !important;
-  border: 1px solid #0e9f6e !important;
+  border: 2px solid #0e9f6e !important;
   box-shadow: none !important;
   font-style: normal;
   font-weight: 400;
@@ -137,7 +137,7 @@ select:focus + .form-icon {
 .dark .error select:focus,
 .dark .error .mui-select .MuiInputBase-root {
   background: #374151 !important;
-  border: 1px solid #3f83f8 !important;
+  border: 2px solid #3f83f8 !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   -webkit-box-shadow: 0 0 0 40px #374151 inset !important;
@@ -148,7 +148,7 @@ select:focus + .form-icon {
 .dark .success select,
 .dark .success .mui-select .MuiInputBase-root {
   background: #374151 !important;
-  border: 1px solid #0e9f6e !important;
+  border: 2px solid #0e9f6e !important;
   color: #0e9f6e !important;
   -webkit-text-fill-color: #0e9f6e !important;
   -webkit-box-shadow: 0 0 0 40px #374151 inset !important;
@@ -174,7 +174,7 @@ select:focus + .form-icon {
 .error select,
 .error .mui-select .MuiInputBase-root {
   background: #fdf2f2 !important;
-  border: 1px solid #f05252 !important;
+  border: 2px solid #f05252 !important;
   box-shadow: none !important;
   font-style: normal;
   font-weight: 400;
@@ -187,7 +187,7 @@ select:focus + .form-icon {
 .dark .error select,
 .dark .error .mui-select .MuiInputBase-root {
   background: #374151 !important;
-  border: 1px solid #f05252 !important;
+  border: 2px solid #f05252 !important;
   color: #f05252 !important;
   -webkit-text-fill-color: #f05252 !important;
   -webkit-box-shadow: 0 0 0 40px #374151 inset !important;
@@ -253,7 +253,12 @@ select:focus + .form-icon {
 }
 
 .mui-select .Mui-focused .MuiOutlinedInput-notchedOutline {
-  border-width: 1px !important;
+  border-width: 2px !important;
+}
+
+/* PREVENTS DOUBLE BORDERS */
+.success .mui-select .Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-width: 0px !important; 
 }
 
 .mui-select .MuiInputBase-root:focus {
