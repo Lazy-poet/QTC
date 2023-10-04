@@ -85,6 +85,7 @@ function Claim({ setReady, data }: ClaimProps) {
     device,
     useManualAddr,
     manualAddr,
+    setSelectedAddress,
   } = useSystemValues();
 
   const handleTaxYearsChange = (key: string, value: string) => {
@@ -175,6 +176,8 @@ function Claim({ setReady, data }: ClaimProps) {
         }
         break;
       case STEP.CONTACT:
+        console.log("usser", userData);
+
         setFirstEvents({
           ...firstEvents,
           phone: false,
@@ -197,6 +200,8 @@ function Claim({ setReady, data }: ClaimProps) {
               }${townOrCity}`,
               postCode,
             });
+            setSelectedAddress(details.address);
+            setUserData((prev) => ({ ...prev, ...details }));
           }
         }
         if (

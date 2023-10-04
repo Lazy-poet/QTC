@@ -7,7 +7,6 @@ import { isValid, parse } from "postcode";
 import InputHelper from "../InputHelper";
 
 const Address = () => {
-  const [selectedAddress, setSelectedAddress] = useState("");
   const {
     showPulse,
     setShowPulse,
@@ -20,11 +19,14 @@ const Address = () => {
     setUserData,
     useManualAddr,
     setUseManualAddr,
+    selectedAddress,
+    setSelectedAddress,
   } = useSystemValues();
 
   const [postCodeFocus, setPostCodeFocus] = useState(false);
-
+  const [reset, setReset] = useState(false);
   const clearAddresses = () => {
+    if (useManualAddr) setReset(true);
     setSelectedAddress("");
     setAddressList([]);
     setFirstEvents((prev) => ({ ...prev, address: true, postCode: true }));
@@ -39,10 +41,17 @@ const Address = () => {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
     currentAddressListPostCode.current = data.postCode;
-    if (data.postCode && isValid(data.postCode) && !data.address) {
+    if (data.postCode && isValid(data.postCode) && !addressList.length) {
       setShowPulse(true);
     }
   }, []);
+
+  // Turn off pulse if addresses have been fetched
+  useEffect(() => {
+    if (addressList.length) {
+      setShowPulse(false);
+    }
+  }, [addressList]);
 
   useEffect(() => {
     setSelectedAddress(data.address);
@@ -96,7 +105,12 @@ const Address = () => {
    * discard the prefilled address if it is invalid
    */
   useEffect(() => {
-    if (data.address && addressList.length && !isAddressValid) {
+    if (
+      data.address &&
+      addressList.length &&
+      !isAddressValid &&
+      !useManualAddr
+    ) {
       handleFormChange("address", "");
     }
 
@@ -120,7 +134,7 @@ const Address = () => {
       })
       .catch((error) => console.log("error", error));
   };
-  const isPhoneValid = data.phone.length === 11 && data.phone.startsWith("07");
+
   useEffect(() => {
     if (data && data.postCode) {
       if (!addressList.length) {
@@ -306,10 +320,11 @@ const Address = () => {
               </p>
             </blockquote>
           )}
-          {useManualAddr && <ManualAddress />}
+          {useManualAddr && !selectedAddress && <ManualAddress reset={reset} />}
         </>
       </div>
-      {data.postCode && !!addressList?.length && !useManualAddr && (
+      {(data.postCode && !!addressList?.length) ||
+      (useManualAddr && selectedAddress) ? (
         <div
           onClick={clearAddresses}
           className="flex gap-2 items-center text-gray-500 dark:text-gray-400 cursor-pointer"
@@ -332,18 +347,19 @@ const Address = () => {
             Search again
           </span>
         </div>
-      )}
+      ) : null}
     </>
   );
 };
 
-const ManualAddress = () => {
+const ManualAddress = ({ reset }: { reset: boolean }) => {
   const [inputFocused, setInputFocused] = useState({
     addressLine1: false,
     addressLine2: false,
     townOrCity: false,
     postCode: false,
   });
+
   const {
     firstEvents,
     manualAddr,
@@ -355,6 +371,11 @@ const ManualAddress = () => {
     setAddressList,
   } = useSystemValues();
 
+  useEffect(() => {
+    if (reset) {
+      cleanup();
+    }
+  }, [reset]);
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     let { name: key, value } = e.target;
     if (key === "postCode") {

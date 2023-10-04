@@ -64,6 +64,8 @@ const useValue = () => {
   const [step, setStep] = useState<STEP>(STEP.EARNINGS);
   const [utmParams, setUtmParams] = useState({} as Record<string, string>);
   const [device, setDevice] = useState("");
+  const [selectedAddress, setSelectedAddress] = useState("");
+
   const [userData, setUserData] = useState({
     firstName: "",
     lastName: "",
@@ -296,6 +298,8 @@ const useValue = () => {
     setManualAddr,
     useManualAddr,
     setUseManualAddr,
+    selectedAddress,
+    setSelectedAddress,
   };
 };
 
@@ -356,6 +360,8 @@ interface Value {
   setUtmParams: Dispatch<SetStateAction<Record<string, string>>>;
   device: string;
   setDevice: Dispatch<SetStateAction<string>>;
+  selectedAddress: string;
+  setSelectedAddress: Dispatch<SetStateAction<string>>;
   useManualAddr: boolean;
   setUseManualAddr: Dispatch<SetStateAction<boolean>>;
 }
