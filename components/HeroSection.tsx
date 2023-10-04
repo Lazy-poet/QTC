@@ -12,6 +12,10 @@ import Utils from "../libs/utils";
 import supabase from "utils/client";
 import CTAImage from "@/public/images/tax-refund-hmrc.jpeg";
 
+const getYearFromDateStr = (str: string) => {
+  const year = str.substr(str.lastIndexOf("/"), 4);
+};
+
 const HeroSection: React.FC<{
   handleStart: () => void;
 }> = ({ handleStart }) => {
@@ -101,6 +105,33 @@ const HeroSection: React.FC<{
         Utils.excludeEmptyFields(userData)
       );
       if (Utils.hasObjectValueChanged(formattedDetails, dbData)) {
+        const old_year = +dbData.birthdate_str.substr(
+          dbData.birthdate_str.lastIndexOf("/") + 1,
+          4
+        );
+
+        const new_year = +formattedDetails.birthdate_str.substr(
+          formattedDetails.birthdate_str.lastIndexOf("/") + 1,
+          4
+        );
+        if (
+          (old_year >= 1993 && new_year < 1993) ||
+          (old_year < 1993 && new_year >= 1993)
+        ) {
+          if (old_year >= 1993) {
+            await supabase
+              .from("PPI_Claim_Form_1993_2005")
+              .delete()
+              .match({ email: userData.email });
+          }
+          if (new_year >= 1993) {
+            await supabase
+              .from("PPI_Claim_Form")
+              .delete()
+              .match({ email: userData.email });
+          }
+        }
+
         const { data, error } = await supabase
           .from(TABLE_NAME)
           .upsert(
