@@ -294,15 +294,18 @@ const Address = () => {
                   />
                 )}
               </div>
-              <div
-                className="cursor-pointer mt-0.5 w-fit text-sm text-gray-500 dark:text-gray-400 border-b border-gray-400 dark:border-gray-400 py-1"
-                onClick={() => {
+
+              <a
+                href="#"
+                className="font-medium text-blue-600 dark:text-blue-500 hover:underline -mt-5 py-1"
+                onClick={(e) => {
+                  e.preventDefault();
                   setUseManualAddr(true);
                   setFirstEvents((prev) => ({ ...prev, postCode: true }));
                 }}
               >
                 or enter your address manually instead
-              </div>
+              </a>
             </>
           ) : null}
           {selectedAddress && (
@@ -323,8 +326,7 @@ const Address = () => {
           {useManualAddr && !selectedAddress && <ManualAddress reset={reset} />}
         </>
       </div>
-      {(data.postCode && !!addressList?.length) ||
-      (useManualAddr && selectedAddress) ? (
+      {data.postCode && selectedAddress ? (
         <div
           onClick={clearAddresses}
           className="flex gap-2 items-center text-gray-500 dark:text-gray-400 cursor-pointer"
@@ -541,16 +543,18 @@ const ManualAddress = ({ reset }: { reset: boolean }) => {
             onBlur={handleInputBlur}
           />
         </div>
-        <div
-          className="cursor-pointer mt-0.5 w-fit text-sm text-gray-500 dark:text-gray-400 border-b border-gray-400 dark:border-gray-400 py-1"
-          onClick={() => {
-            cleanup();
-            setUseManualAddr(false);
-          }}
-        >
-          Try the lookup again
-        </div>
       </div>
+      <a
+        onClick={(e) => {
+          e.preventDefault();
+          cleanup();
+          setUseManualAddr(false);
+        }}
+        href="#"
+        className="font-medium text-blue-600 dark:text-blue-500 hover:underline -mt-4"
+      >
+        Try the lookup again
+      </a>
     </>
   );
 };
