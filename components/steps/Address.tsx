@@ -293,11 +293,9 @@ const Address = () => {
                     error
                   />
                 )}
-              </div>
-
               <a
                 href="#"
-                className="font-medium text-blue-600 dark:text-blue-500 hover:underline -mt-5 py-1"
+                className="font-medium block text-blue-600 dark:text-blue-500 hover:underline mt-2"
                 onClick={(e) => {
                   e.preventDefault();
                   setUseManualAddr(true);
@@ -306,6 +304,7 @@ const Address = () => {
               >
                 or enter your address manually instead
               </a>
+              </div>
             </>
           ) : null}
           {selectedAddress && (

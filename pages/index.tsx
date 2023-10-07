@@ -212,7 +212,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   let data = [] as any;
 
   if (link_code) {
-    const { data: result, error } = await supabase
+    const { data: result } = await supabase
       .from("PPI_Claim_Form")
       .select()
       .match({ link_code })
@@ -221,6 +221,19 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       link_code = undefined;
     } else {
       data = result;
+    }
+    if (!result?.length) {
+      // CHECK SECOND TABLE
+      const { data: result2 } = await supabase
+        .from("PPI_Claim_Form_1993_2005")
+        .select()
+        .match({ link_code })
+        .select();
+      if (result2?.[0] && result2[0].insurance) {
+        link_code = undefined;
+      } else {
+        data = result2;
+      }
     }
   }
 
