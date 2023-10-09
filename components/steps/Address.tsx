@@ -322,7 +322,12 @@ const Address = () => {
               </p>
             </blockquote>
           )}
-          {useManualAddr && !selectedAddress && <ManualAddress reset={reset} />}
+          {useManualAddr && !selectedAddress && (
+            <ManualAddress
+              reset={reset}
+              currentAddressListPostCode={currentAddressListPostCode}
+            />
+          )}
         </>
       </div>
       {data.postCode && selectedAddress ? (
@@ -353,7 +358,13 @@ const Address = () => {
   );
 };
 
-const ManualAddress = ({ reset }: { reset: boolean }) => {
+const ManualAddress = ({
+  reset,
+  currentAddressListPostCode,
+}: {
+  reset: boolean;
+  currentAddressListPostCode: React.MutableRefObject<string>;
+}) => {
   const [inputFocused, setInputFocused] = useState({
     addressLine1: false,
     addressLine2: false,
@@ -420,6 +431,7 @@ const ManualAddress = ({ reset }: { reset: boolean }) => {
     }));
     setUserData((prev) => ({ ...prev, postCode: "", address: "" }));
     setShowPulse(false);
+    currentAddressListPostCode!.current = "";
   };
   return (
     <>
