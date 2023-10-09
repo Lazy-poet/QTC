@@ -86,6 +86,7 @@ function Claim({ setReady, data }: ClaimProps) {
     useManualAddr,
     manualAddr,
     setSelectedAddress,
+    getNextStep,
   } = useSystemValues();
 
   const handleTaxYearsChange = (key: string, value: string) => {
@@ -142,7 +143,7 @@ function Claim({ setReady, data }: ClaimProps) {
               catchError(error);
             }
           }
-          setStep(STEP.PAYOUTS);
+          setStep(getNextStep());
         }
         break;
       case STEP.PAYOUTS:
@@ -171,7 +172,7 @@ function Claim({ setReady, data }: ClaimProps) {
           setShowLoadingPage(true);
           setTimeout(() => {
             setShowLoadingPage(false);
-            setStep(STEP.CONTACT);
+            setStep(getNextStep());
           }, 3000);
         }
         break;
@@ -270,7 +271,7 @@ function Claim({ setReady, data }: ClaimProps) {
               catchError(error);
             }
           }
-          setStep(STEP.SIGNATURE);
+          setStep(getNextStep());
         }
         break;
       case STEP.SIGNATURE:
@@ -304,7 +305,7 @@ function Claim({ setReady, data }: ClaimProps) {
           if (error) {
             catchError(error);
           }
-          setStep(STEP.INSURANCE);
+          setStep(getNextStep());
         }
         break;
       case STEP.INSURANCE:
@@ -326,7 +327,7 @@ function Claim({ setReady, data }: ClaimProps) {
               catchError(error);
             }
           }
-          setStep(STEP.REFUNDS);
+          setStep(getNextStep());
         }
         break;
       case STEP.REFUNDS:
@@ -378,7 +379,7 @@ function Claim({ setReady, data }: ClaimProps) {
               catchError(error);
             }
           }
-          setStep(STEP.ALL_DONE);
+          setStep(getNextStep());
         }
         break;
       case STEP.ALL_DONE:

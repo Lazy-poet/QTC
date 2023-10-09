@@ -55,6 +55,9 @@ export default function Home(props: HomeProps) {
     firstEvents,
     setTaxYears,
     setDevice,
+    setSelectedAddress,
+    setStep,
+    getNextStep,
   } = useSystemValues();
 
   const router = useRouter();
@@ -83,7 +86,7 @@ export default function Home(props: HomeProps) {
     }
     /* update the form data with existing user data */
 
-    setUserData({
+    const user_data = {
       firstName: data?.[0]?.firstName ? data?.[0].firstName : "",
       lastName: data?.[0].lastName ? data?.[0].lastName : "",
       email: data?.[0].email ? data?.[0].email : "",
@@ -98,8 +101,12 @@ export default function Home(props: HomeProps) {
       signatureData,
       earnings: data?.[0]?.earnings || "",
       insurance: data?.[0]?.insurance || "",
-    });
+    };
+    setUserData(user_data);
 
+    if (user_data.address) {
+      setSelectedAddress(user_data.address);
+    }
     setFirstEvents(
       (Object.keys(firstEvents) as (keyof typeof firstEvents)[]).reduce(
         (obj, ev) => {
@@ -164,6 +171,7 @@ export default function Home(props: HomeProps) {
             <>
               <HeroSection
                 handleStart={() => {
+                  setStep(getNextStep());
                   setReady(true);
                 }}
               />

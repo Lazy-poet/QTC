@@ -12,7 +12,12 @@ import React, {
   RefObject,
   useEffect,
 } from "react";
+import Utils from "../libs/utils";
+import { isValid } from "postcode";
+
 import supabase from "utils/client";
+import { TAX_YEARS } from "@/components/steps/Refunds";
+const isNino = require("is-national-insurance-number");
 
 export type UserData = {
   firstName: string;
@@ -245,6 +250,44 @@ const useValue = () => {
       });
     }
   };
+
+  const checkStepCompleteness = (step: STEP) => {
+    switch (step) {
+      case STEP.EARNINGS:
+        return (
+          dbData.earnings?.length && dbData.earnings !== Earnings.MoreThan50271
+        );
+      case STEP.PAYOUTS:
+        return amount && Number(amount?.replace(/,/g, "")) >= 10;
+      case STEP.CONTACT:
+        return (
+          Utils.isObjectFilled(dbData, [
+            "phone",
+            "email",
+            "postCode",
+            "address",
+          ]) &&
+          Utils.validateEmail(dbData.email) &&
+          isValid(dbData.postCode) &&
+          dbData.phone.length === 11 &&
+          dbData.phone.startsWith("07")
+        );
+      case STEP.SIGNATURE:
+        return dbData.signatureUrl && signatureTermsChecked;
+      case STEP.INSURANCE:
+        return dbData.insurance && isNino(dbData.insurance);
+      case STEP.REFUNDS:
+        return Object.keys(TAX_YEARS).some((key) => !!taxYears.tax_years[key]);
+    }
+  };
+  const getNextStep = () => {
+    let i = step;
+    while (i < Object.keys(STEP).length * 0.5) {
+      if (!checkStepCompleteness(i)) break;
+      i++;
+    }
+    return i;
+  };
   return {
     checkedYears,
     amount,
@@ -300,6 +343,7 @@ const useValue = () => {
     setUseManualAddr,
     selectedAddress,
     setSelectedAddress,
+    getNextStep,
   };
 };
 
@@ -364,6 +408,7 @@ interface Value {
   setSelectedAddress: Dispatch<SetStateAction<string>>;
   useManualAddr: boolean;
   setUseManualAddr: Dispatch<SetStateAction<boolean>>;
+  getNextStep: () => STEP;
 }
 
 export const ValueContext = createContext({} as Value);

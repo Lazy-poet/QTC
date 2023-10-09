@@ -101,21 +101,21 @@ const Address = () => {
     handleFormChange(e.target.name, value);
   };
 
-  /**
-   * discard the prefilled address if it is invalid
-   */
-  useEffect(() => {
-    if (
-      data.address &&
-      addressList.length &&
-      !isAddressValid &&
-      !useManualAddr
-    ) {
-      handleFormChange("address", "");
-    }
+  // /**
+  //  * discard the prefilled address if it is invalid
+  //  */
+  // useEffect(() => {
+  //   if (
+  //     data.address &&
+  //     addressList.length &&
+  //     !isAddressValid &&
+  //     !useManualAddr
+  //   ) {
+  //     handleFormChange("address", "");
+  //   }
 
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data.address, isAddressValid, addressList]);
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [data.address, isAddressValid, addressList]);
   const searchAddressByPostcode = (e: string) => {
     if (!e || !isValid(e)) {
       return;
@@ -293,17 +293,17 @@ const Address = () => {
                     error
                   />
                 )}
-              <a
-                href="#"
-                className="font-medium block text-blue-600 dark:text-blue-500 hover:underline mt-2"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setUseManualAddr(true);
-                  setFirstEvents((prev) => ({ ...prev, postCode: true }));
-                }}
-              >
-                or enter your address manually instead
-              </a>
+                <a
+                  href="#"
+                  className="font-medium block text-blue-600 dark:text-blue-500 hover:underline mt-2"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setUseManualAddr(true);
+                    setFirstEvents((prev) => ({ ...prev, postCode: true }));
+                  }}
+                >
+                  or enter your address manually instead
+                </a>
               </div>
             </>
           ) : null}

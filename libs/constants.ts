@@ -7,20 +7,19 @@ export enum TAX_TYPE {
 }
 
 export enum STEP {
-  EARNINGS,
-  PAYOUTS,
-  CONTACT,
-  SIGNATURE,
-  INSURANCE,
-  REFUNDS,
-  ALL_DONE,
-  ERROR,
+    EARNINGS,
+    PAYOUTS,
+    CONTACT,
+    SIGNATURE,
+    INSURANCE,
+    REFUNDS,
+    ALL_DONE,
 }
 
-
+console.log(Object.values(STEP).length);
 export type DBData = {
-  id?: string,
-  createdAt: Date,
+  id?: string;
+  createdAt: Date;
   firstName: string;
   lastName: string;
   email: string;
@@ -39,12 +38,12 @@ export type DBData = {
   estimated_total: string;
   earnings: Earnings;
   tax_years: Record<string, string>;
-  phone: string,
+  phone: string;
   APR062018_APR052019: string;
   APR062019_APR052020: string;
   APR062020_APR052021: string;
   APR062021_APR052022: string;
-  estimated_total_difference: number,
+  estimated_total_difference: number;
   imported: boolean;
-  link_code: string
-}
+  link_code: string;
+};
