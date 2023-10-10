@@ -7,13 +7,14 @@ export enum TAX_TYPE {
 }
 
 export enum STEP {
-    EARNINGS,
-    PAYOUTS,
-    CONTACT,
-    SIGNATURE,
-    INSURANCE,
-    REFUNDS,
-    ALL_DONE,
+  INIT = -1,
+  EARNINGS,
+  PAYOUTS,
+  CONTACT,
+  SIGNATURE,
+  INSURANCE,
+  REFUNDS,
+  ALL_DONE,
 }
 
 console.log(Object.values(STEP).length);

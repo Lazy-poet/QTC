@@ -66,7 +66,7 @@ const useValue = () => {
   const [showLoadingPage, setShowLoadingPage] = useState(false);
   const [signatureTermsChecked, setSignatureTermsChecked] = useState(true);
   const titleRef = useRef<HTMLDivElement>(null);
-  const [step, setStep] = useState<STEP>(STEP.EARNINGS);
+  const [step, setStep] = useState<STEP>(STEP.INIT);
   const [utmParams, setUtmParams] = useState({} as Record<string, string>);
   const [device, setDevice] = useState("");
   const [selectedAddress, setSelectedAddress] = useState("");
@@ -255,7 +255,10 @@ const useValue = () => {
     switch (step) {
       case STEP.EARNINGS:
         return (
-          dbData.earnings?.length && dbData.earnings !== Earnings.MoreThan50271
+          dbData.earnings?.length &&
+          dbData.earnings !== Earnings.MoreThan50271 &&
+          userData.earnings?.length &&
+          userData.earnings !== Earnings.MoreThan50271
         );
       case STEP.PAYOUTS:
         return amount && Number(amount?.replace(/,/g, "")) >= 10;
@@ -270,18 +273,32 @@ const useValue = () => {
           Utils.validateEmail(dbData.email) &&
           isValid(dbData.postCode) &&
           dbData.phone.length === 11 &&
-          dbData.phone.startsWith("07")
+          dbData.phone.startsWith("07") &&
+          Utils.isObjectFilled(userData, [
+            "phone",
+            "email",
+            "postCode",
+            "address",
+          ]) &&
+          Utils.validateEmail(userData.email) &&
+          isValid(userData.postCode) &&
+          userData.phone.length === 11 &&
+          userData.phone.startsWith("07")
         );
       case STEP.SIGNATURE:
-        return dbData.signatureUrl && signatureTermsChecked;
+        return (
+          dbData.signatureUrl && userData.signatureData && signatureTermsChecked
+        );
       case STEP.INSURANCE:
-        return dbData.insurance && isNino(dbData.insurance);
+        return (
+          dbData.insurance && userData.insurance && isNino(dbData.insurance)
+        );
       case STEP.REFUNDS:
         return Object.keys(TAX_YEARS).some((key) => !!taxYears.tax_years[key]);
     }
   };
   const getNextStep = () => {
-    let i = step;
+    let i = step + 1;
     while (i < Object.keys(STEP).length * 0.5) {
       if (!checkStepCompleteness(i)) break;
       i++;
