@@ -1,12 +1,14 @@
+import { useSystemValues } from "@/contexts/ValueContext";
 import React, { useEffect, useRef, useState } from "react";
 
 type Props = {};
 
 const Banner = (props: Props) => {
   const [height, setHeight] = useState(50);
+  const { scrollToTop } = useSystemValues();
   const banner = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollToTop();
   }, []);
 
   useEffect(() => {

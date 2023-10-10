@@ -33,6 +33,7 @@ const HeroSection: React.FC<{
     setDbData,
     setUserEmail,
     device,
+    scrollToTop,
   } = useSystemValues();
   const [Dates, setDates] = useState<string[]>([]);
   const [Months, setMonths] = useState<string[]>([
@@ -94,10 +95,8 @@ const HeroSection: React.FC<{
     });
 
     if (!isPageComplete) {
-      return window.scrollTo({
-        top: 0,
-        behavior: "smooth",
-      });
+      scrollToTop();
+      return;
     }
 
     if (userData.email) {
@@ -599,12 +598,7 @@ const HeroSection: React.FC<{
               guarantee.
             </p>
             <button
-              onClick={() =>
-                window.scrollTo({
-                  top: 0,
-                  behavior: "smooth",
-                })
-              }
+              onClick={scrollToTop}
               className="px-6 py-3.5 text-base font-medium inline-flex items-center text-white text-white bg-[#00A400] hover:bg-[#00A100] focus:ring-4 focus:ring-green-300 rounded-lg dark:bg-[#00A400] dark:hover:bg-[#00A100] dark:focus:ring-green-800  rounded-lg  text-center"
             >
               Start now

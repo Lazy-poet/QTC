@@ -87,6 +87,7 @@ function Claim({ setReady, data }: ClaimProps) {
     manualAddr,
     setSelectedAddress,
     getNextStep,
+    scrollToTop,
   } = useSystemValues();
 
   const handleTaxYearsChange = (key: string, value: string) => {
@@ -117,6 +118,7 @@ function Claim({ setReady, data }: ClaimProps) {
   };
 
   const nextStep = async () => {
+    let proceed = false;
     switch (step) {
       case STEP.EARNINGS:
         setFirstEvents({ ...firstEvents, earnings: false });
@@ -143,7 +145,7 @@ function Claim({ setReady, data }: ClaimProps) {
               catchError(error);
             }
           }
-          setStep(getNextStep());
+          proceed = true;
         }
         break;
       case STEP.PAYOUTS:
@@ -172,13 +174,11 @@ function Claim({ setReady, data }: ClaimProps) {
           setShowLoadingPage(true);
           setTimeout(() => {
             setShowLoadingPage(false);
-            setStep(getNextStep());
+            proceed = true;
           }, 3000);
         }
         break;
       case STEP.CONTACT:
-        console.log("usser", userData);
-
         setFirstEvents({
           ...firstEvents,
           phone: false,
@@ -271,7 +271,7 @@ function Claim({ setReady, data }: ClaimProps) {
               catchError(error);
             }
           }
-          setStep(getNextStep());
+          proceed = true;
         }
         break;
       case STEP.SIGNATURE:
@@ -305,7 +305,7 @@ function Claim({ setReady, data }: ClaimProps) {
           if (error) {
             catchError(error);
           }
-          setStep(getNextStep());
+          proceed = true;
         }
         break;
       case STEP.INSURANCE:
@@ -327,7 +327,7 @@ function Claim({ setReady, data }: ClaimProps) {
               catchError(error);
             }
           }
-          setStep(getNextStep());
+          proceed = true;
         }
         break;
       case STEP.REFUNDS:
@@ -379,7 +379,7 @@ function Claim({ setReady, data }: ClaimProps) {
               catchError(error);
             }
           }
-          setStep(getNextStep());
+          proceed = true;
         }
         break;
       case STEP.ALL_DONE:
@@ -389,12 +389,15 @@ function Claim({ setReady, data }: ClaimProps) {
         break;
     }
     document.getElementById("btnNext")?.blur();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (proceed) {
+      setStep(getNextStep());
+    }
+    scrollToTop();
   };
 
   useEffect(() => {
     // always scroll to top on step change
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollToTop();
   }, [step]);
 
   return (

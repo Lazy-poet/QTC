@@ -305,6 +305,10 @@ const useValue = () => {
     }
     return i;
   };
+
+  const scrollToTop = () => {
+    setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 100);
+  };
   return {
     checkedYears,
     amount,
@@ -361,6 +365,7 @@ const useValue = () => {
     selectedAddress,
     setSelectedAddress,
     getNextStep,
+    scrollToTop,
   };
 };
 
@@ -426,6 +431,7 @@ interface Value {
   useManualAddr: boolean;
   setUseManualAddr: Dispatch<SetStateAction<boolean>>;
   getNextStep: () => STEP;
+  scrollToTop: () => void;
 }
 
 export const ValueContext = createContext({} as Value);

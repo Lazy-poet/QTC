@@ -21,6 +21,7 @@ const Address = () => {
     setUseManualAddr,
     selectedAddress,
     setSelectedAddress,
+    scrollToTop,
   } = useSystemValues();
 
   const [postCodeFocus, setPostCodeFocus] = useState(false);
@@ -39,7 +40,7 @@ const Address = () => {
   );
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollToTop()
     currentAddressListPostCode.current = data.postCode;
     if (data.postCode && isValid(data.postCode) && !addressList.length) {
       setShowPulse(true);
