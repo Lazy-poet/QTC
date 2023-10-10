@@ -1,10 +1,11 @@
+import { STEP } from "@/libs/constants";
 import Trustpilot from "./Trustpilot";
 import { useSystemValues } from "@/contexts/ValueContext";
 const MarketingBanner = () => {
-  const { ready, step } = useSystemValues();
+  const { step } = useSystemValues();
   return (
     <>
-      {ready && step === 0 && (
+      {step === STEP.EARNINGS && (
         <div
           id="marketing-banner"
           tabIndex={-1}

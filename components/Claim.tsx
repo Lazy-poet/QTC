@@ -110,11 +110,7 @@ function Claim({ setReady, data }: ClaimProps) {
     );
 
   const prevStep = () => {
-    if (step === STEP.EARNINGS) {
-      setReady(false);
-    } else {
-      setStep((step) => step - 1);
-    }
+    setStep((step) => step - 1);
   };
 
   const nextStep = async () => {
@@ -174,7 +170,7 @@ function Claim({ setReady, data }: ClaimProps) {
           setShowLoadingPage(true);
           setTimeout(() => {
             setShowLoadingPage(false);
-            proceed = true;
+            setStep(getNextStep());
           }, 3000);
         }
         break;
@@ -383,7 +379,7 @@ function Claim({ setReady, data }: ClaimProps) {
         }
         break;
       case STEP.ALL_DONE:
-        setReady(false);
+        setStep(STEP.INIT);
         break;
       default:
         break;

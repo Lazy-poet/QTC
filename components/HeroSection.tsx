@@ -11,16 +11,13 @@ import Image from "next/image";
 import Utils from "../libs/utils";
 import supabase from "utils/client";
 import CTAImage from "@/public/images/tax-refund-hmrc.jpeg";
-
-const getYearFromDateStr = (str: string) => {
-  const year = str.substr(str.lastIndexOf("/"), 4);
-};
+import { STEP } from "@/libs/constants";
 
 const HeroSection: React.FC<{
   handleStart: () => void;
 }> = ({ handleStart }) => {
   const {
-    ready,
+    step,
     userData,
     setUserData,
     firstEvents,
@@ -34,6 +31,7 @@ const HeroSection: React.FC<{
     setUserEmail,
     device,
     scrollToTop,
+    getNextStep,
   } = useSystemValues();
   const [Dates, setDates] = useState<string[]>([]);
   const [Months, setMonths] = useState<string[]>([
@@ -83,6 +81,7 @@ const HeroSection: React.FC<{
     userData.day &&
     userData.month &&
     userData.year;
+    
   const handleClick = async (e: MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     setFirstEvents({
@@ -200,7 +199,7 @@ const HeroSection: React.FC<{
             Now you can see if you qualify for a tax refund in 60 seconds…
             <i>Guaranteed!</i> – simply enter your details below to get started!
           </p>
-          {!ready && (
+          {step === STEP.INIT && (
             <div className="mt-2 mb-10">
               <Trustpilot />
             </div>

@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { DBData } from "@/libs/constants";
+import { useEffect, useState } from "react";
+import { DBData, STEP } from "@/libs/constants";
 import supabase from "utils/client";
 import { useSystemValues } from "@/contexts/ValueContext";
 import HeroSection from "@/components/HeroSection";
@@ -50,16 +50,20 @@ export default function Home(props: HomeProps) {
     ready,
     setReady,
     showLoadingPage,
+    userData,
     setUserData,
     setFirstEvents,
     firstEvents,
     setTaxYears,
     setDevice,
     setSelectedAddress,
+    step,
     setStep,
     getNextStep,
     scrollToTop,
   } = useSystemValues();
+
+  const [init, setInit] = useState(true);
 
   const router = useRouter();
   const getPrevData = async (data: Array<DBData>) => {
@@ -136,11 +140,12 @@ export default function Home(props: HomeProps) {
       router.push("/");
     }
     setLinkCode(props.link_code);
-    if (props.data?.[0]) {
-      setDbData((_) => ({ ...props.data[0] }));
-      setAmount(props.data[0]?.estimated_total);
-      setUserEmail(props.data[0].email);
-      setUserPhone(props.data[0].phone);
+    const data = props.data?.[0];
+    if (data) {
+      setDbData((_) => ({ ...data }));
+      setAmount(data?.estimated_total);
+      setUserEmail(data.email);
+      setUserPhone(data.phone);
     }
     setDevice(`${mobileVendor} ${mobileModel} (${deviceType})`);
     (async () => {
@@ -156,7 +161,24 @@ export default function Home(props: HomeProps) {
           .match({ link_code: props.link_code });
       }
     })();
+    setInit(false);
   }, []);
+
+  useEffect(() => {
+    if (init) return;
+    if (
+      userData &&
+      userData.firstName?.length > 1 &&
+      userData.lastName?.length > 1 &&
+      userData.day &&
+      userData.month &&
+      userData.year
+    ) {
+      const nextStep = getNextStep();
+      setStep(nextStep);
+      setInit(true);
+    }
+  }, [init, userData]);
 
   return (
     <Worker workerUrl="https://unpkg.com/pdfjs-dist@3.2.146/build/pdf.worker.min.js">
@@ -166,7 +188,7 @@ export default function Home(props: HomeProps) {
           {/* <LoadScripts /> */}
           <PdfViewer />
           {showLoadingPage && <Loading />}
-          {ready ? (
+          {step > STEP.INIT ? (
             <Claim setReady={setReady} data={props.data} />
           ) : (
             <>

@@ -14,8 +14,7 @@ const Logo = (props: Props) => {
       href="/"
       onClick={() => {
         if (step === STEP.ALL_DONE) return;
-        setReady(false);
-        setStep(STEP.EARNINGS);
+        setStep(STEP.INIT);
       }}
       className=" flex justify-start items-center text-2xl font-semibold text-gray-900 dark:text-white gap-1   sm:gap-2"
     >
