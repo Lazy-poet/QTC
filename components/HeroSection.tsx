@@ -37,18 +37,18 @@ const HeroSection: React.FC<{
   } = useSystemValues();
   const [Dates, setDates] = useState<string[]>([]);
   const [Months, setMonths] = useState<string[]>([
-    "Jan",
-    "Feb",
-    "Mar",
-    "Apr",
+    "January",
+    "February",
+    "March",
+    "April",
     "May",
-    "Jun",
-    "Jul",
-    "Aug",
-    "Sep",
-    "Oct",
-    "Nov",
-    "Dec",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
   ]);
   const [Years, setYears] = useState<string[]>([]);
   const [inputFocused, setInputFocused] = useState({
