@@ -27,9 +27,9 @@ export const SUB_TITLES = (step: any, onClick: any, name: string) => {
     </span>,
     <span key="insurance">
       Your National Insurance (NI) number is essential for HMRC to identify your
-      tax account{" "}
+      tax account and issue your refund
     </span>,
-    "How much PPI did you receive in the following four years",
+    "How much PPI did you receive in the last four tax years?",
     <span key="what-happens-next">
       <strong>What happens next?</strong> We&apos;ll be in touch with updates on
       your claim as soon as we hear anything. All you have to do is sit back,

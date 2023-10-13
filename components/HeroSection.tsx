@@ -81,7 +81,7 @@ const HeroSection: React.FC<{
     userData.day &&
     userData.month &&
     userData.year;
-    
+
   const handleClick = async (e: MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     setFirstEvents({
@@ -365,7 +365,7 @@ const HeroSection: React.FC<{
                       </FormControl>
                     </div>
                     {!userData.day && !firstEvents.day && !inputFocused.day ? (
-                      <InputHelper text="Select day of birth" error />
+                      <InputHelper text="Select day" error />
                     ) : (
                       <InputHelper text="Day" />
                     )}
@@ -420,7 +420,7 @@ const HeroSection: React.FC<{
                     {!userData.month &&
                     !firstEvents.month &&
                     !inputFocused.month ? (
-                      <InputHelper text="Select month of birth" error />
+                      <InputHelper text="Select month" error />
                     ) : (
                       <InputHelper text="Month" />
                     )}
@@ -469,7 +469,7 @@ const HeroSection: React.FC<{
                     </FormControl>
                   </div>
                   {!userData.year && !firstEvents.year && !inputFocused.year ? (
-                    <InputHelper text="Select year of birth" error />
+                    <InputHelper text="Select year" error />
                   ) : (
                     <InputHelper text="Year" />
                   )}

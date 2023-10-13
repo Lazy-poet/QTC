@@ -166,20 +166,20 @@ const Signature = () => {
           </li>
         </ul>
       </div>
-      <div className="flex items-start mt-5">
+
+      <div className="flex items-center">
         <input
-          id="link-checkbox"
+          id="terms-checkbox"
           type="checkbox"
-          checked={signatureTermsChecked}
-          onChange={(e) => setSignatureTermsChecked(e.target.checked)}
-          className="w-4 h-4 mt-1 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+          value=""
+          checked
+          className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
         />
         <label
-          htmlFor="link-checkbox"
-          className="ml-2 text-sm text-gray-500 dark:text-gray-400"
+          htmlFor="terms-checkbox"
+          className="ml-2 text-sm font-medium text-gray-900 dark:text-gray-300"
         >
-          By clicking next, you are confirming that you have read and agree with
-          the&nbsp;
+          I have read and accept the{" "}
           <a
             href="#"
             className="text-blue-600 dark:text-blue-500 hover:underline"
@@ -188,11 +188,42 @@ const Signature = () => {
               openPdf("signature-terms.pdf");
             }}
           >
-            terms & conditions
+            Terms and Conditions
           </a>
-          &nbsp;and that the information you have given on this form is correct,
-          to the best of your knowledge
+          .
         </label>
+      </div>
+      <div className="flex items-center mt-3">
+        <input
+          id="policy-checkbox"
+          type="checkbox"
+          value=""
+          checked
+          className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+          onClick={(e) => {
+            e.preventDefault();
+            openPdf("privacy-policy.pdf");
+          }}
+        />
+        <label
+          htmlFor="policy-checkbox"
+          className="ml-2 text-sm font-medium text-gray-900 dark:text-gray-300"
+        >
+          I have read and acknowledge the{" "}
+          <a
+            href="#"
+            className="text-blue-600 dark:text-blue-500 hover:underline"
+          >
+            Privacy Policy
+          </a>
+          .
+        </label>
+      </div>
+
+      <div className="mt-5 text-sm text-gray-500 dark:text-gray-400">
+        By clicking <strong>&quot;continue&quot;</strong>, I instruct you to
+        submit any claim for tax relief on a <strong>No Win, No Fee</strong>{" "}
+        basis using the above signature.
       </div>
 
       {!firstEvents.signatureTermsChecked && !signatureTermsChecked && (

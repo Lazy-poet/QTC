@@ -54,7 +54,7 @@ const ClaimNow = (props: any) => {
         <InputHelper
           text={
             userData.earnings === Earnings.MoreThan50271
-              ? "Unfortunately, you do not qualify for a PPI tax refund based on your income"
+              ? "Sorry! You're not eligible for our service"
               : "Please select your annual income"
           }
           error={
