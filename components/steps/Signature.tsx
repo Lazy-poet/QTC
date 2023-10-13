@@ -1,6 +1,5 @@
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 import SignatureCanvas from "react-signature-canvas";
-import { CONFIRMS } from "@/libs/doms";
 import { THEME } from "@/contexts/ThemeContext";
 import { useThemeContext } from "@/contexts/ThemeContext";
 import { useSystemValues } from "@/contexts/ValueContext";
@@ -8,7 +7,12 @@ import InputHelper from "../InputHelper";
 
 const Signature = () => {
   const canvasRef = useRef<SignatureCanvas>(null);
+  const [checkboxes, setCheckboxes] = useState({
+    terms: true,
+    privacy: true,
+  });
   const { theme } = useThemeContext();
+
   const {
     userData,
     firstEvents,
@@ -18,6 +22,9 @@ const Signature = () => {
     setSignatureTermsChecked,
   } = useSystemValues();
 
+  useEffect(() => {
+    setSignatureTermsChecked(checkboxes.terms && checkboxes.privacy);
+  }, [checkboxes]);
   const clear = () => {
     if (!userData.signatureData) return;
     // @ts-ignore
@@ -172,8 +179,15 @@ const Signature = () => {
           id="terms-checkbox"
           type="checkbox"
           value=""
-          checked
-          className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+          checked={checkboxes.terms}
+          className={`w-4 h-4 text-blue-600 bg-gray-100 ${
+            !firstEvents.signatureTermsChecked && !checkboxes.terms
+              ? "border-red-600 "
+              : "border-gray-300 dark:border-gray-600"
+          } rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700`}
+          onChange={(e) =>
+            setCheckboxes({ ...checkboxes, terms: e.target.checked })
+          }
         />
         <label
           htmlFor="terms-checkbox"
@@ -198,12 +212,15 @@ const Signature = () => {
           id="policy-checkbox"
           type="checkbox"
           value=""
-          checked
-          className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
-          onClick={(e) => {
-            e.preventDefault();
-            openPdf("privacy-policy.pdf");
-          }}
+          checked={checkboxes.privacy}
+          className={`w-4 h-4 text-blue-600 bg-gray-100 ${
+            !firstEvents.signatureTermsChecked && !checkboxes.privacy
+              ? "border-red-600"
+              : "border-gray-300 dark:border-gray-600"
+          } rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700`}
+          onChange={(e) =>
+            setCheckboxes({ ...checkboxes, privacy: e.target.checked })
+          }
         />
         <label
           htmlFor="policy-checkbox"
@@ -213,6 +230,10 @@ const Signature = () => {
           <a
             href="#"
             className="text-blue-600 dark:text-blue-500 hover:underline"
+            onClick={(e) => {
+              e.preventDefault();
+              openPdf("privacy-policy.pdf");
+            }}
           >
             Privacy Policy
           </a>
@@ -225,10 +246,6 @@ const Signature = () => {
         submit any claim for tax relief on a <strong>No Win, No Fee</strong>{" "}
         basis using the above signature.
       </div>
-
-      {!firstEvents.signatureTermsChecked && !signatureTermsChecked && (
-        <InputHelper text="You must confirm to proceed" error />
-      )}
     </div>
   );
 };
