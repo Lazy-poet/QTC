@@ -165,7 +165,7 @@ export default function Home(props: HomeProps) {
   }, []);
 
   useEffect(() => {
-    if (init) return;
+    if (init || !router.query.c) return;
     if (
       userData &&
       userData.firstName?.length > 1 &&

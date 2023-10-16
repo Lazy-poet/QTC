@@ -80,7 +80,7 @@ const RadioInput: React.FC<{
   return (
     <label
       htmlFor={id}
-      className={`radio-wrapper icon-input cursor-pointer flex items-center pl-5 border border-gray-200 rounded-lg dark:border-gray-700 ${
+      className={`radio-wrapper icon-input cursor-pointer flex items-center pl-5 border-2 border-gray-200 rounded-lg dark:border-gray-700 ${
         firstEvent || (earnings && earnings !== value)
           ? ""
           : earnings === value
