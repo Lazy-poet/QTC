@@ -4,12 +4,15 @@ import Address from "./Address";
 import InputHelper from "../InputHelper";
 import { useEffect, useState } from "react";
 
-const Details = () => {
+const Details = ({ offscreen }: { offscreen?: boolean }) => {
   const {
     userData: data,
     firstEvents,
     handleFormChange,
     titleRef,
+    manualAddr,
+    setSelectedAddress,
+    setUserData,
   } = useSystemValues();
   const [inputFocused, setInputFocused] = useState({
     email: false,
@@ -23,6 +26,23 @@ const Details = () => {
     }
     return () => ref?.classList.remove("flash");
   }, [titleRef]);
+
+  // handles  setting the values of autocompleted inputs from homescreen
+  useEffect(() => {
+    const { addressLine1, addressLine2, townOrCity, postCode } = manualAddr;
+    if (postCode) {
+      setUserData((prev) => ({ ...prev, postCode }));
+    }
+    if (!addressLine1 || !townOrCity) {
+      return;
+    } else {
+      const address = `${addressLine1}, ${
+        addressLine2 ? addressLine2 + ", " : ""
+      }${townOrCity}`;
+      setSelectedAddress(address);
+      setUserData((prev) => ({ ...prev, address }));
+    }
+  }, []);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     let { name, value } = e.target;
@@ -168,7 +188,7 @@ const Details = () => {
           )}
         </div>
       </div>
-      <Address />
+      <Address offscreen={offscreen} />
     </>
   );
 };

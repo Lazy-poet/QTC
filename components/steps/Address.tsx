@@ -6,7 +6,7 @@ import { useSystemValues } from "@/contexts/ValueContext";
 import { isValid, parse } from "postcode";
 import InputHelper from "../InputHelper";
 
-const Address = () => {
+const Address = ({ offscreen }: { offscreen?: boolean }) => {
   const {
     showPulse,
     setShowPulse,
@@ -17,17 +17,37 @@ const Address = () => {
     firstEvents,
     setFirstEvents,
     setUserData,
-    useManualAddr,
+    setManualAddr,
+    useManualAddr: useManualAddress,
     setUseManualAddr,
     selectedAddress,
     setSelectedAddress,
     scrollToTop,
   } = useSystemValues();
 
+  const useManualAddr = offscreen || useManualAddress;
   const [postCodeFocus, setPostCodeFocus] = useState(false);
-  const [reset, setReset] = useState(false);
+  const manualAddrCleanup = () => {
+    setFirstEvents((prev) => ({
+      ...prev,
+      addressLine1: true,
+      addressLine2: true,
+      townOrCity: true,
+      postCode: true,
+    }));
+    setManualAddr((prev) => ({
+      addressLine1: "",
+      addressLine2: "",
+      townOrCity: "",
+      postCode: "",
+    }));
+    setUserData((prev) => ({ ...prev, postCode: "", address: "" }));
+    setShowPulse(false);
+    currentAddressListPostCode!.current = "";
+  };
+
   const clearAddresses = () => {
-    if (useManualAddr) setReset(true);
+    manualAddrCleanup();
     setSelectedAddress("");
     setAddressList([]);
     setFirstEvents((prev) => ({ ...prev, address: true, postCode: true }));
@@ -324,10 +344,7 @@ const Address = () => {
             </blockquote>
           )}
           {useManualAddr && !selectedAddress && (
-            <ManualAddress
-              reset={reset}
-              currentAddressListPostCode={currentAddressListPostCode}
-            />
+            <ManualAddress cleanup={manualAddrCleanup} />
           )}
         </>
       </div>
@@ -359,13 +376,7 @@ const Address = () => {
   );
 };
 
-const ManualAddress = ({
-  reset,
-  currentAddressListPostCode,
-}: {
-  reset: boolean;
-  currentAddressListPostCode: React.MutableRefObject<string>;
-}) => {
+const ManualAddress = ({ cleanup }: { cleanup: () => void }) => {
   const [inputFocused, setInputFocused] = useState({
     addressLine1: false,
     addressLine2: false,
@@ -376,19 +387,12 @@ const ManualAddress = ({
   const {
     firstEvents,
     manualAddr,
+    useManualAddr,
     setManualAddr,
     setFirstEvents,
     setUseManualAddr,
-    setUserData,
-    setShowPulse,
-    setAddressList,
   } = useSystemValues();
 
-  useEffect(() => {
-    if (reset) {
-      cleanup();
-    }
-  }, [reset]);
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     let { name: key, value } = e.target;
     if (key === "postCode") {
@@ -416,24 +420,6 @@ const ManualAddress = ({
     const { name, value } = e.target;
     setInputFocused((prev) => ({ ...prev, [name]: false }));
   };
-  const cleanup = () => {
-    setFirstEvents((prev) => ({
-      ...prev,
-      addressLine1: true,
-      addressLine2: true,
-      townOrCity: true,
-      postCode: true,
-    }));
-    setManualAddr((prev) => ({
-      addressLine1: "",
-      addressLine2: "",
-      townOrCity: "",
-      postCode: "",
-    }));
-    setUserData((prev) => ({ ...prev, postCode: "", address: "" }));
-    setShowPulse(false);
-    currentAddressListPostCode!.current = "";
-  };
   return (
     <>
       <div
@@ -458,9 +444,12 @@ const ManualAddress = ({
             name="addressLine1"
             className=" block w-full p-4 sm:text-lg text-gray-900 border-2 border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             // placeholder="e.g. CH5 3UZ"
+            autoComplete="address-line1"
             required
             value={manualAddr.addressLine1}
-            onChange={(e) => handleInputChange(e)}
+            onChange={(e) => {
+              handleInputChange(e);
+            }}
             onFocus={handleInputFocus}
             onBlur={handleInputBlur}
           />
@@ -486,6 +475,7 @@ const ManualAddress = ({
             type="text"
             id="addressLine2"
             name="addressLine2"
+            autoComplete="address-line2"
             className=" block w-full p-4 sm:text-lg text-gray-900 border-2 border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             // placeholder="e.g. CH5 3UZ"
             required
@@ -516,6 +506,7 @@ const ManualAddress = ({
             type="text"
             id="townOrCity"
             name="townOrCity"
+            autoComplete="address-level2"
             className=" block w-full p-4 sm:text-lg text-gray-900 border-2 border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             // placeholder="e.g. CH5 3UZ"
             required
@@ -546,6 +537,7 @@ const ManualAddress = ({
             type="text"
             id="postCode"
             name="postCode"
+            autoComplete="postal-code"
             className=" block w-full p-4 sm:text-lg text-gray-900 border-2 border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             placeholder="e.g. CH5 3UZ"
             required

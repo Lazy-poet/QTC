@@ -6,7 +6,7 @@ type Props = {};
 const TempDetails = (props: Props) => {
   return (
     <div className="max-h-0 overflow-hidden">
-      <Contact />
+      <Contact offscreen />
     </div>
   );
 };
