@@ -23,6 +23,7 @@ const Address = ({ offscreen }: { offscreen?: boolean }) => {
     selectedAddress,
     setSelectedAddress,
     scrollToTop,
+    setUseAutoComplete,
   } = useSystemValues();
 
   const useManualAddr = offscreen || useManualAddress;
@@ -97,6 +98,9 @@ const Address = ({ offscreen }: { offscreen?: boolean }) => {
           setShowPulse(show);
         }
         break;
+    }
+    if (offscreen) {
+      setUseAutoComplete(true);
     }
     handleFormChange(name, value);
   };
@@ -344,7 +348,10 @@ const Address = ({ offscreen }: { offscreen?: boolean }) => {
             </blockquote>
           )}
           {useManualAddr && !selectedAddress && (
-            <ManualAddress cleanup={manualAddrCleanup} />
+            <ManualAddress
+              offscreen={!!offscreen}
+              cleanup={manualAddrCleanup}
+            />
           )}
         </>
       </div>
@@ -376,7 +383,13 @@ const Address = ({ offscreen }: { offscreen?: boolean }) => {
   );
 };
 
-const ManualAddress = ({ cleanup }: { cleanup: () => void }) => {
+const ManualAddress = ({
+  cleanup,
+  offscreen,
+}: {
+  cleanup: () => void;
+  offscreen: boolean;
+}) => {
   const [inputFocused, setInputFocused] = useState({
     addressLine1: false,
     addressLine2: false,
@@ -391,6 +404,7 @@ const ManualAddress = ({ cleanup }: { cleanup: () => void }) => {
     setManualAddr,
     setFirstEvents,
     setUseManualAddr,
+    setUseAutoComplete,
   } = useSystemValues();
 
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -410,6 +424,9 @@ const ManualAddress = ({ cleanup }: { cleanup: () => void }) => {
       ...prev,
       [key]: false,
     }));
+    if (offscreen) {
+      setUseAutoComplete(true);
+    }
   };
 
   const handleInputFocus = (e: FocusEvent<HTMLInputElement>) => {

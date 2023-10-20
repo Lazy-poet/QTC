@@ -1,7 +1,7 @@
 import { useEffect, useState, MouseEvent } from "react";
 import { useSystemValues } from "@/contexts/ValueContext";
 import SslSecure from "./SslSecure";
-import { FormControl, MenuItem, Select } from "@mui/material";
+import { FormControl, MenuItem, Select, useAutocomplete } from "@mui/material";
 import { SelectChangeEvent } from "@mui/material/Select";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import Trustpilot from "./Trustpilot";
@@ -32,6 +32,9 @@ const HeroSection: React.FC<{
     device,
     scrollToTop,
     getNextStep,
+    setSelectedAddress,
+    manualAddr,
+    useAutoComplete,
   } = useSystemValues();
   const [Dates, setDates] = useState<string[]>([]);
   const [Months, setMonths] = useState<string[]>([
@@ -99,8 +102,25 @@ const HeroSection: React.FC<{
     }
 
     if (userData.email) {
+      let details = { ...userData };
+      if (useAutoComplete) {
+        const { addressLine1, addressLine2, townOrCity, postCode } = manualAddr;
+        if (!addressLine1 || !townOrCity) {
+          details.address = ""; //prevent proceeding
+        } else {
+          Object.assign(details, {
+            address: `${addressLine1}, ${
+              addressLine2 ? addressLine2 + ", " : ""
+            }${townOrCity}`,
+            postCode,
+          });
+          setSelectedAddress(details.address);
+          setUserData((prev) => ({ ...prev, ...details }));
+        }
+      }
+
       const formattedDetails = Utils.formatUserDetails(
-        Utils.excludeEmptyFields(userData)
+        Utils.excludeEmptyFields(details)
       );
       if (Utils.hasObjectValueChanged(formattedDetails, dbData)) {
         if (dbData?.birthdate_str) {

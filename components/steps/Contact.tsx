@@ -13,6 +13,7 @@ const Details = ({ offscreen }: { offscreen?: boolean }) => {
     manualAddr,
     setSelectedAddress,
     setUserData,
+    setUseAutoComplete,
   } = useSystemValues();
   const [inputFocused, setInputFocused] = useState({
     email: false,
@@ -55,6 +56,9 @@ const Details = ({ offscreen }: { offscreen?: boolean }) => {
         break;
     }
     handleFormChange(name, value);
+    if (offscreen) {
+      setUseAutoComplete(true);
+    }
   };
   const isPhoneValid = data.phone.length === 11 && data.phone.startsWith("07");
 

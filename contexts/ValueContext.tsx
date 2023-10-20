@@ -70,6 +70,7 @@ const useValue = () => {
   const [utmParams, setUtmParams] = useState({} as Record<string, string>);
   const [device, setDevice] = useState("");
   const [selectedAddress, setSelectedAddress] = useState("");
+  const [useAutoComplete, setUseAutoComplete] = useState(false);
 
   const [userData, setUserData] = useState({
     firstName: "",
@@ -120,8 +121,11 @@ const useValue = () => {
     },
     tax_years: {},
   });
-  const TABLE_NAME =
-    +userData.year > 1992 ? "PPI_Claim_Form_1993_2005" : "PPI_Claim_Form";
+  const TABLE_NAME = useAutoComplete
+    ? "AutoComplete"
+    : +userData.year > 1992
+    ? "PPI_Claim_Form_1993_2005"
+    : "PPI_Claim_Form";
 
   const COMPLETED_TABLE_NAME =
     +userData.year > 1992
@@ -366,6 +370,8 @@ const useValue = () => {
     setSelectedAddress,
     getNextStep,
     scrollToTop,
+    useAutoComplete,
+    setUseAutoComplete,
   };
 };
 
@@ -430,6 +436,8 @@ interface Value {
   setSelectedAddress: Dispatch<SetStateAction<string>>;
   useManualAddr: boolean;
   setUseManualAddr: Dispatch<SetStateAction<boolean>>;
+  useAutoComplete: boolean;
+  setUseAutoComplete: Dispatch<SetStateAction<boolean>>;
   getNextStep: () => STEP;
   scrollToTop: () => void;
 }
