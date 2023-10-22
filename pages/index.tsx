@@ -8,8 +8,6 @@ import { GetServerSidePropsContext } from "next";
 import Spinner from "@/components/Spinner";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/router";
-import PdfViewer from "@/components/PdfViewer";
-import { Worker } from "@react-pdf-viewer/core";
 import Features from "@/components/Features";
 import Layout from "@/components/Layout";
 import Loading from "@/components/Loading";
@@ -37,7 +35,9 @@ type HomeProps = {
   link_code: string;
   data: DBData[];
 };
-
+const PdfViewer = dynamic(() => import("@/components/PdfViewer"), {
+  loading: () => <Spinner />,
+});
 export default function Home(props: HomeProps) {
   const {
     setAmount,
@@ -61,6 +61,7 @@ export default function Home(props: HomeProps) {
     setStep,
     getNextStep,
     scrollToTop,
+    fileURL,
   } = useSystemValues();
 
   const [init, setInit] = useState(true);
@@ -181,50 +182,49 @@ export default function Home(props: HomeProps) {
   }, [init, userData]);
 
   return (
-    <Worker workerUrl="https://unpkg.com/pdfjs-dist@3.2.146/build/pdf.worker.min.js">
-      <Layout>
-        <div className="relative">
-          {/* <Banner />  */}
-          {/* <LoadScripts /> */}
-          <PdfViewer />
-          {showLoadingPage && <Loading />}
-          {step > STEP.INIT ? (
-            <Claim setReady={setReady} data={props.data} />
-          ) : (
-            <>
-              <HeroSection
-                handleStart={() => {
-                  setStep(getNextStep());
-                  setReady(true);
-                }}
-              />
-              <Features />
-              {/* <ReviewSection /> */}
-              <Testimonials />
-              <Faq />
-              <section className="bg-white dark:bg-gray-900">
-                <div className="py-8 px-4 mx-auto max-w-screen-xl sm:py-16 lg:px-6">
-                  <div className="mx-auto max-w-screen-md text-center">
-                    <h2 className="mb-4 text-4xl tracking-tight font-extrabold leading-tight text-gray-900 dark:text-white">
-                      Claim back what&apos;s rightfully yours
-                    </h2>
-                    <p className="mb-6 font-light text-gray-500 dark:text-gray-400 md:text-lg">
-                      Join thousands of other successful claimants today
-                    </p>
-                    <button
-                      onClick={scrollToTop}
-                      className=" px-6 py-3.5 text-base font-medium text-white bg-[#00A400] hover:bg-[#00A100] focus:ring-4 focus:ring-green-300 rounded-lg dark:bg-[#00A400] dark:hover:bg-[#00A100] dark:focus:ring-green-800 rounded-lg mr-2 mb-2 focus:outline-none"
-                    >
-                      Start now
-                    </button>
-                  </div>
+    <Layout>
+      <div className="relative">
+        {/* <Banner />  */}
+        {/* <LoadScripts /> */}
+        {fileURL && <PdfViewer />}
+        {showLoadingPage && <Loading />}
+        {step > STEP.INIT ? (
+          <Claim setReady={setReady} data={props.data} />
+        ) : (
+          <>
+            <HeroSection
+              handleStart={() => {
+                setStep(getNextStep());
+                setReady(true);
+              }}
+            />
+            <Features />
+            {/* <ReviewSection /> */}
+            <Testimonials />
+            <Faq />
+            <section className="bg-white dark:bg-gray-900">
+              <div className="py-8 px-4 mx-auto max-w-screen-xl sm:py-16 lg:px-6">
+                <div className="mx-auto max-w-screen-md text-center">
+                  <h2 className="mb-4 text-4xl tracking-tight font-extrabold leading-tight text-gray-900 dark:text-white">
+                    Claim back what&apos;s rightfully yours
+                  </h2>
+                  <p className="mb-6 font-light text-gray-500 dark:text-gray-400 md:text-lg">
+                    Join thousands of other successful claimants today
+                  </p>
+                  <button
+                    onClick={scrollToTop}
+                    className=" px-6 py-3.5 text-base font-medium text-white bg-[#00A400] hover:bg-[#00A100] focus:ring-4 focus:ring-green-300 rounded-lg dark:bg-[#00A400] dark:hover:bg-[#00A100] dark:focus:ring-green-800 rounded-lg mr-2 mb-2 focus:outline-none"
+                  >
+                    Start now
+                  </button>
                 </div>
-              </section>
-            </>
-          )}
-        </div>
-      </Layout>
-    </Worker>
+              </div>
+            </section>
+          </>
+        )}
+      </div>
+    </Layout>
+    // </Worker>
   );
 }
 

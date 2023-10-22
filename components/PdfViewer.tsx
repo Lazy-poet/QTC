@@ -7,6 +7,8 @@ import { Viewer } from "@react-pdf-viewer/core";
 import { defaultLayoutPlugin } from "@react-pdf-viewer/default-layout";
 import "@react-pdf-viewer/core/lib/styles/index.css";
 import "@react-pdf-viewer/default-layout/lib/styles/index.css";
+import { Worker } from "@react-pdf-viewer/core";
+
 import { useSystemValues } from "@/contexts/ValueContext";
 import { useRouter } from "next/router";
 export default function PdfViewer() {
@@ -15,46 +17,48 @@ export default function PdfViewer() {
 
   const defaultLayoutPluginInstance = defaultLayoutPlugin();
   return (
-    <Dialog
-      fullWidth={true}
-      maxWidth="xl"
-      open={!!fileURL}
-      onClose={() => {
-        setFileURL(null);
-        delete router.query["open-pdf"];
-        router.push({ pathname: router.pathname, query: router.query });
-      }}
-      PaperProps={{
-        style: {
-          minHeight: "90%",
-          maxHeight: "90%",
-        },
-      }}
-    >
-      <DialogTitle>
-        <IconButton
-          aria-label="close"
-          onClick={() => {
-            setFileURL(null);
-            delete router.query["open-pdf"];
-            router.push({ pathname: router.pathname, query: router.query });
-          }}
-          sx={{
-            position: "absolute",
-            right: -5,
-            top: -5,
-          }}
-        >
-          <CloseIcon />
-        </IconButton>
-      </DialogTitle>
-      <DialogContent>
-        <Viewer
-          fileUrl={`/${fileURL}`}
-          plugins={[defaultLayoutPluginInstance]}
-        />
-        ;
-      </DialogContent>
-    </Dialog>
+    <Worker workerUrl="https://unpkg.com/pdfjs-dist@3.2.146/build/pdf.worker.min.js">
+      <Dialog
+        fullWidth={true}
+        maxWidth="xl"
+        open={!!fileURL}
+        onClose={() => {
+          setFileURL(null);
+          delete router.query["open-pdf"];
+          router.push({ pathname: router.pathname, query: router.query });
+        }}
+        PaperProps={{
+          style: {
+            minHeight: "90%",
+            maxHeight: "90%",
+          },
+        }}
+      >
+        <DialogTitle>
+          <IconButton
+            aria-label="close"
+            onClick={() => {
+              setFileURL(null);
+              delete router.query["open-pdf"];
+              router.push({ pathname: router.pathname, query: router.query });
+            }}
+            sx={{
+              position: "absolute",
+              right: -5,
+              top: -5,
+            }}
+          >
+            <CloseIcon />
+          </IconButton>
+        </DialogTitle>
+        <DialogContent>
+          <Viewer
+            fileUrl={`/${fileURL}`}
+            plugins={[defaultLayoutPluginInstance]}
+          />
+          ;
+        </DialogContent>
+      </Dialog>
+    </Worker>
   );
 }
