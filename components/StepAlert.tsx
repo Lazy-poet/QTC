@@ -23,12 +23,6 @@ const StepAlert = ({ step }: { step: STEP }) => {
       {step === STEP.REFUNDS && (
         <CustomAlertBanner body="This is the last question" color="blue" />
       )}
-      {step === STEP.ALL_DONE && (
-        <CustomAlertBanner
-          color="green"
-          body={`Your tax claim information has been received`}
-        />
-      )}
     </>
   );
 };

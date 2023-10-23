@@ -7,7 +7,7 @@ export const TITLES = [
   (name?: string) => "Your signature",
   (name?: string) => "Confirm your identity",
   (name?: string) => "Your PPI refund(s)",
-  (name?: string) => "Thank you! 🎉",
+  (name?: string) => <span className="text-center block">Thank you!</span>,
   (name?: string) => "Apologies, we are unable to proceed",
 ];
 
