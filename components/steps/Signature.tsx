@@ -139,7 +139,7 @@ const Signature = () => {
           <InputHelper text="Please sign in the box provided" error />
         )}
       </div>
-      <div className="p-5 my-10 border-gray-300 bg-gray-50 dark:border-gray-500 dark:bg-gray-800 flex flex-col gap-2">
+      <div className="p-5 my-5 border-gray-300 bg-gray-50 dark:border-gray-500 dark:bg-gray-800 flex flex-col gap-2">
         <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
           What are you signing;
         </h2>
