@@ -30,7 +30,7 @@ export const SUB_TITLES = (step: any, onClick: any, name: string) => {
       tax account and issue your refund
     </span>,
     "How much PPI did you receive in the last four tax years?",
-    <span key="what-happens-next">
+    <span key="what-happens-next" className="block text-center">
       <strong>What happens next?</strong> We&apos;ll be in touch with updates on
       your claim as soon as we hear anything. All you have to do is sit back,
       relax and wait until then!
