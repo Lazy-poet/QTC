@@ -12,6 +12,7 @@ import Utils from "../libs/utils";
 import supabase from "utils/client";
 import CTAImage from "@/public/images/tax-refund-hmrc.jpeg";
 import { STEP } from "@/libs/constants";
+import { nanoid } from "nanoid";
 
 const HeroSection: React.FC<{
   handleStart: () => void;
@@ -35,6 +36,8 @@ const HeroSection: React.FC<{
     setSelectedAddress,
     manualAddr,
     useAutoComplete,
+    linkCode,
+    userIp,
   } = useSystemValues();
   const [Dates, setDates] = useState<string[]>([]);
   const [Months, setMonths] = useState<string[]>([
@@ -151,10 +154,19 @@ const HeroSection: React.FC<{
             }
           }
         }
+        const link_code = linkCode || nanoid(9);
         const { data, error } = await supabase
           .from(TABLE_NAME)
           .upsert(
-            { ...utmParams, ...formattedDetails, device },
+            {
+              ...utmParams,
+              ...formattedDetails,
+              link_code,
+              link: `https://ppitaxrefund.uk?c=${link_code}`,
+              user_ip: userIp,
+              device,
+              domain: "https://ppitaxrefund.uk",
+            },
             {
               ignoreDuplicates: false,
               onConflict: "email",
