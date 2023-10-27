@@ -333,19 +333,19 @@ const Address = ({ offscreen }: { offscreen?: boolean }) => {
             </>
           ) : null}
           {selectedAddress && (
-            <blockquote className="sm:col-span-2 p-4 border-l-4 border-gray-300 bg-gray-50 dark:border-gray-500 dark:bg-gray-800">
-              {selectedAddress.split(",").map((address, i) => (
-                <p
-                  key={i}
-                  className="sm:text-lg leading-relaxed text-gray-900 dark:text-white"
-                >
-                  {address}
-                </p>
-              ))}
-              <p className="sm:text-lg leading-relaxed text-gray-900 dark:text-white">
-                {data.postCode}
-              </p>
-            </blockquote>
+            <div className="sm:col-span-2">
+              <label className="block mb-2 text-lg font-bold text-green-600">
+                Current Address
+              </label>
+              <blockquote className=" p-4 border-l-4 border-green-500 bg-green-50 dark:bg-gray-700 text-green-700 dark:text-green-500">
+                {selectedAddress.split(",").map((address, i) => (
+                  <p key={i} className="sm:text-lg leading-relaxed ">
+                    {address}
+                  </p>
+                ))}
+                <p className="sm:text-lg leading-relaxed ">{data.postCode}</p>
+              </blockquote>
+            </div>
           )}
           {useManualAddr && !selectedAddress && (
             <ManualAddress
