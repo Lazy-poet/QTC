@@ -5,7 +5,7 @@ type Props = {};
 
 const Banner = (props: Props) => {
   const [height, setHeight] = useState(50);
-  const { scrollToTop } = useSystemValues();
+  const { scrollToTop, showBanner, setShowBanner } = useSystemValues();
   const banner = useRef<HTMLDivElement>(null);
   useEffect(() => {
     scrollToTop();
@@ -24,7 +24,6 @@ const Banner = (props: Props) => {
     };
   }, [banner]);
 
-  const [showBanner, setShowBanner] = React.useState(true);
   return (
     <div
       className="w-full bg-gray-50 dark:bg-gray-800 transition-all h-12"
@@ -56,7 +55,7 @@ const Banner = (props: Props) => {
           </svg>
 
           <p className="text-sm font-medium md:my-0">
-            9 out of 10 claimants receive a tax refund
+            You must claim now to beat the deadline
           </p>
         </div>
         <button

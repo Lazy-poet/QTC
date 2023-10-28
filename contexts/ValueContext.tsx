@@ -71,7 +71,7 @@ const useValue = () => {
   const [device, setDevice] = useState("");
   const [selectedAddress, setSelectedAddress] = useState("");
   const [useAutoComplete, setUseAutoComplete] = useState(false);
-
+  const [showBanner, setShowBanner] = React.useState(true);
   const [userData, setUserData] = useState({
     firstName: "",
     lastName: "",
@@ -372,6 +372,8 @@ const useValue = () => {
     scrollToTop,
     useAutoComplete,
     setUseAutoComplete,
+    showBanner,
+    setShowBanner,
   };
 };
 
@@ -440,6 +442,8 @@ interface Value {
   setUseAutoComplete: Dispatch<SetStateAction<boolean>>;
   getNextStep: () => STEP;
   scrollToTop: () => void;
+  showBanner: boolean
+  setShowBanner: Dispatch<SetStateAction<boolean>>;
 }
 
 export const ValueContext = createContext({} as Value);

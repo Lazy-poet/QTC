@@ -184,7 +184,6 @@ export default function Home(props: HomeProps) {
   return (
     <Layout>
       <div className="relative">
-        {/* <Banner />  */}
         {/* <LoadScripts /> */}
         {fileURL && <PdfViewer />}
         {showLoadingPage && <Loading />}
