@@ -13,7 +13,7 @@ export const TITLES = [
 
 export const SUB_TITLES = (step: any, onClick: any, name: string) => {
   const subtitles = [
-    "Select your annual income to see if you qualify",
+    "Help us understand your financial situation when you received your PPI payout",
     "Enter the total amount of your PPI payout(s)",
     <span key="contact-page">
       Congratulations, You qualify for a tax refund! But if you want to claim

@@ -106,6 +106,7 @@ export default function Home(props: HomeProps) {
       phone: data?.[0]?.phone || "",
       signatureData,
       earnings: data?.[0]?.earnings || "",
+      employment_status: data?.[0]?.employment_status || "",
       insurance: data?.[0]?.insurance || "",
     };
     setUserData(user_data);
@@ -258,6 +259,19 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         link_code = undefined;
       } else {
         data = result2;
+      }
+    }
+    if (!result?.length) {
+      // CHECK THIRD TABLE
+      const { data: result3 } = await supabase
+        .from("AutoComplete")
+        .select()
+        .match({ link_code })
+        .select();
+      if (result3?.[0] && result3[0].insurance) {
+        link_code = undefined;
+      } else {
+        data = result3;
       }
     }
   }

@@ -117,17 +117,25 @@ function Claim({ setReady, data }: ClaimProps) {
     let proceed = false;
     switch (step) {
       case STEP.EARNINGS:
-        setFirstEvents({ ...firstEvents, earnings: false });
+        setFirstEvents({
+          ...firstEvents,
+          earnings: false,
+          employment_status: false,
+        });
         if (
           userData.earnings?.length &&
-          userData.earnings !== Earnings.MoreThan50271
+          userData.earnings !== Earnings.MoreThan50271 &&
+          userData.employment_status
         ) {
-          const valueChanged = userData.earnings !== dbData.earnings;
+          const valueChanged =
+            userData.earnings !== dbData.earnings ||
+            userData.employment_status !== dbData.employment_status;
           if ((userEmail || linkCode) && valueChanged) {
             const { data, error } = await supabase
               .from(TABLE_NAME)
               .update({
                 earnings: userData.earnings,
+                employment_status: userData.employment_status,
               })
               .match(userEmail ? { email: userEmail } : { link_code: linkCode })
               .select();

@@ -6,12 +6,77 @@ export enum Earnings {
   Between12571And50270 = "£12,571 to £50,270",
   MoreThan50271 = "More than £50,271",
 }
+export enum EmploymentStatus {
+  EMPLOYED = "Employed",
+  SELF_EMPLOYED = "Self employed",
+  JOBLESS = "Not working",
+  RETIRED = "Retired",
+}
 
-const ClaimNow = (props: any) => {
+const Income = (props: any) => {
   const { userData, firstEvents, handleFormChange } = useSystemValues();
 
   return (
     <div className="grid gap-[40px] mt-6 mb-5 sm:grid-cols-2">
+      <div className={`form-group sm:col-span-2 `}>
+        <label
+          htmlFor="employer"
+          className={`block mb-2 text-lg font-bold text-gray-900 dark:text-white ${
+            firstEvents.employment_status
+              ? ""
+              : userData.employment_status
+              ? "text-green-700 dark:text-green-700"
+              : "error"
+          }`}
+        >
+          What was your employment status?
+        </label>
+
+        <div className="flex flex-col sm:flex-row flex-wrap w-full gap-2 text-gray-500 dark:text-gray-400">
+          <EmploymentRadioInput
+            value={EmploymentStatus.EMPLOYED}
+            handleFormChange={handleFormChange}
+            status={userData.employment_status}
+            id="employment-status-1"
+            firstEvent={firstEvents.employment_status}
+          />
+          <EmploymentRadioInput
+            value={EmploymentStatus.SELF_EMPLOYED}
+            handleFormChange={handleFormChange}
+            status={userData.employment_status}
+            id="employment-status-2"
+            firstEvent={firstEvents.employment_status}
+          />
+          <EmploymentRadioInput
+            value={EmploymentStatus.JOBLESS}
+            handleFormChange={handleFormChange}
+            status={userData.employment_status}
+            id="employment-status-3"
+            firstEvent={firstEvents.employment_status}
+          />
+          <EmploymentRadioInput
+            value={EmploymentStatus.RETIRED}
+            handleFormChange={handleFormChange}
+            status={userData.employment_status}
+            id="employment-status-3"
+            firstEvent={firstEvents.employment_status}
+          />
+        </div>
+        {/* <InputHelper
+          text={
+            userData.earnings === Earnings.MoreThan50271
+              ? "Sorry! You're not eligible for our service"
+              : "Please select your annual income"
+          }
+          error={
+            firstEvents.earnings ||
+            (!!userData.earnings &&
+              userData.earnings !== Earnings.MoreThan50271)
+              ? false
+              : true
+          }
+        /> */}
+      </div>
       <div className={`form-group sm:col-span-2 `}>
         <label
           htmlFor="employer"
@@ -25,25 +90,25 @@ const ClaimNow = (props: any) => {
               : "error"
           }`}
         >
-          How much do you earn?
+          How much did you earn?
         </label>
 
-        <div className="grid w-50 gap-5 text-gray-500 dark:text-gray-400">
-          <RadioInput
+        <div className="flex flex-col sm:flex-row flex-wrap w-full gap-2 text-gray-500 dark:text-gray-400">
+          <EarningsRadioInput
             value={Earnings.LessThan12570}
             handleFormChange={handleFormChange}
             earnings={userData.earnings}
             id="bordered-radio-1"
             firstEvent={firstEvents.earnings}
           />
-          <RadioInput
+          <EarningsRadioInput
             value={Earnings.Between12571And50270}
             handleFormChange={handleFormChange}
             earnings={userData.earnings}
             id="bordered-radio-2"
             firstEvent={firstEvents.earnings}
           />
-          <RadioInput
+          <EarningsRadioInput
             value={Earnings.MoreThan50271}
             handleFormChange={handleFormChange}
             earnings={userData.earnings}
@@ -70,9 +135,9 @@ const ClaimNow = (props: any) => {
   );
 };
 
-const RadioInput: React.FC<{
+const EarningsRadioInput: React.FC<{
   handleFormChange: (e: string, val: string) => void;
-  value: string;
+  value: Earnings;
   earnings: Earnings;
   id: string;
   firstEvent: boolean;
@@ -80,7 +145,7 @@ const RadioInput: React.FC<{
   return (
     <label
       htmlFor={id}
-      className={`radio-wrapper icon-input cursor-pointer flex items-center pl-5 border-2 border-gray-200 rounded-lg dark:border-gray-700 ${
+      className={`radio-wrapper icon-input cursor-pointer flex items-center p-5 pr-10 border-2 border-gray-200 rounded-lg dark:border-gray-700 ${
         firstEvent || (earnings && earnings !== value)
           ? ""
           : earnings === value
@@ -102,8 +167,43 @@ const RadioInput: React.FC<{
           handleFormChange("earnings", value);
         }}
       />
-      <span className="py-5 ml-4 w-full sm:text-lg font-medium">{value}</span>
+      <span className="ml-4 w-full sm:text-lg font-medium">{value}</span>
     </label>
   );
 };
-export default ClaimNow;
+
+const EmploymentRadioInput: React.FC<{
+  handleFormChange: (e: string, val: string) => void;
+  value: string;
+  status: EmploymentStatus;
+  id: string;
+  firstEvent: boolean;
+}> = ({ handleFormChange, status, value, id, firstEvent }) => {
+  return (
+    <label
+      htmlFor={id}
+      className={`radio-wrapper icon-input cursor-pointer flex items-center p-5 pr-10 border-2 border-gray-200 rounded-lg dark:border-gray-700 ${
+        firstEvent || (status && status !== value)
+          ? ""
+          : status === value
+          ? "success"
+          : "error"
+      }`}
+    >
+      <span className="form-icon"></span>
+      <input
+        id={id}
+        type="radio"
+        name="employment_status"
+        className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 dark:ring-offset-gray-800 dark:bg-gray-700 dark:border-gray-600"
+        checked={status === value}
+        onChange={(e) => {
+          if (!e.target.checked) return;
+          handleFormChange("employment_status", value);
+        }}
+      />
+      <span className="ml-4 w-full sm:text-lg font-medium">{value}</span>
+    </label>
+  );
+};
+export default Income;

@@ -1,4 +1,4 @@
-import { Earnings } from "@/components/steps/Income";
+import { Earnings, EmploymentStatus } from "@/components/steps/Income";
 import { DBData, STEP } from "@/libs/constants";
 import Bugsnag from "@bugsnag/js";
 import { useRouter } from "next/router";
@@ -30,6 +30,7 @@ export type UserData = {
   month: string;
   year: string;
   earnings: Earnings;
+  employment_status: EmploymentStatus;
   signatureData: string;
   insurance: string;
 };
@@ -85,6 +86,7 @@ const useValue = () => {
     signatureData: "",
     earnings: "" as Earnings,
     insurance: "",
+    employment_status: "" as EmploymentStatus,
   } as UserData);
   const [firstEvents, setFirstEvents] = useState({
     firstName: true,
@@ -103,6 +105,7 @@ const useValue = () => {
     signatureTermsChecked: true,
     addressLine1: true,
     townOrCity: true,
+    employment_status: true,
   });
   const [manualAddr, setManualAddr] = useState({
     addressLine1: "",
@@ -262,7 +265,9 @@ const useValue = () => {
           dbData.earnings?.length &&
           dbData.earnings !== Earnings.MoreThan50271 &&
           userData.earnings?.length &&
-          userData.earnings !== Earnings.MoreThan50271
+          userData.earnings !== Earnings.MoreThan50271 &&
+          dbData.employment_status?.length &&
+          userData.employment_status?.length
         );
       case STEP.PAYOUTS:
         return amount && Number(amount?.replace(/,/g, "")) >= 10;
@@ -442,7 +447,7 @@ interface Value {
   setUseAutoComplete: Dispatch<SetStateAction<boolean>>;
   getNextStep: () => STEP;
   scrollToTop: () => void;
-  showBanner: boolean
+  showBanner: boolean;
   setShowBanner: Dispatch<SetStateAction<boolean>>;
 }
 

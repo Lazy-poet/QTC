@@ -1,4 +1,4 @@
-import { Earnings } from "@/components/steps/Income";
+import { Earnings, EmploymentStatus } from "@/components/steps/Income";
 export enum TAX_TYPE {
   NONE,
   LAST_YEAR,
@@ -47,4 +47,5 @@ export type DBData = {
   estimated_total_difference: number;
   imported: boolean;
   link_code: string;
+  employment_status: EmploymentStatus;
 };
