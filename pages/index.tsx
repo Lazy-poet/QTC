@@ -198,7 +198,6 @@ export default function Home(props: HomeProps) {
                 setReady(true);
               }}
             />
-            <Features />
             {/* <ReviewSection /> */}
             <Testimonials />
             <Faq />
