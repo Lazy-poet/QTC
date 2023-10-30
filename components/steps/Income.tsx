@@ -32,7 +32,7 @@ const Income = (props: any) => {
           What was your employment status?
         </label>
 
-        <div className="flex flex-col sm:flex-row flex-wrap w-full gap-2 text-gray-500 dark:text-gray-400">
+        <div className="flex flex-col w-full gap-3 text-gray-500 dark:text-gray-400">
           <EmploymentRadioInput
             value={EmploymentStatus.EMPLOYED}
             handleFormChange={handleFormChange}
@@ -58,24 +58,14 @@ const Income = (props: any) => {
             value={EmploymentStatus.RETIRED}
             handleFormChange={handleFormChange}
             status={userData.employment_status}
-            id="employment-status-3"
+            id="employment-status-4"
             firstEvent={firstEvents.employment_status}
           />
         </div>
-        {/* <InputHelper
-          text={
-            userData.earnings === Earnings.MoreThan50271
-              ? "Sorry! You're not eligible for our service"
-              : "Please select your annual income"
-          }
-          error={
-            firstEvents.earnings ||
-            (!!userData.earnings &&
-              userData.earnings !== Earnings.MoreThan50271)
-              ? false
-              : true
-          }
-        /> */}
+        <InputHelper
+          text={"Please select your employment status"}
+          error={!firstEvents.employment_status && !userData.employment_status}
+        />
       </div>
       <div className={`form-group sm:col-span-2 `}>
         <label
@@ -93,7 +83,7 @@ const Income = (props: any) => {
           How much did you earn?
         </label>
 
-        <div className="flex flex-col sm:flex-row flex-wrap w-full gap-2 text-gray-500 dark:text-gray-400">
+        <div className="flex flex-col w-full gap-3 text-gray-500 dark:text-gray-400">
           <EarningsRadioInput
             value={Earnings.LessThan12570}
             handleFormChange={handleFormChange}
