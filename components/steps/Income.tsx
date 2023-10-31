@@ -67,60 +67,62 @@ const Income = (props: any) => {
           error={!firstEvents.employment_status && !userData.employment_status}
         />
       </div>
-      <div className={`form-group sm:col-span-2 `}>
-        <label
-          htmlFor="employer"
-          className={`block mb-2 text-lg font-bold text-gray-900 dark:text-white ${
-            firstEvents.earnings
-              ? ""
-              : userData.earnings
-              ? userData.earnings === Earnings.MoreThan50271
-                ? "text-red-600 dark:text-red-600"
-                : "text-green-700 dark:text-green-700"
-              : "error"
-          }`}
-        >
-          How much did you earn?
-        </label>
+      {userData.employment_status && (
+        <div className={`form-group sm:col-span-2 `}>
+          <label
+            htmlFor="employer"
+            className={`block mb-2 text-lg font-bold text-gray-900 dark:text-white ${
+              firstEvents.earnings
+                ? ""
+                : userData.earnings
+                ? userData.earnings === Earnings.MoreThan50271
+                  ? "text-red-600 dark:text-red-600"
+                  : "text-green-700 dark:text-green-700"
+                : "error"
+            }`}
+          >
+            How much did you earn?
+          </label>
 
-        <div className="flex flex-col w-full gap-3 text-gray-500 dark:text-gray-400">
-          <EarningsRadioInput
-            value={Earnings.LessThan12570}
-            handleFormChange={handleFormChange}
-            earnings={userData.earnings}
-            id="bordered-radio-1"
-            firstEvent={firstEvents.earnings}
-          />
-          <EarningsRadioInput
-            value={Earnings.Between12571And50270}
-            handleFormChange={handleFormChange}
-            earnings={userData.earnings}
-            id="bordered-radio-2"
-            firstEvent={firstEvents.earnings}
-          />
-          <EarningsRadioInput
-            value={Earnings.MoreThan50271}
-            handleFormChange={handleFormChange}
-            earnings={userData.earnings}
-            id="bordered-radio-3"
-            firstEvent={firstEvents.earnings}
+          <div className="flex flex-col w-full gap-3 text-gray-500 dark:text-gray-400">
+            <EarningsRadioInput
+              value={Earnings.LessThan12570}
+              handleFormChange={handleFormChange}
+              earnings={userData.earnings}
+              id="bordered-radio-1"
+              firstEvent={firstEvents.earnings}
+            />
+            <EarningsRadioInput
+              value={Earnings.Between12571And50270}
+              handleFormChange={handleFormChange}
+              earnings={userData.earnings}
+              id="bordered-radio-2"
+              firstEvent={firstEvents.earnings}
+            />
+            <EarningsRadioInput
+              value={Earnings.MoreThan50271}
+              handleFormChange={handleFormChange}
+              earnings={userData.earnings}
+              id="bordered-radio-3"
+              firstEvent={firstEvents.earnings}
+            />
+          </div>
+          <InputHelper
+            text={
+              userData.earnings === Earnings.MoreThan50271
+                ? "Sorry! You're not eligible for our service"
+                : "Please select your annual income"
+            }
+            error={
+              firstEvents.earnings ||
+              (!!userData.earnings &&
+                userData.earnings !== Earnings.MoreThan50271)
+                ? false
+                : true
+            }
           />
         </div>
-        <InputHelper
-          text={
-            userData.earnings === Earnings.MoreThan50271
-              ? "Sorry! You're not eligible for our service"
-              : "Please select your annual income"
-          }
-          error={
-            firstEvents.earnings ||
-            (!!userData.earnings &&
-              userData.earnings !== Earnings.MoreThan50271)
-              ? false
-              : true
-          }
-        />
-      </div>
+      )}
     </div>
   );
 };

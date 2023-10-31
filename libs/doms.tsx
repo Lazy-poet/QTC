@@ -1,4 +1,4 @@
-export const PERCENTS = [9, 18, 54, 72, 83, 91, 100];
+export const PERCENTS = [41, 47, 65, 71, 76, 100];
 
 export const TITLES = [
   (name?: string) => "Your income",

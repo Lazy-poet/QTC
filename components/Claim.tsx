@@ -119,7 +119,7 @@ function Claim({ setReady, data }: ClaimProps) {
       case STEP.EARNINGS:
         setFirstEvents({
           ...firstEvents,
-          earnings: false,
+          earnings: !userData.employment_status,
           employment_status: false,
         });
         if (
