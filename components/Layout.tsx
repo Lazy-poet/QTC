@@ -5,6 +5,8 @@ import Footer from "./Footer";
 import dynamic from "next/dynamic";
 import MarketingBanner from "./MarketingBanner";
 import Banner from "./Banner";
+import { useSystemValues } from "@/contexts/ValueContext";
+import { STEP } from "@/libs/constants";
 
 const Header = dynamic(() => import("@/components/Header"), {
   ssr: false,
@@ -34,7 +36,7 @@ const Layout = ({ children, ...customMeta }: LayoutProps) => {
     socialPreview,
     ...customMeta,
   };
-
+  const { step } = useSystemValues();
   return (
     <div className="flex flex-col justify-start min-h-screen">
       <Head>
@@ -95,13 +97,13 @@ const Layout = ({ children, ...customMeta }: LayoutProps) => {
       </Head>
       <Banner />
 
-      <Header />
+      {step === STEP.INIT && <Header />}
       <div className="flex flex-col flex-grow justify-between min-h-[100%] bg-gradient-to-b from-gray-50 to-transparent dark:from-gray-900 dark:to-gray-900">
         <main className="relative ">
           <MarketingBanner />
           {children}
         </main>
-        <Footer />
+        {step === STEP.INIT && <Footer />}
       </div>
     </div>
   );

@@ -26,7 +26,7 @@ const SidePanel = ({ step, amount }: { step: STEP; amount: number }) => {
   return (
     <div
       style={{
-        paddingTop: showBanner ? 190 : 132,
+        paddingTop: showBanner ? 96 : 40,
         transition: "padding .3s ease",
       }}
       className={`side-panel hidden w-full max-w-md p-12 lg:block bg-primary-600 right-0 top-0  h-screen`}
