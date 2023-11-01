@@ -17,7 +17,7 @@ const StepAlert = ({ step }: { step: STEP }) => {
           )}
         </>
       )}
-      {step === STEP.INSURANCE && (
+      {step === STEP.SIGNATURE && (
         <CustomAlertBanner color="blue" body="Only two steps left" />
       )}
       {step === STEP.REFUNDS && (
