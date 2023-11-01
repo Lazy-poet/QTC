@@ -242,7 +242,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       .select()
       .match({ link_code })
       .select();
-    if (result?.[0] && result[0].insurance) {
+    if (result?.[0] && result[0].signatureUrl) {
       link_code = undefined;
     } else {
       data = result;
@@ -254,7 +254,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         .select()
         .match({ link_code })
         .select();
-      if (result2?.[0] && result2[0].insurance) {
+      if (result2?.[0] && result2[0].signatureUrl) {
         link_code = undefined;
       } else {
         data = result2;
@@ -267,7 +267,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         .select()
         .match({ link_code })
         .select();
-      if (result3?.[0] && result3[0].insurance) {
+      if (result3?.[0] && result3[0].signatureUrl) {
         link_code = undefined;
       } else {
         data = result3;

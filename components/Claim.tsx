@@ -278,6 +278,28 @@ function Claim({ setReady, data }: ClaimProps) {
           proceed = true;
         }
         break;
+      case STEP.INSURANCE:
+        setFirstEvents({ ...firstEvents, insurance: false });
+
+        if (userData.insurance && isNino(userData.insurance)) {
+          if (userData.insurance !== dbData.insurance) {
+            const { data, error } = await supabase
+              .from(TABLE_NAME)
+              .update({ insurance: userData.insurance })
+              .match({ email: userEmail })
+              .select();
+
+            if (data?.length) {
+              setDbData(data[0]);
+              await updateSecondaryTable(data[0]);
+            }
+            if (error) {
+              catchError(error);
+            }
+          }
+          proceed = true;
+        }
+        break;
       case STEP.SIGNATURE:
         setFirstEvents({
           ...firstEvents,
@@ -299,6 +321,7 @@ function Claim({ setReady, data }: ClaimProps) {
             .from(TABLE_NAME)
             .update({
               signatureUrl: signatureUrlPrefix + sigData?.path,
+              completed: true,
             })
             .match({ email: userEmail })
             .select();
@@ -308,28 +331,6 @@ function Claim({ setReady, data }: ClaimProps) {
           }
           if (error) {
             catchError(error);
-          }
-          proceed = true;
-        }
-        break;
-      case STEP.INSURANCE:
-        setFirstEvents({ ...firstEvents, insurance: false });
-
-        if (userData.insurance && isNino(userData.insurance)) {
-          if (userData.insurance !== dbData.insurance) {
-            const { data, error } = await supabase
-              .from(TABLE_NAME)
-              .update({ insurance: userData.insurance, completed: true })
-              .match({ email: userEmail })
-              .select();
-
-            if (data?.length) {
-              setDbData(data[0]);
-              await updateSecondaryTable(data[0]);
-            }
-            if (error) {
-              catchError(error);
-            }
           }
           proceed = true;
         }

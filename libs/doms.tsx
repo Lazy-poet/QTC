@@ -4,8 +4,8 @@ export const TITLES = [
   (name?: string) => "Your income",
   (name?: string) => "Your PPI refund(s)",
   (name?: string) => `Great News, ${name}!`,
-  (name?: string) => "Your signature",
   (name?: string) => "Confirm your identity",
+  (name?: string) => "Your signature",
   (name?: string) => "Your PPI refund(s)",
   (name?: string) => <span className="text-center block">Thank you!</span>,
   (name?: string) => "Apologies, we are unable to proceed",
@@ -19,16 +19,17 @@ export const SUB_TITLES = (step: any, onClick: any, name: string) => {
       Congratulations, You qualify for a tax refund! But if you want to claim
       it, you must provide a few more details
     </span>,
+    <span key="insurance">
+      Your National Insurance (NI) number is essential for HMRC to identify your
+      tax account and issue your refund
+    </span>,
     <span key="tos">
       Your signature grants us authority to act on your behalf.{" "}
       <strong>
         Our authority will be removed once your claim is concluded
       </strong>
     </span>,
-    <span key="insurance">
-      Your National Insurance (NI) number is essential for HMRC to identify your
-      tax account and issue your refund
-    </span>,
+
     "How much PPI did you receive in the last four tax years?",
     <span key="what-happens-next" className="block text-center">
       <strong>What happens next?</strong> We&apos;ll be in touch with updates on
