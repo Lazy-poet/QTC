@@ -9,7 +9,7 @@ export enum Earnings {
 export enum EmploymentStatus {
   EMPLOYED = "Employed",
   SELF_EMPLOYED = "Self employed",
-  JOBLESS = "Not working",
+  UNEMPLOYED = "Unemployed",
   RETIRED = "Retired",
 }
 
@@ -48,7 +48,7 @@ const Income = (props: any) => {
             firstEvent={firstEvents.employment_status}
           />
           <EmploymentRadioInput
-            value={EmploymentStatus.JOBLESS}
+            value={EmploymentStatus.UNEMPLOYED}
             handleFormChange={handleFormChange}
             status={userData.employment_status}
             id="employment-status-3"
