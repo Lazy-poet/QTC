@@ -126,6 +126,8 @@ const useValue = () => {
   });
   const TABLE_NAME = useAutoComplete
     ? "AutoComplete"
+    : userData.employment_status === EmploymentStatus.SELF_EMPLOYED
+    ? "Self_Employed"
     : +userData.year > 1992
     ? "PPI_Claim_Form_1993_2005"
     : "PPI_Claim_Form";
@@ -183,6 +185,7 @@ const useValue = () => {
    * This function updates the PPI_Claim_Form_Completed table with data from the primary table after the user has completed the signature step
    */
   const updateSecondaryTable = async (record: Record<string, any>) => {
+    if (userData.employment_status === EmploymentStatus.SELF_EMPLOYED) return;
     const { createdAt, id, ...data } = record;
     const { error: secondary_table_error, data: secondary_table_response } =
       await supabase
