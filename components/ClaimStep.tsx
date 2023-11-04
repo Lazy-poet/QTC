@@ -1,0 +1,381 @@
+import React from "react";
+import Title from "./Title";
+import { useSystemValues } from "@/contexts/ValueContext";
+import { STEP } from "@/libs/constants";
+import {
+  NEXT_BUTTON_TIMERS,
+  NEXT_BUTTON_TEXTS,
+  NEXT_BUTTON_HELPERS,
+} from "@/libs/doms";
+import NextButton from "./NextButton";
+import { nanoid } from "nanoid";
+import { isValid } from "postcode";
+import supabase from "utils/client";
+import { Earnings } from "./steps/Income";
+import { TAX_YEARS } from "./steps/Refunds";
+import Utils from "../libs/utils";
+const isNino = require("is-national-insurance-number");
+
+type Props = {
+  children: React.ReactNode;
+  step: STEP;
+};
+
+const ClaimStep = ({ children, step }: Props) => {
+  const {
+    openPdf,
+    step: currStep,
+    amount,
+    taxYears,
+    setTaxYears,
+    claimValue,
+    linkCode,
+    setLinkCode,
+    dbData,
+    setDbData,
+    userEmail,
+    setUserEmail,
+    userPhone,
+    userIp,
+    firstEvents,
+    setFirstEvents,
+    userData,
+    setUserData,
+    signatureTermsChecked,
+    setStep,
+    updateSecondaryTable,
+    catchError,
+    setShowLoadingPage,
+    TABLE_NAME,
+    utmParams,
+    device,
+    useManualAddr,
+    manualAddr,
+    setSelectedAddress,
+    getNextStep,
+    scrollToTop,
+  } = useSystemValues();
+  const base64ToFile = async (base64String: string) =>
+    new File(
+      [await fetch(base64String).then((res) => res.blob())],
+      `${+new Date()}.png`
+    );
+
+  const nextStep = async () => {
+    let proceed = false;
+    switch (step) {
+      case STEP.EARNINGS:
+        setFirstEvents({
+          ...firstEvents,
+          earnings: !userData.employment_status,
+          employment_status: false,
+        });
+        if (
+          userData.earnings?.length &&
+          userData.earnings !== Earnings.MoreThan50271 &&
+          userData.employment_status
+        ) {
+          const valueChanged =
+            userData.earnings !== dbData.earnings ||
+            userData.employment_status !== dbData.employment_status;
+          if ((userEmail || linkCode) && valueChanged) {
+            const { data, error } = await supabase
+              .from(TABLE_NAME)
+              .update({
+                earnings: userData.earnings,
+                employment_status: userData.employment_status,
+              })
+              .match(userEmail ? { email: userEmail } : { link_code: linkCode })
+              .select();
+            if (data?.length && (data[0].signatureData || data[0].insurance)) {
+              await updateSecondaryTable({
+                ...data[0],
+              });
+              setDbData(data[0]);
+            }
+            if (error) {
+              catchError(error);
+            }
+          }
+          proceed = true;
+        }
+        break;
+      case STEP.PAYOUTS:
+        setFirstEvents({ ...firstEvents, amount: false });
+        if (amount && Number(amount?.replace(/,/g, "")) >= 10) {
+          const valueChanged = amount !== dbData.estimated_total;
+          if ((userEmail || linkCode) && valueChanged) {
+            const { data, error } = await supabase
+              .from(TABLE_NAME)
+              .update({
+                estimated_total: amount,
+                estimated_total_difference: Number(amount.replace(/,/g, "")),
+              })
+              .match(userEmail ? { email: userEmail } : { link_code: linkCode })
+              .select();
+            if (data?.length && (data[0].signatureData || data[0].insurance)) {
+              await updateSecondaryTable({
+                ...data[0],
+              });
+              setDbData(data[0]);
+            }
+            if (error) {
+              catchError(error);
+            }
+          }
+          setShowLoadingPage(true);
+          setTimeout(() => {
+            setShowLoadingPage(false);
+            setStep(getNextStep());
+          }, 3000);
+        }
+        break;
+      case STEP.CONTACT:
+        setFirstEvents({
+          ...firstEvents,
+          phone: false,
+          email: false,
+          postCode: false,
+          ...(useManualAddr
+            ? { addressLine1: false, townOrCity: false }
+            : { address: false }),
+        });
+        const { insurance, signatureData, ...details } = userData;
+        if (useManualAddr) {
+          const { addressLine1, addressLine2, townOrCity, postCode } =
+            manualAddr;
+          if (!addressLine1 || !townOrCity) {
+            details.address = ""; //prevent proceeding
+          } else {
+            Object.assign(details, {
+              address: `${addressLine1}, ${
+                addressLine2 ? addressLine2 + ", " : ""
+              }${townOrCity}`,
+              postCode,
+            });
+            setSelectedAddress(details.address);
+            setUserData((prev) => ({ ...prev, ...details }));
+          }
+        }
+        if (
+          Utils.isObjectFilled(details, [
+            "phone",
+            "email",
+            "postCode",
+            "address",
+          ]) &&
+          Utils.validateEmail(details.email) &&
+          isValid(details.postCode) &&
+          details.phone.length === 11 &&
+          details.phone.startsWith("07")
+        ) {
+          const formattedDetails = Utils.formatUserDetails(details);
+          if (Utils.hasObjectValueChanged(formattedDetails, dbData)) {
+            // if email has changed, copy current data to new row, otherwise only update changed fields
+            delete dbData.id;
+            const diff =
+              details.email === userEmail
+                ? Utils.getObjectDifference(dbData, formattedDetails)
+                : Utils.getObjectDifference(
+                    {},
+                    { ...dbData, insurance: null, ...formattedDetails }
+                  ); // strip out empty fields;
+            // set a new link_code either if there isnt an existing one or when user email has changed
+            const link_code = linkCode
+              ? details.email !== userEmail
+                ? nanoid(9)
+                : linkCode
+              : nanoid(9);
+            const { data, error } = await supabase
+              .from(TABLE_NAME)
+              .upsert(
+                {
+                  ...utmParams,
+                  ...diff,
+                  link_code,
+                  link: `https://ppitaxrefund.uk?c=${link_code}`,
+                  email: details.email,
+                  user_ip: userIp,
+                  estimated_total: amount,
+                  estimated_total_difference: Number(amount.replace(/,/g, "")),
+                  domain: "https://ppitaxrefund.uk",
+                  device,
+                },
+                {
+                  // upserting with these options creates new entry if email doesn't exist or merge existing fields if it does
+                  ignoreDuplicates: false,
+                  onConflict: "email",
+                }
+              )
+              .select();
+
+            if (data?.[0]) {
+              setDbData(data[0]);
+              if (data[0].signatureData || data[0].insurance) {
+                await updateSecondaryTable({
+                  ...data[0],
+                });
+              }
+              setUserEmail(details.email);
+              setLinkCode(link_code);
+            }
+            if (error) {
+              catchError(error);
+            }
+          }
+          proceed = true;
+        }
+        break;
+      case STEP.INSURANCE:
+        setFirstEvents({ ...firstEvents, insurance: false });
+
+        if (userData.insurance && isNino(userData.insurance)) {
+          if (userData.insurance !== dbData.insurance) {
+            const { data, error } = await supabase
+              .from(TABLE_NAME)
+              .update({ insurance: userData.insurance })
+              .match({ email: userEmail })
+              .select();
+
+            if (data?.length) {
+              setDbData(data[0]);
+              await updateSecondaryTable(data[0]);
+            }
+            if (error) {
+              catchError(error);
+            }
+          }
+          proceed = true;
+        }
+        break;
+      case STEP.SIGNATURE:
+        setFirstEvents({
+          ...firstEvents,
+          signatureData: false,
+          signatureTermsChecked: false,
+        });
+        if (userData.signatureData && signatureTermsChecked) {
+          const signatureUrlPrefix =
+            "https://zkfqakvzqywbqfuvgyzt.supabase.co/storage/v1/object/public/signatures/";
+
+          const { data: sigData } = await supabase.storage
+            .from("signatures")
+            .upload(
+              `claim-form/${+new Date()}.png`,
+              await base64ToFile(userData.signatureData)
+            );
+
+          const { data, error } = await supabase
+            .from(TABLE_NAME)
+            .update({
+              signatureUrl: signatureUrlPrefix + sigData?.path,
+              completed: true,
+            })
+            .match({ email: userEmail })
+            .select();
+          if (data?.length) {
+            setDbData(data[0]);
+            await updateSecondaryTable(data[0]);
+          }
+          if (error) {
+            catchError(error);
+          }
+          proceed = true;
+        }
+        break;
+      case STEP.REFUNDS:
+        setTaxYears({
+          ...taxYears,
+          firstEvents: Object.keys(TAX_YEARS).reduce((obj, key) => {
+            obj[key] = false;
+            return obj;
+          }, {} as Record<string, boolean>),
+        });
+        // check if at least one tax year is filled
+        const can_proceed = Object.keys(TAX_YEARS).some(
+          (key) => !!taxYears.tax_years[key]
+        );
+        if (can_proceed) {
+          // default other fields to 0
+          const updatedTaxYears = Object.keys(TAX_YEARS).reduce((obj, key) => {
+            obj[key] = taxYears.tax_years[key] || "0.00";
+            return obj;
+          }, {} as Record<string, string>);
+          const totalTaxYears = Object.keys(TAX_YEARS).reduce(
+            (sum, key) => sum + Number(updatedTaxYears[key].replace(/,/g, "")),
+            0
+          );
+          setTaxYears({ ...taxYears, tax_years: updatedTaxYears });
+          if (
+            Utils.hasObjectValueChanged(updatedTaxYears, dbData.tax_years || {})
+          ) {
+            const estimated_total_difference = Math.max(
+              totalTaxYears,
+              Number(amount.replace(/,/g, ""))
+            );
+
+            const tax_data = {
+              ...updatedTaxYears,
+              tax_years: updatedTaxYears,
+              estimated_total_difference,
+            };
+            const { data, error } = await supabase
+              .from(TABLE_NAME)
+              .update(tax_data)
+              .match({ link_code: linkCode })
+              .select();
+            if (data?.[0]) {
+              await updateSecondaryTable(data[0]);
+              setDbData(data[0]);
+            }
+            if (error) {
+              catchError(error);
+            }
+          }
+          proceed = true;
+        }
+        break;
+      case STEP.ALL_DONE:
+        setStep(STEP.INIT);
+        break;
+      default:
+        break;
+    }
+    document.getElementById("btnNext")?.blur();
+    if (proceed) {
+      setStep(getNextStep());
+    }
+    scrollToTop();
+  };
+
+  return (
+    <div
+      className={`absolute w-full transition-[opacity,left] ease-in delay-${Math.abs(
+        50 * (currStep - step) || 50
+      )}  duration-[500ms] overflow-hidden ${
+        step === currStep
+          ? "left-0 opacity-1 max-h-fit"
+          : step < currStep
+          ? `-left-[150%] opacity-0 max-h-${
+              currStep - step === 1 ? "[80vh]" : "0"
+            }`
+          : `left-[100vw] opacity-0 max-h-${
+              step - currStep === 1 ? "[80vh]" : "0"
+            }`
+      }`}
+    >
+      <Title step={step} onClick={openPdf} />
+      {children}
+      {step !== STEP.ALL_DONE && (
+        <NextButton
+          onClick={nextStep}
+          timer={NEXT_BUTTON_TIMERS[step]}
+          label={NEXT_BUTTON_TEXTS[step]}
+          helper={NEXT_BUTTON_HELPERS(step, openPdf)}
+        />
+      )}
+    </div>
+  );
+};
+
+export default ClaimStep;

@@ -8,6 +8,11 @@
   --checkmark-arrow-thickness: 5;
 }
 
+.dark body {
+  background: #111827;
+  max-width: 100vw;
+  overflow-x: hidden
+}
 
 .animated-container {
   display: inline-flex !important;

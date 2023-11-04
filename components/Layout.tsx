@@ -38,7 +38,7 @@ const Layout = ({ children, ...customMeta }: LayoutProps) => {
   };
   const { step } = useSystemValues();
   return (
-    <div className="flex flex-col justify-start min-h-screen">
+    <div className="flex flex-col justify-start min-h-screen ">
       <Head>
         <link rel="icon" href="/images/favicon.png" key="favicon" />
         <link rel="canonical" href={`${url}${asPath}`} key="canonical" />
@@ -51,6 +51,10 @@ const Layout = ({ children, ...customMeta }: LayoutProps) => {
           rel="apple-touch-icon"
           sizes="152x152"
           href="/images/favicon120.png"
+        />
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0"
         />
         {/* Twitter */}
         <meta
@@ -99,7 +103,7 @@ const Layout = ({ children, ...customMeta }: LayoutProps) => {
 
       {step === STEP.INIT && <Header />}
       <div className="flex flex-col flex-grow justify-between min-h-[100%] bg-gradient-to-b from-gray-50 to-transparent dark:from-gray-900 dark:to-gray-900">
-        <main className="relative ">
+        <main className="relative w-screen max-w-screen min-h-screen overflow-x-hidden">
           <MarketingBanner />
           {children}
         </main>
