@@ -3,6 +3,7 @@ import { useSystemValues } from "@/contexts/ValueContext";
 import Address from "./Address";
 import InputHelper from "../InputHelper";
 import { useEffect, useState } from "react";
+import { STEP } from "@/libs/constants";
 
 const Details = ({ offscreen }: { offscreen?: boolean }) => {
   const {
@@ -14,6 +15,7 @@ const Details = ({ offscreen }: { offscreen?: boolean }) => {
     setSelectedAddress,
     setUserData,
     setUseAutoComplete,
+    step,
   } = useSystemValues();
   const [inputFocused, setInputFocused] = useState({
     email: false,
@@ -21,12 +23,13 @@ const Details = ({ offscreen }: { offscreen?: boolean }) => {
   });
 
   useEffect(() => {
-    const ref = titleRef.current;
-    if (ref) {
+    if (!titleRef.current) return;
+    if (step === STEP.CONTACT) {
       setTimeout(() => titleRef.current?.classList.add("flash"), 0);
+    } else {
+      titleRef.current?.classList.remove("flash");
     }
-    return () => ref?.classList.remove("flash");
-  }, [titleRef]);
+  }, [titleRef, step]);
 
   // handles  setting the values of autocompleted inputs from homescreen
   useEffect(() => {

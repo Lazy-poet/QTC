@@ -502,7 +502,12 @@ select:focus + .form-icon {
 .flash {
   -webkit-animation-name: flash;
   -webkit-animation-duration: 1s;
+  -webkit-animation-delay: 500ms;
   -webkit-animation-fill-mode: both;
+  animation-name: flash;
+  animation-duration: 1s;
+  animation-delay: 500ms;
+  animation-fill-mode: both;
 }
 
 @keyframes flash {
@@ -516,14 +521,9 @@ select:focus + .form-icon {
     opacity: 0;
   }
 }
-.flash {
-  animation-name: flash;
-  animation-duration: 1s;
-  animation-fill-mode: both;
-}
 
 @media (print), (prefers-reduced-motion) {
-  .flas {
+  .flash {
     -webkit-animation: unset !important;
     animation: unset !important;
     -webkit-transition: none !important;
