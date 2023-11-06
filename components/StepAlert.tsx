@@ -17,9 +17,6 @@ const StepAlert = ({ step }: { step: STEP }) => {
           )}
         </>
       )}
-      {step === STEP.SIGNATURE && (
-        <CustomAlertBanner color="blue" body="Only two steps left" />
-      )}
       {step === STEP.REFUNDS && (
         <CustomAlertBanner body="This is the last question" color="blue" />
       )}
