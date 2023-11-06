@@ -20,15 +20,10 @@ export const SUB_TITLES = (step: any, onClick: any, name: string) => {
       it, you must provide a few more details
     </span>,
     <span key="insurance">
-      Your National Insurance (NI) number is essential for HMRC to identify your
-      tax account and issue your refund
+      Your National Insurance (NI) number is required by HMRC to issue your
+      refund
     </span>,
-    <span key="tos">
-      Your signature grants us authority to act on your behalf.{" "}
-      <strong>
-        Our authority will be removed once your claim is concluded
-      </strong>
-    </span>,
+    <span key="tos">Your signature authorises us to act on your behalf</span>,
 
     "How much PPI did you receive in the last four tax years?",
     <span key="what-happens-next" className="block text-center">

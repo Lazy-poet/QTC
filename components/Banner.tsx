@@ -55,7 +55,7 @@ const Banner = (props: Props) => {
           </svg>
 
           <p className="text-sm font-medium md:my-0">
-            You must claim now to beat the deadline
+            You Must Claim Now To Beat The 5 April Deadline
           </p>
         </div>
         <button

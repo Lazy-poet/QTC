@@ -244,10 +244,24 @@ const Signature = () => {
       <div className="mt-5 text-sm text-gray-500 dark:text-gray-400">
         By clicking <strong>&quot;continue&quot;</strong>, you authorise us to
         process your tax relief claim on a No Win, No Fee basis. Your signature
-        will be applied to an R40 and 64-8 form and used to submit your claim to
-        HMRC. You confirm that you&apos;ve read and agreed to our terms &
-        conditions and privacy policy, and the information you&apos;ve provided
-        is correct to the best of your knowledge.
+        will be applied to an{" "}
+        <span
+          className="hover:underline cursor-pointer"
+          onClick={() => openPdf("R40M2022.pdf")}
+        >
+          R40
+        </span>{" "}
+        and{" "}
+        <span
+          className="hover:underline cursor-pointer"
+          onClick={() => openPdf("authorise_agent_64-8.pdf")}
+        >
+          64-8
+        </span>{" "}
+        form and used to submit your claim to HMRC. You confirm that you&apos;ve
+        read and agreed to our terms & conditions and privacy policy, and the
+        information you&apos;ve provided is correct to the best of your
+        knowledge.
       </div>
     </div>
   );
