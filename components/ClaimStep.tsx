@@ -89,8 +89,10 @@ const ClaimStep = ({ children, step }: Props) => {
     if (step === currStep) {
       if (recalibrate) {
         const { height } = ref.current.getBoundingClientRect();
-        setCurrentStepHeight(height);
-        setRecalibrate(false);
+        setTimeout(() => {
+          setCurrentStepHeight(height);
+          setRecalibrate(false);
+        }, 500); // timeout has to be same duration as slide animation
       }
     }
   }, [currStep, recalibrate, ref.current]);
@@ -395,7 +397,7 @@ const ClaimStep = ({ children, step }: Props) => {
         50 * (currStep - step) || 50
       )}  duration-[500ms] overflow-hidden ${
         step === currStep
-          ? "left-0 opacity-1 max-h-fit"
+          ? "left-0 opacity-1"
           : step < currStep
           ? `-left-[150%] opacity-0`
           : `left-[100vw] opacity-0`
