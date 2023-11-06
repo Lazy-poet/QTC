@@ -11,7 +11,7 @@ import NextButton from "./NextButton";
 import { nanoid } from "nanoid";
 import { isValid } from "postcode";
 import supabase from "utils/client";
-import { Earnings } from "./steps/Income";
+import { Earnings, EmploymentStatus } from "./steps/Income";
 import { TAX_YEARS } from "./steps/Refunds";
 import Utils from "../libs/utils";
 const isNino = require("is-national-insurance-number");
@@ -112,11 +112,21 @@ const ClaimStep = ({ children, step }: Props) => {
           earnings: !userData.employment_status,
           employment_status: false,
         });
-        if (
-          userData.earnings?.length &&
-          userData.earnings !== Earnings.MoreThan50271 &&
-          userData.employment_status
-        ) {
+        const is_unemployed =
+          userData.employment_status === EmploymentStatus.UNEMPLOYED;
+        const should_proceed =
+          (userData.employment_status &&
+            userData.earnings?.length &&
+            userData.earnings !== Earnings.MoreThan50271) ||
+          is_unemployed;
+        if (should_proceed) {
+          if (is_unemployed) {
+            userData.earnings = Earnings.LessThan12570;
+            setUserData((prev) => ({
+              ...prev,
+              ...userData,
+            }));
+          }
           const valueChanged =
             userData.earnings !== dbData.earnings ||
             userData.employment_status !== dbData.employment_status;
@@ -124,8 +134,8 @@ const ClaimStep = ({ children, step }: Props) => {
             const { data, error } = await supabase
               .from(TABLE_NAME)
               .update({
-                earnings: userData.earnings,
                 employment_status: userData.employment_status,
+                earnings: userData.earnings,
               })
               .match(userEmail ? { email: userEmail } : { link_code: linkCode })
               .select();

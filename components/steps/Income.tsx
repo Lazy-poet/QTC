@@ -1,5 +1,6 @@
 import { useSystemValues } from "@/contexts/ValueContext";
 import InputHelper from "../InputHelper";
+import { useEffect, useRef } from "react";
 
 export enum Earnings {
   LessThan12570 = "Less than £12,570",
@@ -67,62 +68,88 @@ const Income = (props: any) => {
           error={!firstEvents.employment_status && !userData.employment_status}
         />
       </div>
-      {userData.employment_status && (
-        <div className={`form-group sm:col-span-2 `}>
-          <label
-            htmlFor="employer"
-            className={`block mb-2 text-lg font-bold text-gray-900 dark:text-white ${
-              firstEvents.earnings
-                ? ""
-                : userData.earnings
-                ? userData.earnings === Earnings.MoreThan50271
-                  ? "text-red-600 dark:text-red-600"
-                  : "text-green-700 dark:text-green-700"
-                : "error"
-            }`}
-          >
-            How much did you earn?
-          </label>
+      <EarningsSection />
+    </div>
+  );
+};
 
-          <div className="flex flex-col w-full gap-3 text-gray-500 dark:text-gray-400">
-            <EarningsRadioInput
-              value={Earnings.LessThan12570}
-              handleFormChange={handleFormChange}
-              earnings={userData.earnings}
-              id="bordered-radio-1"
-              firstEvent={firstEvents.earnings}
-            />
-            <EarningsRadioInput
-              value={Earnings.Between12571And50270}
-              handleFormChange={handleFormChange}
-              earnings={userData.earnings}
-              id="bordered-radio-2"
-              firstEvent={firstEvents.earnings}
-            />
-            <EarningsRadioInput
-              value={Earnings.MoreThan50271}
-              handleFormChange={handleFormChange}
-              earnings={userData.earnings}
-              id="bordered-radio-3"
-              firstEvent={firstEvents.earnings}
-            />
-          </div>
-          <InputHelper
-            text={
-              userData.earnings === Earnings.MoreThan50271
-                ? "Sorry! You're not eligible for our service"
-                : "Please select your annual income"
-            }
-            error={
-              firstEvents.earnings ||
-              (!!userData.earnings &&
-                userData.earnings !== Earnings.MoreThan50271)
-                ? false
-                : true
-            }
-          />
-        </div>
-      )}
+const EarningsSection = () => {
+  const { userData, firstEvents, handleFormChange } = useSystemValues();
+  const earningsInputRef = useRef<HTMLDivElement>(null);
+  const show =
+    userData.employment_status &&
+    userData.employment_status !== EmploymentStatus.UNEMPLOYED;
+
+  const scroll = () => {
+    if (earningsInputRef.current) {
+      earningsInputRef.current.scrollIntoView({
+        behavior: "smooth",
+      });
+    }
+  };
+  useEffect(() => {
+    if (userData.employment_status === EmploymentStatus.UNEMPLOYED) return;
+    setTimeout(scroll, 550);
+  }, [userData.employment_status]);
+
+  return (
+    <div
+      className={`form-group sm:col-span-2 ${
+        show ? "block" : "hidden"
+      }`}
+      ref={earningsInputRef}
+    >
+      <label
+        htmlFor="employer"
+        className={`block mb-2 text-lg font-bold text-gray-900 dark:text-white ${
+          firstEvents.earnings
+            ? ""
+            : userData.earnings
+            ? userData.earnings === Earnings.MoreThan50271
+              ? "text-red-600 dark:text-red-600"
+              : "text-green-700 dark:text-green-700"
+            : "error"
+        }`}
+      >
+        How much did you earn?
+      </label>
+
+      <div className="flex flex-col w-full gap-3 text-gray-500 dark:text-gray-400">
+        <EarningsRadioInput
+          value={Earnings.LessThan12570}
+          handleFormChange={handleFormChange}
+          earnings={userData.earnings}
+          id="bordered-radio-1"
+          firstEvent={firstEvents.earnings}
+        />
+        <EarningsRadioInput
+          value={Earnings.Between12571And50270}
+          handleFormChange={handleFormChange}
+          earnings={userData.earnings}
+          id="bordered-radio-2"
+          firstEvent={firstEvents.earnings}
+        />
+        <EarningsRadioInput
+          value={Earnings.MoreThan50271}
+          handleFormChange={handleFormChange}
+          earnings={userData.earnings}
+          id="bordered-radio-3"
+          firstEvent={firstEvents.earnings}
+        />
+      </div>
+      <InputHelper
+        text={
+          userData.earnings === Earnings.MoreThan50271
+            ? "Sorry! You're not eligible for our service"
+            : "Please select your annual income"
+        }
+        error={
+          firstEvents.earnings ||
+          (!!userData.earnings && userData.earnings !== Earnings.MoreThan50271)
+            ? false
+            : true
+        }
+      />
     </div>
   );
 };
