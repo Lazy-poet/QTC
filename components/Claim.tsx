@@ -43,8 +43,15 @@ export const calculateOurFee = (value: number) => {
   return +((value / 100) * feePercentage).toFixed(2);
 };
 function Claim({ setReady, data }: ClaimProps) {
-  const { taxYears, setTaxYears, claimValue, step, setStep, scrollToTop } =
-    useSystemValues();
+  const {
+    taxYears,
+    setTaxYears,
+    claimValue,
+    step,
+    setStep,
+    scrollToTop,
+    currentStepHeight,
+  } = useSystemValues();
 
   const handleTaxYearsChange = (key: string, value: string) => {
     setTaxYears({
@@ -75,7 +82,12 @@ function Claim({ setReady, data }: ClaimProps) {
             />
 
             <StepAlert step={step} />
-            <div className="w-full relative h-fit flex">
+            <div
+              style={{
+                height: currentStepHeight,
+              }}
+              className="w-full relative flex overflow-hidden"
+            >
               <ClaimStep step={STEP.CONTACT}>
                 <Contact />
               </ClaimStep>

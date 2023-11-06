@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Title from "./Title";
 import { useSystemValues } from "@/contexts/ValueContext";
 import { STEP } from "@/libs/constants";
@@ -22,20 +22,19 @@ type Props = {
 };
 
 const ClaimStep = ({ children, step }: Props) => {
+  const ref = useRef<HTMLDivElement>(null);
   const {
     openPdf,
     step: currStep,
     amount,
     taxYears,
     setTaxYears,
-    claimValue,
     linkCode,
     setLinkCode,
     dbData,
     setDbData,
     userEmail,
     setUserEmail,
-    userPhone,
     userIp,
     firstEvents,
     setFirstEvents,
@@ -54,7 +53,48 @@ const ClaimStep = ({ children, step }: Props) => {
     setSelectedAddress,
     getNextStep,
     scrollToTop,
+    setCurrentStepHeight,
   } = useSystemValues();
+
+  const [recalibrate, setRecalibrate] = useState(false);
+
+  // recalculate dynamic height when height of element changes
+  useEffect(() => {
+    if (step === currStep) {
+      const resizeObserver = new ResizeObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.target === ref.current) {
+            setRecalibrate(true);
+          }
+        }
+      });
+
+      if (ref.current) {
+        resizeObserver.observe(ref.current);
+      }
+
+      // Clean up the observer when the component unmounts
+      return () => {
+        if (ref.current) {
+          resizeObserver.unobserve(ref.current);
+        }
+      };
+    }
+  }, [currStep]);
+
+  useEffect(() => {
+    if (!ref.current) {
+      return;
+    }
+    if (step === currStep) {
+      if (recalibrate) {
+        const { height } = ref.current.getBoundingClientRect();
+        setCurrentStepHeight(height);
+        setRecalibrate(false);
+      }
+    }
+  }, [currStep, recalibrate, ref.current]);
+
   const base64ToFile = async (base64String: string) =>
     new File(
       [await fetch(base64String).then((res) => res.blob())],
@@ -350,18 +390,15 @@ const ClaimStep = ({ children, step }: Props) => {
 
   return (
     <div
+      ref={ref}
       className={`absolute w-full transition-[opacity,left] ease-in delay-${Math.abs(
         50 * (currStep - step) || 50
       )}  duration-[500ms] overflow-hidden ${
         step === currStep
           ? "left-0 opacity-1 max-h-fit"
           : step < currStep
-          ? `-left-[150%] opacity-0 max-h-${
-              currStep - step === 1 ? "[80vh]" : "0"
-            }`
-          : `left-[100vw] opacity-0 max-h-${
-              step - currStep === 1 ? "[80vh]" : "0"
-            }`
+          ? `-left-[150%] opacity-0`
+          : `left-[100vw] opacity-0`
       }`}
     >
       <Title step={step} onClick={openPdf} />
