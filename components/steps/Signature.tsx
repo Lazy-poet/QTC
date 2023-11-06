@@ -18,13 +18,13 @@ const Signature = () => {
     firstEvents,
     handleFormChange,
     openPdf,
-    signatureTermsChecked,
-    setSignatureTermsChecked,
+    // signatureTermsChecked,
+    // setSignatureTermsChecked,
   } = useSystemValues();
 
-  useEffect(() => {
-    setSignatureTermsChecked(checkboxes.terms && checkboxes.privacy);
-  }, [checkboxes]);
+  // useEffect(() => {
+  //   setSignatureTermsChecked(checkboxes.terms && checkboxes.privacy);
+  // }, [checkboxes]);
   const clear = () => {
     if (!userData.signatureData) return;
     // @ts-ignore
@@ -139,7 +139,7 @@ const Signature = () => {
           <InputHelper text="Please sign in the box provided" error />
         )}
       </div>
-      <div className="p-5 my-5 border-gray-300 bg-gray-50 dark:border-gray-500 dark:bg-gray-800 flex flex-col gap-2">
+      {/* <div className="p-5 my-5 border-gray-300 bg-gray-50 dark:border-gray-500 dark:bg-gray-800 flex flex-col gap-2">
         <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
           What are you signing;
         </h2>
@@ -172,9 +172,9 @@ const Signature = () => {
             includes our appointment as your nominee
           </li>
         </ul>
-      </div>
+      </div> */}
 
-      <div className="flex items-center">
+      {/* <div className="flex items-center">
         <input
           id="terms-checkbox"
           type="checkbox"
@@ -206,8 +206,8 @@ const Signature = () => {
           </a>
           .
         </label>
-      </div>
-      <div className="flex items-center mt-3">
+      </div> */}
+      {/* <div className="flex items-center mt-3">
         <input
           id="policy-checkbox"
           type="checkbox"
@@ -239,12 +239,15 @@ const Signature = () => {
           </a>
           .
         </label>
-      </div>
+      </div> */}
 
       <div className="mt-5 text-sm text-gray-500 dark:text-gray-400">
-        By clicking <strong>&quot;continue&quot;</strong>, I instruct you to
-        submit any claim for tax relief on a <strong>No Win, No Fee</strong>{" "}
-        basis using the above signature.
+        By clicking <strong>&quot;continue&quot;</strong>, you authorise us to
+        process your tax relief claim on a No Win, No Fee basis. Your signature
+        will be applied to an R40 and 64-8 form and used to submit your claim to
+        HMRC. You confirm that you&apos;ve read and agreed to our terms &
+        conditions and privacy policy, and the information you&apos;ve provided
+        is correct to the best of your knowledge.
       </div>
     </div>
   );
