@@ -139,7 +139,7 @@ const ClaimStep = ({ children, step }: Props) => {
               })
               .match(userEmail ? { email: userEmail } : { link_code: linkCode })
               .select();
-            if (data?.length && (data[0].signatureData || data[0].insurance)) {
+            if (data?.length && data[0].signatureUrl) {
               await updateSecondaryTable({
                 ...data[0],
               });
@@ -165,7 +165,7 @@ const ClaimStep = ({ children, step }: Props) => {
               })
               .match(userEmail ? { email: userEmail } : { link_code: linkCode })
               .select();
-            if (data?.length && (data[0].signatureData || data[0].insurance)) {
+            if (data?.length && data[0].signatureUrl) {
               await updateSecondaryTable({
                 ...data[0],
               });
@@ -263,7 +263,7 @@ const ClaimStep = ({ children, step }: Props) => {
 
             if (data?.[0]) {
               setDbData(data[0]);
-              if (data[0].signatureData || data[0].insurance) {
+              if (data[0].signatureUrl) {
                 await updateSecondaryTable({
                   ...data[0],
                 });
@@ -371,18 +371,7 @@ const ClaimStep = ({ children, step }: Props) => {
               tax_years: updatedTaxYears,
               estimated_total_difference,
             };
-            const { data, error } = await supabase
-              .from(TABLE_NAME)
-              .update(tax_data)
-              .match({ link_code: linkCode })
-              .select();
-            if (data?.[0]) {
-              await updateSecondaryTable(data[0]);
-              setDbData(data[0]);
-            }
-            if (error) {
-              catchError(error);
-            }
+            await updateSecondaryTable({ ...tax_data, email: userEmail });
           }
           proceed = true;
         }

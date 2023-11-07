@@ -182,6 +182,10 @@ const useValue = () => {
       });
     }
   }, [router.query, router]);
+
+  const cleanupTable = async (email: string) => {
+    await supabase.from(TABLE_NAME).delete().match({ email });
+  };
   /**
    * This function updates the PPI_Claim_Form_Completed table with data from the primary table after the user has completed the signature step
    */
@@ -227,6 +231,7 @@ const useValue = () => {
         catchError(error);
       }
     }
+    await cleanupTable(data.email);
     if (secondary_table_error) {
       catchError(secondary_table_error);
     }
