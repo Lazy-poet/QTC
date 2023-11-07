@@ -35,9 +35,7 @@ type HomeProps = {
   link_code: string;
   data: DBData[];
 };
-const PdfViewer = dynamic(() => import("@/components/PdfViewer"), {
-  loading: () => <Spinner />,
-});
+const PdfViewer = dynamic(() => import("@/components/PdfViewer"));
 export default function Home(props: HomeProps) {
   const {
     setAmount,

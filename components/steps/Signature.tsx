@@ -259,9 +259,30 @@ const Signature = () => {
           64-8
         </span>{" "}
         form and used to submit your claim to HMRC. You confirm that you&apos;ve
-        read and agreed to our terms & conditions and privacy policy, and the
-        information you&apos;ve provided is correct to the best of your
-        knowledge.
+        read and agreed to our{" "}
+        <a
+          href="#"
+          className=" hover:underline"
+          onClick={(e) => {
+            e.preventDefault();
+            openPdf("signature-terms.pdf");
+          }}
+        >
+          terms & conditions
+        </a>{" "}
+        and{" "}
+        <a
+          href="#"
+          className="hover:underline"
+          onClick={(e) => {
+            e.preventDefault();
+            openPdf("privacy-policy.pdf");
+          }}
+        >
+          privacy policy
+        </a>
+        , and the information you&apos;ve provided is correct to the best of
+        your knowledge.
       </div>
     </div>
   );
