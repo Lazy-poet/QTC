@@ -110,7 +110,7 @@ const Signature = () => {
 
           <div className="flex gap-2 items-center justify-between px-3 py-2 border-t dark:border-gray-600">
             <p className="text-gray-900 dark:text-gray-400 truncate">
-              Name: {userData.firstName} {userData.lastName}
+              <strong>Name:</strong> {userData.firstName} {userData.lastName}
             </p>
             <button
               onClick={() => clear()}
@@ -246,17 +246,17 @@ const Signature = () => {
 
       <div className="mt-5 text-sm text-gray-500 dark:text-gray-400">
         By clicking <strong>&quot;continue&quot;</strong>, you authorise us to
-        process your tax relief claim on a No Win, No Fee basis. Your signature
+        process your tax relief claim on a <strong>no win, no fee</strong> basis. Your signature
         will be applied to an{" "}
         <span
-          className="hover:underline cursor-pointer"
+          className="hover:underline font-bold cursor-pointer"
           onClick={() => openPdf("R40M2022.pdf")}
         >
           R40
         </span>{" "}
         and{" "}
         <span
-          className="hover:underline cursor-pointer"
+          className="hover:underline font-bold cursor-pointer"
           onClick={() => openPdf("authorise_agent_64-8.pdf")}
         >
           64-8
@@ -265,7 +265,7 @@ const Signature = () => {
         read and agreed to our{" "}
         <a
           href="#"
-          className=" hover:underline"
+          className=" hover:underline font-bold "
           onClick={(e) => {
             e.preventDefault();
             openPdf("signature-terms.pdf");
@@ -276,7 +276,7 @@ const Signature = () => {
         and{" "}
         <a
           href="#"
-          className="hover:underline"
+          className="hover:underline font-bold "
           onClick={(e) => {
             e.preventDefault();
             openPdf("privacy-policy.pdf");

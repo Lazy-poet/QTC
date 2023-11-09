@@ -2,7 +2,7 @@ export const PERCENTS = [41, 47, 65, 71, 76, 100];
 
 export const TITLES = [
   (name?: string) => "Your income",
-  (name?: string) => "Your PPI refund(s)",
+  (name?: string) => "Your PPI refund",
   (name?: string) => `Great News, ${name}!`,
   (name?: string) => "Confirm your identity",
   (name?: string) => "Your signature",
@@ -13,17 +13,17 @@ export const TITLES = [
 
 export const SUB_TITLES = (step: any, onClick: any, name: string) => {
   const subtitles = [
-    "Help us understand your financial situation when you received your PPI payout",
-    "Enter the total amount of your PPI payout(s)",
+    "Tell us about your income when you received your PPI refund",
+    "Enter the total amount of your PPI refund(s)",
     <span key="contact-page">
-      Congratulations, You qualify for a tax refund! But if you want to claim
-      it, you must provide a few more details
+      You qualify for a tax refund! We just need a few details to complete your
+      claim
     </span>,
     <span key="insurance">
-      Your National Insurance (NI) number is required by HMRC to issue your
-      refund
+      Your National Insurance (NI) number is required by HMRC to identify your
+      tax account.
     </span>,
-    <span key="tos">Your signature authorises us to act on your behalf</span>,
+    <span key="tos">Sign here to authorise us as your tax agent</span>,
 
     "How much PPI did you receive in the last four tax years?",
     <span key="what-happens-next" className="block text-center">
