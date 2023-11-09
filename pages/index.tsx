@@ -231,41 +231,34 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   let data = [] as any;
 
-  if (link_code) {
+  const fetchRow = async (table: string) => {
     const { data: result } = await supabase
-      .from("PPI_Claim_Form")
+      .from(table)
       .select()
       .match({ link_code })
       .select();
-    if (result?.[0] && result[0].signatureUrl) {
-      link_code = undefined;
-    } else {
-      data = result;
-    }
-    if (!result?.length) {
-      // CHECK SECOND TABLE
-      const { data: result2 } = await supabase
-        .from("PPI_Claim_Form_1993_2005")
-        .select()
-        .match({ link_code })
-        .select();
-      if (result2?.[0] && result2[0].signatureUrl) {
+    if (result?.[0]) {
+      if (result[0].signatureUrl) {
         link_code = undefined;
       } else {
-        data = result2;
+        data = result;
       }
+      return result;
     }
-    if (!result?.length) {
-      // CHECK THIRD TABLE
-      const { data: result3 } = await supabase
-        .from("AutoComplete")
-        .select()
-        .match({ link_code })
-        .select();
-      if (result3?.[0] && result3[0].signatureUrl) {
-        link_code = undefined;
-      } else {
-        data = result3;
+  };
+  const tables_to_check = [
+    "Incomplete_Entries",
+    "PPI_Claim_Form",
+    "PPI_Claim_Form_1993_2005",
+    "AutoComplete",
+  ];
+
+  if (link_code) {
+    let found = false;
+    for (const entry of tables_to_check) {
+      if (found) break;
+      if (await fetchRow(entry)) {
+        found = true;
       }
     }
   }

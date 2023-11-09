@@ -129,9 +129,7 @@ const useValue = () => {
     ? "AutoComplete"
     : userData.employment_status === EmploymentStatus.SELF_EMPLOYED
     ? "Self_Employed"
-    : +userData.year > 1992
-    ? "PPI_Claim_Form_1993_2005"
-    : "PPI_Claim_Form";
+    : "Incomplete_Entries";
 
   const COMPLETED_TABLE_NAME =
     +userData.year > 1992

@@ -1,6 +1,7 @@
 import { useSystemValues } from "@/contexts/ValueContext";
 import InputHelper from "../InputHelper";
 import { useEffect, useRef } from "react";
+import { STEP } from "@/libs/constants";
 
 export enum Earnings {
   LessThan12570 = "Less than £12,570",
@@ -74,7 +75,7 @@ const Income = (props: any) => {
 };
 
 const EarningsSection = () => {
-  const { userData, firstEvents, handleFormChange } = useSystemValues();
+  const { userData, firstEvents, handleFormChange, step } = useSystemValues();
   const earningsInputRef = useRef<HTMLDivElement>(null);
   const show =
     userData.employment_status &&
@@ -89,14 +90,14 @@ const EarningsSection = () => {
   };
   useEffect(() => {
     if (userData.employment_status === EmploymentStatus.UNEMPLOYED) return;
-    setTimeout(scroll, 550);
+    if (step === STEP.EARNINGS) {
+      setTimeout(scroll, 550);
+    }
   }, [userData.employment_status]);
 
   return (
     <div
-      className={`form-group sm:col-span-2 ${
-        show ? "block" : "hidden"
-      }`}
+      className={`form-group sm:col-span-2 ${show ? "block" : "hidden"}`}
       ref={earningsInputRef}
     >
       <label
