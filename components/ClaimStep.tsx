@@ -394,7 +394,7 @@ const ClaimStep = ({ children, step }: Props) => {
       ref={ref}
       className={`absolute w-full transition-[opacity,left] ease-in delay-${Math.abs(
         50 * (currStep - step) || 50
-      )}  duration-[500ms] overflow-hidden ${
+      )}  duration-[500ms] ${
         step === currStep
           ? "left-0 opacity-1"
           : step < currStep
@@ -405,12 +405,14 @@ const ClaimStep = ({ children, step }: Props) => {
       <Title step={step} onClick={openPdf} />
       {children}
       {step !== STEP.ALL_DONE && (
-        <NextButton
-          onClick={nextStep}
-          timer={NEXT_BUTTON_TIMERS[step]}
-          label={NEXT_BUTTON_TEXTS[step]}
-          helper={NEXT_BUTTON_HELPERS(step, openPdf)}
-        />
+        <div className="px-1">
+          <NextButton
+            onClick={nextStep}
+            timer={NEXT_BUTTON_TIMERS[step]}
+            label={NEXT_BUTTON_TEXTS[step]}
+            helper={NEXT_BUTTON_HELPERS(step, openPdf)}
+          />
+         </div>
       )}
     </div>
   );
