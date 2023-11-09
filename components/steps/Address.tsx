@@ -337,7 +337,22 @@ const Address = ({ offscreen }: { offscreen?: boolean }) => {
               <label className="block mb-2 text-lg font-bold text-green-600">
                 Current Address
               </label>
-              <blockquote className=" p-4 rounded-lg bg-green-50 dark:bg-gray-700 text-green-700 dark:text-green-500">
+              <blockquote className="relative p-4 rounded-lg bg-green-50 dark:bg-gray-700 text-green-700 dark:text-green-500">
+                <span
+                  onClick={clearAddresses}
+                  className="absolute right-2.5 top-2.5 cursor-pointer inline-flex items-center justify-center w-10 h-10 text-sm font-semibold text-blue-800 bg-blue-100 rounded-full dark:bg-gray-800 dark:text-blue-400 hover:opacity-90"
+                >
+                  <svg
+                    className="w-5 h-5"
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 20 18"
+                  >
+                    <path d="M12.687 14.408a3.01 3.01 0 0 1-1.533.821l-3.566.713a3 3 0 0 1-3.53-3.53l.713-3.566a3.01 3.01 0 0 1 .821-1.533L10.905 2H2.167A2.169 2.169 0 0 0 0 4.167v11.666A2.169 2.169 0 0 0 2.167 18h11.666A2.169 2.169 0 0 0 16 15.833V11.1l-3.313 3.308Zm5.53-9.065.546-.546a2.518 2.518 0 0 0 0-3.56 2.576 2.576 0 0 0-3.559 0l-.547.547 3.56 3.56Z" />
+                    <path d="M13.243 3.2 7.359 9.081a.5.5 0 0 0-.136.256L6.51 12.9a.5.5 0 0 0 .59.59l3.566-.713a.5.5 0 0 0 .255-.136L16.8 6.757 13.243 3.2Z" />
+                  </svg>
+                </span>
                 {selectedAddress.split(",").map((address, i) => (
                   <p key={i} className="sm:text-lg leading-relaxed ">
                     {address}
@@ -355,34 +370,6 @@ const Address = ({ offscreen }: { offscreen?: boolean }) => {
           )}
         </>
       </div>
-      {data.postCode && selectedAddress ? (
-        <div
-          onClick={clearAddresses}
-          className="flex gap-2 items-center text-gray-500 dark:text-gray-400 cursor-pointer"
-        >
-          <svg
-            fill="currentColor"
-            viewBox="0 0 20 20"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-            width="20"
-            height="20"
-          >
-            <path
-              clipRule="evenodd"
-              fillRule="evenodd"
-              d="M7.793 2.232a.75.75 0 01-.025 1.06L3.622 7.25h10.003a5.375 5.375 0 010 10.75H10.75a.75.75 0 010-1.5h2.875a3.875 3.875 0 000-7.75H3.622l4.146 3.957a.75.75 0 01-1.036 1.085l-5.5-5.25a.75.75 0 010-1.085l5.5-5.25a.75.75 0 011.06.025z"
-            />
-          </svg>
-          <a
-            href="#"
-            className="font-medium block text-blue-600 dark:text-blue-500 hover:underline"
-            onClick={(e) => e.preventDefault()}
-          >
-            Search again
-          </a>
-        </div>
-      ) : null}
     </>
   );
 };
