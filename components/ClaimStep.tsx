@@ -105,7 +105,7 @@ const ClaimStep = ({ children, step }: Props) => {
 
   const nextStep = async () => {
     let proceed = false;
-    switch (step) {
+    switch (currStep) {
       case STEP.EARNINGS:
         setFirstEvents({
           ...firstEvents,
@@ -412,7 +412,7 @@ const ClaimStep = ({ children, step }: Props) => {
             label={NEXT_BUTTON_TEXTS[step]}
             helper={NEXT_BUTTON_HELPERS(step, openPdf)}
           />
-         </div>
+        </div>
       )}
     </div>
   );

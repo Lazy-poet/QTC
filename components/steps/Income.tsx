@@ -37,28 +37,24 @@ const Income = (props: any) => {
         <div className="flex flex-col w-full gap-3 text-gray-500 dark:text-gray-400">
           <EmploymentRadioInput
             value={EmploymentStatus.EMPLOYED}
-            handleFormChange={handleFormChange}
             status={userData.employment_status}
             id="employment-status-1"
             firstEvent={firstEvents.employment_status}
           />
           <EmploymentRadioInput
             value={EmploymentStatus.SELF_EMPLOYED}
-            handleFormChange={handleFormChange}
             status={userData.employment_status}
             id="employment-status-2"
             firstEvent={firstEvents.employment_status}
           />
           <EmploymentRadioInput
             value={EmploymentStatus.UNEMPLOYED}
-            handleFormChange={handleFormChange}
             status={userData.employment_status}
             id="employment-status-3"
             firstEvent={firstEvents.employment_status}
           />
           <EmploymentRadioInput
             value={EmploymentStatus.RETIRED}
-            handleFormChange={handleFormChange}
             status={userData.employment_status}
             id="employment-status-4"
             firstEvent={firstEvents.employment_status}
@@ -118,21 +114,18 @@ const EarningsSection = () => {
       <div className="flex flex-col w-full gap-3 text-gray-500 dark:text-gray-400">
         <EarningsRadioInput
           value={Earnings.LessThan12570}
-          handleFormChange={handleFormChange}
           earnings={userData.earnings}
           id="bordered-radio-1"
           firstEvent={firstEvents.earnings}
         />
         <EarningsRadioInput
           value={Earnings.Between12571And50270}
-          handleFormChange={handleFormChange}
           earnings={userData.earnings}
           id="bordered-radio-2"
           firstEvent={firstEvents.earnings}
         />
         <EarningsRadioInput
           value={Earnings.MoreThan50271}
-          handleFormChange={handleFormChange}
           earnings={userData.earnings}
           id="bordered-radio-3"
           firstEvent={firstEvents.earnings}
@@ -156,12 +149,13 @@ const EarningsSection = () => {
 };
 
 const EarningsRadioInput: React.FC<{
-  handleFormChange: (e: string, val: string) => void;
   value: Earnings;
   earnings: Earnings;
   id: string;
   firstEvent: boolean;
-}> = ({ handleFormChange, earnings, value, id, firstEvent }) => {
+}> = ({ earnings, value, id, firstEvent }) => {
+  const { handleFormChange, nextButtonRef } = useSystemValues();
+
   return (
     <label
       htmlFor={id}
@@ -185,6 +179,7 @@ const EarningsRadioInput: React.FC<{
         onChange={(e) => {
           if (!e.target.checked) return;
           handleFormChange("earnings", value);
+          setTimeout(() => nextButtonRef.current!.click(), 0);
         }}
       />
       <span className="ml-4 w-full sm:text-lg font-medium">{value}</span>
@@ -193,12 +188,13 @@ const EarningsRadioInput: React.FC<{
 };
 
 const EmploymentRadioInput: React.FC<{
-  handleFormChange: (e: string, val: string) => void;
   value: string;
   status: EmploymentStatus;
   id: string;
   firstEvent: boolean;
-}> = ({ handleFormChange, status, value, id, firstEvent }) => {
+}> = ({ status, value, id, firstEvent }) => {
+  const { handleFormChange, nextButtonRef } = useSystemValues();
+
   return (
     <label
       htmlFor={id}
@@ -220,6 +216,9 @@ const EmploymentRadioInput: React.FC<{
         onChange={(e) => {
           if (!e.target.checked) return;
           handleFormChange("employment_status", value);
+          if (value === EmploymentStatus.UNEMPLOYED) {
+            setTimeout(() => nextButtonRef.current!.click(), 0);
+          }
         }}
       />
       <span className="ml-4 w-full sm:text-lg font-medium">{value}</span>

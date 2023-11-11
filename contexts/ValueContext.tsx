@@ -67,6 +67,7 @@ const useValue = () => {
   const [showLoadingPage, setShowLoadingPage] = useState(false);
   const [signatureTermsChecked, setSignatureTermsChecked] = useState(true);
   const titleRef = useRef<HTMLDivElement>(null);
+  const nextButtonRef = useRef<HTMLButtonElement>(null);
   const [step, setStep] = useState<STEP>(STEP.INIT);
   const [utmParams, setUtmParams] = useState({} as Record<string, string>);
   const [device, setDevice] = useState("");
@@ -388,6 +389,7 @@ const useValue = () => {
     setShowBanner,
     currentStepHeight,
     setCurrentStepHeight,
+    nextButtonRef,
   };
 };
 
@@ -439,6 +441,7 @@ interface Value {
   setSignatureTermsChecked: Dispatch<SetStateAction<boolean>>;
   handleFormChange: (key: string, value: string) => void;
   titleRef: RefObject<HTMLDivElement>;
+  nextButtonRef: RefObject<HTMLButtonElement>;
   step: STEP;
   setStep: Dispatch<SetStateAction<STEP>>;
   updateSecondaryTable: (r: Record<string, any>) => Promise<void>;
