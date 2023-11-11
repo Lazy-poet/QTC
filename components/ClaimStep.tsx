@@ -115,9 +115,7 @@ const ClaimStep = ({ children, step }: Props) => {
         const is_unemployed =
           userData.employment_status === EmploymentStatus.UNEMPLOYED;
         const should_proceed =
-          (userData.employment_status &&
-            userData.earnings?.length &&
-            userData.earnings !== Earnings.MoreThan50271) ||
+          (userData.employment_status && userData.earnings?.length) ||
           is_unemployed;
         if (should_proceed) {
           if (is_unemployed) {

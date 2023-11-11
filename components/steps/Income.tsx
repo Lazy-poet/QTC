@@ -102,9 +102,7 @@ const EarningsSection = () => {
           firstEvents.earnings
             ? ""
             : userData.earnings
-            ? userData.earnings === Earnings.MoreThan50271
-              ? "text-red-600 dark:text-red-600"
-              : "text-green-700 dark:text-green-700"
+            ? "text-green-700 dark:text-green-700"
             : "error"
         }`}
       >
@@ -132,17 +130,8 @@ const EarningsSection = () => {
         />
       </div>
       <InputHelper
-        text={
-          userData.earnings === Earnings.MoreThan50271
-            ? "Sorry! You're not eligible for our service"
-            : "Please select your annual income"
-        }
-        error={
-          firstEvents.earnings ||
-          (!!userData.earnings && userData.earnings !== Earnings.MoreThan50271)
-            ? false
-            : true
-        }
+        text={"Please select your annual income"}
+        error={!(firstEvents.earnings || !!userData.earnings)}
       />
     </div>
   );
@@ -163,9 +152,7 @@ const EarningsRadioInput: React.FC<{
         firstEvent || (earnings && earnings !== value)
           ? ""
           : earnings === value
-          ? earnings === Earnings.MoreThan50271
-            ? "error"
-            : "success"
+          ? "success"
           : "error"
       }`}
     >

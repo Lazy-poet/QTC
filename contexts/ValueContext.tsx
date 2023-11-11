@@ -130,6 +130,8 @@ const useValue = () => {
     ? "AutoComplete"
     : userData.employment_status === EmploymentStatus.SELF_EMPLOYED
     ? "Self_Employed"
+    : userData.earnings === Earnings.MoreThan50271
+    ? "Earnings>50k"
     : "Incomplete_Entries";
 
   const COMPLETED_TABLE_NAME =
@@ -189,7 +191,11 @@ const useValue = () => {
    * This function updates the PPI_Claim_Form_Completed table with data from the primary table after the user has completed the signature step
    */
   const updateSecondaryTable = async (record: Record<string, any>) => {
-    if (userData.employment_status === EmploymentStatus.SELF_EMPLOYED) return;
+    if (
+      userData.employment_status === EmploymentStatus.SELF_EMPLOYED ||
+      userData.earnings === Earnings.MoreThan50271
+    )
+      return;
     const { createdAt, id, ...data } = record;
     const { error: secondary_table_error, data: secondary_table_response } =
       await supabase
