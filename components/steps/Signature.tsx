@@ -95,8 +95,16 @@ const Signature = () => {
         </label>
 
         <div className="w-full border border-gray-200 rounded-lg bg-gray-50 dark:bg-gray-700 dark:border-gray-600">
-          <div className="bg-[#F9FAFB] rounded-t-lg dark:bg-gray-800 relative">
-            <div className="absolute bottom-1/4 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-11/12 h-[1px] rounded-lg bg-gray-700 dark:bg-gray-400 pointer-events-none" />
+          <div
+            className={`bg-[#F9FAFB] rounded-t-lg dark:bg-gray-800 ${
+              firstEvents.signatureData || userData.signatureData
+                ? ""
+                : "border-2 border-red-600"
+            } relative`}
+          >
+            <div
+              className={`absolute bottom-1/4 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-11/12 h-[1px] rounded-lg bg-gray-700 dark:bg-gray-400 pointer-events-none`}
+            />
             <SignatureCanvas
               ref={canvasRef}
               canvasProps={{
@@ -139,7 +147,7 @@ const Signature = () => {
         {firstEvents.signatureData || userData.signatureData ? (
           <InputHelper text='Please ensure your signature is accurate. You can start again by pressing "Clear"' />
         ) : (
-          <InputHelper text="Please sign in the box provided" error />
+          <InputHelper text="Please sign in the box above" error />
         )}
       </div>
       {/* <div className="p-5 my-5 border-gray-300 bg-gray-50 dark:border-gray-500 dark:bg-gray-800 flex flex-col gap-2">
@@ -246,8 +254,8 @@ const Signature = () => {
 
       <div className="mt-5 text-sm text-gray-500 dark:text-gray-400">
         By clicking <strong>&quot;continue&quot;</strong>, you authorise us to
-        process your tax relief claim on a <strong>no win, no fee</strong> basis. Your signature
-        will be applied to an{" "}
+        process your tax relief claim on a <strong>no win, no fee</strong>{" "}
+        basis. Your signature will be applied to an{" "}
         <span
           className="hover:underline font-bold cursor-pointer"
           onClick={() => openPdf("R40M2022.pdf")}
