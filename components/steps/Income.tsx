@@ -60,10 +60,9 @@ const Income = (props: any) => {
             firstEvent={firstEvents.employment_status}
           />
         </div>
-        <InputHelper
-          text={"Please select your employment status"}
-          error={!firstEvents.employment_status && !userData.employment_status}
-        />
+        {!firstEvents.employment_status && !userData.employment_status && (
+          <InputHelper text={"Please select your employment status"} error />
+        )}
       </div>
       <EarningsSection />
     </div>
@@ -129,10 +128,9 @@ const EarningsSection = () => {
           firstEvent={firstEvents.earnings}
         />
       </div>
-      <InputHelper
-        text={"Please select your annual income"}
-        error={!(firstEvents.earnings || !!userData.earnings)}
-      />
+      {!(firstEvents.earnings || !!userData.earnings) && (
+        <InputHelper text={"Please select your annual income"} error />
+      )}
     </div>
   );
 };
