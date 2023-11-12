@@ -10,6 +10,7 @@ const Loading = () => {
       <Spinner
         className="my-2"
         large
+        timer={3000}
         helper={`Checking your Information, ${firstName}`}
       />
     </div>
