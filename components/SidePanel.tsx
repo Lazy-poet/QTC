@@ -22,11 +22,11 @@ const SideItem = ({ info }: { info: string }) => {
 };
 
 const SidePanel = ({ step, amount }: { step: STEP; amount: number }) => {
-  const { showBanner } = useSystemValues();
   return (
     <div
       style={{
-        paddingTop: showBanner ? 96 : 40,
+        // paddingTop: showBanner ? 96 : 40,
+        paddingTop: 40,
         transition: "padding .3s ease",
       }}
       className={`side-panel hidden w-full max-w-md p-12 lg:block bg-primary-600 right-0 top-0  h-screen`}

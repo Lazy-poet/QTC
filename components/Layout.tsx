@@ -99,9 +99,13 @@ const Layout = ({ children, ...customMeta }: LayoutProps) => {
         )}
         <title key="title">{meta.title}</title>
       </Head>
-      <Banner />
 
-      {step === STEP.INIT && <Header />}
+      {step === STEP.INIT && (
+        <>
+          <Banner />
+          <Header />
+        </>
+      )}
       <div className="flex flex-col flex-grow justify-between min-h-[100%] bg-gradient-to-b from-gray-50 to-transparent dark:from-gray-900 dark:to-gray-900">
         <main className="relative w-screen max-w-screen min-h-screen overflow-x-hidden">
           <MarketingBanner />
