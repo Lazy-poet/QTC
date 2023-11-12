@@ -16,12 +16,12 @@ export const SUB_TITLES = (step: any, onClick: any, name: string) => {
     "Tell us about your income when you received your PPI refund",
     "Enter the total amount of your PPI refund(s)",
     <span key="contact-page">
-      You qualify for a tax refund! We just need a few details to complete your
-      claim
+      You qualify for a tax refund! We just need a few more details to complete
+      your claim
     </span>,
     <span key="insurance">
-      Your National Insurance (NI) number is required by HMRC to identify your
-      tax account.
+      Your National Insurance (NI) number is required for HMRC to verify your
+      identity
     </span>,
     <span key="tos">Sign here to authorise us as your tax agent</span>,
 

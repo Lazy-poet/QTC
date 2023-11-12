@@ -81,7 +81,7 @@ const Details = ({ offscreen }: { offscreen?: boolean }) => {
             htmlFor="phone"
             className="block mb-2 text-lg font-bold text-gray-900 dark:text-white"
           >
-            Mobile Telephone Number
+            Mobile telephone number
           </label>
           <div className="flex">
             <div className="icon-input w-full">
@@ -142,7 +142,7 @@ const Details = ({ offscreen }: { offscreen?: boolean }) => {
             htmlFor="email"
             className="block mb-2 text-lg font-bold text-gray-900 dark:text-white"
           >
-            Email Address
+            Email address
           </label>
           <div className="flex">
             <div className="icon-input w-full">

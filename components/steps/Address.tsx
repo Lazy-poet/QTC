@@ -271,7 +271,7 @@ const Address = ({ offscreen }: { offscreen?: boolean }) => {
               <InputHelper noIcon>
                 <a
                   href="#"
-                  className="font-medium block text-blue-600 dark:text-blue-500 hover:underline "
+                  className="font-medium text-base block text-blue-600 dark:text-blue-500 hover:underline "
                   onClick={(e) => {
                     e.preventDefault();
                     setUseManualAddr(true);
@@ -349,7 +349,7 @@ const Address = ({ offscreen }: { offscreen?: boolean }) => {
           {selectedAddress && (
             <div className="sm:col-span-2">
               <label className="block mb-2 text-lg font-bold text-green-600">
-                Current Address
+                Current address
               </label>
               <blockquote className="relative p-4 rounded-lg bg-green-50 dark:bg-gray-700 text-green-700 dark:text-green-500">
                 <span
