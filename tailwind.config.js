@@ -9,7 +9,7 @@ module.exports = {
     "./components/**/*.{ts,tsx}",
     "./public/**/*.html",
   ],
-  plugins: [require("flowbite/plugin")],
+  plugins: [require("flowbite/plugin"), require("daisyui")],
   darkMode: "class",
   theme: {
     screens: {
