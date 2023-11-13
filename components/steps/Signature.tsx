@@ -96,14 +96,18 @@ const Signature = () => {
 
         <div className="w-full border border-gray-200 rounded-lg bg-gray-50 dark:bg-gray-700 dark:border-gray-600">
           <div
-            className={`bg-[#F9FAFB] rounded-t-lg dark:bg-gray-800 ${
+            className={` rounded-t-lg   ${
               firstEvents.signatureData || userData.signatureData
-                ? ""
-                : "border-2 border-red-600"
+                ? "bg-[#F9FAFB] dark:bg-gray-800"
+                : "border-2 border-red-600 bg-red-50 dark:bg-[#374151]"
             } relative`}
           >
             <div
-              className={`absolute bottom-1/4 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-11/12 h-[1px] rounded-lg bg-gray-700 dark:bg-gray-400 pointer-events-none`}
+              className={`absolute bottom-1/4 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full h-[1px] rounded-lg ${
+                firstEvents.signatureData || userData.signatureData
+                  ? "bg-gray-700 dark:bg-gray-400"
+                  : "bg-red-600"
+              } pointer-events-none`}
             />
             <SignatureCanvas
               ref={canvasRef}
