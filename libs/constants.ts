@@ -17,7 +17,6 @@ export enum STEP {
   ALL_DONE,
 }
 
-console.log(Object.values(STEP).length);
 export type DBData = {
   id?: string;
   createdAt: Date;
@@ -49,3 +48,6 @@ export type DBData = {
   link_code: string;
   employment_status: EmploymentStatus;
 };
+
+export const DATA8_TOKEN =
+  "Bearer eyJhbGciOiJodHRwOi8vd3d3LnczLm9yZy8yMDAxLzA0L3htbGRzaWctbW9yZSNobWFjLXNoYTI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJEYXRhOCIsInN1YiI6ImVtbWFudWVsaGVtYXJ4eWxsQGdtYWlsLmNvbSIsImV4cCI6MTczMzA1NDQwMCwiY24iOiJDbGFpbWluZyBNYWRlIEVhc3kiLCJhdWQiOlsiRW1haWxWYWxpZGF0aW9uIiwiSW50ZXJuYXRpb25hbFRlbGVwaG9uZVZhbGlkYXRpb24iXX0.dvM7qv6Htmy0dr4eeBvNUcvO30e11WxNnqgugTXHTGc";

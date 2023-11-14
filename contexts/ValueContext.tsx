@@ -75,6 +75,11 @@ const useValue = () => {
   const [useAutoComplete, setUseAutoComplete] = useState(false);
   const [showBanner, setShowBanner] = React.useState(true);
   const [currentStepHeight, setCurrentStepHeight] = useState(0);
+  const [emailValidation, setEmailValidation] = useState<Record<string, any>>({
+    loading: false,
+    isValid: false,
+  });
+  const [stepLoading, setStepLoading] = useState(false);
   const [userData, setUserData] = useState({
     firstName: "",
     lastName: "",
@@ -396,6 +401,10 @@ const useValue = () => {
     currentStepHeight,
     setCurrentStepHeight,
     nextButtonRef,
+    emailValidation,
+    setEmailValidation,
+    stepLoading,
+    setStepLoading,
   };
 };
 
@@ -467,8 +476,12 @@ interface Value {
   scrollToTop: () => void;
   showBanner: boolean;
   setShowBanner: Dispatch<SetStateAction<boolean>>;
+  stepLoading: boolean;
+  setStepLoading: Dispatch<SetStateAction<boolean>>;
   currentStepHeight: number;
   setCurrentStepHeight: Dispatch<SetStateAction<number>>;
+  emailValidation: Record<string, any>;
+  setEmailValidation: Dispatch<SetStateAction<Record<string, any>>>;
 }
 
 export const ValueContext = createContext({} as Value);

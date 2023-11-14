@@ -1,9 +1,10 @@
-import Utils from "../../libs/utils";
+
 import { useSystemValues } from "@/contexts/ValueContext";
 import Address from "./Address";
 import InputHelper from "../InputHelper";
 import { useEffect, useState } from "react";
 import { STEP } from "@/libs/constants";
+import { useEmailValidator } from "../hooks/useEmailValidator";
 
 const Details = ({ offscreen }: { offscreen?: boolean }) => {
   const {
@@ -16,7 +17,10 @@ const Details = ({ offscreen }: { offscreen?: boolean }) => {
     setUserData,
     setUseAutoComplete,
     step,
+    emailValidation,
   } = useSystemValues();
+
+  const { ValidateEmail } = useEmailValidator();
   const [inputFocused, setInputFocused] = useState({
     email: false,
     phone: false,
@@ -133,7 +137,7 @@ const Details = ({ offscreen }: { offscreen?: boolean }) => {
           className={`form-group sm:col-span-2 ${
             firstEvents.email || inputFocused.email
               ? ""
-              : data.email && Utils.validateEmail(data.email)
+              : data.email && emailValidation.isValid
               ? "success"
               : "error"
           }`}
@@ -152,7 +156,7 @@ const Details = ({ offscreen }: { offscreen?: boolean }) => {
                   className={`w-5 h-5 text-gray-500 dark:text-gray-400 ${
                     !(
                       firstEvents.email ||
-                      Utils.validateEmail(data.email) ||
+                      emailValidation.isValid ||
                       inputFocused.email
                     ) && "error"
                   }`}
@@ -177,15 +181,16 @@ const Details = ({ offscreen }: { offscreen?: boolean }) => {
                 onFocus={() =>
                   setInputFocused({ ...inputFocused, email: true })
                 }
-                onBlur={() =>
-                  setInputFocused({ ...inputFocused, email: false })
-                }
+                onBlur={async () => {
+                  await ValidateEmail(data.email);
+                  setInputFocused({ ...inputFocused, email: false });
+                }}
               />
               <span className="form-icon"></span>
             </div>
           </div>
           {firstEvents.email ||
-          Utils.validateEmail(data.email) ||
+          emailValidation.isValid ||
           inputFocused.email ? (
             <InputHelper>
               We need this so we can keep you updated on your claim by email

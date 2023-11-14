@@ -54,6 +54,8 @@ const ClaimStep = ({ children, step }: Props) => {
     getNextStep,
     scrollToTop,
     setCurrentStepHeight,
+    emailValidation,
+    setStepLoading,
   } = useSystemValues();
 
   const [recalibrate, setRecalibrate] = useState(false);
@@ -105,6 +107,7 @@ const ClaimStep = ({ children, step }: Props) => {
 
   const nextStep = async () => {
     let proceed = false;
+    setStepLoading(true);
     switch (currStep) {
       case STEP.EARNINGS:
         setFirstEvents({
@@ -215,6 +218,7 @@ const ClaimStep = ({ children, step }: Props) => {
             "address",
           ]) &&
           Utils.validateEmail(details.email) &&
+          emailValidation.isValid &&
           isValid(details.postCode) &&
           details.phone.length === 11 &&
           details.phone.startsWith("07")
@@ -384,6 +388,7 @@ const ClaimStep = ({ children, step }: Props) => {
     if (proceed) {
       setStep(getNextStep());
     }
+    setStepLoading(false);
     scrollToTop();
   };
 
