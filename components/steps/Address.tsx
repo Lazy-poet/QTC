@@ -264,7 +264,7 @@ const Address = ({ offscreen }: { offscreen?: boolean }) => {
                       Loading...
                     </>
                   ) : (
-                    "Find My Address"
+                    "Search"
                   )}
                 </button>
               </div>
