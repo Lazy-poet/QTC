@@ -1,4 +1,3 @@
-
 import { useSystemValues } from "@/contexts/ValueContext";
 import Address from "./Address";
 import InputHelper from "../InputHelper";
@@ -177,7 +176,12 @@ const Details = ({ offscreen }: { offscreen?: boolean }) => {
                 required
                 maxLength={64}
                 value={data.email}
-                onChange={(e) => handleInputChange(e)}
+                onChange={async (e) => {
+                  handleInputChange(e);
+                  if (offscreen) {
+                    await ValidateEmail(e.target.value.trim());
+                  }
+                }}
                 onFocus={() =>
                   setInputFocused({ ...inputFocused, email: true })
                 }
