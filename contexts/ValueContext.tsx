@@ -17,6 +17,7 @@ import { isValid } from "postcode";
 
 import supabase from "utils/client";
 import { TAX_YEARS } from "@/components/steps/Refunds";
+import { useEmailValidator } from "@/components/hooks/useEmailValidator";
 const isNino = require("is-national-insurance-number");
 
 export type UserData = {
@@ -30,6 +31,7 @@ export type UserData = {
   month: string;
   year: string;
   earnings: Earnings;
+  amount: string;
   employment_status: EmploymentStatus;
   signatureData: string;
   insurance: string;
@@ -52,7 +54,6 @@ const useValue = () => {
   const router = useRouter();
 
   const [checkedYears, setCheckedYears] = useState<string[]>([]);
-  const [amount, setAmount] = useState<string>("");
   const [claimValue, setClaimValue] = useState<number>(0);
   const [showPulse, setShowPulse] = useState<boolean>(false);
   const [addressList, setAddressList] = useState([] as object[]);
@@ -93,6 +94,7 @@ const useValue = () => {
     signatureData: "",
     earnings: "" as Earnings,
     insurance: "",
+    amount: "",
     employment_status: "" as EmploymentStatus,
   } as UserData);
   const [firstEvents, setFirstEvents] = useState({
@@ -170,7 +172,7 @@ const useValue = () => {
     "lastName",
     "email",
   ];
-
+  const { ValidateEmail } = useEmailValidator();
   useEffect(() => {
     if (!!router.query) {
       let utmParams: any = {};
@@ -258,10 +260,11 @@ const useValue = () => {
     setFileURL(path);
   };
   const handleFormChange = (key: string, value: string) => {
-    setUserData({
+    let data = {
       ...userData,
       [key]: value,
-    });
+    };
+    setUserData(data);
     if (key === "day" || key === "month" || key === "year") {
       setFirstEvents({
         ...firstEvents,
@@ -275,6 +278,7 @@ const useValue = () => {
         [key]: false,
       });
     }
+    localStorage.setItem("usr_data", JSON.stringify(data));
   };
 
   const checkStepCompleteness = (step: STEP) => {
@@ -289,7 +293,11 @@ const useValue = () => {
           userData.employment_status?.length
         );
       case STEP.PAYOUTS:
-        return amount && Number(amount?.replace(/,/g, "")) >= 10;
+        return (
+          dbData.estimated_total &&
+          userData.amount &&
+          Number(userData.amount?.replace(/,/g, "")) >= 10
+        );
       case STEP.CONTACT:
         return (
           Utils.isObjectFilled(dbData, [
@@ -299,6 +307,7 @@ const useValue = () => {
             "address",
           ]) &&
           Utils.validateEmail(dbData.email) &&
+          emailValidation.isValid &&
           isValid(dbData.postCode) &&
           dbData.phone.length === 11 &&
           dbData.phone.startsWith("07") &&
@@ -339,9 +348,7 @@ const useValue = () => {
   };
   return {
     checkedYears,
-    amount,
     setCheckedYears,
-    setAmount,
     taxYears,
     setTaxYears,
     showPulse,
@@ -410,10 +417,8 @@ const useValue = () => {
 
 interface Value {
   openPdf: (path: string) => void;
-  amount: string;
   showPulse: boolean;
   setShowPulse: Dispatch<SetStateAction<boolean>>;
-  setAmount: Dispatch<SetStateAction<string>>;
   claimValue: number;
   setClaimValue: Dispatch<SetStateAction<number>>;
   taxYears: {

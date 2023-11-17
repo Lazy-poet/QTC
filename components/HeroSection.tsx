@@ -190,14 +190,16 @@ const HeroSection: React.FC<{
     handleStart();
   };
   const handleFormChange = (key: string, value: string) => {
-    setUserData({
+    const data = {
       ...userData,
       [key]: value,
-    });
+    };
+    setUserData(data);
     setFirstEvents({
       ...firstEvents,
       [key]: false,
     });
+    localStorage.setItem("usr_data", JSON.stringify(data));
   };
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     let { name, value } = e.target;

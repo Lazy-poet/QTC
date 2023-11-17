@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { DBData, STEP } from "@/libs/constants";
 import supabase from "utils/client";
-import { useSystemValues } from "@/contexts/ValueContext";
+import { UserData, useSystemValues } from "@/contexts/ValueContext";
 import HeroSection from "@/components/HeroSection";
 import Testimonials from "@/components/Testimonials";
 import { GetServerSidePropsContext } from "next";
@@ -21,6 +21,7 @@ import {
   isTablet,
 } from "react-device-detect";
 import Faq from "@/components/Faq";
+import { useEmailValidator } from "@/components/hooks/useEmailValidator";
 
 const deviceType = isMobile ? "mobile" : isTablet ? "tablet" : "desktop";
 const Claim = dynamic(() => import("@/components/Claim"), {
@@ -38,7 +39,6 @@ type HomeProps = {
 const PdfViewer = dynamic(() => import("@/components/PdfViewer"));
 export default function Home(props: HomeProps) {
   const {
-    setAmount,
     setClaimValue,
     setLinkCode,
     setDbData,
@@ -62,6 +62,7 @@ export default function Home(props: HomeProps) {
     fileURL,
   } = useSystemValues();
 
+  const { ValidateEmail } = useEmailValidator();
   const [init, setInit] = useState(true);
 
   const router = useRouter();
@@ -106,8 +107,13 @@ export default function Home(props: HomeProps) {
       earnings: data?.[0]?.earnings || "",
       employment_status: data?.[0]?.employment_status || "",
       insurance: data?.[0]?.insurance || "",
+      amount: data?.[0]?.estimated_total || "",
     };
     setUserData(user_data);
+    if (user_data.email) {
+      console.log('should validate')
+      ValidateEmail(user_data.email);
+    }
 
     if (user_data.address) {
       setSelectedAddress(user_data.address);
@@ -136,6 +142,22 @@ export default function Home(props: HomeProps) {
   };
 
   useEffect(() => {
+    if (!props.link_code) {
+      const usr_dat = localStorage.getItem("usr_data");
+      if (usr_dat) {
+        const data = JSON.parse(usr_dat) as UserData;
+        setUserData(data);
+        for (const item in data) {
+          if (data[item as keyof UserData]) {
+            firstEvents[item as keyof UserData] = false;
+          }
+        }
+        if (data.email) {
+          ValidateEmail(data.email);
+        }
+        setFirstEvents({ ...firstEvents });
+      }
+    }
     if (router.query.c && !props.link_code) {
       router.push("/");
     }
@@ -143,7 +165,6 @@ export default function Home(props: HomeProps) {
     const data = props.data?.[0];
     if (data) {
       setDbData((_) => ({ ...data }));
-      setAmount(data?.estimated_total);
       setUserEmail(data.email);
       setUserPhone(data.phone);
     }
@@ -163,6 +184,7 @@ export default function Home(props: HomeProps) {
     })();
     setInit(false);
   }, []);
+
 
   useEffect(() => {
     if (init || !router.query.c) return;

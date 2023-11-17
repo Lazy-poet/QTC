@@ -26,7 +26,6 @@ const ClaimStep = ({ children, step }: Props) => {
   const {
     openPdf,
     step: currStep,
-    amount,
     taxYears,
     setTaxYears,
     linkCode,
@@ -155,14 +154,19 @@ const ClaimStep = ({ children, step }: Props) => {
         break;
       case STEP.PAYOUTS:
         setFirstEvents({ ...firstEvents, amount: false });
-        if (amount && Number(amount?.replace(/,/g, "")) >= 10) {
-          const valueChanged = amount !== dbData.estimated_total;
+        if (
+          userData.amount &&
+          Number(userData.amount?.replace(/,/g, "")) >= 10
+        ) {
+          const valueChanged = userData.amount !== dbData.estimated_total;
           if ((userEmail || linkCode) && valueChanged) {
             const { data, error } = await supabase
               .from(TABLE_NAME)
               .update({
-                estimated_total: amount,
-                estimated_total_difference: Number(amount.replace(/,/g, "")),
+                estimated_total: userData.amount,
+                estimated_total_difference: Number(
+                  userData.amount.replace(/,/g, "")
+                ),
               })
               .match(userEmail ? { email: userEmail } : { link_code: linkCode })
               .select();
@@ -250,8 +254,10 @@ const ClaimStep = ({ children, step }: Props) => {
                   link: `https://ppitaxrefund.uk?c=${link_code}`,
                   email: details.email,
                   user_ip: userIp,
-                  estimated_total: amount,
-                  estimated_total_difference: Number(amount.replace(/,/g, "")),
+                  estimated_total: userData.amount,
+                  estimated_total_difference: Number(
+                    userData.amount.replace(/,/g, "")
+                  ),
                   domain: "https://ppitaxrefund.uk",
                   device,
                 },
@@ -365,7 +371,7 @@ const ClaimStep = ({ children, step }: Props) => {
           ) {
             const estimated_total_difference = Math.max(
               totalTaxYears,
-              Number(amount.replace(/,/g, ""))
+              Number(userData.amount.replace(/,/g, ""))
             );
 
             const tax_data = {

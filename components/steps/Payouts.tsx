@@ -3,8 +3,13 @@ import { ChangeEvent, useState } from "react";
 import CustomCurrencyField from "../CustomCurrencyField";
 
 const Payouts = () => {
-  const { firstEvents, setFirstEvents, amount, setClaimValue, setAmount } =
-    useSystemValues();
+  const {
+    firstEvents,
+    setFirstEvents,
+    setClaimValue,
+    userData,
+    handleFormChange,
+  } = useSystemValues();
 
   const [inputFocused, setInputFocused] = useState(false);
 
@@ -17,11 +22,11 @@ const Payouts = () => {
   return (
     <div className="grid gap-5 mt-6 mb-5 sm:grid-cols-2">
       <CustomCurrencyField
-        value={amount}
+        value={userData.amount}
         id="grand-total"
         label="How much PPI did you get back?"
         errorClass={`${
-          Number(amount?.replace(/,/g, "")) >= 10
+          Number(userData.amount?.replace(/,/g, "")) >= 10
             ? "success"
             : firstEvents.amount || inputFocused
             ? ""
@@ -30,12 +35,12 @@ const Payouts = () => {
         helperText={
           !firstEvents.amount &&
           !inputFocused &&
-          (!amount || Number(amount?.replace(/,/g, "")) < 10)
+          (!userData.amount || Number(userData.amount?.replace(/,/g, "")) < 10)
             ? "Please enter at least 2 characters"
             : "This can be an estimate"
         }
         helperClass={`${
-          Number(amount?.replace(/,/g, "")) >= 10 ||
+          Number(userData.amount?.replace(/,/g, "")) >= 10 ||
           firstEvents.amount ||
           inputFocused
             ? ""
@@ -43,7 +48,7 @@ const Payouts = () => {
         }`}
         onChange={(e: ChangeEvent<HTMLInputElement>) => {
           setFirstEvents({ ...firstEvents, amount: false });
-          setAmount(e.target.value);
+          handleFormChange("amount", e.target.value);
           calculateClaimFromAmount(e.target.value);
         }}
         onBlur={() => setInputFocused(false)}

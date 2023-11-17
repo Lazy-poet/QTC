@@ -45,7 +45,7 @@ const excludeEmptyFields = (obj: Record<string, any>) => {
 };
 
 const formatUserDetails = (details: Record<string, any>) => {
-  const { day, month, year, signatureData, ...others } = details;
+  const { day, month, year, signatureData, amount, ...others } = details;
   return {
     ...others,
     birthdate_str: `${day}/${month}/${year}`,
