@@ -257,9 +257,10 @@ const Signature = () => {
       </div> */}
 
       <div className="mt-5 text-sm text-gray-500 dark:text-gray-400">
-        By clicking <strong>&quot;continue&quot;</strong>, you authorise us to
-        process your tax relief claim on a <strong>no win, no fee</strong>{" "}
-        basis. Your signature will be applied to an{" "}
+        By clicking <strong>&quot;continue&quot;</strong>, you authorise us as
+        your <strong>agent</strong> and <strong>nominate</strong> to claim your
+        tax rebate on a <strong>no win, no fee basis</strong>. Your signature
+        will be applied to an{" "}
         <span
           className="hover:underline font-bold cursor-pointer"
           onClick={() => openPdf("R40M2022.pdf")}
