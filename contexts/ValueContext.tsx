@@ -330,8 +330,8 @@ const useValue = () => {
         return (
           dbData.insurance && userData.insurance && isNino(dbData.insurance)
         );
-      case STEP.REFUNDS:
-        return Object.keys(TAX_YEARS).some((key) => !!taxYears.tax_years[key]);
+      // case STEP.REFUNDS:
+      //   return Object.keys(TAX_YEARS).some((key) => !!taxYears.tax_years[key]);
     }
   };
   const getNextStep = () => {

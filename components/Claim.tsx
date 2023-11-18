@@ -103,12 +103,12 @@ function Claim({ setReady, data }: ClaimProps) {
               <ClaimStep step={STEP.INSURANCE}>
                 <Insurance />
               </ClaimStep>
-              <ClaimStep step={STEP.REFUNDS}>
+              {/* <ClaimStep step={STEP.REFUNDS}>
                 <Refunds
                   data={taxYears}
                   handleFormChange={handleTaxYearsChange}
                 />
-              </ClaimStep>
+              </ClaimStep> */}
               <ClaimStep step={STEP.ALL_DONE}>
                 <AllDone />
               </ClaimStep>

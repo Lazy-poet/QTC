@@ -13,7 +13,7 @@ export enum STEP {
   CONTACT,
   INSURANCE,
   SIGNATURE,
-  REFUNDS,
+  // REFUNDS,
   ALL_DONE,
 }
 

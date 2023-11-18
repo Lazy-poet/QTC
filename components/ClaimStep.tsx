@@ -343,47 +343,47 @@ const ClaimStep = ({ children, step }: Props) => {
           proceed = true;
         }
         break;
-      case STEP.REFUNDS:
-        setTaxYears({
-          ...taxYears,
-          firstEvents: Object.keys(TAX_YEARS).reduce((obj, key) => {
-            obj[key] = false;
-            return obj;
-          }, {} as Record<string, boolean>),
-        });
-        // check if at least one tax year is filled
-        const can_proceed = Object.keys(TAX_YEARS).some(
-          (key) => !!taxYears.tax_years[key]
-        );
-        if (can_proceed) {
-          // default other fields to 0
-          const updatedTaxYears = Object.keys(TAX_YEARS).reduce((obj, key) => {
-            obj[key] = taxYears.tax_years[key] || "0.00";
-            return obj;
-          }, {} as Record<string, string>);
-          const totalTaxYears = Object.keys(TAX_YEARS).reduce(
-            (sum, key) => sum + Number(updatedTaxYears[key].replace(/,/g, "")),
-            0
-          );
-          setTaxYears({ ...taxYears, tax_years: updatedTaxYears });
-          if (
-            Utils.hasObjectValueChanged(updatedTaxYears, dbData.tax_years || {})
-          ) {
-            const estimated_total_difference = Math.max(
-              totalTaxYears,
-              Number(userData.amount.replace(/,/g, ""))
-            );
+      // case STEP.REFUNDS:
+      //   setTaxYears({
+      //     ...taxYears,
+      //     firstEvents: Object.keys(TAX_YEARS).reduce((obj, key) => {
+      //       obj[key] = false;
+      //       return obj;
+      //     }, {} as Record<string, boolean>),
+      //   });
+      //   // check if at least one tax year is filled
+      //   const can_proceed = Object.keys(TAX_YEARS).some(
+      //     (key) => !!taxYears.tax_years[key]
+      //   );
+      //   if (can_proceed) {
+      //     // default other fields to 0
+      //     const updatedTaxYears = Object.keys(TAX_YEARS).reduce((obj, key) => {
+      //       obj[key] = taxYears.tax_years[key] || "0.00";
+      //       return obj;
+      //     }, {} as Record<string, string>);
+      //     const totalTaxYears = Object.keys(TAX_YEARS).reduce(
+      //       (sum, key) => sum + Number(updatedTaxYears[key].replace(/,/g, "")),
+      //       0
+      //     );
+      //     setTaxYears({ ...taxYears, tax_years: updatedTaxYears });
+      //     if (
+      //       Utils.hasObjectValueChanged(updatedTaxYears, dbData.tax_years || {})
+      //     ) {
+      //       const estimated_total_difference = Math.max(
+      //         totalTaxYears,
+      //         Number(userData.amount.replace(/,/g, ""))
+      //       );
 
-            const tax_data = {
-              ...updatedTaxYears,
-              tax_years: updatedTaxYears,
-              estimated_total_difference,
-            };
-            await updateSecondaryTable({ ...tax_data, email: userEmail });
-          }
-          proceed = true;
-        }
-        break;
+      //       const tax_data = {
+      //         ...updatedTaxYears,
+      //         tax_years: updatedTaxYears,
+      //         estimated_total_difference,
+      //       };
+      //       await updateSecondaryTable({ ...tax_data, email: userEmail });
+      //     }
+      //     proceed = true;
+      //   }
+      //   break;
       case STEP.ALL_DONE:
         setStep(STEP.INIT);
         break;
