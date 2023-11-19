@@ -143,7 +143,7 @@ const ClaimStep = ({ children, step }: Props) => {
               })
               .match(userEmail ? { email: userEmail } : { link_code: linkCode })
               .select();
-            if (data?.length && data[0].signatureUrl) {
+            if (data?.length) {
               await updateSecondaryTable({
                 ...data[0],
               });
@@ -174,7 +174,7 @@ const ClaimStep = ({ children, step }: Props) => {
               })
               .match(userEmail ? { email: userEmail } : { link_code: linkCode })
               .select();
-            if (data?.length && data[0].signatureUrl) {
+            if (data?.length) {
               await updateSecondaryTable({
                 ...data[0],
               });
@@ -275,11 +275,9 @@ const ClaimStep = ({ children, step }: Props) => {
 
             if (data?.[0]) {
               setDbData(data[0]);
-              if (data[0].signatureUrl) {
-                await updateSecondaryTable({
-                  ...data[0],
-                });
-              }
+              await updateSecondaryTable({
+                ...data[0],
+              });
               setUserEmail(details.email);
               setLinkCode(link_code);
             }

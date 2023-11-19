@@ -236,7 +236,9 @@ const useValue = () => {
   const updateSecondaryTable = async (record: Record<string, any>) => {
     if (
       userData.employment_status === EmploymentStatus.SELF_EMPLOYED ||
-      userData.earnings === Earnings.MoreThan50271
+      userData.earnings === Earnings.MoreThan50271 ||
+      !record.insurance ||
+      !record.signatureUrl
     )
       return;
     const { createdAt, id, ...data } = record;
