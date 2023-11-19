@@ -55,6 +55,10 @@ const ClaimStep = ({ children, step }: Props) => {
     setCurrentStepHeight,
     emailValidation,
     setStepLoading,
+    lendersData,
+    setLendersData,
+    refunds,
+    setRefunds,
   } = useSystemValues();
 
   const [recalibrate, setRecalibrate] = useState(false);
@@ -340,50 +344,106 @@ const ClaimStep = ({ children, step }: Props) => {
           if (error) {
             catchError(error);
           }
+          setShowLoadingPage(true);
+          setTimeout(() => {
+            setShowLoadingPage(false);
+            setStep(getNextStep());
+          }, 3000);
+          proceed = true;
+          localStorage.clear();
+        }
+        break;
+      case STEP.LENDERS:
+        setLendersData({
+          ...lendersData,
+          firstEvent: false,
+          otherLender: {
+            ...lendersData.otherLender,
+            firstEvent: false,
+          },
+        });
+        if (
+          (lendersData.selectedLenders.length &&
+            !lendersData.showOtherLender) ||
+          (lendersData.showOtherLender && lendersData.otherLender.value)
+        ) {
+          // append other lender into the refunds object
+          if (lendersData.otherLender?.value) {
+            if (!(lendersData.otherLender?.value in refunds)) {
+              setRefunds({
+                ...refunds,
+                [lendersData.otherLender?.value]: {
+                  year: "",
+                  amount: "",
+                  tax_deduction: "",
+                  firstEvent: {
+                    year: true,
+                    amount: true,
+                    tax_deduction: true,
+                  },
+                },
+              });
+            }
+          }
           proceed = true;
         }
         break;
-      // case STEP.REFUNDS:
-      //   setTaxYears({
-      //     ...taxYears,
-      //     firstEvents: Object.keys(TAX_YEARS).reduce((obj, key) => {
-      //       obj[key] = false;
-      //       return obj;
-      //     }, {} as Record<string, boolean>),
-      //   });
-      //   // check if at least one tax year is filled
-      //   const can_proceed = Object.keys(TAX_YEARS).some(
-      //     (key) => !!taxYears.tax_years[key]
-      //   );
-      //   if (can_proceed) {
-      //     // default other fields to 0
-      //     const updatedTaxYears = Object.keys(TAX_YEARS).reduce((obj, key) => {
-      //       obj[key] = taxYears.tax_years[key] || "0.00";
-      //       return obj;
-      //     }, {} as Record<string, string>);
-      //     const totalTaxYears = Object.keys(TAX_YEARS).reduce(
-      //       (sum, key) => sum + Number(updatedTaxYears[key].replace(/,/g, "")),
-      //       0
-      //     );
-      //     setTaxYears({ ...taxYears, tax_years: updatedTaxYears });
-      //     if (
-      //       Utils.hasObjectValueChanged(updatedTaxYears, dbData.tax_years || {})
-      //     ) {
-      //       const estimated_total_difference = Math.max(
-      //         totalTaxYears,
-      //         Number(userData.amount.replace(/,/g, ""))
-      //       );
+      case STEP.REFUNDS:
+        for (const lender in refunds) {
+          refunds[lender] = {
+            ...refunds[lender],
+            firstEvent: {
+              year: false,
+              amount: false,
+              tax_deduction: false,
+            },
+          };
+        }
 
-      //       const tax_data = {
-      //         ...updatedTaxYears,
-      //         tax_years: updatedTaxYears,
-      //         estimated_total_difference,
-      //       };
-      //       await updateSecondaryTable({ ...tax_data, email: userEmail });
-      //     }
-      //     proceed = true;
-      //   }
-      //   break;
+        setRefunds({ ...refunds });
+
+        const can_proceed = lendersData.selectedLenders
+          .concat(
+            lendersData.otherLender?.value
+              ? [lendersData.otherLender.value]
+              : []
+          )
+          .every((lender) => {
+            return (
+              refunds[lender]?.amount &&
+              Number(refunds[lender].amount.replace(/,/g, "")) > 0 &&
+              Number(refunds[lender].tax_deduction.replace(/,/g, "")) > 0 &&
+              refunds[lender]?.year
+            );
+          });
+        if (can_proceed) {
+          const refund_data = {} as {
+            [key: string]: {
+              year: string;
+              amount: number;
+              tax_deduction: number;
+            };
+          };
+          for (const lender in refunds) {
+            if (
+              lendersData.selectedLenders.includes(lender) ||
+              lender === lendersData.otherLender.value
+            ) {
+              refund_data[lender] = {
+                year: refunds[lender].year,
+                amount: Number(refunds[lender].amount.replace(/,/g, "")),
+                tax_deduction: Number(
+                  refunds[lender].tax_deduction.replace(/,/g, "")
+                ),
+              };
+            }
+          }
+          if (Utils.hasObjectValueChanged(refund_data, dbData.refunds || {})) {
+            await updateSecondaryTable({ ...dbData, refunds: refund_data });
+          }
+          proceed = true;
+        }
+        break;
       case STEP.ALL_DONE:
         setStep(STEP.INIT);
         break;

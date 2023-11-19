@@ -46,10 +46,32 @@ export type ManualAddr = {
 export type FirstEvents = {
   [key in keyof UserData]: boolean;
 } & { [key in keyof ManualAddr]: boolean } & {
+  lendersData: boolean;
+  otherLender: boolean;
   amount: boolean;
   signatureTermsChecked: boolean;
 };
 
+export type REFUNDS = Record<
+  string,
+  {
+    year: string;
+    amount: string;
+    tax_deduction: string;
+    firstEvent: {
+      [key: string]: boolean;
+    };
+  }
+>;
+type LendersData = {
+  selectedLenders: string[];
+  showOtherLender: boolean;
+  otherLender: {
+    value: string;
+    firstEvent: boolean;
+  };
+  firstEvent: boolean;
+};
 const useValue = () => {
   const router = useRouter();
 
@@ -81,6 +103,17 @@ const useValue = () => {
     isValid: false,
   });
   const [stepLoading, setStepLoading] = useState(false);
+  const [refunds, setRefunds] = useState({} as REFUNDS);
+
+  const [lendersData, setLendersData] = useState<LendersData>({
+    selectedLenders: [],
+    showOtherLender: false,
+    otherLender: {
+      value: "",
+      firstEvent: true,
+    },
+    firstEvent: true,
+  });
   const [userData, setUserData] = useState({
     firstName: "",
     lastName: "",
@@ -115,6 +148,8 @@ const useValue = () => {
     addressLine1: true,
     townOrCity: true,
     employment_status: true,
+    lendersData: true,
+    otherLender: true,
   });
   const [manualAddr, setManualAddr] = useState({
     addressLine1: "",
@@ -172,6 +207,7 @@ const useValue = () => {
     "lastName",
     "email",
   ];
+
   const { ValidateEmail } = useEmailValidator();
   useEffect(() => {
     if (!!router.query) {
@@ -330,8 +366,8 @@ const useValue = () => {
         return (
           dbData.insurance && userData.insurance && isNino(dbData.insurance)
         );
-      // case STEP.REFUNDS:
-      //   return Object.keys(TAX_YEARS).some((key) => !!taxYears.tax_years[key]);
+      default:
+        return false;
     }
   };
   const getNextStep = () => {
@@ -339,6 +375,13 @@ const useValue = () => {
     while (i < Object.keys(STEP).length * 0.5) {
       if (!checkStepCompleteness(i)) break;
       i++;
+    }
+
+    if (i === STEP.LENDERS) {
+      setShowLoadingPage(true);
+      setTimeout(() => {
+        setShowLoadingPage(false);
+      }, 3000);
     }
     return i;
   };
@@ -412,6 +455,10 @@ const useValue = () => {
     setEmailValidation,
     stepLoading,
     setStepLoading,
+    refunds,
+    setRefunds,
+    lendersData,
+    setLendersData,
   };
 };
 
@@ -487,6 +534,10 @@ interface Value {
   setCurrentStepHeight: Dispatch<SetStateAction<number>>;
   emailValidation: Record<string, any>;
   setEmailValidation: Dispatch<SetStateAction<Record<string, any>>>;
+  refunds: REFUNDS;
+  setRefunds: Dispatch<SetStateAction<REFUNDS>>;
+  lendersData: LendersData;
+  setLendersData: Dispatch<SetStateAction<LendersData>>;
 }
 
 export const ValueContext = createContext({} as Value);

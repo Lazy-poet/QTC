@@ -26,6 +26,9 @@ const Insurance = dynamic(() => import("@/components/steps/Insurance"), {
   loading: () => <Spinner />,
 });
 
+const Lenders = dynamic(() => import("@/components/steps/Lenders"), {
+  loading: () => <Spinner />,
+});
 const Refunds = dynamic(() => import("@/components/steps/Refunds"), {
   loading: () => <Spinner />,
 });
@@ -103,12 +106,13 @@ function Claim({ setReady, data }: ClaimProps) {
               <ClaimStep step={STEP.INSURANCE}>
                 <Insurance />
               </ClaimStep>
-              {/* <ClaimStep step={STEP.REFUNDS}>
-                <Refunds
-                  data={taxYears}
-                  handleFormChange={handleTaxYearsChange}
-                />
-              </ClaimStep> */}
+              <ClaimStep step={STEP.REFUNDS}>
+                <Refunds />
+              </ClaimStep>
+              <ClaimStep step={STEP.LENDERS}>
+                <Lenders />
+              </ClaimStep>
+
               <ClaimStep step={STEP.ALL_DONE}>
                 <AllDone />
               </ClaimStep>

@@ -13,7 +13,8 @@ export enum STEP {
   CONTACT,
   INSURANCE,
   SIGNATURE,
-  // REFUNDS,
+  LENDERS,
+  REFUNDS,
   ALL_DONE,
 }
 
@@ -47,6 +48,12 @@ export type DBData = {
   imported: boolean;
   link_code: string;
   employment_status: EmploymentStatus;
+  refunds: {
+    [x: string]: {
+      year: string;
+      amount: number;
+    };
+  };
 };
 
 export const DATA8_TOKEN =
