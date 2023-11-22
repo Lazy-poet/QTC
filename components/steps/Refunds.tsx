@@ -1,7 +1,9 @@
-import { ChangeEvent } from "react";
+import { useState, ChangeEvent } from "react";
 import CustomCurrencyField from "../CustomCurrencyField";
 import { FormControl, MenuItem, Select } from "@mui/material";
 import { useSystemValues } from "@/contexts/ValueContext";
+import InputHelper from "../InputHelper";
+import TaxDeductionModal from "../TaxDeductionModal";
 
 export enum TAX_YEARS {
   APR062018_APR052019 = "6 April 2018 and 5 April 2019",
@@ -12,6 +14,8 @@ export enum TAX_YEARS {
 
 const Refunds = () => {
   const { lendersData, refunds, setRefunds } = useSystemValues();
+  const [showModal, setShowModal] = useState(false);
+
   const handleChange = (
     field: "year" | "amount" | "tax_deduction",
     lender: string,
@@ -74,7 +78,7 @@ const Refunds = () => {
                 <span className="form-icon"></span>
               </FormControl>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-4 gap-10 flex-col sm:flex-row w-full">
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-5 flex-col sm:flex-row w-full">
               <CustomCurrencyField
                 id={`${lender}-amount`}
                 value={refunds[lender]?.amount + "" || ""}
@@ -105,41 +109,63 @@ const Refunds = () => {
                     : ""
                 }
               />
-              <CustomCurrencyField
-                id={`${lender}-tax`}
-                value={refunds[lender]?.tax_deduction + "" || ""}
-                label="Tax Deduction"
-                onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                  handleChange("tax_deduction", lender, e.target.value)
-                }
-                errorClass={
-                  refunds[lender]?.firstEvent?.tax_deduction
-                    ? ""
-                    : !!refunds[lender]?.tax_deduction &&
-                      Number(refunds[lender].tax_deduction.replace(/,/g, "")) >
-                        0
-                    ? "success"
-                    : "error"
-                }
-                helperClass={
-                  refunds[lender]?.firstEvent?.tax_deduction
-                    ? ""
-                    : !!refunds[lender]?.tax_deduction &&
-                      Number(refunds[lender].tax_deduction.replace(/,/g, "")) >
-                        0
-                    ? "success"
-                    : "error"
-                }
-                helperText={
-                  !refunds[lender]?.firstEvent?.tax_deduction &&
-                  !refunds[lender]?.tax_deduction
-                    ? "Please enter the tax deduction amount."
-                    : ""
-                }
-              />
+              <div className="sm:col-span-2">
+                <CustomCurrencyField
+                  id={`${lender}-tax`}
+                  value={refunds[lender]?.tax_deduction + "" || ""}
+                  label="Tax Deduction"
+                  onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                    handleChange("tax_deduction", lender, e.target.value)
+                  }
+                  errorClass={
+                    refunds[lender]?.firstEvent?.tax_deduction
+                      ? ""
+                      : !!refunds[lender]?.tax_deduction &&
+                        Number(
+                          refunds[lender].tax_deduction.replace(/,/g, "")
+                        ) > 0
+                      ? "success"
+                      : "error"
+                  }
+                  helperClass={
+                    refunds[lender]?.firstEvent?.tax_deduction
+                      ? ""
+                      : !!refunds[lender]?.tax_deduction &&
+                        Number(
+                          refunds[lender].tax_deduction.replace(/,/g, "")
+                        ) > 0
+                      ? "success"
+                      : "error"
+                  }
+                  helperText={
+                    !refunds[lender]?.firstEvent?.tax_deduction &&
+                    !refunds[lender]?.tax_deduction
+                      ? "Please enter the tax deduction amount."
+                      : ""
+                  }
+                />
+                <InputHelper>
+                  <span className="text-xs">
+                    We have calculated the amount of tax deducted based on
+                    average values. If this amount is incorrect, you can click
+                    to update and enter manually.{" "}
+                    <a
+                      href="#"
+                      className="underline "
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setShowModal(true);
+                      }}
+                    >
+                      Tell me more
+                    </a>
+                  </span>
+                </InputHelper>
+              </div>
             </div>
           </div>
         ))}
+      <TaxDeductionModal show={showModal} onClose={() => setShowModal(false)} />
     </div>
   );
 };

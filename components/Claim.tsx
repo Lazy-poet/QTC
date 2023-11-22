@@ -77,7 +77,7 @@ function Claim({ setReady, data }: ClaimProps) {
   return (
     <section>
       <div className="max-w-screen-xl lg:flex justify-start">
-        <div className="flex items-start mx-auto md:w-[42rem] px-4 md:px-8 xl:px-0">
+        <div className="flex items-start mx-auto lg:w-[45rem] px-4 sm:px-8 xl:px-0">
           <div className="w-full relative">
             <ProgressBar
               step={step}
