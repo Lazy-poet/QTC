@@ -11,6 +11,11 @@ export enum TAX_YEARS {
   APR062020_APR052021 = "6 April 2020 and 5 April 2021",
   APR062021_APR052022 = "6 April 2021 and 5 April 2022",
 }
+const calculateClaimFromAmount = (value: string) => {
+  value = value.replace(/,/g, "");
+  const claim = Number(value) * 0.11;
+  return claim;
+};
 
 const Refunds = () => {
   const { lendersData, refunds, setRefunds } = useSystemValues();
@@ -83,9 +88,28 @@ const Refunds = () => {
                 id={`${lender}-amount`}
                 value={refunds[lender]?.amount + "" || ""}
                 label="Total Amount Received"
-                onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                  handleChange("amount", lender, e.target.value)
-                }
+                onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                  handleChange("amount", lender, e.target.value);
+                  if (Number(e.target.value.replace(",", "")) > 0) {
+                    handleChange(
+                      "tax_deduction",
+                      lender,
+                      calculateClaimFromAmount(e.target.value).toString()
+                    );
+                  } else {
+                    handleChange("tax_deduction", lender, "");
+                    setRefunds((prev) => ({
+                      ...prev,
+                      [lender]: {
+                        ...prev[lender],
+                        firstEvent: {
+                          ...prev[lender].firstEvent,
+                          tax_deduction: true,
+                        },
+                      },
+                    }));
+                  }
+                }}
                 errorClass={
                   refunds[lender]?.firstEvent?.amount
                     ? ""
