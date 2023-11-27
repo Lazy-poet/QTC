@@ -50,6 +50,7 @@ export type FirstEvents = {
   otherLender: boolean;
   amount: boolean;
   signatureTermsChecked: boolean;
+  summary: boolean;
 };
 
 export type REFUNDS = Record<
@@ -102,6 +103,7 @@ const useValue = () => {
     loading: false,
     isValid: false,
   });
+  const [summaryConfirmed, setSummaryConfirmed] = useState(false);
   const [stepLoading, setStepLoading] = useState(false);
   const [refunds, setRefunds] = useState({} as REFUNDS);
 
@@ -150,6 +152,7 @@ const useValue = () => {
     employment_status: true,
     lendersData: true,
     otherLender: true,
+    summary: true,
   });
   const [manualAddr, setManualAddr] = useState({
     addressLine1: "",
@@ -461,6 +464,8 @@ const useValue = () => {
     setRefunds,
     lendersData,
     setLendersData,
+    summaryConfirmed,
+    setSummaryConfirmed,
   };
 };
 
@@ -540,6 +545,8 @@ interface Value {
   setRefunds: Dispatch<SetStateAction<REFUNDS>>;
   lendersData: LendersData;
   setLendersData: Dispatch<SetStateAction<LendersData>>;
+  summaryConfirmed: boolean;
+  setSummaryConfirmed: Dispatch<SetStateAction<boolean>>;
 }
 
 export const ValueContext = createContext({} as Value);

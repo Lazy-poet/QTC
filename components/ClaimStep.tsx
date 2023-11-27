@@ -59,6 +59,7 @@ const ClaimStep = ({ children, step }: Props) => {
     setLendersData,
     refunds,
     setRefunds,
+    summaryConfirmed,
   } = useSystemValues();
 
   const [recalibrate, setRecalibrate] = useState(false);
@@ -415,9 +416,14 @@ const ClaimStep = ({ children, step }: Props) => {
             );
           });
         if (can_proceed) {
+          proceed = true;
+        }
+        break;
+      case STEP.SUMMARY:
+        setFirstEvents((prev) => ({ ...prev, summary: false }));
+        if (summaryConfirmed) {
           const refund_data = {} as {
-            [key: string]: {
-              year: string;
+            [year: string]: {
               amount: number;
               tax_deduction: number;
             };
@@ -427,11 +433,24 @@ const ClaimStep = ({ children, step }: Props) => {
               lendersData.selectedLenders.includes(lender) ||
               lender === lendersData.otherLender.value
             ) {
-              refund_data[lender] = {
-                year: refunds[lender].year,
-                amount: Number(refunds[lender].amount.replace(/,/g, "")),
+              const lender_year = refunds[lender].year;
+              const prev_data = refund_data[lender_year] || {
+                amount: 0,
+                tax_deduction: 0,
+              };
+
+              refund_data[lender_year] = {
+                amount: Number(
+                  (
+                    prev_data["amount"] +
+                    Number(refunds[lender].amount.replace(/,/g, ""))
+                  ).toFixed(2)
+                ),
                 tax_deduction: Number(
-                  refunds[lender].tax_deduction.replace(/,/g, "")
+                  (
+                    prev_data["tax_deduction"] +
+                    Number(refunds[lender].tax_deduction.replace(/,/g, ""))
+                  ).toFixed(2)
                 ),
               };
             }
@@ -459,7 +478,7 @@ const ClaimStep = ({ children, step }: Props) => {
   return (
     <div
       ref={ref}
-      className={`absolute w-full transition-[opacity,left] ease-in delay-${Math.abs(
+      className={`absolute w-full transition-[opacity,left] px-1 ease-in delay-${Math.abs(
         50 * (currStep - step) || 50
       )}  duration-[500ms] ${
         step === currStep

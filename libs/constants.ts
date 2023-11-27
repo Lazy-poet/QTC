@@ -15,6 +15,7 @@ export enum STEP {
   SIGNATURE,
   LENDERS,
   REFUNDS,
+  SUMMARY,
   ALL_DONE,
 }
 

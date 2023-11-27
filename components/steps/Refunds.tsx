@@ -11,10 +11,10 @@ export enum TAX_YEARS {
   APR062020_APR052021 = "6 April 2020 and 5 April 2021",
   APR062021_APR052022 = "6 April 2021 and 5 April 2022",
 }
-const calculateClaimFromAmount = (value: string) => {
+const calculateTaxDeduction = (value: string) => {
   value = value.replace(/,/g, "");
   const claim = Number(value) * 0.11;
-  return claim;
+  return claim.toFixed(2);
 };
 
 const Refunds = () => {
@@ -59,7 +59,10 @@ const Refunds = () => {
                 htmlFor="address"
                 className="block mb-2 text-lg font-bold text-gray-900 dark:text-white"
               >
-                Select the year you received your refund from {lender}
+                Select Year{" "}
+                <span className=" bg-blue-100 text-blue-800 text-base font-medium  px-2.5 py-0.5 me-2 rounded-full dark:bg-blue-900 dark:text-blue-300">
+                  {lender}
+                </span>
               </label>
               <FormControl className="w-full mui-select">
                 <Select
@@ -94,7 +97,7 @@ const Refunds = () => {
                     handleChange(
                       "tax_deduction",
                       lender,
-                      calculateClaimFromAmount(e.target.value).toString()
+                      calculateTaxDeduction(e.target.value)
                     );
                   } else {
                     handleChange("tax_deduction", lender, "");

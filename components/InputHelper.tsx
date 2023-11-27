@@ -22,7 +22,7 @@ const InputHelper = ({
   return (
     <p
       id="helper-text-explanation"
-      className={`mt-2 text-${align} text-sm flex gap-1  ${
+      className={`mt-2 text-${align} text-sm gap-1  ${
         error
           ? "text-red-600 dark:text-red-500"
           : success
@@ -38,7 +38,7 @@ const InputHelper = ({
           viewBox="0 0 24 24"
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
-          className="min-w-[20px] w-5 h-5"
+          className="min-w-[20px] w-5 h-5 float-left mr-1"
         >
           <path
             strokeLinecap="round"

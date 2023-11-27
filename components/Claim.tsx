@@ -32,6 +32,9 @@ const Lenders = dynamic(() => import("@/components/steps/Lenders"), {
 const Refunds = dynamic(() => import("@/components/steps/Refunds"), {
   loading: () => <Spinner />,
 });
+const Summary = dynamic(() => import("@/components/steps/Summary"), {
+  loading: () => <Spinner />,
+});
 const AllDone = dynamic(() => import("@/components/steps/AllDone"), {
   loading: () => <Spinner />,
 });
@@ -111,6 +114,9 @@ function Claim({ setReady, data }: ClaimProps) {
               </ClaimStep>
               <ClaimStep step={STEP.LENDERS}>
                 <Lenders />
+              </ClaimStep>
+              <ClaimStep step={STEP.SUMMARY}>
+                <Summary />
               </ClaimStep>
 
               <ClaimStep step={STEP.ALL_DONE}>
