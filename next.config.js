@@ -17,22 +17,23 @@ const nextConfig = {
   // assetPrefix: process.env.NODE_ENV === "development" ? "https://work-from-home-2.vercel.app" : 'https://ppi.claimingmadeeasy.com',
   publicRuntimeConfig: {
     site: {
-      name: "PPI Tax Refund",
+      name: "QUICK TAX CLAIMS LIMITED",
       url:
         process.env.NODE_ENV === "development"
           ? "https://work-from-home-2.vercel.app"
-          : "https://ppi.claimingmadeeasy.com",
-      title: "PPI Tax Refund™ - Refund Tax Claim Platform",
-      description: "PPI Tax Refund™ is a trading style of Ortex Marketing Ltd",
+          : "acg.quicktaxclaims.com",
+      title: "QUICK TAX CLAIMS LIMITED™ - Refund Tax Claim Platform",
+      description:
+        "QUICK TAX CLAIMS LIMITED™ is a trading style of Ortex Marketing Ltd",
       socialPreview: "/images/logo.png",
-      domain: "ppitaxrefund.uk",
+      domain: "acg.quicktaxclaims.com",
     },
   },
   images: {
     domains: [
       "work-from-home-2.vercel.app",
       "claimingmadeeasy.com",
-      "ppi.claimingmadeeasy.com",
+      "acg.quicktaxclaims.com",
     ],
     remotePatterns: [
       {
@@ -71,7 +72,7 @@ const nextConfig = {
           appVersion: buildId,
           overwrite: true,
           publicPath: !dev
-            ? "https://ppitaxrefund.uk/_next/"
+            ? "https://acg.quicktaxclaims.com/_next/"
             : "http://localhost:3000/_next/",
         })
       );
