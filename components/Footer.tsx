@@ -12,12 +12,11 @@ const Footer = () => {
         </div>
         <div className="flex flex-col justify-start items-center gap-8 mt-6 text-center text-sm">
           <p className="max-w-2xl mx-auto text-gray-500 dark:text-gray-400">
-            QUICK TAX CLAIMS LIMITED™ is a trading style of Ortex Marketing Ltd
-            | Company Number: 14377745 | Address: Woolwich House, 61 Mosley
-            Street, Manchester, England, M2 3HZ. We provide our service on a
-            no-win-no-fee basis. If your claim is successful, we will charge a
-            fee of 48% (inclusive of VAT where applicable) of all rebates
-            received from HMRC.{" "}
+            Quick Tax Claims Limited | Company Number: 14377745 | Address:
+            Woolwich House, 61 Mosley Street, Manchester, England, M2 3HZ. We
+            provide our service on a no-win-no-fee basis. If your claim is
+            successful, we will charge a fee of 48% (inclusive of VAT where
+            applicable) of all rebates received from HMRC.{" "}
             <span className="inline">
               <a
                 href="#"
