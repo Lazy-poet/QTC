@@ -69,7 +69,7 @@ const Summary = () => {
 
   useEffect(() => {
     setSummaryConfirmed(allChecked);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allChecked]);
 
   return (
@@ -104,8 +104,8 @@ const Summary = () => {
             htmlFor="checkbox-1"
             className="ml-2 text-sm font-medium text-gray-900 dark:text-gray-300"
           >
-            The information I&apos;ve given on this form is correct and complete
-            to the best of my knowledge
+            I confirm that the information provided on this form is accurate and
+            complete to the best of my knowledge.
           </label>
         </div>
         <div className="flex items-start mb-4">
@@ -127,9 +127,9 @@ const Summary = () => {
             htmlFor="checkbox-2"
             className="ml-2 text-sm font-medium text-gray-900 dark:text-gray-300"
           >
-            I understand that PPI Tax Refund™ will be assigned as my nominee
-            for the years detailed above and will request a recalculation for
-            the entire tax year from HMRC as part of my PPI tax claim
+            I understand that ClaimingMadeEasy will be assigned as my nominated
+            tax agent. I authorise them to request a recalculation for the
+            entire tax year from HMRC as part of my PPI tax claim.
           </label>
         </div>
         <div className="flex items-start mb-4">
@@ -162,7 +162,7 @@ const Summary = () => {
             >
               terms and conditions{" "}
             </a>
-            of PPI Tax Refund™
+            of ClaimingMadeEasy
           </label>
         </div>
         <div className="flex items-start mb-4">
@@ -184,10 +184,10 @@ const Summary = () => {
             htmlFor="checkbox-4"
             className="ml-2 text-sm font-medium text-gray-900 dark:text-gray-300"
           >
-            I understand that PPI Tax Refund™ provide their service on a
-            no-win no-fee basis. If my claim is successful, they will charge a
-            fee of 48% (inclusive of VAT where applicable) of all rebates
-            received from HMRC
+            I understand that ClaimingMadeEasy will provide their service on a
+            no-win no-fee basis. In the event of a successful claim, I
+            acknowledge and accept a fee of 48%, inclusive of VAT where
+            applicable, on all rebates received from HMRC.
           </label>
         </div>
       </div>
