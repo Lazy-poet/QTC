@@ -33,7 +33,7 @@ const Footer = () => {
           <span className="w-full text-gray-500 sm:text-center dark:text-gray-400">
             © 2023&nbsp;
             <Link href="/" className="hover:underline">
-              PPI Tax Refund™
+            QuickTaxClaims™
             </Link>
             . All Rights Reserved.
           </span>
