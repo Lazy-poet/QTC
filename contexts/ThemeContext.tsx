@@ -16,13 +16,13 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
     setTheme(theme);
 
     if (util.isCookieSupported()) {
-      if (theme === THEME.LIGHT) {
-        document.documentElement.classList.remove("dark");
-        localStorage.setItem("color-theme", "light");
-      } else if (theme === THEME.DARK) {
-        document.documentElement.classList.add("dark");
-        localStorage.setItem("color-theme", "dark");
-      }
+      // if (theme === THEME.LIGHT) {
+      //   // document.documentElement.classList.remove("dark");
+      //   // localStorage.setItem("color-theme", "light");
+      // } else if (theme === THEME.DARK) {
+      // }
+      document.documentElement.classList.add("dark");
+      localStorage.setItem("color-theme", "dark");
     }
   };
 
