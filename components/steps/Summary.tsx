@@ -157,7 +157,7 @@ const Summary = () => {
               className="text-blue-600 dark:text-blue-500 hover:underline"
               onClick={(e) => {
                 e.preventDefault();
-                openPdf("signature-terms.pdf");
+                openPdf("terms-of-service.pdf");
               }}
             >
               terms and conditions{" "}

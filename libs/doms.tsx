@@ -1,4 +1,4 @@
-export const PERCENTS = [41, 47, 65, 71, 76, 90, 95, 100];
+export const PERCENTS = [41, 47, 65, 71, 76, 80, 85, 90];
 
 export const TITLES = [
   (name?: string) => "Your income",
@@ -28,7 +28,7 @@ export const SUB_TITLES = (step: any, onClick: any, name: string) => {
     <span key="tos">Sign here to authorise us as your tax agent</span>,
     "We now need to know which lenders you received a PPI refund from",
     "Enter the year, total amount received, and tax deduction for each lender selected.",
-    "Please review the details you have entered below and provide your consent. This information will be used to submit your claim to HMRC",
+    "Please carefully review the details you've entered below and grant your consent. This information will be utilised to process and submit your claim to HMRC",
     <span key="what-happens-next" className="block text-center">
       <strong>What happens next?</strong> We&apos;ll be in touch with updates on
       your claim as soon as we hear anything. All you have to do is sit back,
@@ -71,17 +71,18 @@ export const NEXT_BUTTON_TEXTS = [
   "Continue",
   "Continue",
   "Continue",
-  "Complete my claim",
+  "Next",
 ];
 
 export const NEXT_BUTTON_TIMERS = [
   "55 seconds remaining...",
+  "45 seconds remaining...",
   "30 seconds remaining...",
   "25 seconds remaining...",
+  "20 seconds remaining...",
   "15 seconds remaining...",
   "10 seconds remaining...",
   "5 seconds remaining...",
-  "0 seconds remaining...",
 ];
 
 export const NEXT_BUTTON_HELPERS = (step: any, onClick: any) => {
