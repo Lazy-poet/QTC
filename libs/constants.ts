@@ -9,12 +9,11 @@ export enum TAX_TYPE {
 export enum STEP {
   INIT = -1,
   EARNINGS,
-  PAYOUTS,
+  LENDERS,
+  REFUNDS,
   CONTACT,
   INSURANCE,
   SIGNATURE,
-  LENDERS,
-  REFUNDS,
   SUMMARY,
   ALL_DONE,
 }

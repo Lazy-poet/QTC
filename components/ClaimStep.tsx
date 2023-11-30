@@ -157,34 +157,70 @@ const ClaimStep = ({ children, step }: Props) => {
           proceed = true;
         }
         break;
-      case STEP.PAYOUTS:
-        setFirstEvents({ ...firstEvents, amount: false });
+      case STEP.LENDERS:
+        setLendersData({
+          ...lendersData,
+          firstEvent: false,
+          otherLender: {
+            ...lendersData.otherLender,
+            firstEvent: false,
+          },
+        });
         if (
-          userData.amount &&
-          Number(userData.amount?.replace(/,/g, "")) >= 10
+          (lendersData.selectedLenders.length &&
+            !lendersData.showOtherLender) ||
+          (lendersData.showOtherLender && lendersData.otherLender.value)
         ) {
-          const valueChanged = userData.amount !== dbData.estimated_total;
-          if ((userEmail || linkCode) && valueChanged) {
-            const { data, error } = await supabase
-              .from(TABLE_NAME)
-              .update({
-                estimated_total: userData.amount,
-                estimated_total_difference: Number(
-                  userData.amount.replace(/,/g, "")
-                ),
-              })
-              .match(userEmail ? { email: userEmail } : { link_code: linkCode })
-              .select();
-            if (data?.length) {
-              await updateSecondaryTable({
-                ...data[0],
+          // append other lender into the refunds object
+          if (lendersData.otherLender?.value) {
+            if (!(lendersData.otherLender?.value in refunds)) {
+              setRefunds({
+                ...refunds,
+                [lendersData.otherLender?.value]: {
+                  year: "",
+                  amount: "",
+                  tax_deduction: "",
+                  firstEvent: {
+                    year: true,
+                    amount: true,
+                    tax_deduction: true,
+                  },
+                },
               });
-              setDbData(data[0]);
-            }
-            if (error) {
-              catchError(error);
             }
           }
+          proceed = true;
+        }
+        break;
+      case STEP.REFUNDS:
+        for (const lender in refunds) {
+          refunds[lender] = {
+            ...refunds[lender],
+            firstEvent: {
+              year: false,
+              amount: false,
+              tax_deduction: false,
+            },
+          };
+        }
+
+        setRefunds({ ...refunds });
+
+        const can_proceed = lendersData.selectedLenders
+          .concat(
+            lendersData.otherLender?.value
+              ? [lendersData.otherLender.value]
+              : []
+          )
+          .every((lender) => {
+            return (
+              refunds[lender]?.amount &&
+              Number(refunds[lender].amount.replace(/,/g, "")) > 0 &&
+              Number(refunds[lender].tax_deduction.replace(/,/g, "")) > 0 &&
+              refunds[lender]?.year
+            );
+          });
+        if (can_proceed) {
           setShowLoadingPage(true);
           setTimeout(() => {
             setShowLoadingPage(false);
@@ -350,73 +386,6 @@ const ClaimStep = ({ children, step }: Props) => {
           }, 3000);
           proceed = true;
           localStorage.clear();
-        }
-        break;
-      case STEP.LENDERS:
-        setLendersData({
-          ...lendersData,
-          firstEvent: false,
-          otherLender: {
-            ...lendersData.otherLender,
-            firstEvent: false,
-          },
-        });
-        if (
-          (lendersData.selectedLenders.length &&
-            !lendersData.showOtherLender) ||
-          (lendersData.showOtherLender && lendersData.otherLender.value)
-        ) {
-          // append other lender into the refunds object
-          if (lendersData.otherLender?.value) {
-            if (!(lendersData.otherLender?.value in refunds)) {
-              setRefunds({
-                ...refunds,
-                [lendersData.otherLender?.value]: {
-                  year: "",
-                  amount: "",
-                  tax_deduction: "",
-                  firstEvent: {
-                    year: true,
-                    amount: true,
-                    tax_deduction: true,
-                  },
-                },
-              });
-            }
-          }
-          proceed = true;
-        }
-        break;
-      case STEP.REFUNDS:
-        for (const lender in refunds) {
-          refunds[lender] = {
-            ...refunds[lender],
-            firstEvent: {
-              year: false,
-              amount: false,
-              tax_deduction: false,
-            },
-          };
-        }
-
-        setRefunds({ ...refunds });
-
-        const can_proceed = lendersData.selectedLenders
-          .concat(
-            lendersData.otherLender?.value
-              ? [lendersData.otherLender.value]
-              : []
-          )
-          .every((lender) => {
-            return (
-              refunds[lender]?.amount &&
-              Number(refunds[lender].amount.replace(/,/g, "")) > 0 &&
-              Number(refunds[lender].tax_deduction.replace(/,/g, "")) > 0 &&
-              refunds[lender]?.year
-            );
-          });
-        if (can_proceed) {
-          proceed = true;
         }
         break;
       case STEP.SUMMARY:

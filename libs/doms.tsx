@@ -1,13 +1,12 @@
-export const PERCENTS = [41, 47, 65, 71, 76, 80, 85, 90];
+export const PERCENTS = [41, 47, 65, 71, 76, 80, 90];
 
 export const TITLES = [
   (name?: string) => "Your income",
-  (name?: string) => "Your PPI refund",
+  (name?: string) => "Your Lenders",
+  (name?: string) => "Your PPI refund(s)",
   (name?: string) => `Great News, ${name}!`,
   (name?: string) => "Confirm your identity",
   (name?: string) => "Your signature",
-  (name?: string) => "Your Lenders",
-  (name?: string) => "Your PPI refund(s)",
   (name?: string) => "Summary",
   (name?: string) => <span className="text-center block">Thank you!</span>,
   (name?: string) => "Apologies, we are unable to proceed",
@@ -16,7 +15,8 @@ export const TITLES = [
 export const SUB_TITLES = (step: any, onClick: any, name: string) => {
   const subtitles = [
     "Tell us about your income when you received your PPI refund",
-    "Enter the total amount of your PPI refund(s)",
+    "We now need to know which lenders you received a PPI refund from",
+    "Enter the year, total amount received, and tax deduction for each lender selected.",
     <span key="contact-page">
       You qualify for a tax refund! We just need a few more details to complete
       your claim
@@ -26,8 +26,6 @@ export const SUB_TITLES = (step: any, onClick: any, name: string) => {
       identity
     </span>,
     <span key="tos">Sign here to authorise us as your tax agent</span>,
-    "We now need to know which lenders you received a PPI refund from",
-    "Enter the year, total amount received, and tax deduction for each lender selected.",
     "Please carefully review the details you've entered below and grant your consent. This information will be utilised to process and submit your claim to HMRC",
     <span key="what-happens-next" className="block text-center">
       <strong>What happens next?</strong> We&apos;ll be in touch with updates on
@@ -54,20 +52,18 @@ export const ERRORS = [
 
 export const SIDE_INFO = [
   "Your Income",
-  "Your PPI Payouts",
+  "Your Lenders",
+  "Your PPI Refunds",
   "Your Contact",
   "Your (NI) number",
   "Your Signature",
-  "Your Lenders",
-  "Your PPI Refunds",
   "Thank you",
 ];
 
 export const NEXT_BUTTON_TEXTS = [
   "Continue",
+  "Continue",
   "Check my eligibility",
-  "Continue",
-  "Continue",
   "Continue",
   "Continue",
   "Continue",
@@ -79,7 +75,6 @@ export const NEXT_BUTTON_TIMERS = [
   "45 seconds remaining...",
   "30 seconds remaining...",
   "25 seconds remaining...",
-  "20 seconds remaining...",
   "15 seconds remaining...",
   "10 seconds remaining...",
   "5 seconds remaining...",

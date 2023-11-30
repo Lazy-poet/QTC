@@ -333,12 +333,27 @@ const useValue = () => {
           dbData.employment_status?.length &&
           userData.employment_status?.length
         );
-      case STEP.PAYOUTS:
+      case STEP.LENDERS:
         return (
-          dbData.estimated_total &&
-          userData.amount &&
-          Number(userData.amount?.replace(/,/g, "")) >= 10
+          (lendersData.selectedLenders.length &&
+            !lendersData.showOtherLender) ||
+          (lendersData.showOtherLender && lendersData.otherLender.value)
         );
+      case STEP.REFUNDS:
+        return lendersData.selectedLenders
+          .concat(
+            lendersData.otherLender?.value
+              ? [lendersData.otherLender.value]
+              : []
+          )
+          .every((lender) => {
+            return (
+              refunds[lender]?.amount &&
+              Number(refunds[lender].amount.replace(/,/g, "")) > 0 &&
+              Number(refunds[lender].tax_deduction.replace(/,/g, "")) > 0 &&
+              refunds[lender]?.year
+            );
+          });
       case STEP.CONTACT:
         return (
           Utils.isObjectFilled(dbData, [
@@ -380,13 +395,6 @@ const useValue = () => {
     while (i < Object.keys(STEP).length * 0.5) {
       if (!checkStepCompleteness(i)) break;
       i++;
-    }
-
-    if (i === STEP.LENDERS) {
-      setShowLoadingPage(true);
-      setTimeout(() => {
-        setShowLoadingPage(false);
-      }, 3000);
     }
     return i;
   };

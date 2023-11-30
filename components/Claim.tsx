@@ -97,9 +97,6 @@ function Claim({ setReady, data }: ClaimProps) {
               <ClaimStep step={STEP.CONTACT}>
                 <Contact />
               </ClaimStep>
-              <ClaimStep step={STEP.PAYOUTS}>
-                <Payouts />
-              </ClaimStep>
               <ClaimStep step={STEP.EARNINGS}>
                 <Income />
               </ClaimStep>

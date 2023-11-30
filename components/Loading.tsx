@@ -12,7 +12,7 @@ const Loading = () => {
       <Spinner
         className="my-2"
         large
-        {...(step === STEP.PAYOUTS && {
+        {...(step === STEP.REFUNDS && {
           timer: 3000,
           helper: `Checking your Information, ${firstName}`,
         })}
