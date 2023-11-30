@@ -102,7 +102,7 @@ const Layout = ({ children, ...customMeta }: LayoutProps) => {
 
       {step === STEP.INIT && (
         <>
-          <Banner />
+          {/* <Banner /> */}
           <Header />
         </>
       )}
