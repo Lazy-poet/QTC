@@ -23,7 +23,7 @@ const Logo = (props: Props) => {
         className="w-14 h-14 sm:w-[70px] sm:h-[70px] "
         alt="Logo"
       />
-      <span className="text-lg sm:text-xl lg:text-2xl">QTC™</span>
+      <span className="text-lg sm:text-xl lg:text-2xl">Quick Tax Claims™</span>
     </Link>
   );
 };
