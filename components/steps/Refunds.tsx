@@ -171,22 +171,32 @@ const Refunds = () => {
                       : ""
                   }
                 />
-                <InputHelper>
-                  <span className="text-xs">
-                    We have calculated the amount of tax deducted based on
-                    average values. If this amount is incorrect, you can click
-                    to update and enter manually.{" "}
-                    <a
-                      href="#"
-                      className="underline "
-                      onClick={(e) => {
-                        e.preventDefault();
-                        setShowModal(true);
-                      }}
-                    >
-                      Tell me more
-                    </a>
-                  </span>
+                <InputHelper
+                  noIcon={
+                    !!(
+                      !refunds[lender]?.firstEvent?.tax_deduction &&
+                      !refunds[lender]?.tax_deduction
+                    )
+                  }
+                >
+                  {(refunds[lender]?.firstEvent?.tax_deduction ||
+                    refunds[lender]?.tax_deduction) && (
+                    <span className="text-xs">
+                      We have calculated the amount of tax deducted based on
+                      average values. If this amount is incorrect, you can click
+                      to update and enter manually.{" "}
+                    </span>
+                  )}
+                  <a
+                    href="#"
+                    className="underline "
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setShowModal(true);
+                    }}
+                  >
+                    Tell me more
+                  </a>
                 </InputHelper>
               </div>
             </div>
