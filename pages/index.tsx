@@ -217,7 +217,7 @@ export default function Home(props: HomeProps) {
             }}
           />
           {/* <ReviewSection /> */}
-          <Testimonials />
+          {/* <Testimonials /> */}
           <Faq />
           <section className="bg-white dark:bg-gray-900">
             <div className="py-8 px-4 mx-auto max-w-screen-xl sm:py-16 lg:px-6">

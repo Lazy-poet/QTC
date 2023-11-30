@@ -568,7 +568,7 @@ const HeroSection: React.FC<{
       </section>
       <Features />
 
-      <section className="bg-white dark:bg-gray-900">
+      {/* <section className="bg-white dark:bg-gray-900">
         <div className="gap-8 items-center py-8 px-4 mx-auto max-w-screen-xl xl:gap-16 md:grid md:grid-cols-2 sm:py-16 lg:px-6">
           <Image src={CTAImage} className="w-full h-full object-cover" alt="" />
           <div className="mt-4 md:mt-0">
@@ -612,7 +612,7 @@ const HeroSection: React.FC<{
             </button>
           </div>
         </div>
-      </section>
+      </section> */}
       {/* <section className="bg-white dark:bg-gray-900">
         <div className="max-w-screen-xl px-4 py-8 mx-auto text-center lg:py-16 lg:px-6">
           <figure className="max-w-screen-md mx-auto">
