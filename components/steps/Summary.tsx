@@ -104,8 +104,8 @@ const Summary = () => {
             htmlFor="checkbox-1"
             className="ml-2 text-sm font-medium text-gray-900 dark:text-gray-300"
           >
-            I confirm that the information provided on this form is accurate and
-            complete to the best of my knowledge.
+            You confirm that the details submitted in this form are truthful and
+            comprehensive to the best of your understanding
           </label>
         </div>
         <div className="flex items-start mb-4">
@@ -127,9 +127,8 @@ const Summary = () => {
             htmlFor="checkbox-2"
             className="ml-2 text-sm font-medium text-gray-900 dark:text-gray-300"
           >
-            I understand that ClaimingMadeEasy will be assigned as my nominated
-            tax agent. I authorise them to request a recalculation for the
-            entire tax year from HMRC as part of my PPI tax claim.
+            By checking this box, you authorise Quick Tax Claims Limited and any
+            appointed agent to submit your claim on a No Win No Fee basis.
           </label>
         </div>
         <div className="flex items-start mb-4">
@@ -151,18 +150,8 @@ const Summary = () => {
             htmlFor="checkbox-3"
             className="ml-2 text-sm font-medium text-gray-900 dark:text-gray-300"
           >
-            I have carefully read and agree to the{" "}
-            <a
-              href="#"
-              className="text-blue-600 dark:text-blue-500 hover:underline"
-              onClick={(e) => {
-                e.preventDefault();
-                openPdf("terms-of-service.pdf");
-              }}
-            >
-              terms and conditions{" "}
-            </a>
-            of ClaimingMadeEasy
+            In the event of a successful claim, you acknowledge and accept a fee
+            of 48%, inclusive of all charges, on all rebates received from HMRC
           </label>
         </div>
         <div className="flex items-start mb-4">
@@ -184,10 +173,8 @@ const Summary = () => {
             htmlFor="checkbox-4"
             className="ml-2 text-sm font-medium text-gray-900 dark:text-gray-300"
           >
-            I understand that ClaimingMadeEasy will provide their service on a
-            no-win no-fee basis. In the event of a successful claim, I
-            acknowledge and accept a fee of 48%, inclusive of VAT where
-            applicable, on all rebates received from HMRC.
+            You acknowledge your right to cancel the contract within 14 days.
+            This can be done via email or mail.
           </label>
         </div>
       </div>
