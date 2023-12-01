@@ -164,13 +164,37 @@ const Refunds = () => {
                       ? "success"
                       : "error"
                   }
-                  helperText={
-                    !refunds[lender]?.firstEvent?.tax_deduction &&
-                    !refunds[lender]?.tax_deduction
-                      ? "Please enter the tax deduction amount."
-                      : ""
-                  }
+                  // helperText={
+                  // !refunds[lender]?.firstEvent?.tax_deduction &&
+                  // !refunds[lender]?.tax_deduction
+                  //     ? "Please enter the tax deduction amount."
+                  //     : ""
+                  // }
+                  noHelper
                 />
+                {!(
+                  refunds[lender]?.firstEvent?.tax_deduction ||
+                  refunds[lender]?.tax_deduction
+                ) && (
+                  <InputHelper
+                    error={
+                      !refunds[lender]?.firstEvent?.tax_deduction &&
+                      !refunds[lender]?.tax_deduction
+                    }
+                  >
+                    Please enter the tax deduction amount.{" "}
+                    <a
+                      href="#"
+                      className="underline "
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setShowModal(true);
+                      }}
+                    >
+                      Tell me more
+                    </a>{" "}
+                  </InputHelper>
+                )}
                 <InputHelper
                   noIcon={
                     !!(
@@ -185,18 +209,18 @@ const Refunds = () => {
                       We have calculated the amount of tax deducted based on
                       average values. If this amount is incorrect, you can click
                       to update and enter manually.{" "}
+                      <a
+                        href="#"
+                        className="underline "
+                        onClick={(e) => {
+                          e.preventDefault();
+                          setShowModal(true);
+                        }}
+                      >
+                        Tell me more
+                      </a>
                     </span>
                   )}
-                  <a
-                    href="#"
-                    className="underline "
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setShowModal(true);
-                    }}
-                  >
-                    Tell me more
-                  </a>
                 </InputHelper>
               </div>
             </div>

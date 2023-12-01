@@ -113,10 +113,12 @@ const CurrencyTextField = (props: Props) => {
             <span className="form-icon"></span>
           </div>
         </div>
-        <InputHelper
-          text={props.helperText ?? "This can be an estimate"}
-          error={props.helperClass === "error"}
-        />
+        {!props.noHelper && (
+          <InputHelper
+            text={props.helperText ?? "This can be an estimate"}
+            error={props.helperClass === "error"}
+          />
+        )}
       </div>
     </>
   );
