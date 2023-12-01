@@ -231,7 +231,7 @@ const ClaimStep = ({ children, step }: Props) => {
       case STEP.CONTACT:
         setFirstEvents({
           ...firstEvents,
-          phone: false,
+          // phone: false,
           email: false,
           postCode: false,
           ...(useManualAddr
@@ -257,16 +257,16 @@ const ClaimStep = ({ children, step }: Props) => {
         }
         if (
           Utils.isObjectFilled(details, [
-            "phone",
+            // "phone",
             "email",
             "postCode",
             "address",
           ]) &&
           Utils.validateEmail(details.email) &&
           emailValidation.isValid &&
-          isValid(details.postCode) &&
-          details.phone.length === 11 &&
-          details.phone.startsWith("07")
+          isValid(details.postCode) 
+          // && details.phone.length === 11 &&
+          // details.phone.startsWith("07")
         ) {
           const formattedDetails = Utils.formatUserDetails(details);
           if (Utils.hasObjectValueChanged(formattedDetails, dbData)) {
@@ -457,7 +457,7 @@ const ClaimStep = ({ children, step }: Props) => {
           : `left-[100vw] opacity-0`
       }`}
     >
-      <Title step={step} onClick={openPdf} />
+      <Title step={step}  />
       {children}
       {step !== STEP.ALL_DONE && (
         <div className="px-1">
