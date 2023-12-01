@@ -1,5 +1,3 @@
-export const PERCENTS = [41, 47, 65, 71, 76, 80, 90];
-
 export const TITLES = [
   (name?: string) => "Your income",
   (name?: string) => "Your Lenders",
@@ -87,14 +85,16 @@ export const NEXT_BUTTON_TEXTS = [
 ];
 
 export const NEXT_BUTTON_TIMERS = [
-  "55 seconds remaining...",
+  "60 seconds remaining...",
+  "54 seconds remaining...",
   "45 seconds remaining...",
-  "30 seconds remaining...",
-  "25 seconds remaining...",
-  "15 seconds remaining...",
-  "10 seconds remaining...",
-  "5 seconds remaining...",
+  "36 seconds remaining...",
+  "27 seconds remaining...",
+  "18 seconds remaining...",
+  "9 seconds remaining...",
+  "0 seconds remaining...",
 ];
+export const PERCENTS = [0, 10, 25, 40, 55, 70, 85, 100];
 
 export const NEXT_BUTTON_HELPERS = (step: any, onClick: any) => {
   const nextButtonHelpers = ["", "", "", "", "", "", ""];
