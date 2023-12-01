@@ -101,7 +101,13 @@ const Lenders = () => {
         {LENDERS.map((lender) => (
           <div
             key={lender}
-            className="flex items-center pl-4 border border-gray-200 rounded dark:border-gray-700"
+            className={`flex items-center pl-4 border rounded  ${
+              lendersData.firstEvent ||
+              lendersData.selectedLenders.length ||
+              lendersData.showOtherLender
+                ? "border-gray-200 dark:border-gray-700"
+                : "bg-red-50 border border-red-500 text-red-900 placeholder-red-700 focus:ring-red-500 dark:bg-gray-700 focus:border-red-500 dark:text-red-500 dark:placeholder-red-500 dark:border-red-500"
+            }`}
           >
             <input
               id={lender}
@@ -113,11 +119,23 @@ const Lenders = () => {
                   : lendersData.selectedLenders.includes(lender)
               }
               onChange={handleSelect}
-              className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"
+              className={`w-4 h-4 rounded  focus:ring-2 ${
+                lendersData.firstEvent ||
+                lendersData.selectedLenders.length ||
+                lendersData.showOtherLender
+                  ? "bg-gray-100 border-gray-300 dark:bg-gray-600 dark:border-gray-500 "
+                  : "bg-red-50 border border-red-500 text-red-900 dark:bg-gray-700 dark:text-red-500 dark:border-red-500"
+              }`}
             />
             <label
               htmlFor={lender}
-              className="w-full py-4 ml-3 font-medium text-gray-900 dark:text-white"
+              className={`w-full py-4 ml-3 font-medium ${
+                lendersData.firstEvent ||
+                lendersData.selectedLenders.length ||
+                lendersData.showOtherLender
+                  ? "text-gray-900 dark:text-white"
+                  : "text-red-700 dark:text-red-500"
+              }`}
             >
               {lender}
             </label>
