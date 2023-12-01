@@ -4,11 +4,10 @@ import { SUB_TITLES, TITLES } from "@/libs/doms";
 
 type Props = {
   step: STEP;
-  onClick?: any;
 };
 
-const Title = ({ step, onClick }: Props) => {
-  const { userData, titleRef } = useSystemValues();
+const Title = ({ step }: Props) => {
+  const { userData, titleRef, openPdf } = useSystemValues();
   return (
     <div className="w-full pt-4 mx-auto text-center lg:pt-8">
       <h1
@@ -18,7 +17,7 @@ const Title = ({ step, onClick }: Props) => {
         {TITLES[step](userData.firstName)}
       </h1>
       <p className="max-w-screen-xl mx-auto text-left text-lg font-normal text-gray-500 lg:text-xl dark:text-gray-400">
-        {SUB_TITLES(step, onClick, userData.firstName)}
+        {SUB_TITLES(step, openPdf, userData.firstName)}
       </p>
     </div>
   );

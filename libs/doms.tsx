@@ -25,7 +25,23 @@ export const SUB_TITLES = (step: any, onClick: any, name: string) => {
       Your National Insurance (NI) number is required for HMRC to verify your
       identity
     </span>,
-    <span key="tos">Sign here to authorise us as your tax agent</span>,
+    <span key="tos">
+      Your signature will be applied to an{" "}
+      <span
+        className="hover:underline font-bold cursor-pointer"
+        onClick={() => onClick("R40M2022.pdf")}
+      >
+        R40
+      </span>{" "}
+      and{" "}
+      <span
+        className="hover:underline font-bold cursor-pointer"
+        onClick={() => onClick("authorise_agent_64-8.pdf")}
+      >
+        64-8
+      </span>{" "}
+      form and used to submit your claim to HMRC.
+    </span>,
     "Please carefully review the details you've entered below and grant your consent. This information will be utilised to process and submit your claim to HMRC",
     <span key="what-happens-next" className="block text-center">
       <strong>What happens next?</strong> We&apos;ll be in touch with updates on

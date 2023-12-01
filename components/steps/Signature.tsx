@@ -256,7 +256,7 @@ const Signature = () => {
         </label>
       </div> */}
 
-      <div className="mt-5 text-sm text-gray-500 dark:text-gray-400">
+      {/* <div className="mt-5 text-sm text-gray-500 dark:text-gray-400">
         By clicking <strong>&quot;continue&quot;</strong>, you authorise us as
         your <strong>agent</strong> and <strong>nominate</strong> to claim your
         tax rebate on a <strong>no win, no fee basis</strong>. Your signature
@@ -299,7 +299,7 @@ const Signature = () => {
         </a>
         , and the information you&apos;ve provided is correct to the best of
         your knowledge.
-      </div>
+      </div> */}
     </div>
   );
 };
