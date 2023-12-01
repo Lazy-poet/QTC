@@ -111,7 +111,7 @@ const Layout = ({ children, ...customMeta }: LayoutProps) => {
           <MarketingBanner />
           {children}
         </main>
-        {step === STEP.INIT && <Footer />}
+        <Footer />
       </div>
     </div>
   );
