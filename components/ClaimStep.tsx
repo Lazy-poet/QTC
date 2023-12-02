@@ -264,7 +264,7 @@ const ClaimStep = ({ children, step }: Props) => {
           ]) &&
           Utils.validateEmail(details.email) &&
           emailValidation.isValid &&
-          isValid(details.postCode) 
+          isValid(details.postCode)
           // && details.phone.length === 11 &&
           // details.phone.startsWith("07")
         ) {
@@ -393,8 +393,10 @@ const ClaimStep = ({ children, step }: Props) => {
         if (summaryConfirmed) {
           const refund_data = {} as {
             [year: string]: {
-              amount: number;
-              tax_deduction: number;
+              amount: string;
+              tax_deduction: string;
+              gross: string;
+              net: string;
             };
           };
           for (const lender in refunds) {
@@ -407,20 +409,22 @@ const ClaimStep = ({ children, step }: Props) => {
                 amount: 0,
                 tax_deduction: 0,
               };
+              const amount = (
+                +prev_data["amount"] +
+                Number(refunds[lender].amount.replace(/,/g, ""))
+              ).toFixed(2);
+              const tax_deduction = (
+                +prev_data["tax_deduction"] +
+                Number(refunds[lender].tax_deduction.replace(/,/g, ""))
+              ).toFixed(2);
+              const gross = (+tax_deduction / 0.2).toFixed(2);
+              const net = (+gross - +tax_deduction).toFixed(2);
 
               refund_data[lender_year] = {
-                amount: Number(
-                  (
-                    prev_data["amount"] +
-                    Number(refunds[lender].amount.replace(/,/g, ""))
-                  ).toFixed(2)
-                ),
-                tax_deduction: Number(
-                  (
-                    prev_data["tax_deduction"] +
-                    Number(refunds[lender].tax_deduction.replace(/,/g, ""))
-                  ).toFixed(2)
-                ),
+                amount,
+                tax_deduction,
+                gross,
+                net,
               };
             }
           }
@@ -457,7 +461,7 @@ const ClaimStep = ({ children, step }: Props) => {
           : `left-[100vw] opacity-0`
       }`}
     >
-      <Title step={step}  />
+      <Title step={step} />
       {children}
       {step !== STEP.ALL_DONE && (
         <div className="px-1">
