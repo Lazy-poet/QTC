@@ -21,19 +21,19 @@ const nextConfig = {
       url:
         process.env.NODE_ENV === "development"
           ? "https://work-from-home-2.vercel.app"
-          : "acg.quicktaxclaims.com",
+          : "qtc-brand-switch.vercel.app/",
       title: "QUICK TAX CLAIMS LIMITED™ - Refund Tax Claim Platform",
       description:
         "QUICK TAX CLAIMS LIMITED™ is a trading style of Ortex Marketing Ltd",
       socialPreview: "/images/logo.png",
-      domain: "acg.quicktaxclaims.com",
+      domain: "qtc-brand-switch.vercel.app/",
     },
   },
   images: {
     domains: [
       "work-from-home-2.vercel.app",
       "claimingmadeeasy.com",
-      "acg.quicktaxclaims.com",
+      "qtc-brand-switch.vercel.app/",
     ],
     remotePatterns: [
       {
@@ -72,7 +72,7 @@ const nextConfig = {
           appVersion: buildId,
           overwrite: true,
           publicPath: !dev
-            ? "https://acg.quicktaxclaims.com/_next/"
+            ? "https://qtc-brand-switch.vercel.app//_next/"
             : "http://localhost:3000/_next/",
         })
       );
