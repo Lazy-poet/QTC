@@ -291,11 +291,11 @@ const useValue = () => {
   };
 
   const catchError = (e: any) => {
-    Bugsnag.notify(new Error(e.message), function (event) {
-      event.severity = "error";
-      event.context = "Step Error";
-      event.addMetadata("step", { step: Object.keys(STEP)[step] });
-    });
+    // Bugsnag.notify(new Error(e.message), function (event) {
+    //   event.severity = "error";
+    //   event.context = "Step Error";
+    //   event.addMetadata("step", { step: Object.keys(STEP)[step] });
+    // });
   };
   const openPdf = (path: string) => {
     setFileURL(path);
