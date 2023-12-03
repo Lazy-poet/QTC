@@ -20,7 +20,7 @@ const Footer = () => {
                 <span className="inline">
                   <a
                     href="#"
-                    className="hover:underline"
+                    className="underline"
                     onClick={(e) => {
                       e.preventDefault();
                       openPdf("privacy-policy.pdf");
@@ -39,7 +39,7 @@ const Footer = () => {
                 <span className="inline">
                   <a
                     href="#"
-                    className="hover:underline"
+                    className="underline"
                     onClick={(e) => {
                       e.preventDefault();
                       openPdf("terms-condition.pdf");
@@ -63,7 +63,7 @@ const Footer = () => {
               <span className="inline">
                 <a
                   href="#"
-                  className="hover:underline"
+                  className="underline"
                   onClick={(e) => {
                     e.preventDefault();
                     openPdf("privacy-policy.pdf");

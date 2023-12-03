@@ -112,7 +112,7 @@ export const NEXT_BUTTON_TEXTS = [
 ];
 
 export const NEXT_BUTTON_TIMERS = [
-  "60 seconds remaining...",
+  // "60 seconds remaining...",
   "54 seconds remaining...",
   "45 seconds remaining...",
   "36 seconds remaining...",
@@ -121,7 +121,7 @@ export const NEXT_BUTTON_TIMERS = [
   "9 seconds remaining...",
   "0 seconds remaining...",
 ];
-export const PERCENTS = [0, 10, 25, 40, 55, 70, 85, 100];
+export const PERCENTS = [ 10, 25, 40, 55, 70, 85, 100];
 
 export const NEXT_BUTTON_HELPERS = (step: any, onClick: any) => {
   const nextButtonHelpers = ["", "", "", "", "", "", ""];

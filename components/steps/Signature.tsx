@@ -18,13 +18,13 @@ const Signature = () => {
     firstEvents,
     handleFormChange,
     openPdf,
-    // signatureTermsChecked,
-    // setSignatureTermsChecked,
+    signatureTermsChecked,
+    setSignatureTermsChecked,
   } = useSystemValues();
 
-  // useEffect(() => {
-  //   setSignatureTermsChecked(checkboxes.terms && checkboxes.privacy);
-  // }, [checkboxes]);
+  useEffect(() => {
+    setSignatureTermsChecked(checkboxes.terms && checkboxes.privacy);
+  }, [checkboxes]);
   const clear = () => {
     if (!userData.signatureData) return;
     // @ts-ignore
@@ -255,19 +255,40 @@ const Signature = () => {
           .
         </label>
       </div> */}
-
-      <div className="mt-5 text-sm text-gray-500 dark:text-gray-400">
-      By clicking next, you are confirming that you have read and agree with the  <a
-          href="#"
-          className=" hover:underline font-bold "
-          onClick={(e) => {
-            e.preventDefault();
-            openPdf("signature-terms.pdf");
-          }}
+      <div className="flex items-start mb-4 mt-5 text-sm text-gray-500 dark:text-gray-400">
+        <input
+          id="checkbox-1"
+          type="checkbox"
+          value=""
+          checked={checkboxes.terms}
+          className={`w-4 h-4 text-blue-600 bg-gray-100 ${
+            !firstEvents.signatureTermsChecked && !checkboxes.terms
+              ? "border-red-600 "
+              : "border-gray-300 dark:border-gray-600"
+          } rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700`}
+          onChange={(e) =>
+            setCheckboxes({ ...checkboxes, terms: e.target.checked })
+          }
+        />
+        <label
+          htmlFor="checkbox-1"
+          className="ml-2 text-sm font-medium text-gray-900 dark:text-gray-300"
         >
-        Terms & Conditions
-        </a>{" "} and that the information you have given on this form is correct, to the best of your knowledge
-
+          By clicking next, you are confirming that you have read and agree with
+          the{" "}
+          <a
+            href="#"
+            className=" underline font-bold "
+            onClick={(e) => {
+              e.preventDefault();
+              openPdf("signature-terms.pdf");
+            }}
+          >
+            Terms & Conditions
+          </a>{" "}
+          and that the information you have given on this form is correct, to
+          the best of your knowledge
+        </label>
       </div>
     </div>
   );

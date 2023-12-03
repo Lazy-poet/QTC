@@ -108,7 +108,7 @@ const Summary = () => {
             comprehensive to the best of your understanding
           </label>
         </div>
-        <div className="flex items-start mb-4">
+        {/* <div className="flex items-start mb-4">
           <input
             id="checkbox-2"
             type="checkbox"
@@ -130,8 +130,8 @@ const Summary = () => {
             By checking this box, you authorise Quick Tax Claims Limited and any
             appointed agent to submit your claim on a No Win No Fee basis.
           </label>
-        </div>
-        <div className="flex items-start mb-4">
+        </div> */}
+        {/* <div className="flex items-start mb-4">
           <input
             id="checkbox-3"
             type="checkbox"
@@ -153,8 +153,8 @@ const Summary = () => {
             In the event of a successful claim, you acknowledge and accept a fee
             of 48%, inclusive of all charges, on all rebates received from HMRC
           </label>
-        </div>
-        <div className="flex items-start mb-4">
+        </div> */}
+        {/* <div className="flex items-start mb-4">
           <input
             id="checkbox-4"
             type="checkbox"
@@ -176,7 +176,7 @@ const Summary = () => {
             You acknowledge your right to cancel the contract within 14 days.
             This can be done via email or mail.
           </label>
-        </div>
+        </div> */}
       </div>
     </div>
   );
