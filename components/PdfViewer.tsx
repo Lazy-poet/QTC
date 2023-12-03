@@ -24,8 +24,8 @@ export default function PdfViewer() {
         open={!!fileURL}
         onClose={() => {
           setFileURL(null);
-          delete router.query["open-pdf"];
-          router.push({ pathname: router.pathname, query: router.query });
+          // delete router.query["open-pdf"];
+          // router.push({ pathname: router.pathname, query: router.query });
         }}
         PaperProps={{
           style: {
@@ -39,8 +39,8 @@ export default function PdfViewer() {
             aria-label="close"
             onClick={() => {
               setFileURL(null);
-              delete router.query["open-pdf"];
-              router.push({ pathname: router.pathname, query: router.query });
+              // delete router.query["open-pdf"];
+              // router.push({ pathname: router.pathname, query: router.query });
             }}
             sx={{
               position: "absolute",
