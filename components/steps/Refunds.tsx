@@ -182,17 +182,23 @@ const Refunds = () => {
                       !refunds[lender]?.tax_deduction
                     }
                   >
-                    Please enter the tax deduction amount.{" "}
-                    <a
-                      href="#"
-                      className="underline "
-                      onClick={(e) => {
-                        e.preventDefault();
-                        setShowModal(true);
-                      }}
-                    >
-                      Tell me more
-                    </a>{" "}
+                    <span className="text-xs">
+                      Please enter the tax deduction amount.{" "}
+                      <svg
+                        className="w-4 h-4 ms-2 text-gray-400 hover:text-gray-500 inline -mt-1 cursor-pointer text-inherit"
+                        aria-hidden="true"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                        xmlns="http://www.w3.org/2000/svg"
+                        onClick={() => setShowModal(true)}
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z"
+                          clip-rule="evenodd"
+                        ></path>
+                      </svg>
+                    </span>
                   </InputHelper>
                 )}
                 <InputHelper
@@ -209,16 +215,20 @@ const Refunds = () => {
                       We have calculated the amount of tax deducted based on
                       average values. If this amount is incorrect, you can click
                       to update and enter manually.{" "}
-                      <a
-                        href="#"
-                        className="underline "
-                        onClick={(e) => {
-                          e.preventDefault();
-                          setShowModal(true);
-                        }}
+                      <svg
+                        className="w-4 h-4 ms-2 text-gray-400 hover:text-gray-500 inline -mt-1 cursor-pointer"
+                        aria-hidden="true"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                        xmlns="http://www.w3.org/2000/svg"
+                        onClick={() => setShowModal(true)}
                       >
-                        Tell me more
-                      </a>
+                        <path
+                          fill-rule="evenodd"
+                          d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z"
+                          clip-rule="evenodd"
+                        ></path>
+                      </svg>
                     </span>
                   )}
                 </InputHelper>
