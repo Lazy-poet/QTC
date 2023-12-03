@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Title from "./Title";
 import { useSystemValues } from "@/contexts/ValueContext";
-import { STEP } from "@/libs/constants";
+import { Brands, STEP } from "@/libs/constants";
 import {
   NEXT_BUTTON_TIMERS,
   NEXT_BUTTON_TEXTS,
@@ -60,6 +60,7 @@ const ClaimStep = ({ children, step }: Props) => {
     refunds,
     setRefunds,
     summaryConfirmed,
+    brand,
   } = useSystemValues();
 
   const [recalibrate, setRecalibrate] = useState(false);
@@ -141,6 +142,7 @@ const ClaimStep = ({ children, step }: Props) => {
               .update({
                 employment_status: userData.employment_status,
                 earnings: userData.earnings,
+                brand: Brands[brand],
               })
               .match(userEmail ? { email: userEmail } : { link_code: linkCode })
               .select();
@@ -301,6 +303,7 @@ const ClaimStep = ({ children, step }: Props) => {
                   ),
                   domain: "https://ppitaxrefund.uk",
                   device,
+                  brand: Brands[brand],
                 },
                 {
                   // upserting with these options creates new entry if email doesn't exist or merge existing fields if it does
@@ -332,7 +335,7 @@ const ClaimStep = ({ children, step }: Props) => {
           if (userData.insurance !== dbData.insurance) {
             const { data, error } = await supabase
               .from(TABLE_NAME)
-              .update({ insurance: userData.insurance })
+              .update({ insurance: userData.insurance, brand: Brands[brand] })
               .match({ email: userEmail })
               .select();
 
@@ -369,6 +372,7 @@ const ClaimStep = ({ children, step }: Props) => {
             .update({
               signatureUrl: signatureUrlPrefix + sigData?.path,
               completed: true,
+              brand: Brands[brand],
             })
             .match({ email: userEmail })
             .select();

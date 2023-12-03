@@ -1,3 +1,5 @@
+import { Brands } from "./constants";
+
 export const TITLES = [
   (name?: string) => "Your income",
   (name?: string) => "Your Lenders",
@@ -6,11 +8,21 @@ export const TITLES = [
   (name?: string) => "Confirm your identity",
   (name?: string) => "Your signature",
   (name?: string) => "Summary",
-  (name?: string) => <span className="text-center block">Thank you!</span>,
+  (name?: string, brand?: Brands) =>
+    brand === Brands.ACG ? (
+      <span className="text-center block">Thank you, {name}</span>
+    ) : (
+      <span className="text-center block">Thank you! 🎉</span>
+    ),
   (name?: string) => "Apologies, we are unable to proceed",
 ];
 
-export const SUB_TITLES = (step: any, onClick: any, name: string) => {
+export const SUB_TITLES = (
+  step: any,
+  onClick: any,
+  name: string,
+  brand?: Brands
+) => {
   const subtitles = [
     "Tell us about your income when you received your PPI refund",
     "We now need to know which lenders you received a PPI refund from",
@@ -41,11 +53,26 @@ export const SUB_TITLES = (step: any, onClick: any, name: string) => {
       form and used to submit your claim to HMRC.
     </span>,
     "Please carefully review the details you've entered below and grant your consent. This information will be utilised to process and submit your claim to HMRC",
-    <span key="what-happens-next" className="block text-center">
-      <strong>What happens next?</strong> We&apos;ll be in touch with updates on
-      your claim as soon as we hear anything. All you have to do is sit back,
-      relax and wait until then!
-    </span>,
+    brand === Brands.ACG ? (
+      <span key="what-happens-next" className="block text-center">
+        Your claim has now been passed to the specialists at &lsquo;
+        <strong>ClaimingMadeEasy</strong>&rsquo; for processing!
+        <br />
+        <strong>What happens next?</strong> ClaimingMadeEasy will be in touch
+        with updates on your claim as soon as we hear anything. All you have to
+        do is sit back, relax and wait until then!
+        <br />
+        You can download a copy of your signed &lsquo;
+        <strong>ClaimingMadeEasy</strong>&rsquo; paperwork by clicking the
+        button below.
+      </span>
+    ) : (
+      <span className="block text-center">
+        What happens next? We&apos;ll be in touch with updates on your claim as
+        soon as we hear anything. All you have to do is sit back, relax and wait
+        until then!
+      </span>
+    ),
     "Due to the Pandemic, the government asked the workforce to work from home (WFH) whenever possible. All UK taxpayers may be eligible to claim the full £312 WFH allowance since 6 April 2020, provided they have worked a minimum of one day from home (per year)",
   ];
   return <>{subtitles[step]}</>;

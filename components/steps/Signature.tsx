@@ -256,27 +256,8 @@ const Signature = () => {
         </label>
       </div> */}
 
-      {/* <div className="mt-5 text-sm text-gray-500 dark:text-gray-400">
-        By clicking <strong>&quot;continue&quot;</strong>, you authorise us as
-        your <strong>agent</strong> and <strong>nominate</strong> to claim your
-        tax rebate on a <strong>no win, no fee basis</strong>. Your signature
-        will be applied to an{" "}
-        <span
-          className="hover:underline font-bold cursor-pointer"
-          onClick={() => openPdf("R40M2022.pdf")}
-        >
-          R40
-        </span>{" "}
-        and{" "}
-        <span
-          className="hover:underline font-bold cursor-pointer"
-          onClick={() => openPdf("authorise_agent_64-8.pdf")}
-        >
-          64-8
-        </span>{" "}
-        form and used to submit your claim to HMRC. You confirm that you&apos;ve
-        read and agreed to our{" "}
-        <a
+      <div className="mt-5 text-sm text-gray-500 dark:text-gray-400">
+      By clicking next, you are confirming that you have read and agree with the  <a
           href="#"
           className=" hover:underline font-bold "
           onClick={(e) => {
@@ -284,22 +265,10 @@ const Signature = () => {
             openPdf("signature-terms.pdf");
           }}
         >
-          terms & conditions
-        </a>{" "}
-        and{" "}
-        <a
-          href="#"
-          className="hover:underline font-bold "
-          onClick={(e) => {
-            e.preventDefault();
-            openPdf("privacy-policy.pdf");
-          }}
-        >
-          privacy policy
-        </a>
-        , and the information you&apos;ve provided is correct to the best of
-        your knowledge.
-      </div> */}
+        Terms & Conditions
+        </a>{" "} and that the information you have given on this form is correct, to the best of your knowledge
+
+      </div>
     </div>
   );
 };

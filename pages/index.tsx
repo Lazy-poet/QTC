@@ -60,6 +60,7 @@ export default function Home(props: HomeProps) {
     getNextStep,
     scrollToTop,
     fileURL,
+    setBrand,
   } = useSystemValues();
 
   const { ValidateEmail } = useEmailValidator();
@@ -111,7 +112,6 @@ export default function Home(props: HomeProps) {
     };
     setUserData(user_data);
     if (user_data.email) {
-      console.log('should validate')
       ValidateEmail(user_data.email);
     }
 
@@ -171,7 +171,12 @@ export default function Home(props: HomeProps) {
     setDevice(`${mobileVendor} ${mobileModel} (${deviceType})`);
     (async () => {
       const { userIp } = await (await fetch("/api/ip")).json();
+      // const currentHour = new Date().getHours();
+      // const brand = Number(currentHour > 12);
+      const minutes = new Date().getMinutes();
+      const brand = Math.floor(minutes / 10) % 2;
       setUserIp(userIp);
+      setBrand(brand);
       if (props.link_code) {
         await getPrevData(props.data);
         await supabase
@@ -184,7 +189,6 @@ export default function Home(props: HomeProps) {
     })();
     setInit(false);
   }, []);
-
 
   useEffect(() => {
     if (init || !router.query.c) return;

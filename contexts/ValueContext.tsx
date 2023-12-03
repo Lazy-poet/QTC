@@ -1,5 +1,5 @@
 import { Earnings, EmploymentStatus } from "@/components/steps/Income";
-import { DBData, STEP } from "@/libs/constants";
+import { Brands, DBData, STEP } from "@/libs/constants";
 import Bugsnag from "@bugsnag/js";
 import { useRouter } from "next/router";
 import React, {
@@ -106,7 +106,7 @@ const useValue = () => {
   const [summaryConfirmed, setSummaryConfirmed] = useState(false);
   const [stepLoading, setStepLoading] = useState(false);
   const [refunds, setRefunds] = useState({} as REFUNDS);
-
+  const [brand, setBrand] = useState(Brands.QTC);
   const [lendersData, setLendersData] = useState<LendersData>({
     selectedLenders: [],
     showOtherLender: false,
@@ -474,6 +474,8 @@ const useValue = () => {
     setLendersData,
     summaryConfirmed,
     setSummaryConfirmed,
+    brand,
+    setBrand,
   };
 };
 
@@ -555,6 +557,8 @@ interface Value {
   setLendersData: Dispatch<SetStateAction<LendersData>>;
   summaryConfirmed: boolean;
   setSummaryConfirmed: Dispatch<SetStateAction<boolean>>;
+  setBrand: Dispatch<SetStateAction<Brands>>;
+  brand: Brands;
 }
 
 export const ValueContext = createContext({} as Value);
