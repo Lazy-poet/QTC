@@ -42,7 +42,7 @@ const Footer = () => {
                     className="underline"
                     onClick={(e) => {
                       e.preventDefault();
-                      openPdf("terms-condition.pdf");
+                      openPdf("acg-terms.pdf");
                     }}
                   >
                     Terms & Conditions
