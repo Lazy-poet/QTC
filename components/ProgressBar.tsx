@@ -31,9 +31,9 @@ const ProgressBar = ({ step, goToPrevStep }: Props) => {
               Go back
             </button>
 
-            {/* <span className="text-sm font-medium text-gray-900 dark:text-white ml-auto">
+            <span className="text-sm font-medium text-gray-900 dark:text-white ml-auto">
               {PERCENTS[step]}% completed
-            </span> */}
+            </span>
           </div>
           <div className="my-4 md:my-5 w-full h-2.5 bg-gray-200 rounded-full dark:bg-gray-700">
             <div

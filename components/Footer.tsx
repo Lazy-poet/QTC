@@ -32,10 +32,10 @@ const Footer = () => {
               </p>
               <p className="max-w-2xl mx-auto text-gray-500 dark:text-gray-400">
                 We act as an introducer and help to connect you with trusted
-                Service Providers, who are experienced in pursuing financial
-                claims on behalf of consumers. When you submit an enquiry via
-                our websites, your claim may be securely transferred to a named
-                Service Provider (as outlined in our{" "}
+                Partners, who are experienced in pursuing repayments on behalf
+                of taxpayers. When you submit an enquiry via our websites, your
+                claim may be securely transferred to a Partner (as outlined in
+                our{" "}
                 <span className="inline">
                   <a
                     href="#"
@@ -48,9 +48,8 @@ const Footer = () => {
                     Terms & Conditions
                   </a>
                 </span>
-                ). We get paid by the Service Providers we work with, but the
-                payment we get will never make any difference to the service you
-                receive.
+                ). We get paid by the Partners we work with, but the payment we
+                get will never make any difference to the service you receive.
               </p>
             </>
           ) : (

@@ -26,13 +26,13 @@ const Header = () => {
               <Trustpilot />
             </div>
           )}
-          {/* <div className=" flex justify-end">
+          <div className=" flex justify-end">
             <Image
               className="w-10 md:w-12 max-h-full"
               src={Flag}
               alt="uk logo"
             />
-          </div> */}
+          </div>
         </div>
       </nav>
     </header>

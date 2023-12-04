@@ -71,7 +71,7 @@ const Details = ({ offscreen }: { offscreen?: boolean }) => {
   return (
     <>
       <div className="grid gap-5 mt-6 mb-5 sm:grid-cols-2">
-        {/* <div
+         <div
           className={`form-group sm:col-span-2 ${
             firstEvents.phone || inputFocused.phone
               ? ""
@@ -131,7 +131,7 @@ const Details = ({ offscreen }: { offscreen?: boolean }) => {
           ) : (
             <InputHelper text=" Please enter a valid mobile number." error />
           )}
-        </div> */}
+        </div> 
         <div
           className={`form-group sm:col-span-2 ${
             firstEvents.email || inputFocused.email

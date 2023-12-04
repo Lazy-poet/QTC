@@ -233,7 +233,7 @@ const ClaimStep = ({ children, step }: Props) => {
       case STEP.CONTACT:
         setFirstEvents({
           ...firstEvents,
-          // phone: false,
+          phone: false,
           email: false,
           postCode: false,
           ...(useManualAddr
@@ -259,7 +259,7 @@ const ClaimStep = ({ children, step }: Props) => {
         }
         if (
           Utils.isObjectFilled(details, [
-            // "phone",
+            "phone",
             "email",
             "postCode",
             "address",
@@ -267,8 +267,8 @@ const ClaimStep = ({ children, step }: Props) => {
           Utils.validateEmail(details.email) &&
           emailValidation.isValid &&
           isValid(details.postCode)
-          // && details.phone.length === 11 &&
-          // details.phone.startsWith("07")
+          && details.phone.length === 11 &&
+          details.phone.startsWith("07")
         ) {
           const formattedDetails = Utils.formatUserDetails(details);
           if (Utils.hasObjectValueChanged(formattedDetails, dbData)) {
@@ -435,7 +435,11 @@ const ClaimStep = ({ children, step }: Props) => {
           if (Utils.hasObjectValueChanged(refund_data, dbData.refunds || {})) {
             await updateSecondaryTable({ ...dbData, refunds: refund_data });
           }
-          proceed = true;
+          setShowLoadingPage(true);
+          setTimeout(() => {
+            setShowLoadingPage(false);
+            setStep(getNextStep());
+          }, 3000);
         }
         break;
       case STEP.ALL_DONE:

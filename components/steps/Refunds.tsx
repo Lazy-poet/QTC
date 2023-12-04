@@ -182,7 +182,7 @@ const Refunds = () => {
                       !refunds[lender]?.tax_deduction
                     }
                   >
-                    <span className="text-xs">
+                    <span>
                       Please enter the tax deduction amount.{" "}
                       <svg
                         className="w-4 h-4 ms-2 text-gray-400 hover:text-gray-500 inline -mt-1 cursor-pointer text-inherit"
@@ -211,7 +211,7 @@ const Refunds = () => {
                 >
                   {(refunds[lender]?.firstEvent?.tax_deduction ||
                     refunds[lender]?.tax_deduction) && (
-                    <span className="text-xs">
+                    <span>
                       We have calculated the amount of tax deducted based on
                       average values. If this amount is incorrect, you can click
                       to update and enter manually.{" "}
