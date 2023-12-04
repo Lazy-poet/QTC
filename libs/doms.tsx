@@ -38,14 +38,14 @@ export const SUB_TITLES = (
     <span key="tos">
       Your signature will be applied to an{" "}
       <span
-        className="hover:underline font-bold cursor-pointer"
+        className="underline font-bold cursor-pointer"
         onClick={() => onClick("R40M2022.pdf")}
       >
         R40
       </span>{" "}
       and{" "}
       <span
-        className="hover:underline font-bold cursor-pointer"
+        className="underline font-bold cursor-pointer"
         onClick={() => onClick("authorise_agent_64-8.pdf")}
       >
         64-8
