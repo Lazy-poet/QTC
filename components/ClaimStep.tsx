@@ -266,8 +266,8 @@ const ClaimStep = ({ children, step }: Props) => {
           ]) &&
           Utils.validateEmail(details.email) &&
           emailValidation.isValid &&
-          isValid(details.postCode)
-          && details.phone.length === 11 &&
+          isValid(details.postCode) &&
+          details.phone.length === 11 &&
           details.phone.startsWith("07")
         ) {
           const formattedDetails = Utils.formatUserDetails(details);
@@ -383,11 +383,6 @@ const ClaimStep = ({ children, step }: Props) => {
           if (error) {
             catchError(error);
           }
-          setShowLoadingPage(true);
-          setTimeout(() => {
-            setShowLoadingPage(false);
-            setStep(getNextStep());
-          }, 3000);
           proceed = true;
           localStorage.clear();
         }

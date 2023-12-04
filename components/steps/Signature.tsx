@@ -4,6 +4,7 @@ import { THEME } from "@/contexts/ThemeContext";
 import { useThemeContext } from "@/contexts/ThemeContext";
 import { useSystemValues } from "@/contexts/ValueContext";
 import InputHelper from "../InputHelper";
+import { Brands } from "@/libs/constants";
 
 const Signature = () => {
   const canvasRef = useRef<SignatureCanvas>(null);
@@ -20,6 +21,7 @@ const Signature = () => {
     openPdf,
     signatureTermsChecked,
     setSignatureTermsChecked,
+    brand,
   } = useSystemValues();
 
   useEffect(() => {
@@ -281,7 +283,7 @@ const Signature = () => {
             className=" underline font-bold "
             onClick={(e) => {
               e.preventDefault();
-              openPdf("signature-terms.pdf");
+              openPdf(brand === Brands.ACG ? "acg-terms.pdf" : "qtc-terms.pdf");
             }}
           >
             Terms & Conditions
