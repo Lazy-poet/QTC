@@ -38,9 +38,9 @@ const TaxDeductionModal = (props: Props) => {
               >
                 <path
                   stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
                   d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"
                 />
               </svg>
@@ -57,15 +57,20 @@ const TaxDeductionModal = (props: Props) => {
                 the overall amount is not applicable.
                 <br />
                 <br />
-                Utilising our algorithm, which has analysed a large number of PPI tax claims, we've generated an estimated figure. This pre-populated amount is provided for your review and confirmation.
+                Utilising our algorithm, which has analysed a large number of
+                PPI tax claims, we&apos;ve generated an estimated figure. This
+                pre-populated amount is provided for your review and
+                confirmation.
                 <br />
                 <br />
-                To trace the tax deductions from your compensation, refer to the Offer Letter you received from your bank or lender during the claim process. Check the section detailing the awarded amounts for the specific tax deduction information.
-
-
+                To trace the tax deductions from your compensation, refer to the
+                Offer Letter you received from your bank or lender during the
+                claim process. Check the section detailing the awarded amounts
+                for the specific tax deduction information.
                 <br />
                 <br />
-               If you no longer have access to your &lsquo;Offer Letter&rsquo;, you can contact your bank or lender to request this information.
+                If you no longer have access to your &lsquo;Offer Letter&rsquo;,
+                you can contact your bank or lender to request this information.
               </p>
             </div>
           </div>
