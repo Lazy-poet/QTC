@@ -128,7 +128,7 @@ const Signature = () => {
             </p>
             <button
               onClick={() => clear()}
-              className="inline-flex items-center gap-2 py-2.5 px-5 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-200 darkring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 darktext-white darkbg-gray-700"
+              className="inline-flex items-center gap-2 py-2.5 px-5 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-200 darkring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 "
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -274,10 +274,10 @@ const Signature = () => {
         />
         <label
           htmlFor="checkbox-1"
-          className="ml-2 text-sm font-medium text-gray-900 dark:text-gray-300"
+          className="ml-2 text-sm font-medium text-gray-900 dark:text-gray-400"
         >
-          By clicking next, you are confirming that you have read and agree with
-          the{" "}
+          By clicking continue, you are confirming that you have read and agree
+          with the{" "}
           <a
             href="#"
             className=" underline font-bold "
@@ -288,8 +288,6 @@ const Signature = () => {
           >
             Terms & Conditions
           </a>{" "}
-          and that the information you have given on this form is correct, to
-          the best of your knowledge
         </label>
       </div>
     </div>

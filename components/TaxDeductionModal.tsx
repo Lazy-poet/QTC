@@ -51,28 +51,21 @@ const TaxDeductionModal = (props: Props) => {
                 Tax deductions
               </h3>
               <p className="leading-relaxed text-gray-500 dark:text-gray-400">
-                Tax was only deducted from the statutory interest element of
-                your compensation payment, rather than the entire amount. This
-                means we are not able to take a &lsquo;one size fits all&rsquo;
-                approach, and calculate the 20% from the amount you received.
+                The deduction of tax from your compensation payment was specific
+                to the statutory interest component rather than the entire sum.
+                Consequently, a standardised approach of calculating 20% from
+                the overall amount is not applicable.
                 <br />
                 <br />
-                Through analysis of a large quantity of PPI tax claims and the
-                Offer Letters we have processed, our algorithm is able to
-                generate an estimated amount. This has been pre-populated for
-                you to review and confirm.
+                Utilising our algorithm, which has analysed a large number of PPI tax claims, we've generated an estimated figure. This pre-populated amount is provided for your review and confirmation.
                 <br />
                 <br />
-                The tax deducted from your compensation will have been detailed
-                within the Offer Letter you received from your bank or lender at
-                the time you made your claim. If you still have a copy of this,
-                please review the section relating to the amounts being awarded.
-                You will find the tax deducted here.
+                To trace the tax deductions from your compensation, refer to the Offer Letter you received from your bank or lender during the claim process. Check the section detailing the awarded amounts for the specific tax deduction information.
+
+
                 <br />
                 <br />
-                If you no longer have a copy of your &lsquo;Offer Letter&rsquo;
-                then you can contact your bank or lender to request the
-                information.
+               If you no longer have access to your &lsquo;Offer Letter&rsquo;, you can contact your bank or lender to request this information.
               </p>
             </div>
           </div>
