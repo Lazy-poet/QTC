@@ -51,26 +51,27 @@ const TaxDeductionModal = (props: Props) => {
                 Tax deductions
               </h3>
               <p className="leading-relaxed text-gray-500 dark:text-gray-400">
-                The deduction of tax from your compensation payment was specific
-                to the statutory interest component rather than the entire sum.
-                Consequently, a standardised approach of calculating 20% from
-                the overall amount is not applicable.
+                Please note that the tax deduction from your compensation
+                payment relates solely to the statutory interest component, and
+                not the entirety of the sum. Therefore, a standardised 20%
+                calculation from the overall amount is not applicable in this
+                context.
                 <br />
                 <br />
-                Utilising our algorithm, which has analysed a large number of
-                PPI tax claims, we&apos;ve generated an estimated figure. This
-                pre-populated amount is provided for your review and
-                confirmation.
+                The estimated figure provided herein has been computed based on
+                our internal analysis of lender calculations and is only
+                intended to serve as a reference for your review.
                 <br />
                 <br />
-                To trace the tax deductions from your compensation, refer to the
-                Offer Letter you received from your bank or lender during the
-                claim process. Check the section detailing the awarded amounts
-                for the specific tax deduction information.
-                <br />
-                <br />
-                If you no longer have access to your &lsquo;Offer Letter&rsquo;,
-                you can contact your bank or lender to request this information.
+                Should you wish to determine the specifics of the tax deductions
+                related to your compensation, we strongly advise referring to
+                the Offer Letter you received from your bank or lender during
+                the claim process. Within that document, you will find a section
+                that outlines the awarded amounts and provides specific
+                information regarding tax deductions. If you no longer have
+                access to your &lsquo;Offer Letter&rsquo;, we encourage you to
+                reach out to your bank or lender directly to request this
+                information.
               </p>
             </div>
           </div>
