@@ -8,7 +8,7 @@ import Utils from "@/libs/utils";
 const Loading = () => {
   useEffect(() => {
     Utils.disableScroll();
-
+    
     return Utils.enableScroll
   }, []);
   const {

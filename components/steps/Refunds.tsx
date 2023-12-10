@@ -13,7 +13,7 @@ export enum TAX_YEARS {
 }
 const calculateTaxDeduction = (value: string) => {
   value = value.replace(/,/g, "");
-  const claim = Number(value) * 0.11;
+  const claim = Number(value) * 0.0952;
   return claim.toFixed(2);
 };
 
@@ -77,7 +77,6 @@ const Refunds = () => {
                   <MenuItem value="" disabled selected>
                     Select Year
                   </MenuItem>
-                  <MenuItem value="2018">Before 2018</MenuItem>
                   <MenuItem value="2019">2019</MenuItem>
                   <MenuItem value="2020">2020</MenuItem>
                   <MenuItem value="2021">2021</MenuItem>
