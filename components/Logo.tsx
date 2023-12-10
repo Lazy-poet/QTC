@@ -5,9 +5,11 @@ import Image from "next/image";
 import { useSystemValues } from "@/contexts/ValueContext";
 import { STEP } from "@/libs/constants";
 
-type Props = {};
+type Props = {
+  textSize?: string
+};
 
-const Logo = (props: Props) => {
+const Logo = ({ textSize }: Props) => {
   const { setReady, step, setStep } = useSystemValues();
   return (
     <Link
@@ -23,7 +25,13 @@ const Logo = (props: Props) => {
         className="w-14 h-14 sm:w-[70px] sm:h-[70px] "
         alt="Logo"
       />
-      <span className="text-lg sm:text-xl lg:text-2xl">Quick Tax Claims™</span>
+      <span
+        className={
+          textSize ? `text-${textSize}` : "text-lg sm:text-xl lg:text-2xl"
+        }
+      >
+        Quick Tax Claims™
+      </span>
     </Link>
   );
 };

@@ -434,7 +434,7 @@ const ClaimStep = ({ children, step }: Props) => {
           setTimeout(() => {
             setShowLoadingPage(false);
             setStep(getNextStep());
-          }, 3000);
+          }, 5000);
         }
         break;
       case STEP.ALL_DONE:

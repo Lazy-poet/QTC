@@ -9,7 +9,7 @@ type Props = {
 const ProgressBar = ({ step, goToPrevStep }: Props) => {
   return (
     <div className="w-full mt-5 mx-auto text-center lg:mt-10">
-      {step < 20+STEP.ALL_DONE && (
+      {step < STEP.ALL_DONE && (
         <>
           <div className="flex justify-between items-center mb-1">
             <button
