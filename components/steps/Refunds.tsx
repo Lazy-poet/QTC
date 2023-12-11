@@ -211,9 +211,9 @@ const Refunds = () => {
                   {(refunds[lender]?.firstEvent?.tax_deduction ||
                     refunds[lender]?.tax_deduction) && (
                     <span className=" whitespace-pre-line ">
-                      We have estimated the amount of tax deducted based on
-                      lender calculations. If this amount is incorrect, you can
-                      click to update and enter{" "}
+                      We&apos;ve estimated your tax deduction based on an
+                      average. If this figure is inaccurate, please click to
+                      update and enter the correct amount{" "}
                       <div className="inline-flex items-center">
                         <span> manually. </span>
                         <svg
