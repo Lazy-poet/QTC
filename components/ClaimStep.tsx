@@ -12,7 +12,6 @@ import { nanoid } from "nanoid";
 import { isValid } from "postcode";
 import supabase from "utils/client";
 import { Earnings, EmploymentStatus } from "./steps/Income";
-import { TAX_YEARS } from "./steps/Refunds";
 import Utils from "../libs/utils";
 const isNino = require("is-national-insurance-number");
 
@@ -26,8 +25,6 @@ const ClaimStep = ({ children, step }: Props) => {
   const {
     openPdf,
     step: currStep,
-    taxYears,
-    setTaxYears,
     linkCode,
     setLinkCode,
     dbData,

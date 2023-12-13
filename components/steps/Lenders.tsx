@@ -77,7 +77,7 @@ const Lenders = () => {
             background: "#374151",
             color: "#9ca3af",
             border: state.isFocused
-              ? "none"
+              ? "2px solid transparent"
               : lendersData.firstEvent
               ? "2px solid #4B5563"
               : !lendersData.selectedLenders.length
@@ -87,8 +87,13 @@ const Lenders = () => {
             borderRadius: "8px",
             ":hover": {
               outline: "none",
+              transform: state.isFocused ? "none" : "",
               border: "2px solid #4B5563",
             },
+            ":focus": {
+              outline: "none",
+              border: "none"
+            }
           }),
           multiValue: (base) => ({
             ...base,
