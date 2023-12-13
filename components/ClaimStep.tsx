@@ -163,34 +163,8 @@ const ClaimStep = ({ children, step }: Props) => {
         setLendersData({
           ...lendersData,
           firstEvent: false,
-          otherLender: {
-            ...lendersData.otherLender,
-            firstEvent: false,
-          },
         });
-        if (
-          (lendersData.selectedLenders.length &&
-            !lendersData.showOtherLender) ||
-          (lendersData.showOtherLender && lendersData.otherLender.value)
-        ) {
-          // append other lender into the refunds object
-          if (lendersData.otherLender?.value) {
-            if (!(lendersData.otherLender?.value in refunds)) {
-              setRefunds({
-                ...refunds,
-                [lendersData.otherLender?.value]: {
-                  year: "",
-                  amount: "",
-                  tax_deduction: "",
-                  firstEvent: {
-                    year: true,
-                    amount: true,
-                    tax_deduction: true,
-                  },
-                },
-              });
-            }
-          }
+        if (lendersData.selectedLenders.length) {
           proceed = true;
         }
         break;
@@ -208,20 +182,14 @@ const ClaimStep = ({ children, step }: Props) => {
 
         setRefunds({ ...refunds });
 
-        const can_proceed = lendersData.selectedLenders
-          .concat(
-            lendersData.otherLender?.value
-              ? [lendersData.otherLender.value]
-              : []
-          )
-          .every((lender) => {
-            return (
-              refunds[lender]?.amount &&
-              Number(refunds[lender].amount.replace(/,/g, "")) > 0 &&
-              Number(refunds[lender].tax_deduction.replace(/,/g, "")) > 0 &&
-              refunds[lender]?.year
-            );
-          });
+        const can_proceed = lendersData.selectedLenders.every((lender) => {
+          return (
+            refunds[lender]?.amount &&
+            Number(refunds[lender].amount.replace(/,/g, "")) > 0 &&
+            Number(refunds[lender].tax_deduction.replace(/,/g, "")) > 0 &&
+            refunds[lender]?.year
+          );
+        });
         if (can_proceed) {
           setShowLoadingPage(true);
           setTimeout(() => {
@@ -399,10 +367,7 @@ const ClaimStep = ({ children, step }: Props) => {
             };
           };
           for (const lender in refunds) {
-            if (
-              lendersData.selectedLenders.includes(lender) ||
-              lender === lendersData.otherLender.value
-            ) {
+            if (lendersData.selectedLenders.includes(lender)) {
               const lender_year = refunds[lender].year;
               const prev_data = refund_data[lender_year] || {
                 amount: 0,

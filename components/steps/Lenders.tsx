@@ -1,7 +1,6 @@
+import React from "react";
+import CreatableSelect from "react-select/creatable";
 import { useSystemValues } from "@/contexts/ValueContext";
-import React, { ChangeEvent, useState } from "react";
-import InputHelper from "../InputHelper";
-
 const LENDERS = [
   "Abbey National",
   "Alliance & Leicester",
@@ -25,52 +24,26 @@ const LENDERS = [
   "Santander",
   "The Co-operative",
   "Yorkshire Bank",
-  "Other",
+  "",
 ];
 
 const Lenders = () => {
   const { lendersData, setLendersData, refunds, setRefunds } =
     useSystemValues();
+  const handleChange = (values: string[]) => {
+    setLendersData({
+      firstEvent: false,
+      selectedLenders: values,
+    });
 
-  const handleSelect = (e: ChangeEvent<HTMLInputElement>) => {
-    const { value: lender, checked } = e.target;
-    if (lender === "Other") {
-      setLendersData({
-        ...lendersData,
-        firstEvent: false,
-        showOtherLender: checked,
-        otherLender: {
-          value: "",
-          firstEvent: true,
-        },
-        ...(!checked && {
-          selectedLenders: lendersData.selectedLenders.filter(
-            (lender) => lender !== lendersData.otherLender.value
-          ),
-        }),
-      });
-      return;
+    for (const key in refunds) {
+      if (!values.includes(key)) {
+        delete refunds[key];
+      }
     }
-    if (!checked) {
-      setLendersData({
-        ...lendersData,
-        firstEvent: false,
-        selectedLenders: lendersData.selectedLenders.filter(
-          (l) => l !== lender
-        ),
-      });
-
-      delete refunds[lender];
-      setRefunds({ ...refunds });
-    } else {
-      setLendersData({
-        ...lendersData,
-        firstEvent: false,
-        selectedLenders: [...lendersData.selectedLenders, lender],
-      });
-      setRefunds({
-        ...refunds,
-        [lender]: {
+    for (const value of values) {
+      if (!(value in refunds)) {
+        refunds[value] = {
           year: "",
           amount: "",
           tax_deduction: "",
@@ -79,17 +52,17 @@ const Lenders = () => {
             amount: true,
             tax_deduction: true,
           },
-        },
-      });
+        };
+      }
     }
+
+    setRefunds({ ...refunds });
   };
   return (
     <div>
       <p
         className={`mt-8 mb-4 text-lg font-bold text-gray-900 dark:text-white ${
-          !lendersData.firstEvent &&
-          !lendersData.selectedLenders.length &&
-          !lendersData.showOtherLender
+          !lendersData.firstEvent && !lendersData.selectedLenders.length
             ? "error"
             : ""
         }`}
@@ -97,100 +70,54 @@ const Lenders = () => {
         {" "}
         Select Lenders
       </p>
-      <div className="items-center w-full text-lg font-medium grid grid-cols-1 sm:grid-cols-2 gap-2">
-        {LENDERS.map((lender) => (
-          <div
-            key={lender}
-            className={`flex items-center pl-4 border rounded  ${
-              lendersData.firstEvent ||
-              lendersData.selectedLenders.length ||
-              lendersData.showOtherLender
-                ? "border-gray-200 dark:border-gray-700"
-                : "bg-red-50 border border-red-500 text-red-900 placeholder-red-700 focus:ring-red-500 dark:bg-gray-700 focus:border-red-500 dark:text-red-500 dark:placeholder-red-500 dark:border-red-500"
-            }`}
-          >
-            <input
-              id={lender}
-              type="checkbox"
-              value={lender}
-              checked={
-                lender === "Other"
-                  ? lendersData.showOtherLender
-                  : lendersData.selectedLenders.includes(lender)
-              }
-              onChange={handleSelect}
-              className={`w-4 h-4 rounded  focus:ring-2 ${
-                lendersData.firstEvent ||
-                lendersData.selectedLenders.length ||
-                lendersData.showOtherLender
-                  ? "bg-gray-100 border-gray-300 dark:bg-gray-600 dark:border-gray-500 "
-                  : "bg-red-50 border border-red-500 text-red-900 dark:bg-gray-700 dark:text-red-500 dark:border-red-500"
-              }`}
-            />
-            <label
-              htmlFor={lender}
-              className={`w-full py-4 ml-3 font-medium ${
-                lendersData.firstEvent ||
-                lendersData.selectedLenders.length ||
-                lendersData.showOtherLender
-                  ? "text-gray-900 dark:text-white"
-                  : "text-red-700 dark:text-red-500"
-              }`}
-            >
-              {lender}
-            </label>
-          </div>
-        ))}
-      </div>
-      {lendersData.firstEvent ||
-      lendersData.selectedLenders.length ||
-      lendersData.showOtherLender ? (
-        <InputHelper
-          text="If you've had more than one refund, feel free to select all that
-          apply"
-        />
-      ) : (
-        <InputHelper text="Please select at least one bank / lender" error />
-      )}
-      {lendersData.showOtherLender && (
-        <div
-          className={`form-group 
-        ${
-          lendersData.otherLender.firstEvent
-            ? ""
-            : lendersData.otherLender.value
-            ? "success"
-            : "error"
-        }
-        `}
-        >
-          <label
-            htmlFor="last-name"
-            className="block mt-8 mb-4  text-lg font-bold text-gray-900 dark:text-white"
-          >
-            Who was the other bank/lender?
-          </label>
-          <div className="icon-input">
-            <input
-              type="text"
-              name="lastName"
-              id="last-name"
-              className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-lg rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-4 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white"
-              placeholder="Name of the Bank/Lender"
-              required
-              maxLength={64}
-              value={lendersData.otherLender.value}
-              onChange={(e) => {
-                setLendersData({
-                  ...lendersData,
-                  otherLender: { value: e.target.value, firstEvent: false },
-                });
-              }}
-            />
-            <span className="form-icon"></span>
-          </div>
-        </div>
-      )}
+      <CreatableSelect
+        styles={{
+          control: (base, state) => ({
+            ...base,
+            background: "#374151",
+            color: "#9ca3af",
+            border: state.isFocused
+              ? "none"
+              : lendersData.firstEvent
+              ? "2px solid #4B5563"
+              : !lendersData.selectedLenders.length
+              ? "2px solid #f05252"
+              : "2px solid #0e9f6e",
+            padding: "15px 5px",
+            borderRadius: "8px",
+            ":hover": {
+              outline: "none",
+              border: "2px solid #4B5563",
+            },
+          }),
+          multiValue: (base) => ({
+            ...base,
+            background: "#1F2937",
+            color: "#fff",
+            padding: "4px",
+            marginTop: "2px",
+            marginBottom: "2px",
+          }),
+          multiValueLabel: (base) => ({
+            ...base,
+            color: "#fff",
+          }),
+          placeholder: (base) => ({
+            ...base,
+            marginLeft: "5px",
+          }),
+        }}
+        formatCreateLabel={(val) => (
+          <span>Create lender &ldquo;{val}&rdquo;</span>
+        )}
+        value={lendersData.selectedLenders.map((lender) => ({
+          label: lender,
+          value: lender,
+        }))}
+        onChange={(values) => handleChange(values.map(({ value }) => value))}
+        isMulti
+        options={LENDERS.map((lender) => ({ value: lender, label: lender }))}
+      />
     </div>
   );
 };

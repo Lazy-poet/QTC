@@ -66,11 +66,6 @@ export type REFUNDS = Record<
 >;
 type LendersData = {
   selectedLenders: string[];
-  showOtherLender: boolean;
-  otherLender: {
-    value: string;
-    firstEvent: boolean;
-  };
   firstEvent: boolean;
 };
 const useValue = () => {
@@ -109,11 +104,6 @@ const useValue = () => {
   const [brand, setBrand] = useState(Brands.QTC);
   const [lendersData, setLendersData] = useState<LendersData>({
     selectedLenders: [],
-    showOtherLender: false,
-    otherLender: {
-      value: "",
-      firstEvent: true,
-    },
     firstEvent: true,
   });
   const [userData, setUserData] = useState({
@@ -334,26 +324,16 @@ const useValue = () => {
           userData.employment_status?.length
         );
       case STEP.LENDERS:
-        return (
-          (lendersData.selectedLenders.length &&
-            !lendersData.showOtherLender) ||
-          (lendersData.showOtherLender && lendersData.otherLender.value)
-        );
+        return lendersData.selectedLenders.length;
       case STEP.REFUNDS:
-        return lendersData.selectedLenders
-          .concat(
-            lendersData.otherLender?.value
-              ? [lendersData.otherLender.value]
-              : []
-          )
-          .every((lender) => {
-            return (
-              refunds[lender]?.amount &&
-              Number(refunds[lender].amount.replace(/,/g, "")) > 0 &&
-              Number(refunds[lender].tax_deduction.replace(/,/g, "")) > 0 &&
-              refunds[lender]?.year
-            );
-          });
+        return lendersData.selectedLenders.every((lender) => {
+          return (
+            refunds[lender]?.amount &&
+            Number(refunds[lender].amount.replace(/,/g, "")) > 0 &&
+            Number(refunds[lender].tax_deduction.replace(/,/g, "")) > 0 &&
+            refunds[lender]?.year
+          );
+        });
       case STEP.CONTACT:
         return (
           Utils.isObjectFilled(dbData, [
