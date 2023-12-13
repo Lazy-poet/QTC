@@ -83,16 +83,26 @@ const Lenders = () => {
               : !lendersData.selectedLenders.length
               ? "2px solid #f05252"
               : "2px solid #0e9f6e",
+            boxShadow: 'none',
             padding: "15px 5px",
             borderRadius: "8px",
             ":hover": {
               outline: "none",
               transform: state.isFocused ? "none" : "",
-              border: "2px solid #4B5563",
+              border: state.isFocused
+                  ? "2px solid transparent"
+                  :lendersData.firstEvent
+                  ? "2px solid #4B5563"
+                  : !lendersData.selectedLenders.length
+                      ? "2px solid #f05252"
+                      : "2px solid #0e9f6e",
+                boxShadow: 'none'
+
             },
             ":focus": {
               outline: "none",
-              border: "none"
+              border: "none",
+              boxShadow: 'none'
             }
           }),
           multiValue: (base) => ({
