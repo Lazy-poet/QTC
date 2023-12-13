@@ -1,9 +1,10 @@
-import { useState, ChangeEvent } from "react";
+import {useState, ChangeEvent, useEffect} from "react";
 import CustomCurrencyField from "../CustomCurrencyField";
 import { FormControl, MenuItem, Select } from "@mui/material";
 import { useSystemValues } from "@/contexts/ValueContext";
 import InputHelper from "../InputHelper";
 import TaxDeductionModal from "../TaxDeductionModal";
+import {STEP} from "@/libs/constants";
 
 export enum TAX_YEARS {
   APR062018_APR052019 = "6 April 2018 and 5 April 2019",
@@ -18,7 +19,7 @@ const calculateTaxDeduction = (value: string) => {
 };
 
 const Refunds = () => {
-  const { lendersData, refunds, setRefunds } = useSystemValues();
+  const { lendersData, setLendersData, refunds, setRefunds, step, setStep } = useSystemValues();
   const [showModal, setShowModal] = useState(false);
 
   const handleChange = (
@@ -38,6 +39,17 @@ const Refunds = () => {
       },
     }));
   };
+useEffect(() => {
+      if (step === STEP.REFUNDS && lendersData.selectedLenders.length === 0) {
+        setStep(STEP.LENDERS)
+      }
+    }, [lendersData])
+
+  const removeLender = (lender: string) => {
+    delete refunds[lender];
+    setLendersData({...lendersData, selectedLenders: lendersData.selectedLenders.filter(l => l !== lender)})
+    setRefunds({...refunds})
+  }
   return (
     <div className="grid gap-10 mt-6 mb-5">
       {lendersData.selectedLenders.map((lender) => (
@@ -52,19 +64,28 @@ const Refunds = () => {
             }`}
           >
             <label
-              htmlFor="address"
-              className="block mb-2 text-lg font-bold text-gray-900 dark:text-white"
+                htmlFor="address"
+                className="mb-2 text-lg font-bold text-gray-900 dark:text-white flex justify-between items-center"
             >
+              <span>
               Select Year{" "}
-              <span className=" bg-blue-100 text-blue-800 text-base font-medium  px-2.5 py-0.5 me-2 rounded-full dark:bg-blue-900 dark:text-blue-300">
+              <span
+                  className=" bg-blue-100 text-blue-800 text-base font-medium  px-2.5 py-0.5 me-2 rounded-full dark:bg-blue-900 dark:text-blue-300">
                 {lender}
               </span>
+                </span>
+
+              <svg onClick={() => removeLender(lender)} className="w-5 h-5 text-gray-800 dark:text-white cursor-pointer" aria-hidden="true"
+                   xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 20">
+                <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"
+                      d="M1 5h16M7 8v8m4-8v8M7 1h4a1 1 0 0 1 1 1v3H6V2a1 1 0 0 1 1-1ZM3 5h12v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5Z"/>
+              </svg>
             </label>
             <FormControl className="w-full mui-select">
               <Select
-                id="address"
-                name="address"
-                className="p-1 bg-gray-50 border border-gray-300 text-gray-900 sm:text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                  id="address"
+                  name="address"
+                  className="p-1 bg-gray-50 border border-gray-300 text-gray-900 sm:text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                 value={refunds[lender]?.year || ""}
                 onChange={(e) => handleChange("year", lender, e.target.value)}
                 displayEmpty
@@ -195,9 +216,9 @@ const Refunds = () => {
               )}
               <InputHelper
                 noIcon={
-                  !!(
-                    !refunds[lender]?.firstEvent?.tax_deduction &&
-                    !refunds[lender]?.tax_deduction
+                  (
+                      !refunds[lender]?.firstEvent?.tax_deduction &&
+                      !refunds[lender]?.tax_deduction
                   )
                 }
               >

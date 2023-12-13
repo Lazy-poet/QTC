@@ -179,7 +179,7 @@ const ClaimStep = ({ children, step }: Props) => {
 
         setRefunds({ ...refunds });
 
-        const can_proceed = lendersData.selectedLenders.every((lender) => {
+        const can_proceed = lendersData.selectedLenders.length && lendersData.selectedLenders.every((lender) => {
           return (
             refunds[lender]?.amount &&
             Number(refunds[lender].amount.replace(/,/g, "")) > 0 &&
