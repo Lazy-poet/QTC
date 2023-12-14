@@ -84,7 +84,7 @@ const Lenders = () => {
               ? "2px solid #f05252"
               : "2px solid #0e9f6e",
             boxShadow: 'none',
-            padding: "15px 5px",
+            padding: "5px",
             borderRadius: "8px",
             ":hover": {
               outline: "none",
@@ -102,7 +102,8 @@ const Lenders = () => {
           }),
           input: (base) => ({
             ...base,
-           fontSize: "18px"
+           fontSize: "18px",
+            height: '50px'
           }),
           menu: (base) => ({
             ...base,
@@ -113,8 +114,6 @@ const Lenders = () => {
             background: "#1F2937",
             color: "#fff",
             padding: "4px 6px",
-            marginTop: "2px",
-            marginBottom: "2px",
             borderRadius: "20px"
           }),
           multiValueRemove: (base) => ({
@@ -137,6 +136,7 @@ const Lenders = () => {
           placeholder: (base) => ({
             ...base,
             marginLeft: "5px",
+            fontSize: "18px",
           }),
         }}
         formatCreateLabel={(val) => (
