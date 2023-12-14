@@ -77,7 +77,7 @@ const Lenders = () => {
             background: "#374151",
             color: "#9ca3af",
             border: state.isFocused
-              ? "2px solid transparent"
+              ? "2px solid #3f83f8"
               : lendersData.firstEvent
               ? "2px solid #4B5563"
               : !lendersData.selectedLenders.length
@@ -90,7 +90,7 @@ const Lenders = () => {
               outline: "none",
               transform: state.isFocused ? "none" : "",
               border: state.isFocused
-                  ? "2px solid transparent"
+                  ? "2px solid #3f83f8"
                   :lendersData.firstEvent
                   ? "2px solid #4B5563"
                   : !lendersData.selectedLenders.length
@@ -99,11 +99,11 @@ const Lenders = () => {
                 boxShadow: 'none'
 
             },
-            ":focus": {
-              outline: "none",
-              border: "none",
-              boxShadow: 'none'
-            }
+            // ":focus": {
+            //   outline: "none",
+            //   border: "none",
+            //   boxShadow: 'none'
+            // }
           }),
           multiValue: (base) => ({
             ...base,

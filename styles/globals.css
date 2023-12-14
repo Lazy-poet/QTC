@@ -156,6 +156,10 @@ select:focus + .form-icon {
   opacity: 1 !important;
 }
 
+/*DISALLOW BLUE BORDER IN REACT SELECT INPUT*/
+.dark input[id^="react-select"]:focus{
+  border: none !important;
+}
 .dark .success input:not([type="checkbox"], [type="radio"]),
 .dark .success select,
 .dark .success .mui-select .MuiInputBase-root {
@@ -261,7 +265,7 @@ select:focus + .form-icon {
 .mui-select .MuiInputBase-root .MuiOutlinedInput-notchedOutline,
 .mui-select .MuiInputBase-root:hover .MuiOutlinedInput-notchedOutline,
 .mui-select .MuiInputBase-root:focus .MuiOutlinedInput-notchedOutline {
-  border-width: 0px !important;
+  border-width: 0 !important;
 }
 
 .mui-select .Mui-focused .MuiOutlinedInput-notchedOutline {
@@ -270,17 +274,17 @@ select:focus + .form-icon {
 
 /* PREVENTS DOUBLE BORDERS */
 .success .mui-select .Mui-focused .MuiOutlinedInput-notchedOutline {
-  border-width: 0px !important; 
+  border-width: 0 !important; 
 }
 
 .mui-select .MuiInputBase-root:focus {
   border-color: #1c64f2;
-  border-width: 0px;
+  border-width: 0;
 }
 
 .dark .mui-select .MuiInputBase-root:focus {
   border-color: #3f83f8;
-  border-width: 0px;
+  border-width: 0;
 }
 
 .mui-select .MuiSelect-select {
@@ -380,13 +384,13 @@ select:focus + .form-icon {
 }
 @-webkit-keyframes pulse {
   0% {
-    -webkit-box-shadow: 0 0 0 4 rgba(240, 82, 82, 1);
+    -webkit-box-shadow: 0 0 0 4px rgba(240, 82, 82, 1);
   }
   70% {
     -webkit-box-shadow: 0 0 0 48px rgba(240, 82, 82, 0);
   }
   100% {
-    -webkit-box-shadow: 0 0 0 4 rgba(240, 82, 82, 0);
+    -webkit-box-shadow: 0 0 0 4px rgba(240, 82, 82, 0);
   }
 }
 @keyframes pulse {
