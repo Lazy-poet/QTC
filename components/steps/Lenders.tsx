@@ -99,23 +99,40 @@ const Lenders = () => {
                 boxShadow: 'none'
 
             },
-            // ":focus": {
-            //   outline: "none",
-            //   border: "none",
-            //   boxShadow: 'none'
-            // }
+          }),
+          input: (base) => ({
+            ...base,
+           fontSize: "18px"
+          }),
+          menu: (base) => ({
+            ...base,
+            fontSize: "18px"
           }),
           multiValue: (base) => ({
             ...base,
             background: "#1F2937",
             color: "#fff",
-            padding: "4px",
+            padding: "4px 6px",
             marginTop: "2px",
             marginBottom: "2px",
+            borderRadius: "20px"
+          }),
+          multiValueRemove: (base) => ({
+            ...base,
+            background: "#374151",
+            height: '20px',
+            width: '20px',
+            borderRadius: '50%',
+            margin: "auto 5px",
+            padding: 0,
+            display: 'grid',
+            placeItems: 'center'
           }),
           multiValueLabel: (base) => ({
             ...base,
             color: "#fff",
+            fontSize: "18px",
+
           }),
           placeholder: (base) => ({
             ...base,
