@@ -4,7 +4,6 @@ import { useRouter } from "next/router";
 import Footer from "./Footer";
 import dynamic from "next/dynamic";
 import MarketingBanner from "./MarketingBanner";
-import Banner from "./Banner";
 import { useSystemValues } from "@/contexts/ValueContext";
 import { STEP } from "@/libs/constants";
 

@@ -5,14 +5,14 @@ export const TITLES = [
   (_?: string) => "Your income",
   (_?: string) => "Your Lenders",
   (_?: string) => "Your PPI refund(s)",
-  (_?: string) => `Great News, ${_}!`,
+  (name?: string) => `Great News, ${name}!`,
   (_?: string) => "Confirm your identity",
   (_?: string) => "Your signature",
   (_?: string) => "Summary",
-  (_?: string, brand?: Brands) => (
+  (_?: string) => (
       <span className="block leading-10">Thank you, Emmanuel</span>
   ),
-  (name?: string) => "Apologies, we are unable to proceed",
+  (_?: string) => "Apologies, we are unable to proceed",
 ];
 
 const ALL_DONE = () => {
@@ -20,7 +20,7 @@ const ALL_DONE = () => {
 
   const deduction_value = Math.round(
       Object.keys(refunds).reduce((total, item) => {
-        return (total += +refunds[item].tax_deduction);
+        return (total + +refunds[item].tax_deduction);
       }, 0)
   );
   return (
@@ -167,8 +167,6 @@ const ALL_DONE = () => {
 export const SUB_TITLES = (
   step: any,
   onClick: any,
-  name: string,
-  brand?: Brands
 ) => {
   const subtitles = [
     "Tell us about your income when you received your PPI refund",

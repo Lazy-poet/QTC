@@ -1,6 +1,5 @@
 import { Earnings, EmploymentStatus } from "@/components/steps/Income";
 import { Brands, DBData, STEP } from "@/libs/constants";
-import Bugsnag from "@bugsnag/js";
 import { useRouter } from "next/router";
 import React, {
   createContext,
@@ -16,8 +15,6 @@ import Utils from "../libs/utils";
 import { isValid } from "postcode";
 
 import supabase from "utils/client";
-import { TAX_YEARS } from "@/components/steps/Refunds";
-import {useEmailValidator} from "@/hooks/useEmailValidator";
 const isNino = require("is-national-insurance-number");
 
 export type UserData = {
@@ -87,7 +84,7 @@ const useValue = () => {
   const [signatureTermsChecked, setSignatureTermsChecked] = useState(true);
   const titleRef = useRef<HTMLDivElement>(null);
   const nextButtonRef = useRef<HTMLButtonElement>(null);
-  const [step, setStep] = useState<STEP>(STEP.ALL_DONE);
+  const [step, setStep] = useState<STEP>(STEP.INIT);
   const [utmParams, setUtmParams] = useState({} as Record<string, string>);
   const [device, setDevice] = useState("");
   const [selectedAddress, setSelectedAddress] = useState("");
@@ -201,7 +198,6 @@ const useValue = () => {
     "email",
   ];
 
-  const { ValidateEmail } = useEmailValidator();
   useEffect(() => {
     if (!!router.query) {
       let utmParams: any = {};

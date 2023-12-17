@@ -5,7 +5,6 @@ import { STEP } from "@/libs/constants";
 const Spinner = ({
   className,
   helper,
-  large,
   timer,
 }: {
   className?: string;
