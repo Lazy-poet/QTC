@@ -40,7 +40,7 @@ const Layout = ({ children, ...customMeta }: LayoutProps) => {
   return (
     <div className="flex flex-col justify-start min-h-screen ">
       <Head>
-        <link rel="icon" href="/images/favicon.png" key="favicon" />
+        <link rel="icon" href="/images/favicon120.png" key="favicon"/>
         <link rel="canonical" href={`${url}${asPath}`} key="canonical" />
         <link
           rel="apple-touch-icon"

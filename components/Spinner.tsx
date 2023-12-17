@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useInterval } from "./hooks/useInterval";
+import {useInterval} from "@/hooks/useInterval";
 import { useSystemValues } from "@/contexts/ValueContext";
 import { STEP } from "@/libs/constants";
 const Spinner = ({

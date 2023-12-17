@@ -16,9 +16,10 @@ const Title = ({ step }: Props) => {
       >
         {TITLES[step](userData.firstName, brand)}
       </h1>
-      <p className="max-w-screen-xl mx-auto text-left text-lg font-normal text-gray-500 lg:text-xl dark:text-gray-400">
+        <div
+            className="max-w-screen-xl mx-auto text-left text-lg font-normal text-gray-500 lg:text-xl dark:text-gray-400">
         {SUB_TITLES(step, openPdf, userData.firstName, brand)}
-      </p>
+        </div>
     </div>
   );
 };

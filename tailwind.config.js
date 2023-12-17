@@ -7,6 +7,7 @@ module.exports = {
     "./node_modules/flowbite-react/**/*.js",
     "./pages/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
+    "./libs/**/*.{ts,tsx}",
     "./public/**/*.html",
   ],
   plugins: [require("flowbite/plugin"), require("daisyui")],

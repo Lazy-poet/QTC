@@ -1,9 +1,9 @@
 import { useSystemValues } from "@/contexts/ValueContext";
 import Address from "./Address";
 import InputHelper from "../InputHelper";
-import { useEffect, useState } from "react";
+import {useEffect, useState, ChangeEvent} from "react";
 import { STEP } from "@/libs/constants";
-import { useEmailValidator } from "../hooks/useEmailValidator";
+import {useEmailValidator} from "@/hooks/useEmailValidator";
 
 const Details = ({ offscreen }: { offscreen?: boolean }) => {
   const {
@@ -51,14 +51,14 @@ const Details = ({ offscreen }: { offscreen?: boolean }) => {
     }
   }, []);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     let { name, value } = e.target;
     switch (name) {
       case "email":
         value = value.trim();
         break;
       case "phone":
-        value = value.substr(0, 11).replace(/\D/g, "");
+        value = value.slice(0, 11).replace(/\D/g, "");
         break;
     }
     handleFormChange(name, value);
@@ -111,7 +111,7 @@ const Details = ({ offscreen }: { offscreen?: boolean }) => {
                 name="phone"
                 id="phone"
                 placeholder="07123 456789"
-                className="bg-gray-50 border-2 border-gray-300 text-gray-900 sm:text-lg rounded-lg rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full pl-10 p-4 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white"
+                className="bg-gray-50 border-2 border-gray-300 text-gray-900 sm:text-lg rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full pl-10 p-4 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white"
                 required
                 maxLength={64}
                 value={data.phone}
@@ -172,7 +172,7 @@ const Details = ({ offscreen }: { offscreen?: boolean }) => {
                 name="email"
                 id="email"
                 placeholder="e.g. john.doe@example.com"
-                className="bg-gray-50 border-2 border-gray-300 text-gray-900 sm:text-lg rounded-lg rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full pl-10 p-4 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white"
+                className="bg-gray-50 border-2 border-gray-300 text-gray-900 sm:text-lg rounded-lg  focus:ring-primary-600 focus:border-primary-600 block w-full pl-10 p-4 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white"
                 required
                 maxLength={64}
                 value={data.email}

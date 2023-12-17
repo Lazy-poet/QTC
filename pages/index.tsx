@@ -3,12 +3,10 @@ import { DBData, STEP } from "@/libs/constants";
 import supabase from "utils/client";
 import { UserData, useSystemValues } from "@/contexts/ValueContext";
 import HeroSection from "@/components/HeroSection";
-import Testimonials from "@/components/Testimonials";
 import { GetServerSidePropsContext } from "next";
 import Spinner from "@/components/Spinner";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/router";
-import Features from "@/components/Features";
 import Layout from "@/components/Layout";
 import Loading from "@/components/Loading";
 import { TAX_YEARS } from "@/components/steps/Refunds";
@@ -21,7 +19,7 @@ import {
   isTablet,
 } from "react-device-detect";
 import Faq from "@/components/Faq";
-import { useEmailValidator } from "@/components/hooks/useEmailValidator";
+import {useEmailValidator} from "@/hooks/useEmailValidator";
 
 const deviceType = isMobile ? "mobile" : isTablet ? "tablet" : "desktop";
 const Claim = dynamic(() => import("@/components/Claim"), {
@@ -39,13 +37,11 @@ type HomeProps = {
 const PdfViewer = dynamic(() => import("@/components/PdfViewer"));
 export default function Home(props: HomeProps) {
   const {
-    setClaimValue,
     setLinkCode,
     setDbData,
     setUserIp,
     setUserEmail,
     setUserPhone,
-    ready,
     setReady,
     showLoadingPage,
     userData,
@@ -58,9 +54,8 @@ export default function Home(props: HomeProps) {
     step,
     setStep,
     getNextStep,
-    scrollToTop,
     fileURL,
-    setBrand,
+    setBrand
   } = useSystemValues();
 
   const { ValidateEmail } = useEmailValidator();
@@ -112,7 +107,7 @@ export default function Home(props: HomeProps) {
     };
     setUserData(user_data);
     if (user_data.email) {
-      ValidateEmail(user_data.email);
+      await ValidateEmail(user_data.email);
     }
 
     if (user_data.address) {
@@ -153,13 +148,13 @@ export default function Home(props: HomeProps) {
           }
         }
         if (data.email) {
-          ValidateEmail(data.email);
+          void ValidateEmail(data.email);
         }
         setFirstEvents({ ...firstEvents });
       }
     }
     if (router.query.c && !props.link_code) {
-      router.push("/");
+      void router.push("/");
     }
     setLinkCode(props.link_code);
     const data = props.data?.[0];

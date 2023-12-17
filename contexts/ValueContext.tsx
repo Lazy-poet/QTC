@@ -17,7 +17,7 @@ import { isValid } from "postcode";
 
 import supabase from "utils/client";
 import { TAX_YEARS } from "@/components/steps/Refunds";
-import { useEmailValidator } from "@/components/hooks/useEmailValidator";
+import {useEmailValidator} from "@/hooks/useEmailValidator";
 const isNino = require("is-national-insurance-number");
 
 export type UserData = {
@@ -87,7 +87,7 @@ const useValue = () => {
   const [signatureTermsChecked, setSignatureTermsChecked] = useState(true);
   const titleRef = useRef<HTMLDivElement>(null);
   const nextButtonRef = useRef<HTMLButtonElement>(null);
-  const [step, setStep] = useState<STEP>(STEP.INIT);
+  const [step, setStep] = useState<STEP>(STEP.ALL_DONE);
   const [utmParams, setUtmParams] = useState({} as Record<string, string>);
   const [device, setDevice] = useState("");
   const [selectedAddress, setSelectedAddress] = useState("");
