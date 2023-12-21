@@ -15,7 +15,7 @@ export const TITLES = [
 ];
 
 const ALL_DONE = () => {
-    const {refunds, brand} = useSystemValues();
+    const {refunds} = useSystemValues();
 
     const deduction_value = Math.round(
         Object.keys(refunds).reduce((total, item) => {
@@ -131,7 +131,7 @@ const ALL_DONE = () => {
                 </div>
                 <div className="inline-flex self-center items-center">
                     <a
-                        href="/acg-terms.pdf"
+                        href="/Terms & Conditions.pdf"
                         download={"Terms & Conditions.pdf"}
                         className="inline-flex self-center items-center p-2 text-sm font-medium text-center text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 focus:ring-4 focus:outline-none dark:text-white focus:ring-gray-50 dark:bg-gray-600 dark:hover:bg-gray-500 dark:focus:ring-gray-600"
                     >
