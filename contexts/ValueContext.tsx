@@ -1,550 +1,551 @@
-import { Earnings, EmploymentStatus } from "@/components/steps/Income";
-import { Brands, DBData, STEP } from "@/libs/constants";
-import { useRouter } from "next/router";
+import {Earnings, EmploymentStatus} from "@/components/steps/Income";
+import {Brands, DBData, STEP} from "@/libs/constants";
+import {useRouter} from "next/router";
 import React, {
-  createContext,
-  SetStateAction,
-  useContext,
-  useState,
-  Dispatch,
-  useRef,
-  RefObject,
-  useEffect,
+    createContext,
+    Dispatch,
+    RefObject,
+    SetStateAction,
+    useContext,
+    useEffect,
+    useRef,
+    useState,
 } from "react";
 import Utils from "../libs/utils";
-import { isValid } from "postcode";
+import {isValid} from "postcode";
 
 import supabase from "utils/client";
+
 const isNino = require("is-national-insurance-number");
 
 export type UserData = {
-  firstName: string;
-  lastName: string;
-  email: string;
-  postCode: string;
-  address: string;
-  phone: string;
-  day: string;
-  month: string;
-  year: string;
-  earnings: Earnings;
-  amount: string;
-  employment_status: EmploymentStatus;
-  signatureData: string;
-  insurance: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+    postCode: string;
+    address: string;
+    phone: string;
+    day: string;
+    month: string;
+    year: string;
+    earnings: Earnings;
+    amount: string;
+    employment_status: EmploymentStatus;
+    signatureData: string;
+    insurance: string;
 };
 
 export type ManualAddr = {
-  addressLine1: string;
-  addressLine2?: string;
-  townOrCity: string;
-  postCode: string;
+    addressLine1: string;
+    addressLine2?: string;
+    townOrCity: string;
+    postCode: string;
 };
 export type FirstEvents = {
-  [key in keyof UserData]: boolean;
+    [key in keyof UserData]: boolean;
 } & { [key in keyof ManualAddr]: boolean } & {
-  lendersData: boolean;
-  otherLender: boolean;
-  amount: boolean;
-  signatureTermsChecked: boolean;
-  summary: boolean;
+    lendersData: boolean;
+    otherLender: boolean;
+    amount: boolean;
+    signatureTermsChecked: boolean;
+    summary: boolean;
 };
 
 export type REFUNDS = Record<
-  string,
-  {
-    year: string;
-    amount: string;
-    tax_deduction: string;
-    firstEvent: {
-      [key: string]: boolean;
-    };
-  }
+    string,
+    {
+        year: string;
+        amount: string;
+        tax_deduction: string;
+        firstEvent: {
+            [key: string]: boolean;
+        };
+    }
 >;
 type LendersData = {
-  selectedLenders: string[];
-  firstEvent: boolean;
+    selectedLenders: string[];
+    firstEvent: boolean;
 };
 const useValue = () => {
-  const router = useRouter();
+    const router = useRouter();
 
-  const [checkedYears, setCheckedYears] = useState<string[]>([]);
-  const [claimValue, setClaimValue] = useState<number>(0);
-  const [showPulse, setShowPulse] = useState<boolean>(false);
-  const [addressList, setAddressList] = useState([] as object[]);
-  const [linkCode, setLinkCode] = useState<any>(null);
-  const [dbData, setDbData] = useState({} as DBData);
-  const [userEmail, setUserEmail] = useState<any>(null);
-  const [userPhone, setUserPhone] = useState<any>(null);
-  const [userIp, setUserIp] = useState<string>("");
-  const [open, setOpen] = useState<boolean>(false);
-  const [fileURL, setFileURL] = useState<string | null>(null);
-  const [ready, setReady] = useState(false);
-  const [showLoadingPage, setShowLoadingPage] = useState(false);
-  const [signatureTermsChecked, setSignatureTermsChecked] = useState(true);
-  const titleRef = useRef<HTMLDivElement>(null);
-  const nextButtonRef = useRef<HTMLButtonElement>(null);
-  const [step, setStep] = useState<STEP>(STEP.INIT);
-  const [utmParams, setUtmParams] = useState({} as Record<string, string>);
-  const [device, setDevice] = useState("");
-  const [selectedAddress, setSelectedAddress] = useState("");
-  const [useAutoComplete, setUseAutoComplete] = useState(false);
-  const [showBanner, setShowBanner] = React.useState(true);
-  const [currentStepHeight, setCurrentStepHeight] = useState(0);
-  const [emailValidation, setEmailValidation] = useState<Record<string, any>>({
-    loading: false,
-    isValid: false,
-  });
-  const [summaryConfirmed, setSummaryConfirmed] = useState(false);
-  const [stepLoading, setStepLoading] = useState(false);
-  const [refunds, setRefunds] = useState({} as REFUNDS);
-  const [brand, setBrand] = useState(Brands.QTC);
-  const [lendersData, setLendersData] = useState<LendersData>({
-    selectedLenders: [],
-    firstEvent: true,
-  });
-  const [userData, setUserData] = useState({
-    firstName: "",
-    lastName: "",
-    email: "",
-    postCode: "",
-    address: "",
-    phone: "",
-    day: "",
-    month: "",
-    year: "",
-    signatureData: "",
-    earnings: "" as Earnings,
-    insurance: "",
-    amount: "",
-    employment_status: "" as EmploymentStatus,
-  } as UserData);
-  const [firstEvents, setFirstEvents] = useState({
-    firstName: true,
-    lastName: true,
-    email: true,
-    postCode: true,
-    address: true,
-    phone: true,
-    day: true,
-    month: true,
-    year: true,
-    earnings: true,
-    signatureData: true,
-    insurance: true,
-    amount: true,
-    signatureTermsChecked: true,
-    addressLine1: true,
-    townOrCity: true,
-    employment_status: true,
-    lendersData: true,
-    otherLender: true,
-    summary: true,
-  });
-  const [manualAddr, setManualAddr] = useState({
-    addressLine1: "",
-    addressLine2: "",
-    townOrCity: "",
-    postCode: "",
-  } as ManualAddr);
+    const [checkedYears, setCheckedYears] = useState<string[]>([]);
+    const [claimValue, setClaimValue] = useState<number>(0);
+    const [showPulse, setShowPulse] = useState<boolean>(false);
+    const [addressList, setAddressList] = useState([] as object[]);
+    const [linkCode, setLinkCode] = useState<any>(null);
+    const [dbData, setDbData] = useState({} as DBData);
+    const [userEmail, setUserEmail] = useState<any>(null);
+    const [userPhone, setUserPhone] = useState<any>(null);
+    const [userIp, setUserIp] = useState<string>("");
+    const [open, setOpen] = useState<boolean>(false);
+    const [fileURL, setFileURL] = useState<string | null>(null);
+    const [ready, setReady] = useState(false);
+    const [showLoadingPage, setShowLoadingPage] = useState(false);
+    const [signatureTermsChecked, setSignatureTermsChecked] = useState(true);
+    const titleRef = useRef<HTMLDivElement>(null);
+    const nextButtonRef = useRef<HTMLButtonElement>(null);
+    const [step, setStep] = useState<STEP>(STEP.INIT);
+    const [utmParams, setUtmParams] = useState({} as Record<string, string>);
+    const [device, setDevice] = useState("");
+    const [selectedAddress, setSelectedAddress] = useState("");
+    const [useAutoComplete, setUseAutoComplete] = useState(false);
+    const [showBanner, setShowBanner] = React.useState(true);
+    const [currentStepHeight, setCurrentStepHeight] = useState(0);
+    const [emailValidation, setEmailValidation] = useState<Record<string, any>>({
+        loading: false,
+        isValid: false,
+    });
+    const [summaryConfirmed, setSummaryConfirmed] = useState(false);
+    const [stepLoading, setStepLoading] = useState(false);
+    const [refunds, setRefunds] = useState({} as REFUNDS);
+    const [brand, setBrand] = useState(Brands.QTC);
+    const [lendersData, setLendersData] = useState<LendersData>({
+        selectedLenders: [],
+        firstEvent: true,
+    });
+    const [userData, setUserData] = useState({
+        firstName: "",
+        lastName: "",
+        email: "",
+        postCode: "",
+        address: "",
+        phone: "",
+        day: "",
+        month: "",
+        year: "",
+        signatureData: "",
+        earnings: "" as Earnings,
+        insurance: "",
+        amount: "",
+        employment_status: "" as EmploymentStatus,
+    } as UserData);
+    const [firstEvents, setFirstEvents] = useState({
+        firstName: true,
+        lastName: true,
+        email: true,
+        postCode: true,
+        address: true,
+        phone: true,
+        day: true,
+        month: true,
+        year: true,
+        earnings: true,
+        signatureData: true,
+        insurance: true,
+        amount: true,
+        signatureTermsChecked: true,
+        addressLine1: true,
+        townOrCity: true,
+        employment_status: true,
+        lendersData: true,
+        otherLender: true,
+        summary: true,
+    });
+    const [manualAddr, setManualAddr] = useState({
+        addressLine1: "",
+        addressLine2: "",
+        townOrCity: "",
+        postCode: "",
+    } as ManualAddr);
 
-  const [useManualAddr, setUseManualAddr] = useState(false);
-  const [taxYears, setTaxYears] = useState<any>({
-    firstEvents: {
-      APR062018_APR052019: true,
-      APR062019_APR052020: true,
-      APR062020_APR052021: true,
-      APR062021_APR052022: true,
-    },
-    tax_years: {},
-  });
-  const TABLE_NAME = useAutoComplete
-    ? "AutoComplete"
-    : userData.employment_status === EmploymentStatus.SELF_EMPLOYED
-    ? "Self_Employed"
-    : userData.earnings === Earnings.MoreThan50271
-    ? "Earnings>50k"
-    : "Incomplete_Entries";
+    const [useManualAddr, setUseManualAddr] = useState(false);
+    const [taxYears, setTaxYears] = useState<any>({
+        firstEvents: {
+            APR062018_APR052019: true,
+            APR062019_APR052020: true,
+            APR062020_APR052021: true,
+            APR062021_APR052022: true,
+        },
+        tax_years: {},
+    });
+    const TABLE_NAME = useAutoComplete
+        ? "AutoComplete"
+        : userData.employment_status === EmploymentStatus.SELF_EMPLOYED
+            ? "Self_Employed"
+            : userData.earnings === Earnings.MoreThan50271
+                ? "Earnings>50k"
+                : "Incomplete_Entries";
 
-  const COMPLETED_TABLE_NAME =
-    +userData.year > 1992
-      ? "PPI_Claim_Form_Completed_1993_2005"
-      : "PPI_Claim_Form_Completed";
+    const COMPLETED_TABLE_NAME =
+        +userData.year > 1992
+            ? "PPI_Claim_Form_Completed_1993_2005"
+            : "PPI_Claim_Form_Completed";
 
-  // this is a table based off the completed table but with a fewer columns
-  const DUPLICATE_COMPLETED_TABLE_NAME = "PPI_Claim_Form_Completed_Duplicate";
+    // this is a table based off the completed table but with a fewer columns
+    const DUPLICATE_COMPLETED_TABLE_NAME = "PPI_Claim_Form_Completed_Duplicate";
 
-  const DUPLICATE_COMPLETED_COLUMN_NAMES = [
-    "createdAt",
-    "estimated_total_difference",
-    "tax_years",
-    "postCode",
-    "address",
-    "insurance",
-    "utm_source",
-    "signatureUrl",
-    "birthdate_str",
-    "estimated_total",
-    "earnings",
-    "phone",
-    "APR062018_APR052019",
-    "APR062019_APR052020",
-    "APR062020_APR052021",
-    "APR062021_APR052022",
-    "user_ip",
-    "domain",
-    "firstName",
-    "lastName",
-    "email",
-  ];
+    const DUPLICATE_COMPLETED_COLUMN_NAMES = [
+        "createdAt",
+        "estimated_total_difference",
+        "tax_years",
+        "postCode",
+        "address",
+        "insurance",
+        "utm_source",
+        "signatureUrl",
+        "birthdate_str",
+        "estimated_total",
+        "earnings",
+        "phone",
+        "APR062018_APR052019",
+        "APR062019_APR052020",
+        "APR062020_APR052021",
+        "APR062021_APR052022",
+        "user_ip",
+        "domain",
+        "firstName",
+        "lastName",
+        "email",
+    ];
 
-  useEffect(() => {
-    if (!!router.query) {
-      let utmParams: any = {};
-      Object.keys(router.query).forEach((key) => {
-        if (key.startsWith("utm_")) {
-          utmParams[key] = router.query[key];
+    useEffect(() => {
+        if (!!router.query) {
+            let utmParams: any = {};
+            Object.keys(router.query).forEach((key) => {
+                if (key.startsWith("utm_")) {
+                    utmParams[key] = router.query[key];
+                }
+                if (key === "s") {
+                    utmParams["utm_source"] = router.query[key];
+                }
+                if (key === "open-pdf") {
+                    openPdf(`${router.query[key] as string}.pdf`);
+                }
+                setUtmParams(utmParams);
+            });
         }
-        if (key === "s") {
-          utmParams["utm_source"] = router.query[key];
-        }
-        if (key === "open-pdf") {
-          openPdf(`${router.query[key] as string}.pdf`);
-        }
-        setUtmParams(utmParams);
-      });
-    }
-  }, [router.query, router]);
+    }, [router.query, router]);
 
-  const cleanupTable = async (email: string) => {
-    await supabase.from(TABLE_NAME).delete().match({ email });
-  };
-  /**
-   * This function updates the PPI_Claim_Form_Completed table with data from the primary table after the user has completed the signature step
-   */
-  const updateSecondaryTable = async (record: Record<string, any>) => {
-    if (
-      userData.employment_status === EmploymentStatus.SELF_EMPLOYED ||
-      userData.earnings === Earnings.MoreThan50271 ||
-      !record.insurance ||
-      !record.signatureUrl
-    )
-      return;
-    const { createdAt, id, ...data } = record;
-    const { error: secondary_table_error, data: secondary_table_response } =
-      await supabase
-        .from(COMPLETED_TABLE_NAME)
-        .upsert(
-          {
-            ...data,
-            ...(userEmail && !data.email && { email: userEmail }),
-            ...(userPhone && !data.phone && { phone: userPhone }),
-            ...(linkCode &&
-              !data.link_code && {
-                link_code: linkCode,
-                link: `https://ppitaxrefund.uk?c=${linkCode}`,
-              }),
-          },
-          {
-            ignoreDuplicates: false,
-            onConflict: userEmail || data.email ? "email" : "link_code",
-          }
-        )
-        .select();
-    if (secondary_table_response && secondary_table_response[0]) {
-      const data = DUPLICATE_COMPLETED_COLUMN_NAMES.reduce((obj, col) => {
-        if (col in secondary_table_response[0]) {
-          obj[col] = secondary_table_response[0][col];
-        }
-        return obj;
-      }, {} as Record<string, any>);
-
-      const { error: error } = await supabase
-        .from(DUPLICATE_COMPLETED_TABLE_NAME)
-        .upsert(data, {
-          ignoreDuplicates: false,
-          onConflict: "email",
-        });
-
-      if (error) {
-        catchError(error);
-      }
-    }
-    await cleanupTable(data.email);
-    if (secondary_table_error) {
-      catchError(secondary_table_error);
-    }
-  };
-
-  const catchError = (e: any) => {
-    // Bugsnag.notify(new Error(e.message), function (event) {
-    //   event.severity = "error";
-    //   event.context = "Step Error";
-    //   event.addMetadata("step", { step: Object.keys(STEP)[step] });
-    // });
-  };
-  const openPdf = (path: string) => {
-    setFileURL(path);
-  };
-  const handleFormChange = (key: string, value: string) => {
-    let data = {
-      ...userData,
-      [key]: value,
+    const cleanupTable = async (email: string) => {
+        await supabase.from(TABLE_NAME).delete().match({email});
     };
-    setUserData(data);
-    if (key === "day" || key === "month" || key === "year") {
-      setFirstEvents({
-        ...firstEvents,
-        day: false,
-        month: false,
-        year: false,
-      });
-    } else {
-      setFirstEvents({
-        ...firstEvents,
-        [key]: false,
-      });
-    }
-    localStorage.setItem("usr_data", JSON.stringify(data));
-  };
+    /**
+     * This function updates the PPI_Claim_Form_Completed table with data from the primary table after the user has completed the signature step
+     */
+    const updateSecondaryTable = async (record: Record<string, any>) => {
+        if (
+            userData.employment_status === EmploymentStatus.SELF_EMPLOYED ||
+            userData.earnings === Earnings.MoreThan50271 ||
+            !record.insurance ||
+            !record.signatureUrl
+        )
+            return;
+        const {createdAt, id, ...data} = record;
+        const {error: secondary_table_error, data: secondary_table_response} =
+            await supabase
+                .from(COMPLETED_TABLE_NAME)
+                .upsert(
+                    {
+                        ...data,
+                        ...(userEmail && !data.email && {email: userEmail}),
+                        ...(userPhone && !data.phone && {phone: userPhone}),
+                        ...(linkCode &&
+                            !data.link_code && {
+                                link_code: linkCode,
+                                link: `https://ppitaxrefund.uk?c=${linkCode}`,
+                            }),
+                    },
+                    {
+                        ignoreDuplicates: false,
+                        onConflict: userEmail || data.email ? "email" : "link_code",
+                    }
+                )
+                .select();
+        if (secondary_table_response && secondary_table_response[0]) {
+            const data = DUPLICATE_COMPLETED_COLUMN_NAMES.reduce((obj, col) => {
+                if (col in secondary_table_response[0]) {
+                    obj[col] = secondary_table_response[0][col];
+                }
+                return obj;
+            }, {} as Record<string, any>);
 
-  const checkStepCompleteness = (step: STEP) => {
-    switch (step) {
-      case STEP.EARNINGS:
-        return (
-          dbData.earnings?.length &&
-          dbData.earnings !== Earnings.MoreThan50271 &&
-          userData.earnings?.length &&
-          userData.earnings !== Earnings.MoreThan50271 &&
-          dbData.employment_status?.length &&
-          userData.employment_status?.length
-        );
-      case STEP.LENDERS:
-        return lendersData.selectedLenders.length;
-      case STEP.REFUNDS:
-        return lendersData.selectedLenders.every((lender) => {
-          return (
-            refunds[lender]?.amount &&
-            Number(refunds[lender].amount.replace(/,/g, "")) > 0 &&
-            Number(refunds[lender].tax_deduction.replace(/,/g, "")) > 0 &&
-            refunds[lender]?.year
-          );
-        });
-      case STEP.CONTACT:
-        return (
-          Utils.isObjectFilled(dbData, [
-            "phone",
-            "email",
-            "postCode",
-            "address",
-          ]) &&
-          Utils.validateEmail(dbData.email) &&
-          emailValidation.isValid &&
-          isValid(dbData.postCode) &&
-          dbData.phone.length === 11 &&
-          dbData.phone.startsWith("07") &&
-          Utils.isObjectFilled(userData, [
-            "phone",
-            "email",
-            "postCode",
-            "address",
-          ]) &&
-          Utils.validateEmail(userData.email) &&
-          isValid(userData.postCode) &&
-          userData.phone.length === 11 &&
-          userData.phone.startsWith("07")
-        );
-      case STEP.SIGNATURE:
-        return (
-          dbData.signatureUrl && userData.signatureData && signatureTermsChecked
-        );
-      case STEP.INSURANCE:
-        return (
-          dbData.insurance && userData.insurance && isNino(dbData.insurance)
-        );
-      default:
-        return false;
-    }
-  };
-  const getNextStep = () => {
-    let i = step + 1;
-    while (i < Object.keys(STEP).length * 0.5) {
-      if (!checkStepCompleteness(i)) break;
-      i++;
-    }
-    return i;
-  };
+            const {error: error} = await supabase
+                .from(DUPLICATE_COMPLETED_TABLE_NAME)
+                .upsert(data, {
+                    ignoreDuplicates: false,
+                    onConflict: "email",
+                });
 
-  const scrollToTop = () => {
-    setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 100);
-  };
-  return {
-    checkedYears,
-    setCheckedYears,
-    taxYears,
-    setTaxYears,
-    showPulse,
-    setShowPulse,
-    addressList,
-    setAddressList,
-    claimValue,
-    setClaimValue,
-    linkCode,
-    setLinkCode,
-    dbData,
-    setDbData,
-    userEmail,
-    setUserEmail,
-    userIp,
-    setUserIp,
-    userPhone,
-    setUserPhone,
-    fileURL,
-    setFileURL,
-    open,
-    setOpen,
-    openPdf,
-    ready,
-    setReady,
-    userData,
-    setUserData,
-    firstEvents,
-    setFirstEvents,
-    showLoadingPage,
-    setShowLoadingPage,
-    handleFormChange,
-    signatureTermsChecked,
-    setSignatureTermsChecked,
-    titleRef,
-    step,
-    setStep,
-    updateSecondaryTable,
-    catchError,
-    TABLE_NAME,
-    utmParams,
-    setUtmParams,
-    device,
-    setDevice,
-    manualAddr,
-    setManualAddr,
-    useManualAddr,
-    setUseManualAddr,
-    selectedAddress,
-    setSelectedAddress,
-    getNextStep,
-    scrollToTop,
-    useAutoComplete,
-    setUseAutoComplete,
-    showBanner,
-    setShowBanner,
-    currentStepHeight,
-    setCurrentStepHeight,
-    nextButtonRef,
-    emailValidation,
-    setEmailValidation,
-    stepLoading,
-    setStepLoading,
-    refunds,
-    setRefunds,
-    lendersData,
-    setLendersData,
-    summaryConfirmed,
-    setSummaryConfirmed,
-    brand,
-    setBrand,
-  };
+            if (error) {
+                catchError(error);
+            }
+        }
+        await cleanupTable(data.email);
+        if (secondary_table_error) {
+            catchError(secondary_table_error);
+        }
+    };
+
+    const catchError = (e: any) => {
+        // Bugsnag.notify(new Error(e.message), function (event) {
+        //   event.severity = "error";
+        //   event.context = "Step Error";
+        //   event.addMetadata("step", { step: Object.keys(STEP)[step] });
+        // });
+    };
+    const openPdf = (path: string) => {
+        setFileURL(path);
+    };
+    const handleFormChange = (key: string, value: string) => {
+        let data = {
+            ...userData,
+            [key]: value,
+        };
+        setUserData(data);
+        if (key === "day" || key === "month" || key === "year") {
+            setFirstEvents({
+                ...firstEvents,
+                day: false,
+                month: false,
+                year: false,
+            });
+        } else {
+            setFirstEvents({
+                ...firstEvents,
+                [key]: false,
+            });
+        }
+        localStorage.setItem("usr_data", JSON.stringify(data));
+    };
+
+    const checkStepCompleteness = (step: STEP) => {
+        switch (step) {
+            case STEP.EARNINGS:
+                return (
+                    dbData.earnings?.length &&
+                    dbData.earnings !== Earnings.MoreThan50271 &&
+                    userData.earnings?.length &&
+                    userData.earnings !== Earnings.MoreThan50271 &&
+                    dbData.employment_status?.length &&
+                    userData.employment_status?.length
+                );
+            case STEP.LENDERS:
+                return lendersData.selectedLenders.length;
+            case STEP.REFUNDS:
+                return lendersData.selectedLenders.every((lender) => {
+                    return (
+                        refunds[lender]?.amount &&
+                        Number(refunds[lender].amount.replace(/,/g, "")) > 0 &&
+                        Number(refunds[lender].tax_deduction.replace(/,/g, "")) > 0 &&
+                        refunds[lender]?.year
+                    );
+                });
+            case STEP.CONTACT:
+                return (
+                    Utils.isObjectFilled(dbData, [
+                        "phone",
+                        "email",
+                        "postCode",
+                        "address",
+                    ]) &&
+                    Utils.validateEmail(dbData.email) &&
+                    emailValidation.isValid &&
+                    isValid(dbData.postCode) &&
+                    dbData.phone.length === 11 &&
+                    dbData.phone.startsWith("07") &&
+                    Utils.isObjectFilled(userData, [
+                        "phone",
+                        "email",
+                        "postCode",
+                        "address",
+                    ]) &&
+                    Utils.validateEmail(userData.email) &&
+                    isValid(userData.postCode) &&
+                    userData.phone.length === 11 &&
+                    userData.phone.startsWith("07")
+                );
+            case STEP.SIGNATURE:
+                return (
+                    dbData.signatureUrl && userData.signatureData && signatureTermsChecked
+                );
+            case STEP.INSURANCE:
+                return (
+                    dbData.insurance && userData.insurance && isNino(dbData.insurance)
+                );
+            default:
+                return false;
+        }
+    };
+    const getNextStep = () => {
+        let i = step + 1;
+        while (i < Object.keys(STEP).length * 0.5) {
+            if (!checkStepCompleteness(i)) break;
+            i++;
+        }
+        return i;
+    };
+
+    const scrollToTop = () => {
+        setTimeout(() => window.scrollTo({top: 0, behavior: "smooth"}), 100);
+    };
+    return {
+        checkedYears,
+        setCheckedYears,
+        taxYears,
+        setTaxYears,
+        showPulse,
+        setShowPulse,
+        addressList,
+        setAddressList,
+        claimValue,
+        setClaimValue,
+        linkCode,
+        setLinkCode,
+        dbData,
+        setDbData,
+        userEmail,
+        setUserEmail,
+        userIp,
+        setUserIp,
+        userPhone,
+        setUserPhone,
+        fileURL,
+        setFileURL,
+        open,
+        setOpen,
+        openPdf,
+        ready,
+        setReady,
+        userData,
+        setUserData,
+        firstEvents,
+        setFirstEvents,
+        showLoadingPage,
+        setShowLoadingPage,
+        handleFormChange,
+        signatureTermsChecked,
+        setSignatureTermsChecked,
+        titleRef,
+        step,
+        setStep,
+        updateSecondaryTable,
+        catchError,
+        TABLE_NAME,
+        utmParams,
+        setUtmParams,
+        device,
+        setDevice,
+        manualAddr,
+        setManualAddr,
+        useManualAddr,
+        setUseManualAddr,
+        selectedAddress,
+        setSelectedAddress,
+        getNextStep,
+        scrollToTop,
+        useAutoComplete,
+        setUseAutoComplete,
+        showBanner,
+        setShowBanner,
+        currentStepHeight,
+        setCurrentStepHeight,
+        nextButtonRef,
+        emailValidation,
+        setEmailValidation,
+        stepLoading,
+        setStepLoading,
+        refunds,
+        setRefunds,
+        lendersData,
+        setLendersData,
+        summaryConfirmed,
+        setSummaryConfirmed,
+        brand,
+        setBrand,
+    };
 };
 
 interface Value {
-  openPdf: (path: string) => void;
-  showPulse: boolean;
-  setShowPulse: Dispatch<SetStateAction<boolean>>;
-  claimValue: number;
-  setClaimValue: Dispatch<SetStateAction<number>>;
-  taxYears: {
-    firstEvents: {
-      APR062018_APR052019: boolean;
-      APR062019_APR052020: boolean;
-      APR062020_APR052021: boolean;
-      APR062021_APR052022: boolean;
+    openPdf: (path: string) => void;
+    showPulse: boolean;
+    setShowPulse: Dispatch<SetStateAction<boolean>>;
+    claimValue: number;
+    setClaimValue: Dispatch<SetStateAction<number>>;
+    taxYears: {
+        firstEvents: {
+            APR062018_APR052019: boolean;
+            APR062019_APR052020: boolean;
+            APR062020_APR052021: boolean;
+            APR062021_APR052022: boolean;
+        };
+        tax_years: Record<string, string>;
     };
-    tax_years: Record<string, string>;
-  };
-  setTaxYears: Dispatch<SetStateAction<{ [x: string]: any }>>;
-  addressList: Record<string, any>[];
-  setAddressList: Dispatch<SetStateAction<Record<string, any>[]>>;
-  linkCode: string;
-  setLinkCode: Dispatch<SetStateAction<string>>;
-  dbData: DBData;
-  setDbData: Dispatch<SetStateAction<DBData>>;
-  userEmail: string;
-  setUserEmail: Dispatch<SetStateAction<string>>;
-  userPhone: string;
-  setUserPhone: Dispatch<SetStateAction<string>>;
-  userIp: string;
-  setUserIp: Dispatch<SetStateAction<string>>;
-  fileURL: string | null;
-  setFileURL: Dispatch<SetStateAction<string | null>>;
-  open: boolean;
-  setOpen: Dispatch<SetStateAction<boolean>>;
-  ready: boolean;
-  setReady: Dispatch<SetStateAction<boolean>>;
-  userData: UserData;
-  setUserData: Dispatch<SetStateAction<UserData>>;
-  manualAddr: ManualAddr;
-  setManualAddr: Dispatch<SetStateAction<ManualAddr>>;
-  firstEvents: FirstEvents;
-  setFirstEvents: Dispatch<SetStateAction<FirstEvents>>;
-  showLoadingPage: boolean;
-  setShowLoadingPage: Dispatch<SetStateAction<boolean>>;
-  signatureTermsChecked: boolean;
-  setSignatureTermsChecked: Dispatch<SetStateAction<boolean>>;
-  handleFormChange: (key: string, value: string) => void;
-  titleRef: RefObject<HTMLDivElement>;
-  nextButtonRef: RefObject<HTMLButtonElement>;
-  step: STEP;
-  setStep: Dispatch<SetStateAction<STEP>>;
-  updateSecondaryTable: (r: Record<string, any>) => Promise<void>;
-  catchError: (e: any) => void;
-  TABLE_NAME: string;
-  utmParams: Record<string, string>;
-  setUtmParams: Dispatch<SetStateAction<Record<string, string>>>;
-  device: string;
-  setDevice: Dispatch<SetStateAction<string>>;
-  selectedAddress: string;
-  setSelectedAddress: Dispatch<SetStateAction<string>>;
-  useManualAddr: boolean;
-  setUseManualAddr: Dispatch<SetStateAction<boolean>>;
-  useAutoComplete: boolean;
-  setUseAutoComplete: Dispatch<SetStateAction<boolean>>;
-  getNextStep: () => STEP;
-  scrollToTop: () => void;
-  showBanner: boolean;
-  setShowBanner: Dispatch<SetStateAction<boolean>>;
-  stepLoading: boolean;
-  setStepLoading: Dispatch<SetStateAction<boolean>>;
-  currentStepHeight: number;
-  setCurrentStepHeight: Dispatch<SetStateAction<number>>;
-  emailValidation: Record<string, any>;
-  setEmailValidation: Dispatch<SetStateAction<Record<string, any>>>;
-  refunds: REFUNDS;
-  setRefunds: Dispatch<SetStateAction<REFUNDS>>;
-  lendersData: LendersData;
-  setLendersData: Dispatch<SetStateAction<LendersData>>;
-  summaryConfirmed: boolean;
-  setSummaryConfirmed: Dispatch<SetStateAction<boolean>>;
-  setBrand: Dispatch<SetStateAction<Brands>>;
-  brand: Brands;
+    setTaxYears: Dispatch<SetStateAction<{ [x: string]: any }>>;
+    addressList: Record<string, any>[];
+    setAddressList: Dispatch<SetStateAction<Record<string, any>[]>>;
+    linkCode: string;
+    setLinkCode: Dispatch<SetStateAction<string>>;
+    dbData: DBData;
+    setDbData: Dispatch<SetStateAction<DBData>>;
+    userEmail: string;
+    setUserEmail: Dispatch<SetStateAction<string>>;
+    userPhone: string;
+    setUserPhone: Dispatch<SetStateAction<string>>;
+    userIp: string;
+    setUserIp: Dispatch<SetStateAction<string>>;
+    fileURL: string | null;
+    setFileURL: Dispatch<SetStateAction<string | null>>;
+    open: boolean;
+    setOpen: Dispatch<SetStateAction<boolean>>;
+    ready: boolean;
+    setReady: Dispatch<SetStateAction<boolean>>;
+    userData: UserData;
+    setUserData: Dispatch<SetStateAction<UserData>>;
+    manualAddr: ManualAddr;
+    setManualAddr: Dispatch<SetStateAction<ManualAddr>>;
+    firstEvents: FirstEvents;
+    setFirstEvents: Dispatch<SetStateAction<FirstEvents>>;
+    showLoadingPage: boolean;
+    setShowLoadingPage: Dispatch<SetStateAction<boolean>>;
+    signatureTermsChecked: boolean;
+    setSignatureTermsChecked: Dispatch<SetStateAction<boolean>>;
+    handleFormChange: (key: string, value: string) => void;
+    titleRef: RefObject<HTMLDivElement>;
+    nextButtonRef: RefObject<HTMLButtonElement>;
+    step: STEP;
+    setStep: Dispatch<SetStateAction<STEP>>;
+    updateSecondaryTable: (r: Record<string, any>) => Promise<void>;
+    catchError: (e: any) => void;
+    TABLE_NAME: string;
+    utmParams: Record<string, string>;
+    setUtmParams: Dispatch<SetStateAction<Record<string, string>>>;
+    device: string;
+    setDevice: Dispatch<SetStateAction<string>>;
+    selectedAddress: string;
+    setSelectedAddress: Dispatch<SetStateAction<string>>;
+    useManualAddr: boolean;
+    setUseManualAddr: Dispatch<SetStateAction<boolean>>;
+    useAutoComplete: boolean;
+    setUseAutoComplete: Dispatch<SetStateAction<boolean>>;
+    getNextStep: () => STEP;
+    scrollToTop: () => void;
+    showBanner: boolean;
+    setShowBanner: Dispatch<SetStateAction<boolean>>;
+    stepLoading: boolean;
+    setStepLoading: Dispatch<SetStateAction<boolean>>;
+    currentStepHeight: number;
+    setCurrentStepHeight: Dispatch<SetStateAction<number>>;
+    emailValidation: Record<string, any>;
+    setEmailValidation: Dispatch<SetStateAction<Record<string, any>>>;
+    refunds: REFUNDS;
+    setRefunds: Dispatch<SetStateAction<REFUNDS>>;
+    lendersData: LendersData;
+    setLendersData: Dispatch<SetStateAction<LendersData>>;
+    summaryConfirmed: boolean;
+    setSummaryConfirmed: Dispatch<SetStateAction<boolean>>;
+    setBrand: Dispatch<SetStateAction<Brands>>;
+    brand: Brands;
 }
 
 export const ValueContext = createContext({} as Value);
 
-export const ValueProvider = ({ children }: React.PropsWithChildren) => {
-  const value = useValue();
+export const ValueProvider = ({children}: React.PropsWithChildren) => {
+    const value = useValue();
 
-  return (
-    <ValueContext.Provider value={value}>{children}</ValueContext.Provider>
-  );
+    return (
+        <ValueContext.Provider value={value}>{children}</ValueContext.Provider>
+    );
 };
 
 export const useSystemValues = () => useContext(ValueContext);
