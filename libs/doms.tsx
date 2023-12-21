@@ -66,7 +66,7 @@ const ALL_DONE = () => {
                 <br/>
                 You can download a copy of our terms and conditions by clicking the button below.
             </p>
-            <div className="flex items-start bg-gray-50 dark:bg-gray-600 rounded-xl p-5 w-fit mt-10 mb-8 md:mb-20">
+            <div className="flex items-start bg-gray-50 dark:bg-gray-600 rounded-xl p-2 w-fit mt-10 mb-8 md:mb-20">
                 <div className="me-2 flex flex-col">
                     <div className="flex items-center gap-2 text-sm font-medium text-gray-900 dark:text-white pb-2">
                         <svg
