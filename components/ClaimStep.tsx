@@ -1,445 +1,440 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, {useEffect, useRef, useState} from "react";
 import Title from "./Title";
-import { useSystemValues } from "@/contexts/ValueContext";
-import { Brands, STEP } from "@/libs/constants";
-import {
-  NEXT_BUTTON_TIMERS,
-  NEXT_BUTTON_TEXTS,
-  NEXT_BUTTON_HELPERS,
-} from "@/libs/doms";
+import {useSystemValues} from "@/contexts/ValueContext";
+import {Brands, STEP} from "@/libs/constants";
+import {NEXT_BUTTON_HELPERS, NEXT_BUTTON_TEXTS, NEXT_BUTTON_TIMERS,} from "@/libs/doms";
 import NextButton from "./NextButton";
-import { nanoid } from "nanoid";
-import { isValid } from "postcode";
+import {nanoid} from "nanoid";
+import {isValid} from "postcode";
 import supabase from "utils/client";
-import { Earnings, EmploymentStatus } from "./steps/Income";
+import {Earnings, EmploymentStatus} from "./steps/Income";
 import Utils from "../libs/utils";
+
 const isNino = require("is-national-insurance-number");
 
 type Props = {
-  children: React.ReactNode;
-  step: STEP;
+    children: React.ReactNode;
+    step: STEP;
 };
 
-const ClaimStep = ({ children, step }: Props) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const {
-    openPdf,
-    step: currStep,
-    linkCode,
-    setLinkCode,
-    dbData,
-    setDbData,
-    userEmail,
-    setUserEmail,
-    userIp,
-    firstEvents,
-    setFirstEvents,
-    userData,
-    setUserData,
-    signatureTermsChecked,
-    setStep,
-    updateSecondaryTable,
-    catchError,
-    setShowLoadingPage,
-    TABLE_NAME,
-    utmParams,
-    device,
-    useManualAddr,
-    manualAddr,
-    setSelectedAddress,
-    getNextStep,
-    scrollToTop,
-    setCurrentStepHeight,
-    emailValidation,
-    setStepLoading,
-    lendersData,
-    setLendersData,
-    refunds,
-    setRefunds,
-    summaryConfirmed,
-    brand,
-  } = useSystemValues();
+const ClaimStep = ({children, step}: Props) => {
+    const ref = useRef<HTMLDivElement>(null);
+    const {
+        openPdf,
+        step: currStep,
+        linkCode,
+        setLinkCode,
+        dbData,
+        setDbData,
+        userEmail,
+        setUserEmail,
+        userIp,
+        firstEvents,
+        setFirstEvents,
+        userData,
+        setUserData,
+        signatureTermsChecked,
+        setStep,
+        updateSecondaryTable,
+        catchError,
+        setShowLoadingPage,
+        TABLE_NAME,
+        utmParams,
+        device,
+        useManualAddr,
+        manualAddr,
+        setSelectedAddress,
+        getNextStep,
+        scrollToTop,
+        setCurrentStepHeight,
+        emailValidation,
+        setStepLoading,
+        lendersData,
+        setLendersData,
+        refunds,
+        setRefunds,
+        summaryConfirmed,
+        brand,
+    } = useSystemValues();
 
-  const [recalibrate, setRecalibrate] = useState(false);
+    const [recalibrate, setRecalibrate] = useState(false);
 
-  // recalculate dynamic height when height of element changes
-  useEffect(() => {
-    if (step === currStep) {
-      const resizeObserver = new ResizeObserver((entries) => {
-        for (const entry of entries) {
-          if (entry.target === ref.current) {
-            setRecalibrate(true);
-          }
-        }
-      });
-
-      if (ref.current) {
-        resizeObserver.observe(ref.current);
-      }
-
-      // Clean up the observer when the component unmounts
-      return () => {
-        if (ref.current) {
-          resizeObserver.unobserve(ref.current);
-        }
-      };
-    }
-  }, [currStep]);
-
-  useEffect(() => {
-    if (!ref.current) {
-      return;
-    }
-    if (step === currStep) {
-      if (recalibrate) {
-        const { height } = ref.current.getBoundingClientRect();
-        setTimeout(() => {
-          setCurrentStepHeight(height);
-          setRecalibrate(false);
-        }, 500); // timeout has to be same duration as slide animation
-      }
-    }
-  }, [currStep, recalibrate, ref.current]);
-
-  const base64ToFile = async (base64String: string) =>
-    new File(
-      [await fetch(base64String).then((res) => res.blob())],
-      `${+new Date()}.png`
-    );
-
-  const nextStep = async () => {
-    let proceed = false;
-    setStepLoading(true);
-    switch (currStep) {
-      case STEP.EARNINGS:
-        setFirstEvents({
-          ...firstEvents,
-          earnings: !userData.employment_status,
-          employment_status: false,
-        });
-        const is_unemployed =
-          userData.employment_status === EmploymentStatus.UNEMPLOYED;
-        const should_proceed =
-          (userData.employment_status && userData.earnings?.length) ||
-          is_unemployed;
-        if (should_proceed) {
-          if (is_unemployed) {
-            userData.earnings = Earnings.LessThan12570;
-            setUserData((prev) => ({
-              ...prev,
-              ...userData,
-            }));
-          }
-          const valueChanged =
-            userData.earnings !== dbData.earnings ||
-            userData.employment_status !== dbData.employment_status;
-          if ((userEmail || linkCode) && valueChanged) {
-            const { data, error } = await supabase
-              .from(TABLE_NAME)
-              .update({
-                employment_status: userData.employment_status,
-                earnings: userData.earnings,
-                brand: Brands[brand],
-              })
-              .match(userEmail ? { email: userEmail } : { link_code: linkCode })
-              .select();
-            if (data?.length) {
-              await updateSecondaryTable({
-                ...data[0],
-              });
-              setDbData(data[0]);
-            }
-            if (error) {
-              catchError(error);
-            }
-          }
-          proceed = true;
-        }
-        break;
-      case STEP.LENDERS:
-        setLendersData({
-          ...lendersData,
-          firstEvent: false,
-        });
-        if (lendersData.selectedLenders.length) {
-          proceed = true;
-        }
-        break;
-      case STEP.REFUNDS:
-        for (const lender in refunds) {
-          refunds[lender] = {
-            ...refunds[lender],
-            firstEvent: {
-              year: false,
-              amount: false,
-              tax_deduction: false,
-            },
-          };
-        }
-
-        setRefunds({ ...refunds });
-
-        const can_proceed = lendersData.selectedLenders.length && lendersData.selectedLenders.every((lender) => {
-          return (
-            refunds[lender]?.amount &&
-            Number(refunds[lender].amount.replace(/,/g, "")) > 0 &&
-            Number(refunds[lender].tax_deduction.replace(/,/g, "")) > 0 &&
-            refunds[lender]?.year
-          );
-        });
-        if (can_proceed) {
-          setShowLoadingPage(true);
-          setTimeout(() => {
-            setShowLoadingPage(false);
-            setStep(getNextStep());
-          }, 3000);
-        }
-        break;
-      case STEP.CONTACT:
-        setFirstEvents({
-          ...firstEvents,
-          phone: false,
-          email: false,
-          postCode: false,
-          ...(useManualAddr
-            ? { addressLine1: false, townOrCity: false }
-            : { address: false }),
-        });
-        const { insurance, signatureData, ...details } = userData;
-        if (useManualAddr) {
-          const { addressLine1, addressLine2, townOrCity, postCode } =
-            manualAddr;
-          if (!addressLine1 || !townOrCity) {
-            details.address = ""; //prevent proceeding
-          } else {
-            Object.assign(details, {
-              address: `${addressLine1}, ${
-                addressLine2 ? addressLine2 + ", " : ""
-              }${townOrCity}`,
-              postCode,
-            });
-            setSelectedAddress(details.address);
-            setUserData((prev) => ({ ...prev, ...details }));
-          }
-        }
-        if (
-          Utils.isObjectFilled(details, [
-            "phone",
-            "email",
-            "postCode",
-            "address",
-          ]) &&
-          Utils.validateEmail(details.email) &&
-          emailValidation.isValid &&
-          isValid(details.postCode) &&
-          details.phone.length === 11 &&
-          details.phone.startsWith("07")
-        ) {
-          const formattedDetails = Utils.formatUserDetails(details);
-          if (Utils.hasObjectValueChanged(formattedDetails, dbData)) {
-            // if email has changed, copy current data to new row, otherwise only update changed fields
-            delete dbData.id;
-            const diff =
-              details.email === userEmail
-                ? Utils.getObjectDifference(dbData, formattedDetails)
-                : Utils.getObjectDifference(
-                    {},
-                    { ...dbData, insurance: null, ...formattedDetails }
-                  ); // strip out empty fields;
-            // set a new link_code either if there isnt an existing one or when user email has changed
-            const link_code = linkCode
-              ? details.email !== userEmail
-                ? nanoid(9)
-                : linkCode
-              : nanoid(9);
-            const { data, error } = await supabase
-              .from(TABLE_NAME)
-              .upsert(
-                {
-                  ...utmParams,
-                  ...diff,
-                  link_code,
-                  link: `https://ppitaxrefund.uk?c=${link_code}`,
-                  email: details.email,
-                  user_ip: userIp,
-                  estimated_total: userData.amount,
-                  estimated_total_difference: Number(
-                    userData.amount.replace(/,/g, "")
-                  ),
-                  domain: "https://ppitaxrefund.uk",
-                  device,
-                  brand: Brands[brand],
-                },
-                {
-                  // upserting with these options creates new entry if email doesn't exist or merge existing fields if it does
-                  ignoreDuplicates: false,
-                  onConflict: "email",
+    // recalculate dynamic height when height of element changes
+    useEffect(() => {
+        if (step === currStep) {
+            const resizeObserver = new ResizeObserver((entries) => {
+                for (const entry of entries) {
+                    if (entry.target === ref.current) {
+                        setRecalibrate(true);
+                    }
                 }
-              )
-              .select();
+            });
 
-            if (data?.[0]) {
-              setDbData(data[0]);
-              await updateSecondaryTable({
-                ...data[0],
-              });
-              setUserEmail(details.email);
-              setLinkCode(link_code);
+            if (ref.current) {
+                resizeObserver.observe(ref.current);
             }
-            if (error) {
-              catchError(error);
-            }
-          }
-          proceed = true;
-        }
-        break;
-      case STEP.INSURANCE:
-        setFirstEvents({ ...firstEvents, insurance: false });
 
-        if (userData.insurance && isNino(userData.insurance)) {
-          if (userData.insurance !== dbData.insurance) {
-            const { data, error } = await supabase
-              .from(TABLE_NAME)
-              .update({ insurance: userData.insurance, brand: Brands[brand] })
-              .match({ email: userEmail })
-              .select();
-
-            if (data?.length) {
-              setDbData(data[0]);
-              await updateSecondaryTable(data[0]);
-            }
-            if (error) {
-              catchError(error);
-            }
-          }
-          proceed = true;
-        }
-        break;
-      case STEP.SIGNATURE:
-        setFirstEvents({
-          ...firstEvents,
-          signatureData: false,
-          signatureTermsChecked: false,
-        });
-        if (userData.signatureData && signatureTermsChecked) {
-          const signatureUrlPrefix =
-            "https://zkfqakvzqywbqfuvgyzt.supabase.co/storage/v1/object/public/signatures/";
-
-          const { data: sigData } = await supabase.storage
-            .from("signatures")
-            .upload(
-              `claim-form/${+new Date()}.png`,
-              await base64ToFile(userData.signatureData)
-            );
-
-          const { data, error } = await supabase
-            .from(TABLE_NAME)
-            .update({
-              signatureUrl: signatureUrlPrefix + sigData?.path,
-              completed: true,
-              brand: Brands[brand],
-            })
-            .match({ email: userEmail })
-            .select();
-          if (data?.length) {
-            setDbData(data[0]);
-            await updateSecondaryTable(data[0]);
-          }
-          if (error) {
-            catchError(error);
-          }
-          proceed = true;
-          localStorage.clear();
-        }
-        break;
-      case STEP.SUMMARY:
-        setFirstEvents((prev) => ({ ...prev, summary: false }));
-        if (summaryConfirmed) {
-          const refund_data = {} as {
-            [year: string]: {
-              amount: string;
-              tax_deduction: string;
-              gross: string;
-              net: string;
+            // Clean up the observer when the component unmounts
+            return () => {
+                if (ref.current) {
+                    resizeObserver.unobserve(ref.current);
+                }
             };
-          };
-          for (const lender in refunds) {
-            if (lendersData.selectedLenders.includes(lender)) {
-              const lender_year = refunds[lender].year;
-              const prev_data = refund_data[lender_year] || {
-                amount: 0,
-                tax_deduction: 0,
-              };
-              const amount = (
-                +prev_data["amount"] +
-                Number(refunds[lender].amount.replace(/,/g, ""))
-              ).toFixed(2);
-              const tax_deduction = (
-                +prev_data["tax_deduction"] +
-                Number(refunds[lender].tax_deduction.replace(/,/g, ""))
-              ).toFixed(2);
-              const gross = (+tax_deduction / 0.2).toFixed(2);
-              const net = (+gross - +tax_deduction).toFixed(2);
-
-              refund_data[lender_year] = {
-                amount,
-                tax_deduction,
-                gross,
-                net,
-              };
-            }
-          }
-          if (Utils.hasObjectValueChanged(refund_data, dbData.refunds || {})) {
-            await updateSecondaryTable({ ...dbData, refunds: refund_data });
-          }
-          setShowLoadingPage(true);
-          setTimeout(() => {
-            setShowLoadingPage(false);
-            setStep(getNextStep());
-          }, 5000);
         }
-        break;
-      case STEP.ALL_DONE:
-        setStep(STEP.INIT);
-        break;
-      default:
-        break;
-    }
-    document.getElementById("btnNext")?.blur();
-    if (proceed) {
-      setStep(getNextStep());
-    }
-    setStepLoading(false);
-    scrollToTop();
-  };
+    }, [currStep]);
 
-  return (
-    <div
-      ref={ref}
-      className={`absolute w-full transition-[opacity,left] px-1 ease-in delay-${Math.abs(
-        50 * (currStep - step) || 50
-      )}  duration-[500ms] ${
-        step === currStep
-          ? "left-0 opacity-1"
-          : step < currStep
-          ? `-left-[150%] opacity-0`
-          : `left-[100vw] opacity-0`
-      }`}
-    >
-      <Title step={step} />
-      {children}
-      {step !== STEP.ALL_DONE && (
-        <div className="px-1">
-          <NextButton
-            onClick={nextStep}
-            timer={NEXT_BUTTON_TIMERS[step]}
-            label={NEXT_BUTTON_TEXTS[step]}
-            helper={NEXT_BUTTON_HELPERS(step, openPdf)}
-          />
+    useEffect(() => {
+        if (!ref.current) {
+            return;
+        }
+        if (step === currStep) {
+            if (recalibrate) {
+                const {height} = ref.current.getBoundingClientRect();
+                setTimeout(() => {
+                    setCurrentStepHeight(height);
+                    setRecalibrate(false);
+                }, 500); // timeout has to be same duration as slide animation
+            }
+        }
+    }, [currStep, recalibrate, ref.current]);
+
+    const base64ToFile = async (base64String: string) =>
+        new File(
+            [await fetch(base64String).then((res) => res.blob())],
+            `${+new Date()}.png`
+        );
+
+    const nextStep = async () => {
+        let proceed = false;
+        setStepLoading(true);
+        switch (currStep) {
+            case STEP.EARNINGS:
+                setFirstEvents({
+                    ...firstEvents,
+                    earnings: !userData.employment_status,
+                    employment_status: false,
+                });
+                const is_unemployed =
+                    userData.employment_status === EmploymentStatus.UNEMPLOYED;
+                const should_proceed =
+                    (userData.employment_status && userData.earnings?.length) ||
+                    is_unemployed;
+                if (should_proceed) {
+                    if (is_unemployed) {
+                        userData.earnings = Earnings.LessThan12570;
+                        setUserData((prev) => ({
+                            ...prev,
+                            ...userData,
+                        }));
+                    }
+                    const valueChanged =
+                        userData.earnings !== dbData.earnings ||
+                        userData.employment_status !== dbData.employment_status;
+                    if ((userEmail || linkCode) && valueChanged) {
+                        const {data, error} = await supabase
+                            .from(TABLE_NAME)
+                            .update({
+                                employment_status: userData.employment_status,
+                                earnings: userData.earnings,
+                                brand: Brands[brand],
+                            })
+                            .match(userEmail ? {email: userEmail} : {link_code: linkCode})
+                            .select();
+                        if (data?.length) {
+                            await updateSecondaryTable({
+                                ...data[0],
+                            });
+                            setDbData(data[0]);
+                        }
+                        if (error) {
+                            catchError(error);
+                        }
+                    }
+                    proceed = true;
+                }
+                break;
+            case STEP.LENDERS:
+                setLendersData({
+                    ...lendersData,
+                    firstEvent: false,
+                });
+                if (lendersData.selectedLenders.length) {
+                    proceed = true;
+                }
+                break;
+            case STEP.REFUNDS:
+                for (const lender in refunds) {
+                    refunds[lender] = {
+                        ...refunds[lender],
+                        firstEvent: {
+                            year: false,
+                            amount: false,
+                            tax_deduction: false,
+                        },
+                    };
+                }
+
+                setRefunds({...refunds});
+
+                const can_proceed = lendersData.selectedLenders.length && lendersData.selectedLenders.every((lender) => {
+                    return (
+                        refunds[lender]?.amount &&
+                        Number(refunds[lender].amount.replace(/,/g, "")) > 0 &&
+                        Number(refunds[lender].tax_deduction.replace(/,/g, "")) > 0 &&
+                        refunds[lender]?.year
+                    );
+                });
+                if (can_proceed) {
+                    setShowLoadingPage(true);
+                    setTimeout(() => {
+                        setShowLoadingPage(false);
+                        setStep(getNextStep());
+                    }, 3000);
+                }
+                break;
+            case STEP.CONTACT:
+                setFirstEvents({
+                    ...firstEvents,
+                    phone: false,
+                    email: false,
+                    postCode: false,
+                    ...(useManualAddr
+                        ? {addressLine1: false, townOrCity: false}
+                        : {address: false}),
+                });
+                const {insurance, signatureData, ...details} = userData;
+                if (useManualAddr) {
+                    const {addressLine1, addressLine2, townOrCity, postCode} =
+                        manualAddr;
+                    if (!addressLine1 || !townOrCity) {
+                        details.address = ""; //prevent proceeding
+                    } else {
+                        Object.assign(details, {
+                            address: `${addressLine1}, ${
+                                addressLine2 ? addressLine2 + ", " : ""
+                            }${townOrCity}`,
+                            postCode,
+                        });
+                        setSelectedAddress(details.address);
+                        setUserData((prev) => ({...prev, ...details}));
+                    }
+                }
+                if (
+                    Utils.isObjectFilled(details, [
+                        "phone",
+                        "email",
+                        "postCode",
+                        "address",
+                    ]) &&
+                    Utils.validateEmail(details.email) &&
+                    emailValidation.isValid &&
+                    isValid(details.postCode) &&
+                    details.phone.length === 11 &&
+                    details.phone.startsWith("07")
+                ) {
+                    const formattedDetails = Utils.formatUserDetails(details);
+                    if (Utils.hasObjectValueChanged(formattedDetails, dbData)) {
+                        // if email has changed, copy current data to new row, otherwise only update changed fields
+                        delete dbData.id;
+                        const diff =
+                            details.email === userEmail
+                                ? Utils.getObjectDifference(dbData, formattedDetails)
+                                : Utils.getObjectDifference(
+                                    {},
+                                    {...dbData, insurance: null, ...formattedDetails}
+                                ); // strip out empty fields;
+                        // set a new link_code either if there isnt an existing one or when user email has changed
+                        const link_code = linkCode
+                            ? details.email !== userEmail
+                                ? nanoid(9)
+                                : linkCode
+                            : nanoid(9);
+                        const {data, error} = await supabase
+                            .from(TABLE_NAME)
+                            .upsert(
+                                {
+                                    ...utmParams,
+                                    ...diff,
+                                    link_code,
+                                    link: `https://ppitaxrefund.uk?c=${link_code}`,
+                                    email: details.email,
+                                    user_ip: userIp,
+                                    estimated_total: userData.amount,
+                                    estimated_total_difference: Number(
+                                        userData.amount.replace(/,/g, "")
+                                    ),
+                                    domain: "https://ppitaxrefund.uk",
+                                    device,
+                                    brand: Brands[brand],
+                                },
+                                {
+                                    // upserting with these options creates new entry if email doesn't exist or merge existing fields if it does
+                                    ignoreDuplicates: false,
+                                    onConflict: "email",
+                                }
+                            )
+                            .select();
+
+                        if (data?.[0]) {
+                            setDbData(data[0]);
+                            await updateSecondaryTable({
+                                ...data[0],
+                            });
+                            setUserEmail(details.email);
+                            setLinkCode(link_code);
+                        }
+                        if (error) {
+                            catchError(error);
+                        }
+                    }
+                    proceed = true;
+                }
+                break;
+            case STEP.INSURANCE:
+                setFirstEvents({...firstEvents, insurance: false});
+
+                if (userData.insurance && isNino(userData.insurance)) {
+                    if (userData.insurance !== dbData.insurance) {
+                        const {data, error} = await supabase
+                            .from(TABLE_NAME)
+                            .update({insurance: userData.insurance, brand: Brands[brand]})
+                            .match({email: userEmail})
+                            .select();
+
+                        if (data?.length) {
+                            setDbData(data[0]);
+                            await updateSecondaryTable(data[0]);
+                        }
+                        if (error) {
+                            catchError(error);
+                        }
+                    }
+                    proceed = true;
+                }
+                break;
+            case STEP.SIGNATURE:
+                setFirstEvents({
+                    ...firstEvents,
+                    signatureData: false,
+                    signatureTermsChecked: false,
+                });
+                if (userData.signatureData && signatureTermsChecked) {
+                    const signatureUrlPrefix =
+                        "https://zkfqakvzqywbqfuvgyzt.supabase.co/storage/v1/object/public/signatures/";
+
+                    const {data: sigData} = await supabase.storage
+                        .from("signatures")
+                        .upload(
+                            `claim-form/${+new Date()}.png`,
+                            await base64ToFile(userData.signatureData)
+                        );
+
+                    const {data, error} = await supabase
+                        .from(TABLE_NAME)
+                        .update({
+                            signatureUrl: signatureUrlPrefix + sigData?.path,
+                            completed: true,
+                            brand: Brands[brand],
+                        })
+                        .match({email: userEmail})
+                        .select();
+                    if (data?.length) {
+                        setDbData(data[0]);
+                        await updateSecondaryTable(data[0]);
+                    }
+                    if (error) {
+                        catchError(error);
+                    }
+                    proceed = true;
+                    localStorage.clear();
+                }
+                break;
+            case STEP.SUMMARY:
+                setFirstEvents((prev) => ({...prev, summary: false}));
+                if (summaryConfirmed) {
+                    const refund_data = {} as {
+                        [year: string]: {
+                            amount: string;
+                            tax_deduction: string;
+                            gross: string;
+                            net: string;
+                        };
+                    };
+                    for (const lender in refunds) {
+                        if (lendersData.selectedLenders.includes(lender)) {
+                            const lender_year = refunds[lender].year;
+                            const prev_data = refund_data[lender_year] || {
+                                amount: 0,
+                                tax_deduction: 0,
+                            };
+                            const amount = (
+                                +prev_data["amount"] +
+                                Number(refunds[lender].amount.replace(/,/g, ""))
+                            ).toFixed(2);
+                            const tax_deduction = (
+                                +prev_data["tax_deduction"] +
+                                Number(refunds[lender].tax_deduction.replace(/,/g, ""))
+                            ).toFixed(2);
+                            const gross = (+tax_deduction / 0.2).toFixed(2);
+                            const net = (+gross - +tax_deduction).toFixed(2);
+
+                            refund_data[lender_year] = {
+                                amount,
+                                tax_deduction,
+                                gross,
+                                net,
+                            };
+                        }
+                    }
+                    if (Utils.hasObjectValueChanged(refund_data, dbData.refunds || {})) {
+                        await updateSecondaryTable({...dbData, refunds: refund_data});
+                    }
+                    setShowLoadingPage(true);
+                    setTimeout(() => {
+                        setShowLoadingPage(false);
+                        setStep(getNextStep());
+                    }, 5000);
+                }
+                break;
+            case STEP.ALL_DONE:
+                setStep(STEP.INIT);
+                break;
+            default:
+                break;
+        }
+        document.getElementById("btnNext")?.blur();
+        if (proceed) {
+            setStep(getNextStep());
+        }
+        setStepLoading(false);
+        scrollToTop();
+    };
+
+    return (
+        <div
+            ref={ref}
+            className={`absolute w-full transition-[opacity,left] px-1 ease-in delay-${Math.abs(
+                50 * (currStep - step) || 50
+            )}  duration-[500ms] ${
+                step === currStep
+                    ? "left-0 opacity-1"
+                    : step < currStep
+                        ? `-left-[150%] opacity-0`
+                        : `left-[100vw] opacity-0`
+            }`}
+        >
+            <Title step={step}/>
+            {children}
+            {step !== STEP.ALL_DONE && (
+                <NextButton
+                    onClick={nextStep}
+                    timer={NEXT_BUTTON_TIMERS[step]}
+                    label={NEXT_BUTTON_TEXTS[step]}
+                    helper={NEXT_BUTTON_HELPERS(step, openPdf)}
+                />
+            )}
         </div>
-      )}
-    </div>
-  );
+    );
 };
 
 export default ClaimStep;
