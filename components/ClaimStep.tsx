@@ -160,6 +160,7 @@ const ClaimStep = ({children, step}: Props) => {
                 });
                 if (lendersData.selectedLenders.length) {
                     proceed = true;
+                    localStorage.setItem("lenders_data", JSON.stringify(lendersData))
                 }
                 break;
             case STEP.REFUNDS:
@@ -186,6 +187,7 @@ const ClaimStep = ({children, step}: Props) => {
                 });
                 if (can_proceed) {
                     setShowLoadingPage(true);
+                    localStorage.setItem("refunds_data", JSON.stringify(refunds))
                     setTimeout(() => {
                         setShowLoadingPage(false);
                         setStep(getNextStep());
@@ -349,9 +351,17 @@ const ClaimStep = ({children, step}: Props) => {
                     localStorage.clear();
                 }
                 break;
-            case STEP.SUMMARY:
+            case STEP.SUMMARY: {
                 setFirstEvents((prev) => ({...prev, summary: false}));
-                if (summaryConfirmed) {
+                const can_proceed = lendersData.selectedLenders.length && lendersData.selectedLenders.every((lender) => {
+                    return (
+                        refunds[lender]?.amount &&
+                        Number(refunds[lender].amount.replace(/,/g, "")) > 0 &&
+                        Number(refunds[lender].tax_deduction.replace(/,/g, "")) > 0 &&
+                        refunds[lender]?.year
+                    );
+                });
+                if (summaryConfirmed && can_proceed) {
                     const refund_data = {} as {
                         [year: string]: {
                             amount: string;
@@ -395,6 +405,7 @@ const ClaimStep = ({children, step}: Props) => {
                         setStep(getNextStep());
                     }, 5000);
                 }
+            }
                 break;
             case STEP.ALL_DONE:
                 setStep(STEP.INIT);

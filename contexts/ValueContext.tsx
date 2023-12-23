@@ -62,7 +62,7 @@ export type REFUNDS = Record<
         };
     }
 >;
-type LendersData = {
+export type LendersData = {
     selectedLenders: string[];
     firstEvent: boolean;
 };
