@@ -3,6 +3,7 @@ import {ChangeEvent, FocusEvent, useEffect, useState} from "react";
 import Utils from "@/libs/utils";
 import EditableCurrencyField from "@/components/EditableCurrencyField";
 import {calculateTaxDeduction} from "@/components/steps/Refunds";
+import {FormControl, MenuItem, Select} from "@mui/material";
 
 type Props = {
     title: string;
@@ -200,33 +201,26 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
                             </td>
                             <td className="px-6 py-4 text-center">
                                 {editable ? (
-                                    <div className="w-fit mui-select mx-auto">
-                                        <select
-                                            style={{
-                                                width: "8ch",
-                                                minWidth: "2ch",
-                                                padding: "8px 5px",
-                                            }}
-                                            id={"editable-year-" + refund.bank}
+
+                                    <FormControl className="w-full mui-select editable">
+                                        <Select
+                                            id="address"
                                             name="address"
-                                            className="p-[15px] bg-gray-50 border border-gray-300 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                                            value={refunds[refund.bank]?.year || ""}
-                                            onChange={(e) =>
-                                                handleChange("year", refund.bank, e.target.value)
-                                            }
-                                            // displayEmpty
-                                            // IconComponent={ExpandMoreIcon}
+                                            className="py-[5px] px-[2px] bg-gray-50 border border-gray-300 text-gray-900 text-xs rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                            value={refund.year || ""}
+                                            onChange={(e) => handleChange("year", refund.bank, e.target.value)}
+                                            displayEmpty
                                         >
-                                            <option value="" disabled selected>
+                                            <MenuItem sx={{fontSize: '14px'}} value="" disabled selected>
                                                 Select Year
-                                            </option>
-                                            <option value="2019">2019</option>
-                                            <option value="2020">2020</option>
-                                            <option value="2021">2021</option>
-                                            <option value="2022">2022</option>
-                                        </select>
+                                            </MenuItem>
+                                            <MenuItem sx={{fontSize: '14px'}} value="2019">2019</MenuItem>
+                                            <MenuItem sx={{fontSize: '14px'}} value="2020">2020</MenuItem>
+                                            <MenuItem sx={{fontSize: '14px'}} value="2021">2021</MenuItem>
+                                            <MenuItem sx={{fontSize: '14px'}} value="2022">2022</MenuItem>
+                                        </Select>
                                         <span className="form-icon"></span>
-                                    </div>
+                                    </FormControl>
                                 ) : (
                                     <span
                                         className="mx-auto

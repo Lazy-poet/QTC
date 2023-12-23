@@ -105,12 +105,18 @@ const Lenders = () => {
                     }),
                     input: (base) => ({
                         ...base,
-                        fontSize: "18px",
-                        height: '50px'
+                        height: '50px',
+                        fontSize: '16px',
+                        '@media only screen and (min-width: 640px)': {
+                            fontSize: "18px",
+                        }
                     }),
                     menu: (base) => ({
                         ...base,
-                        fontSize: "18px"
+                        fontSize: '16px',
+                        '@media (min-width: 640px)': {
+                            fontSize: "18px",
+                        }
                     }),
                     multiValue: (base) => ({
                         ...base,
@@ -133,13 +139,19 @@ const Lenders = () => {
                     multiValueLabel: (base) => ({
                         ...base,
                         color: "#fff",
-                        fontSize: "18px",
+                        fontSize: '16px',
+                        '@media (min-width: 640px)': {
+                            fontSize: "18px",
+                        }
 
                     }),
                     placeholder: (base) => ({
                         ...base,
                         marginLeft: "5px",
-                        fontSize: "18px",
+                        fontSize: '16px',
+                        '@media (min-width: 640px)': {
+                            fontSize: "18px",
+                        }
                     }),
                 }}
                 formatCreateLabel={(val) => (

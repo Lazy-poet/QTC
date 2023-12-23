@@ -24,7 +24,7 @@ const ALL_DONE = () => {
     );
     return (
         <>
-      <span className="block text-lg text-green-500 mt-5">
+      <span className="block text-lg sm:text-xl text-green-500 mt-5">
         <span className="mr-3 inline-flex items-center justify-center w-6 h-6 p-1 rounded-full bg-green-600">
           <svg
               className="w-3.5 h-3.5 text-white"
