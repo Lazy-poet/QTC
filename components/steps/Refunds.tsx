@@ -65,15 +65,15 @@ const Refunds = () => {
                         }`}
                     >
                         <label
-                            htmlFor="address"
+                            htmlFor={`${lender}-refund-year`}
                             className="mb-2.5 text-lg font-bold text-gray-900 dark:text-white block"
                         >
                <span
-                   className=" w-fit gap-2 flex items-center justify-between bg-blue-100 text-blue-800 text-lg font-medium  px-2.5 py-1.5 rounded-full dark:bg-blue-900 dark:text-blue-300">
+                   className=" w-fit gap-2 flex items-center justify-between bg-blue-100 text-blue-800 text-base sm:text-lg font-medium  px-2.5 py-1 rounded-full dark:bg-blue-900 dark:text-blue-300">
                 {lender}
                    <span role="button"
                          className="bg-gray-800 hover:bg-[#FFBDAD] hover:text-[#DE350B] h-5 w-5 rounded-full inline-flex items-center justify-center"
-                         aria-label="Remove Bank of Scotland" onClick={() => removeLender(lender)}>
+                         onClick={() => removeLender(lender)}>
                 <svg height="14" width="14" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
                   <path fill={"currentColor"}
                         d="M14.348 14.849c-0.469 0.469-1.229 0.469-1.697 0l-2.651-3.030-2.651 3.029c-0.469 0.469-1.229 0.469-1.697 0-0.469-0.469-0.469-1.229 0-1.697l2.758-3.15-2.759-3.152c-0.469-0.469-0.469-1.228 0-1.697s1.228-0.469 1.697 0l2.652 3.031 2.651-3.031c0.469-0.469 1.228-0.469 1.697 0s0.469 1.229 0 1.697l-2.758 3.152 2.758 3.15c0.469 0.469 0.469 1.229 0 1.698z"></path>
@@ -84,8 +84,8 @@ const Refunds = () => {
                         </label>
                         <FormControl className="w-full mui-select">
                             <Select
-                                id="address"
-                                name="address"
+                                id={`${lender}-refund-year`}
+                                name={`${lender}-refund-year`}
                                 className="p-1 bg-gray-50 border border-gray-300 text-gray-900 sm:text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                                 value={refunds[lender]?.year || ""}
                                 onChange={(e) => handleChange("year", lender, e.target.value)}
