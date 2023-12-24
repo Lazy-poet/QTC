@@ -78,7 +78,7 @@ const CurrencyTextField = (props: Props) => {
               bg-transparent dark:border-gray-600
               block text-center
               dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white
-              text-[14px]
+              text-base
               "
                     required
                     maxLength={64}

@@ -34,7 +34,7 @@ const Refunds = () => {
                 ...prev[lender],
                 [field]: value,
                 firstEvent: {
-                    ...prev[lender].firstEvent,
+                    ...prev[lender]?.firstEvent,
                     [field]: false,
                 },
             },

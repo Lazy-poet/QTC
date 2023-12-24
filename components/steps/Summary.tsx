@@ -4,6 +4,7 @@ import Utils from "@/libs/utils";
 import EditableCurrencyField from "@/components/EditableCurrencyField";
 import {calculateTaxDeduction} from "@/components/steps/Refunds";
 import {FormControl, MenuItem, Select} from "@mui/material";
+import {STEP} from "@/libs/constants";
 
 type Props = {
     title: string;
@@ -77,7 +78,7 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
             </h3>
             <table className="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400  mb-4 sm:mb-5">
                 <thead
-                    className="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400 text-center ">
+                    className="text-lg text-gray-700 bg-gray-50 dark:bg-gray-700 dark:text-gray-400 text-center ">
                 <tr>
                     <th scope="col" className="px-6 py-3">
                         Lender
@@ -105,11 +106,11 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
                         >
                             <th
                                 scope="row"
-                                className="px-6 py-7 font-medium whitespace-nowrap"
+                                className="px-5 py-7 font-medium text-gray-900 whitespace-nowrap dark:text-white text-base"
                             >
                                 {refund.bank}
                             </th>
-                            <td className="px-6 py-4 text-center ">
+                            <td className="px-5 py-4 text-center ">
                                 {editable ? (
                                     <EditableCurrencyField
                                         className={"hidden"}
@@ -149,7 +150,7 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
                                     />
                                 ) : (
                                     <span
-                                        className="mx-auto border-2 border-transparent rounded-lg focus:ring-primary-600 focus:border-primary-600 block text-sm"
+                                        className="mx-auto border-2 border-transparent rounded-lg focus:ring-primary-600 focus:border-primary-600 block text-base"
                                         style={{
                                             width: (refund.amount.length || 0) + 2 + "ch",
                                             minWidth: "2-0= ch",
@@ -160,7 +161,7 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
                     </span>
                                 )}
                             </td>
-                            <td className="px-6 py-4 text-center">
+                            <td className="px-5 py-4 text-center">
                                 {editable ? (
                                     <EditableCurrencyField
                                         id={`editabble-${refund.bank}-taxd`}
@@ -188,7 +189,7 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
                                     />
                                 ) : (
                                     <span
-                                        className={` mx-auto border-2 border-transparent rounded-lg focus:ring-primary-600 focus:border-primary-600 block text-sm`}
+                                        className={` mx-auto border-2 border-transparent rounded-lg focus:ring-primary-600 focus:border-primary-600 block text-base`}
                                         style={{
                                             width: refund.tax_deduction.length + 2 + "ch",
                                             minWidth: "2ch",
@@ -199,32 +200,31 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
                     </span>
                                 )}
                             </td>
-                            <td className="px-6 py-4 text-center">
+                            <td className="px-5 py-4 text-center">
                                 {editable ? (
-
                                     <FormControl className="w-full mui-select editable">
                                         <Select
                                             id="address"
                                             name="address"
-                                            className="py-[5px] px-[2px] bg-gray-50 border border-gray-300 text-gray-900 text-xs rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                            className="py-[5px] px-[2px] bg-gray-50 border border-gray-300 text-gray-900 text-base rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                                             value={refund.year || ""}
                                             onChange={(e) => handleChange("year", refund.bank, e.target.value)}
                                             displayEmpty
                                         >
-                                            <MenuItem sx={{fontSize: '14px'}} value="" disabled selected>
+                                            <MenuItem sx={{fontSize: '16px'}} value="" disabled selected>
                                                 Select Year
                                             </MenuItem>
-                                            <MenuItem sx={{fontSize: '14px'}} value="2019">2019</MenuItem>
-                                            <MenuItem sx={{fontSize: '14px'}} value="2020">2020</MenuItem>
-                                            <MenuItem sx={{fontSize: '14px'}} value="2021">2021</MenuItem>
-                                            <MenuItem sx={{fontSize: '14px'}} value="2022">2022</MenuItem>
+                                            <MenuItem sx={{fontSize: '16px'}} value="2019">2019</MenuItem>
+                                            <MenuItem sx={{fontSize: '16px'}} value="2020">2020</MenuItem>
+                                            <MenuItem sx={{fontSize: '16px'}} value="2021">2021</MenuItem>
+                                            <MenuItem sx={{fontSize: '16px'}} value="2022">2022</MenuItem>
                                         </Select>
                                         <span className="form-icon"></span>
                                     </FormControl>
                                 ) : (
                                     <span
                                         className="mx-auto
-                             border-2 border-transparent rounded-lg focus:ring-primary-600 focus:border-primary-600 block text-sm"
+                             border-2 border-transparent rounded-lg focus:ring-primary-600 focus:border-primary-600 block text-base"
                                         style={{
                                             width: refund.amount.length + 2 + "ch",
                                             minWidth: "2ch",
@@ -235,7 +235,7 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
                     </span>
                                 )}
                             </td>
-                            <td className="px-6 py-4 text-center">
+                            <td className="px-5 py-4 text-center">
                                 <a
                                     onClick={(e) => {
                                         e.preventDefault();
@@ -252,7 +252,7 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
                                             focusCol(refund.bank);
                                         }
                                     }}
-                                    className="cursor-pointer font-medium text-blue-600 dark:text-blue-500 hover:underline text-center block"
+                                    className="cursor-pointer font-medium text-blue-600 dark:text-blue-500 hover:underline text-center block text-base"
                                 >
                                     {editable ? "Save" : "Edit"}
                                 </a>
@@ -290,14 +290,14 @@ const Summary = () => {
     });
     const allChecked =
         checkedboxes[1] && checkedboxes[2] && checkedboxes[3] && checkedboxes[4];
-    const {userData, refunds, firstEvents, setSummaryConfirmed} =
+    const {step, userData, refunds, firstEvents, setSummaryConfirmed} =
         useSystemValues();
 
     useEffect(() => {
         setSummaryConfirmed(allChecked);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [allChecked]);
-
+    if (step !== STEP.SUMMARY) return null;
     return (
         <div className="grid gap-5 mt-6 mb-5 ">
             <SummarySection title="Your details" fields={USER_DETAILS(userData)}/>
