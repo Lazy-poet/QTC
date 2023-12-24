@@ -72,197 +72,199 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
         tax_deduction: refunds[key].tax_deduction,
     }));
     return (
-        <div className="relative overflow-x-auto">
-            <h3 className="font-semibold text-gray-900 text-lg dark:text-white mb-5">
-                Your Claim(s)
-            </h3>
-            <table className="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400  mb-4 sm:mb-5">
-                <thead
-                    className="text-lg text-gray-700 bg-gray-50 dark:bg-gray-700 dark:text-gray-400 text-center ">
-                <tr>
-                    <th scope="col" className="px-6 py-3">
-                        Lender
-                    </th>
-                    <th scope="col" className="px-6 py-3">
-                        Payout
-                    </th>
-                    <th scope="col" className="px-6 py-3">
-                        Tax
-                    </th>
-                    <th scope="col" className="px-6 py-3">
-                        Year
-                    </th>
-                    <th scope="col" className="px-6 py-3"></th>
-                </tr>
-                </thead>
-                <tbody>
-                {arr.map((refund, index) => {
-                    const editable = editableLender === refund.bank;
-                    return (
-                        <tr
-                            className={`border-b dark:border-gray-700 bg-white dark:bg-gray-800 text-center`}
-                            key={`${refund.bank}-${index}`}
-                            id={`row-${refund.bank}`}
-                        >
-                            <th
-                                scope="row"
-                                className="px-5 py-7 font-medium text-gray-900 whitespace-nowrap dark:text-white text-base"
+        <> <h3 className="font-semibold text-gray-900 text-lg dark:text-white">
+            Your Claim(s)
+        </h3>
+            <div className="relative overflow-x-auto">
+                <table
+                    className="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400  mb-4 sm:mb-5">
+                    <thead
+                        className="text-lg text-gray-700 bg-gray-50 dark:bg-gray-700 dark:text-gray-400 text-center ">
+                    <tr>
+                        <th scope="col" className="px-6 py-3">
+                            Lender
+                        </th>
+                        <th scope="col" className="px-6 py-3">
+                            Payout
+                        </th>
+                        <th scope="col" className="px-6 py-3">
+                            Tax
+                        </th>
+                        <th scope="col" className="px-6 py-3">
+                            Year
+                        </th>
+                        <th scope="col" className="px-6 py-3"></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {arr.map((refund, index) => {
+                        const editable = editableLender === refund.bank;
+                        return (
+                            <tr
+                                className={`border-b dark:border-gray-700 bg-white dark:bg-gray-800 text-center`}
+                                key={`${refund.bank}-${index}`}
+                                id={`row-${refund.bank}`}
                             >
-                                {refund.bank}
-                            </th>
-                            <td className="px-5 py-4 text-center ">
-                                {editable ? (
-                                    <EditableCurrencyField
-                                        className={"hidden"}
-                                        id={`editabble-${refund.bank}-amt`}
-                                        value={refunds[refund.bank]?.amount + "" || ""}
-                                        label=""
-                                        onChange={(e: ChangeEvent<HTMLInputElement>) => {
-                                            handleChange("amount", refund.bank, e.target.value);
-                                            if (Number(e.target.value.replace(",", "")) > 0) {
+                                <th
+                                    scope="row"
+                                    className="px-5 py-7 font-medium text-gray-900 whitespace-nowrap dark:text-white text-base"
+                                >
+                                    {refund.bank}
+                                </th>
+                                <td className="px-5 py-4 text-center ">
+                                    {editable ? (
+                                        <EditableCurrencyField
+                                            className={"hidden"}
+                                            id={`editabble-${refund.bank}-amt`}
+                                            value={refunds[refund.bank]?.amount + "" || ""}
+                                            label=""
+                                            onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                                                handleChange("amount", refund.bank, e.target.value);
+                                                if (Number(e.target.value.replace(",", "")) > 0) {
+                                                    handleChange(
+                                                        "tax_deduction",
+                                                        refund.bank,
+                                                        calculateTaxDeduction(e.target.value)
+                                                    );
+                                                } else {
+                                                    handleChange("tax_deduction", refund.bank, "");
+                                                    setRefunds((prev) => ({
+                                                        ...prev,
+                                                        [refund.bank]: {
+                                                            ...prev[refund.bank],
+                                                            firstEvent: {
+                                                                ...prev[refund.bank].firstEvent,
+                                                                tax_deduction: true,
+                                                            },
+                                                        },
+                                                    }));
+                                                }
+                                            }}
+                                            onBlur={(e: FocusEvent<HTMLInputElement>) => {
+                                                handleChange("amount", refund.bank, e.target.value);
+                                            }}
+                                            errorClass={
+                                                Number(refund.amount.replace(/,/g, "")) > 0
+                                                    ? ""
+                                                    : "error"
+                                            }
+                                        />
+                                    ) : (
+                                        <span
+                                            className="mx-auto border-2 border-transparent rounded-lg focus:ring-primary-600 focus:border-primary-600 block text-base"
+                                            style={{
+                                                width: (refund.amount.length || 0) + 2 + "ch",
+                                                minWidth: "2-0= ch",
+                                                padding: 5,
+                                            }}
+                                        >
+                      {refund.amount}
+                    </span>
+                                    )}
+                                </td>
+                                <td className="px-5 py-4 text-center">
+                                    {editable ? (
+                                        <EditableCurrencyField
+                                            id={`editabble-${refund.bank}-taxd`}
+                                            value={refunds[refund.bank]?.tax_deduction + "" || ""}
+                                            label=""
+                                            onChange={(e: ChangeEvent<HTMLInputElement>) => {
                                                 handleChange(
                                                     "tax_deduction",
                                                     refund.bank,
-                                                    calculateTaxDeduction(e.target.value)
+                                                    e.target.value
                                                 );
-                                            } else {
-                                                handleChange("tax_deduction", refund.bank, "");
-                                                setRefunds((prev) => ({
-                                                    ...prev,
-                                                    [refund.bank]: {
-                                                        ...prev[refund.bank],
-                                                        firstEvent: {
-                                                            ...prev[refund.bank].firstEvent,
-                                                            tax_deduction: true,
-                                                        },
-                                                    },
-                                                }));
+                                            }}
+                                            onBlur={(e: FocusEvent<HTMLInputElement>) => {
+                                                handleChange(
+                                                    "tax_deduction",
+                                                    refund.bank,
+                                                    e.target.value
+                                                );
+                                            }}
+                                            errorClass={
+                                                Number(refund.tax_deduction.replace(/,/g, "")) > 0
+                                                    ? ""
+                                                    : "error"
                                             }
-                                        }}
-                                        onBlur={(e: FocusEvent<HTMLInputElement>) => {
-                                            handleChange("amount", refund.bank, e.target.value);
-                                        }}
-                                        errorClass={
-                                            Number(refund.amount.replace(/,/g, "")) > 0
-                                                ? ""
-                                                : "error"
-                                        }
-                                    />
-                                ) : (
-                                    <span
-                                        className="mx-auto border-2 border-transparent rounded-lg focus:ring-primary-600 focus:border-primary-600 block text-base"
-                                        style={{
-                                            width: (refund.amount.length || 0) + 2 + "ch",
-                                            minWidth: "2-0= ch",
-                                            padding: 5,
-                                        }}
-                                    >
-                      {refund.amount}
-                    </span>
-                                )}
-                            </td>
-                            <td className="px-5 py-4 text-center">
-                                {editable ? (
-                                    <EditableCurrencyField
-                                        id={`editabble-${refund.bank}-taxd`}
-                                        value={refunds[refund.bank]?.tax_deduction + "" || ""}
-                                        label=""
-                                        onChange={(e: ChangeEvent<HTMLInputElement>) => {
-                                            handleChange(
-                                                "tax_deduction",
-                                                refund.bank,
-                                                e.target.value
-                                            );
-                                        }}
-                                        onBlur={(e: FocusEvent<HTMLInputElement>) => {
-                                            handleChange(
-                                                "tax_deduction",
-                                                refund.bank,
-                                                e.target.value
-                                            );
-                                        }}
-                                        errorClass={
-                                            Number(refund.tax_deduction.replace(/,/g, "")) > 0
-                                                ? ""
-                                                : "error"
-                                        }
-                                    />
-                                ) : (
-                                    <span
-                                        className={` mx-auto border-2 border-transparent rounded-lg focus:ring-primary-600 focus:border-primary-600 block text-base`}
-                                        style={{
-                                            width: refund.tax_deduction.length + 2 + "ch",
-                                            minWidth: "2ch",
-                                            padding: 5,
-                                        }}
-                                    >
+                                        />
+                                    ) : (
+                                        <span
+                                            className={` mx-auto border-2 border-transparent rounded-lg focus:ring-primary-600 focus:border-primary-600 block text-base`}
+                                            style={{
+                                                width: refund.tax_deduction.length + 2 + "ch",
+                                                minWidth: "2ch",
+                                                padding: 5,
+                                            }}
+                                        >
                       {refund.tax_deduction}
                     </span>
-                                )}
-                            </td>
-                            <td className="px-5 py-4 text-center">
-                                {editable ? (
-                                    <FormControl className="w-full mui-select editable">
-                                        <Select
-                                            id="address"
-                                            name="address"
-                                            className="py-[5px] px-[2px] bg-gray-50 border border-gray-300 text-gray-900 text-base rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                                            value={refund.year || ""}
-                                            onChange={(e) => handleChange("year", refund.bank, e.target.value)}
-                                            displayEmpty
-                                        >
-                                            <MenuItem sx={{fontSize: '16px'}} value="" disabled selected>
-                                                Select Year
-                                            </MenuItem>
-                                            <MenuItem sx={{fontSize: '16px'}} value="2019">2019</MenuItem>
-                                            <MenuItem sx={{fontSize: '16px'}} value="2020">2020</MenuItem>
-                                            <MenuItem sx={{fontSize: '16px'}} value="2021">2021</MenuItem>
-                                            <MenuItem sx={{fontSize: '16px'}} value="2022">2022</MenuItem>
-                                        </Select>
-                                        <span className="form-icon"></span>
-                                    </FormControl>
-                                ) : (
-                                    <span
-                                        className="mx-auto
+                                    )}
+                                </td>
+                                <td className="px-5 py-4 text-center">
+                                    {editable ? (
+                                        <FormControl className="w-full mui-select editable">
+                                            <Select
+                                                id="address"
+                                                name="address"
+                                                className="py-[5px] px-[2px] bg-gray-50 border border-gray-300 text-gray-900 text-base rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                                value={refund.year || ""}
+                                                onChange={(e) => handleChange("year", refund.bank, e.target.value)}
+                                                displayEmpty
+                                            >
+                                                <MenuItem sx={{fontSize: '16px'}} value="" disabled selected>
+                                                    Select Year
+                                                </MenuItem>
+                                                <MenuItem sx={{fontSize: '16px'}} value="2019">2019</MenuItem>
+                                                <MenuItem sx={{fontSize: '16px'}} value="2020">2020</MenuItem>
+                                                <MenuItem sx={{fontSize: '16px'}} value="2021">2021</MenuItem>
+                                                <MenuItem sx={{fontSize: '16px'}} value="2022">2022</MenuItem>
+                                            </Select>
+                                            <span className="form-icon"></span>
+                                        </FormControl>
+                                    ) : (
+                                        <span
+                                            className="mx-auto
                              border-2 border-transparent rounded-lg focus:ring-primary-600 focus:border-primary-600 block text-base"
-                                        style={{
-                                            width: refund.amount.length + 2 + "ch",
-                                            minWidth: "2ch",
-                                            padding: 5,
-                                        }}
-                                    >
+                                            style={{
+                                                width: refund.amount.length + 2 + "ch",
+                                                minWidth: "2ch",
+                                                padding: 5,
+                                            }}
+                                        >
                       {refund.year}
                     </span>
-                                )}
-                            </td>
-                            <td className="px-5 py-4 text-center">
-                                <a
-                                    onClick={(e) => {
-                                        e.preventDefault();
-                                        let lender = refund.bank;
-                                        if (editable) {
-                                            const can_save = refunds[lender]?.amount &&
-                                                Number(refunds[lender].amount.replace(/,/g, "")) > 0 &&
-                                                Number(refunds[lender].tax_deduction.replace(/,/g, "")) > 0;
-                                            if (can_save) {
-                                                setEditableLender(null);
+                                    )}
+                                </td>
+                                <td className="px-5 py-4 text-center">
+                                    <a
+                                        onClick={(e) => {
+                                            e.preventDefault();
+                                            let lender = refund.bank;
+                                            if (editable) {
+                                                const can_save = refunds[lender]?.amount &&
+                                                    Number(refunds[lender].amount.replace(/,/g, "")) > 0 &&
+                                                    Number(refunds[lender].tax_deduction.replace(/,/g, "")) > 0;
+                                                if (can_save) {
+                                                    setEditableLender(null);
+                                                }
+                                            } else {
+                                                setEditableLender(refund.bank);
+                                                focusCol(refund.bank);
                                             }
-                                        } else {
-                                            setEditableLender(refund.bank);
-                                            focusCol(refund.bank);
-                                        }
-                                    }}
-                                    className="cursor-pointer font-medium text-blue-600 dark:text-blue-500 hover:underline text-center block text-base"
-                                >
-                                    {editable ? "Save" : "Edit"}
-                                </a>
-                            </td>
-                        </tr>
-                    );
-                })}
-                </tbody>
-            </table>
-        </div>
+                                        }}
+                                        className="cursor-pointer font-medium text-blue-600 dark:text-blue-500 hover:underline text-center block text-base"
+                                    >
+                                        {editable ? "Save" : "Edit"}
+                                    </a>
+                                </td>
+                            </tr>
+                        );
+                    })}
+                    </tbody>
+                </table>
+            </div>
+        </>
     );
 };
 
