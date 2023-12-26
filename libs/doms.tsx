@@ -221,11 +221,11 @@ export const SIDE_INFO = [
 export const NEXT_BUTTON_TEXTS = [
     "Continue",
     "Continue",
-    "Check my eligibility",
     "Continue",
     "Continue",
     "Continue",
-    "Next",
+    "Continue",
+    "Submit",
 ];
 
 export const NEXT_BUTTON_TIMERS = [
