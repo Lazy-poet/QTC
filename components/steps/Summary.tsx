@@ -304,7 +304,7 @@ const Summary = () => {
         <div className="grid gap-5 mt-6 mb-5 ">
             <SummarySection title="Your details" fields={USER_DETAILS(userData)}/>
             {Utils.isObjectFilled(refunds) && <ClaimTable refunds={refunds}/>}
-            <div className="p">
+            <div className="hidden">
                 <h3 className="font-semibold text-gray-900 text-lg dark:text-white mb-5">
                     Your consent
                 </h3>
