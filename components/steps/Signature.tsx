@@ -9,6 +9,7 @@ const Signature = () => {
     const [checkboxes, setCheckboxes] = useState({
         terms: false,
         privacy: false,
+        consent: false
     });
     const {theme} = useThemeContext();
 
@@ -21,7 +22,7 @@ const Signature = () => {
     } = useSystemValues();
 
     useEffect(() => {
-        setSignatureTermsChecked(checkboxes.terms && checkboxes.privacy);
+        setSignatureTermsChecked(checkboxes.terms && checkboxes.consent);
     }, [checkboxes]);
     const clear = () => {
         if (!userData.signatureData) return;
@@ -256,7 +257,64 @@ const Signature = () => {
           .
         </label>
       </div> */}
-            <div className="flex items-start mb-4 mt-5 text-sm text-gray-500 dark:text-gray-400">
+
+            <div className="flex items-start mb-4 mt-5">
+                <div className="flex items-center h-5">
+                    <input
+                        id="consent-checkbox"
+                        type="checkbox"
+                        value=""
+                        checked={checkboxes.consent}
+                        className={`w-4 h-4 text-blue-600 bg-gray-100 ${
+                            !firstEvents.signatureTermsChecked && !checkboxes.consent
+                                ? "border-red-600 "
+                                : "border-gray-300 dark:border-gray-600"
+                        } rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700`}
+                        onChange={(e) =>
+                            setCheckboxes({...checkboxes, consent: e.target.checked})
+                        }
+                    />
+                </div>
+                <div className="ms-2 text-sm">
+                    <label
+                        htmlFor="consent-checkbox"
+                        className="ml-2 text-sm font-medium text-gray-900 dark:text-gray-400"
+                    >
+                        Your Consent
+                    </label>
+                    <p
+                        id="consent-helper-checkbox-text"
+                        className="text-xs font-normal text-gray-900 dark:text-gray-400"
+                    >
+                        (I confirm that the above information is voluntarily supplied by me and I know them to be
+                        true to the best of my knowledge and belief. By clicking Submit, I hereby authorise
+                        QuickTaxClaims and their authorised representatives to process my PPI tax refund claims on
+                        my behalf. I further understand certain processing of my personal data will be made in
+                        accordance with the QuickTaxClaims{" "} <a
+                        href="#"
+                        className="text-blue-600 dark:text-blue-500 hover:underline"
+                        onClick={(e) => {
+                            e.preventDefault();
+                            openPdf("signature-terms.pdf");
+                        }}
+                    >
+                        Terms of Engagement
+                    </a>{" "}and
+                        <a
+                            href="#"
+                            className="text-blue-600 dark:text-blue-500 hover:underline"
+                            onClick={(e) => {
+                                e.preventDefault();
+                                openPdf("privacy-policy.pdf");
+                            }}
+                        >
+                            {" "}Privacy Policy
+                        </a>
+                        , I have read and accepted the same)
+                    </p>
+                </div>
+            </div>
+            <div className="flex items-start ">
                 <input
                     id="checkbox-1"
                     type="checkbox"
