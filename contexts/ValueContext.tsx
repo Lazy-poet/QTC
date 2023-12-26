@@ -49,6 +49,7 @@ export type FirstEvents = {
     amount: boolean;
     signatureTermsChecked: boolean;
     summary: boolean;
+    details: boolean
 };
 
 export type REFUNDS = Record<
@@ -141,6 +142,7 @@ const useValue = () => {
         lendersData: true,
         otherLender: true,
         summary: true,
+        details: true
     });
     const [manualAddr, setManualAddr] = useState({
         addressLine1: "",
@@ -148,6 +150,7 @@ const useValue = () => {
         townOrCity: "",
         postCode: "",
     } as ManualAddr);
+    const [detailsChecked, setDetailsChecked] = useState(false)
 
     const [useManualAddr, setUseManualAddr] = useState(false);
     const [taxYears, setTaxYears] = useState<any>({
@@ -354,6 +357,7 @@ const useValue = () => {
                     isValid(userData.postCode) &&
                     userData.phone.length === 11 &&
                     userData.phone.startsWith("07")
+                    && detailsChecked
                 );
             case STEP.SIGNATURE:
                 return (
@@ -453,6 +457,8 @@ const useValue = () => {
         setSummaryConfirmed,
         brand,
         setBrand,
+        detailsChecked,
+        setDetailsChecked
     };
 };
 
@@ -536,6 +542,8 @@ interface Value {
     setSummaryConfirmed: Dispatch<SetStateAction<boolean>>;
     setBrand: Dispatch<SetStateAction<Brands>>;
     brand: Brands;
+    setDetailsChecked: Dispatch<SetStateAction<boolean>>;
+    detailsChecked: boolean;
 }
 
 export const ValueContext = createContext({} as Value);

@@ -55,6 +55,7 @@ const ClaimStep = ({children, step}: Props) => {
         setRefunds,
         summaryConfirmed,
         brand,
+        detailsChecked
     } = useSystemValues();
 
     const [recalibrate, setRecalibrate] = useState(false);
@@ -203,6 +204,7 @@ const ClaimStep = ({children, step}: Props) => {
                     ...(useManualAddr
                         ? {addressLine1: false, townOrCity: false}
                         : {address: false}),
+                    details: false
                 });
                 const {insurance, signatureData, ...details} = userData;
                 if (useManualAddr) {
@@ -232,7 +234,8 @@ const ClaimStep = ({children, step}: Props) => {
                     emailValidation.isValid &&
                     isValid(details.postCode) &&
                     details.phone.length === 11 &&
-                    details.phone.startsWith("07")
+                    details.phone.startsWith("07") &&
+                    detailsChecked
                 ) {
                     const formattedDetails = Utils.formatUserDetails(details);
                     if (Utils.hasObjectValueChanged(formattedDetails, dbData)) {
