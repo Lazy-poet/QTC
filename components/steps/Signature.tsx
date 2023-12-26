@@ -7,8 +7,8 @@ import InputHelper from "../InputHelper";
 const Signature = () => {
     const canvasRef = useRef<SignatureCanvas>(null);
     const [checkboxes, setCheckboxes] = useState({
-        terms: true,
-        privacy: true,
+        terms: false,
+        privacy: false,
     });
     const {theme} = useThemeContext();
 
