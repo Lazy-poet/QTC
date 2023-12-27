@@ -43,7 +43,7 @@ const ALL_DONE = () => {
           </svg>
         </span>
 
-              Your claim has now been forwarded to our trusted partners for processing.
+              Your claim has now been forwarded to one of our authorised representatives for processing.
       </span>
 
             <div
@@ -60,8 +60,8 @@ const ALL_DONE = () => {
                 <strong>What happens next?</strong>
             </h2>
             <p className={"text-lg"}>
-                One of our partner teams will be in touch with updates on your claim as soon as they receive any
-                information. All you have to do is sit back, relax, and wait until then!
+                Our authorised representative will be in touch with updates on your claim as soon as they hear anything.
+                All you have to do is sit back, relax, and wait until then!
                 <br/>
                 <br/>
                 You can download a copy of our terms and conditions by clicking the button below.

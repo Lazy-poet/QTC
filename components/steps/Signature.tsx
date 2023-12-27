@@ -286,10 +286,11 @@ const Signature = () => {
                         id="consent-helper-checkbox-text"
                         className="text-xs font-normal text-gray-900 dark:text-gray-400"
                     >
-                        (I confirm that the above information is voluntarily supplied by me and I know them to be
-                        true to the best of my knowledge and belief. By clicking Submit, I hereby authorise
-                        QuickTaxClaims and their authorised representatives to process my PPI tax refund claims on
-                        my behalf. I further understand certain processing of my personal data will be made in
+                        (I confirm that the above information is voluntarily supplied by me and I know them to be true
+                        to the best of my knowledge and belief. By clicking Continue, I hereby authorise QuickTaxClaims
+                        and their authorised representatives to process my PPI tax refund claims on my behalf and charge
+                        48% of any rebate received from HMRC as their commission. I further understand certain
+                        processing of my personal data will be made in
                         accordance with the QuickTaxClaims{" "} <a
                         href="#"
                         className="text-blue-600 dark:text-blue-500 hover:underline"
