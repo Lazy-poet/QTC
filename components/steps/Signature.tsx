@@ -22,7 +22,7 @@ const Signature = () => {
     } = useSystemValues();
 
     useEffect(() => {
-        setSignatureTermsChecked(checkboxes.terms && checkboxes.consent);
+        setSignatureTermsChecked(checkboxes.consent);
     }, [checkboxes]);
     const clear = () => {
         if (!userData.signatureData) return;
@@ -61,19 +61,20 @@ const Signature = () => {
             };
         });
     };
+    const sig_loaded = useRef<boolean>(false)
     useEffect(() => {
         const signatureData = userData.signatureData;
-        if (signatureData) {
+        if (signatureData && !sig_loaded.current) {
+            sig_loaded.current = true;
             (async () => {
                 const dataUrl =
                     theme === THEME.DARK
                         ? await convertToGrayScaleOrBlack(signatureData, "gray")
                         : signatureData;
-                // @ts-ignore
-                canvasRef.current.fromDataURL(dataUrl);
+                canvasRef.current!.fromDataURL(dataUrl);
             })();
         }
-    }, []);
+    }, [theme, userData.signatureData]);
 
     return (
         <div className="mt-6">
@@ -103,7 +104,7 @@ const Signature = () => {
                         } relative`}
                     >
                         <div
-                            className={`absolute bottom-1/4 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full h-[1px] rounded-lg ${
+                            className={`absolute bottom-1/4 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-11/12 h-[1px] rounded-lg ${
                                 firstEvents.signatureData || userData.signatureData
                                     ? "bg-gray-700 dark:bg-gray-400"
                                     : "bg-red-600"
@@ -258,94 +259,51 @@ const Signature = () => {
         </label>
       </div> */}
 
-            <div className="flex items-start mb-4 mt-5">
-                <div className="flex items-center h-5">
-                    <input
-                        id="consent-checkbox"
-                        type="checkbox"
-                        value=""
-                        checked={checkboxes.consent}
-                        className={`w-4 h-4 text-blue-600 bg-gray-100 ${
-                            !firstEvents.signatureTermsChecked && !checkboxes.consent
-                                ? "border-red-600 "
-                                : "border-gray-300 dark:border-gray-600"
-                        } rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700`}
-                        onChange={(e) =>
-                            setCheckboxes({...checkboxes, consent: e.target.checked})
-                        }
-                    />
-                </div>
-                <div className="ms-2 text-sm">
-                    <label
-                        htmlFor="consent-checkbox"
-                        className="ml-2 text-sm font-medium text-gray-900 dark:text-gray-400"
-                    >
-                        Your Consent
-                    </label>
-                    <p
-                        id="consent-helper-checkbox-text"
-                        className="text-xs font-normal text-gray-900 dark:text-gray-400"
-                    >
-                        (I confirm that the above information is voluntarily supplied by me and I know them to be true
-                        to the best of my knowledge and belief. By clicking Continue, I hereby authorise QuickTaxClaims
-                        and their authorised representatives to process my PPI tax refund claims on my behalf and charge
-                        48% of any rebate received from HMRC as their commission. I further understand certain
-                        processing of my personal data will be made in
-                        accordance with the QuickTaxClaims{" "} <a
-                        href="#"
-                        className="text-blue-600 dark:text-blue-500 hover:underline"
-                        onClick={(e) => {
-                            e.preventDefault();
-                            openPdf("signature-terms.pdf");
-                        }}
-                    >
-                        Terms of Engagement
-                    </a>{" "}and
-                        <a
-                            href="#"
-                            className="text-blue-600 dark:text-blue-500 hover:underline"
-                            onClick={(e) => {
-                                e.preventDefault();
-                                openPdf("privacy-policy.pdf");
-                            }}
-                        >
-                            {" "}Privacy Policy
-                        </a>
-                        , I have read and accepted the same)
-                    </p>
-                </div>
-            </div>
-            <div className="flex items-start ">
+            <div className="flex items-start mb-4 mt-5 text-lg">
                 <input
-                    id="checkbox-1"
+                    id="consent-checkbox"
                     type="checkbox"
                     value=""
-                    checked={checkboxes.terms}
+                    checked={checkboxes.consent}
                     className={`w-4 h-4 text-blue-600 bg-gray-100 ${
-                        !firstEvents.signatureTermsChecked && !checkboxes.terms
+                        !firstEvents.signatureTermsChecked && !checkboxes.consent
                             ? "border-red-600 "
                             : "border-gray-300 dark:border-gray-600"
                     } rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700`}
                     onChange={(e) =>
-                        setCheckboxes({...checkboxes, terms: e.target.checked})
+                        setCheckboxes({...checkboxes, consent: e.target.checked})
                     }
                 />
                 <label
-                    htmlFor="checkbox-1"
-                    className="ml-2 text-sm font-medium text-gray-900 dark:text-gray-400"
+                    htmlFor="consent-checkbox"
+                    className="ml-2 -mt-[5px] font-medium text-gray-900 dark:text-gray-400"
                 >
-                    By clicking continue, you are confirming that you have read and agree
-                    with the{" "}
+                    I confirm that the above information is voluntarily supplied by me and I know them to be true
+                    to the best of my knowledge and belief. By clicking Continue, I hereby authorise QuickTaxClaims
+                    and their authorised representatives to process my PPI tax refund claims on my behalf and charge
+                    48% of any rebate received from HMRC as their commission. I further understand certain
+                    processing of my personal data will be made in
+                    accordance with the QuickTaxClaims{" "} <a
+                    href="#"
+                    className="text-blue-600 dark:text-blue-500 hover:underline"
+                    onClick={(e) => {
+                        e.preventDefault();
+                        openPdf("signature-terms.pdf");
+                    }}
+                >
+                    Terms of Engagement
+                </a>{" "}and
                     <a
                         href="#"
-                        className=" underline font-bold "
+                        className="text-blue-600 dark:text-blue-500 hover:underline"
                         onClick={(e) => {
                             e.preventDefault();
-                            openPdf("Terms & Conditions.pdf");
+                            openPdf("privacy-policy.pdf");
                         }}
                     >
-                        Terms & Conditions
-                    </a>{" "}
+                        {" "}Privacy Policy
+                    </a>
+                    , I have read and accepted the same
                 </label>
             </div>
         </div>
