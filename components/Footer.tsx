@@ -24,7 +24,7 @@ const Footer = () => {
                             className="text-blue-600 dark:text-blue-500 underline"
                             onClick={(e) => {
                                 e.preventDefault();
-                                openPdf("signature-terms.pdf");
+                                openPdf("Terms & Conditions.pdf");
                             }}
                         >
                             Terms of Engagement
