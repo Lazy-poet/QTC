@@ -12,11 +12,11 @@ const Footer = () => {
                 </div>
                 <div className="flex flex-col justify-start items-center gap-8 mt-6 text-center">
                     <p className="max-w-2xl mx-auto text-gray-500 dark:text-gray-400">
-                        Quick Tax Claims™ Ltd | Company Number: 14377745 | Address: International House,
+                        Quick Tax Claims Ltd | Company Number: 14377745 | Address: International House,
                         61 Mosley Street, Manchester, M2 3HZ, United Kingdom{" "}
                     </p>
                     <p className="max-w-2xl mx-auto text-gray-500 dark:text-gray-400">
-                        Quick Tax Claims™ and their authorized representatives will process your claim according
+                        Quick Tax Claims and their authorized representatives will process your claim according
                         to these {" "}
                         <a
                             href="#"
@@ -42,7 +42,7 @@ const Footer = () => {
                     <span className="w-full text-gray-500 sm:text-center dark:text-gray-400 text-sm">
             © 2023&nbsp;
                         <Link href="/" className="hover:underline">
-              Quick Tax Claims™
+              Quick Tax Claims
             </Link>
             . All Rights Reserved.
           </span>
