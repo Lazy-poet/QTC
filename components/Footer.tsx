@@ -10,8 +10,7 @@ const Footer = () => {
                 <div className="w-max mx-auto">
                     <Logo/>
                 </div>
-                <div className="flex flex-col justify-start items-center gap-8 mt-6 text-center text-sm">
-
+                <div className="flex flex-col justify-start items-center gap-8 mt-6 text-center">
                     <p className="max-w-2xl mx-auto text-gray-500 dark:text-gray-400">
                         Quick Tax Claims™ Limited | Company Number: 14377745 | Address: International House,
                         61 Mosley Street, Manchester, M2 3HZ, United Kingdom{" "}
@@ -40,7 +39,7 @@ const Footer = () => {
                             Privacy Policy
                         </a>
                     </p>
-                    <span className="w-full text-gray-500 sm:text-center dark:text-gray-400">
+                    <span className="w-full text-gray-500 sm:text-center dark:text-gray-400 text-sm">
             © 2023&nbsp;
                         <Link href="/" className="hover:underline">
               Quick Tax Claims™
