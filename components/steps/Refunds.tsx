@@ -92,13 +92,13 @@ const Refunds = () => {
                                 displayEmpty
                                 // IconComponent={ExpandMoreIcon}
                             >
-                                <MenuItem value="" disabled selected>
+                                <MenuItem sx={{fontSize: {xs: "16px", sm: '18px'}}} value="" disabled selected>
                                     Select Year
                                 </MenuItem>
-                                <MenuItem value="2019">2019</MenuItem>
-                                <MenuItem value="2020">2020</MenuItem>
-                                <MenuItem value="2021">2021</MenuItem>
-                                <MenuItem value="2022">2022</MenuItem>
+                                <MenuItem value="2019" sx={{fontSize: {xs: "16px", sm: '18px'}}}>2019</MenuItem>
+                                <MenuItem value="2020" sx={{fontSize: {xs: "16px", sm: '18px'}}}>2020</MenuItem>
+                                <MenuItem value="2021" sx={{fontSize: {xs: "16px", sm: '18px'}}}>2021</MenuItem>
+                                <MenuItem value="2022" sx={{fontSize: {xs: "16px", sm: '18px'}}}>2022</MenuItem>
                             </Select>
                             <span className="form-icon"></span>
                         </FormControl>
