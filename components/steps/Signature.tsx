@@ -259,7 +259,7 @@ const Signature = () => {
         </label>
       </div> */}
 
-            <div className="flex items-start mb-4 mt-5 text-lg">
+            <div className="flex items-start mb-4 mt-5 text-sm">
                 <input
                     id="consent-checkbox"
                     type="checkbox"
@@ -276,7 +276,7 @@ const Signature = () => {
                 />
                 <label
                     htmlFor="consent-checkbox"
-                    className="ml-2 -mt-[5px] font-medium text-gray-900 dark:text-gray-400"
+                    className="ml-2 -mt-1 font-medium text-gray-900 dark:text-gray-400"
                 >
                     I confirm that the above information is voluntarily supplied by me and I know them to be true
                     to the best of my knowledge and belief. By clicking Continue, I hereby authorise QuickTaxClaims
