@@ -73,7 +73,7 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
     }));
     return (
         <> <h3 className="font-semibold text-gray-900 text-lg dark:text-white">
-            Your Claim(s)
+            Your claim(s)
         </h3>
             <div className="relative overflow-x-auto">
                 <table
