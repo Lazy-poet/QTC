@@ -91,7 +91,6 @@ const CurrencyTextField = (props: Props) => {
                     onFocus={(e) => callEventHandler(e, "onFocus")}
                     onBlur={(e) => {
                         setInputWidth(getValue(true).length + 2)
-                        console.log('value', getValue(true).length, e.target.value)
                         callEventHandler(e, "onBlur")
                     }}
                     onKeyUp={(e) => callEventHandler(e, "onKeyUp")}

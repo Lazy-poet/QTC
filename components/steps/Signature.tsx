@@ -3,6 +3,7 @@ import SignatureCanvas from "react-signature-canvas";
 import {THEME, useThemeContext} from "@/contexts/ThemeContext";
 import {useSystemValues} from "@/contexts/ValueContext";
 import InputHelper from "../InputHelper";
+import {toast} from "sonner";
 
 const Signature = () => {
     const canvasRef = useRef<SignatureCanvas>(null);
@@ -17,7 +18,6 @@ const Signature = () => {
         userData,
         firstEvents,
         handleFormChange,
-        openPdf,
         setSignatureTermsChecked,
     } = useSystemValues();
 
@@ -65,6 +65,7 @@ const Signature = () => {
     useEffect(() => {
         const signatureData = userData.signatureData;
         if (signatureData && !sig_loaded.current) {
+
             sig_loaded.current = true;
             (async () => {
                 const dataUrl =
@@ -75,6 +76,12 @@ const Signature = () => {
             })();
         }
     }, [theme, userData.signatureData]);
+
+    useEffect(() => {
+        if (!firstEvents.signatureData && userData.signatureData) {
+            toast.dismiss();
+        }
+    }, [firstEvents, userData.signatureData]);
 
     return (
         <div className="mt-6">
@@ -100,15 +107,11 @@ const Signature = () => {
                         className={` rounded-t-lg   ${
                             firstEvents.signatureData || userData.signatureData
                                 ? "bg-[#F9FAFB] dark:bg-gray-800"
-                                : "border-2 border-red-600 bg-red-50 dark:bg-[#374151]"
+                                : "bg-red-50 dark:bg-[#374151]"
                         } relative`}
                     >
                         <div
-                            className={`absolute bottom-1/4 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-11/12 h-[1px] rounded-lg ${
-                                firstEvents.signatureData || userData.signatureData
-                                    ? "bg-gray-700 dark:bg-gray-400"
-                                    : "bg-red-600"
-                            } pointer-events-none`}
+                            className={`absolute bottom-1/4 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-11/12 h-[1px] rounded-lg bg-gray-700 dark:bg-gray-400 pointer-events-none`}
                         />
                         <SignatureCanvas
                             ref={canvasRef}

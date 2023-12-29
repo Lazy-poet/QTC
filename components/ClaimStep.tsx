@@ -34,7 +34,6 @@ const ClaimStep = ({children, step}: Props) => {
         setFirstEvents,
         userData,
         setUserData,
-        signatureTermsChecked,
         setStep,
         updateSecondaryTable,
         catchError,
@@ -354,7 +353,7 @@ const ClaimStep = ({children, step}: Props) => {
                     proceed = true;
                     localStorage.clear();
                 } else {
-                    toast.error("Please sign in the box provided");
+                    toast.error("Please sign in the box provided", {duration: Infinity});
                 }
                 break;
             case STEP.SUMMARY: {
