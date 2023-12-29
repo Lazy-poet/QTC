@@ -323,12 +323,12 @@ const Summary = () => {
                     htmlFor="consent-radio"
                     className="ml-2 -mt-1 font-medium text-gray-900 dark:text-gray-400"
                 >
-                    I confirm that the above information is voluntarily supplied by me and I know them to be true
-                    to the best of my knowledge and belief. By clicking Continue, I hereby authorise QuickTaxClaims
-                    and their authorised representatives to process my PPI tax refund claims on my behalf and charge
-                    48% of any rebate received from HMRC as their commission. I further understand certain
-                    processing of my personal data will be made in
-                    accordance with the QuickTaxClaims{" "} <a
+                    I confirm that the information displayed and summarised in this form is voluntarily supplied by me
+                    and I know them to be true to the best of my knowledge and belief. By clicking Submit, I hereby
+                    authorise and nominate QuickTaxClaims and their authorised representatives to process my PPI tax
+                    refund claims on my behalf and charge 48% of any rebate received from HMRC as their commission. I
+                    further understand certain processing of my personal data will be made in accordance with the
+                    QuickTaxClaims {" "} <a
                     href="#"
                     className="text-blue-600 dark:text-blue-500 hover:underline"
                     onClick={(e) => {
@@ -348,7 +348,7 @@ const Summary = () => {
                     >
                         {" "}Privacy Policy
                     </a>
-                    , I have read and accepted the same
+                    , and I agree that I have read and accepted the same.
                 </label>
             </div>
 
