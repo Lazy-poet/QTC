@@ -9,6 +9,7 @@ import {isValid} from "postcode";
 import supabase from "utils/client";
 import {Earnings, EmploymentStatus} from "./steps/Income";
 import Utils from "../libs/utils";
+import {toast} from "sonner"
 
 const isNino = require("is-national-insurance-number");
 
@@ -323,7 +324,7 @@ const ClaimStep = ({children, step}: Props) => {
                     signatureData: false,
                     signatureTermsChecked: false,
                 });
-                if (userData.signatureData && signatureTermsChecked) {
+                if (userData.signatureData) {
                     const signatureUrlPrefix =
                         "https://zkfqakvzqywbqfuvgyzt.supabase.co/storage/v1/object/public/signatures/";
 
@@ -352,6 +353,8 @@ const ClaimStep = ({children, step}: Props) => {
                     }
                     proceed = true;
                     localStorage.clear();
+                } else {
+                    toast.error("Please sign in the box provided");
                 }
                 break;
             case STEP.SUMMARY: {

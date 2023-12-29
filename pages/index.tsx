@@ -15,6 +15,7 @@ import utils from "@/libs/utils";
 import {isMobile, isTablet, mobileModel, mobileVendor,} from "react-device-detect";
 import Faq from "@/components/Faq";
 import {useEmailValidator} from "@/hooks/useEmailValidator";
+import {Toaster} from "sonner";
 
 const deviceType = isMobile ? "mobile" : isTablet ? "tablet" : "desktop";
 const Claim = dynamic(() => import("@/components/Claim"), {
@@ -247,6 +248,7 @@ export default function Home(props: HomeProps) {
           </section> */}
                 </>
             )}
+            <Toaster richColors position="top-right"/>
         </Layout>
         // </Worker>
     );
