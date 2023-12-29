@@ -16,12 +16,15 @@ export const TITLES = [
 
 const ALL_DONE = () => {
     const {refunds} = useSystemValues();
-
-    const deduction_value = Math.round(
+    let GBP = new Intl.NumberFormat('en-GB', {
+        currency: 'GBP'
+    });
+    const deduction_value = GBP.format(Math.round(
         Object.keys(refunds).reduce((total, item) => {
-            return (total + +refunds[item].tax_deduction);
+            return (total + +refunds[item].tax_deduction.replace(/,/g, ""));
         }, 0)
-    );
+    ));
+
     return (
         <>
       <span className="block text-lg sm:text-xl text-green-500 mt-5">
