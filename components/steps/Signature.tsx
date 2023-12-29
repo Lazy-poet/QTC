@@ -259,53 +259,6 @@ const Signature = () => {
         </label>
       </div> */}
 
-            <div className="flex items-start mb-4 mt-5 text-sm">
-                <input
-                    id="consent-radio"
-                    type="radio"
-                    value=""
-                    checked={checkboxes.consent}
-                    className={`w-4 h-4 text-blue-600 bg-gray-100 ${
-                        !firstEvents.signatureTermsChecked && !checkboxes.consent
-                            ? "border-red-600 "
-                            : "border-gray-300 dark:border-gray-600"
-                    } w-4 h-4 text-blue-600 bg-gray-100 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700`}
-                    onChange={(e) =>
-                        setCheckboxes({...checkboxes, consent: e.target.checked})
-                    }
-                />
-                <label
-                    htmlFor="consent-radio"
-                    className="ml-2 -mt-1 font-medium text-gray-900 dark:text-gray-400"
-                >
-                    I confirm that the above information is voluntarily supplied by me and I know them to be true
-                    to the best of my knowledge and belief. By clicking Continue, I hereby authorise QuickTaxClaims
-                    and their authorised representatives to process my PPI tax refund claims on my behalf and charge
-                    48% of any rebate received from HMRC as their commission. I further understand certain
-                    processing of my personal data will be made in
-                    accordance with the QuickTaxClaims{" "} <a
-                    href="#"
-                    className="text-blue-600 dark:text-blue-500 hover:underline"
-                    onClick={(e) => {
-                        e.preventDefault();
-                        openPdf("Terms & Conditions.pdf");
-                    }}
-                >
-                    Terms of Engagement
-                </a>{" "}and
-                    <a
-                        href="#"
-                        className="text-blue-600 dark:text-blue-500 hover:underline"
-                        onClick={(e) => {
-                            e.preventDefault();
-                            openPdf("privacy-policy.pdf");
-                        }}
-                    >
-                        {" "}Privacy Policy
-                    </a>
-                    , I have read and accepted the same
-                </label>
-            </div>
         </div>
     );
 };

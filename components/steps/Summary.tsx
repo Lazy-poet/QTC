@@ -285,14 +285,14 @@ const USER_DETAILS = (details: UserData) => {
 
 const Summary = () => {
     const [checkedboxes, setCheckedboxes] = useState({
-        1: true,
+        consent: false,
         2: true,
         3: true,
         4: true,
     });
     const allChecked =
-        checkedboxes[1] && checkedboxes[2] && checkedboxes[3] && checkedboxes[4];
-    const {step, userData, refunds, firstEvents, setSummaryConfirmed} =
+        checkedboxes['consent'] && checkedboxes[2] && checkedboxes[3] && checkedboxes[4];
+    const {openPdf, step, userData, refunds, firstEvents, setSummaryConfirmed} =
         useSystemValues();
 
     useEffect(() => {
@@ -304,66 +304,54 @@ const Summary = () => {
         <div className="grid gap-5 mt-6 mb-5 ">
             <SummarySection title="Your details" fields={USER_DETAILS(userData)}/>
             {Utils.isObjectFilled(refunds) && <ClaimTable refunds={refunds}/>}
-            <div className="hidden">
-                <h3 className="font-semibold text-gray-900 text-lg dark:text-white mb-5">
-                    Your consent
-                </h3>
-                <div className="flex items-start mb-4">
-                    <div className="flex items-center h-5">
-                        <input
-                            id="checkbox-1"
-                            type="checkbox"
-                            value=""
-                            checked={checkedboxes[1]}
-                            className={`w-4 h-4 text-blue-600 bg-gray-100 ${
-                                !firstEvents.summary && !checkedboxes[1]
-                                    ? "border-red-600 "
-                                    : "border-gray-300 dark:border-gray-600"
-                            } rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700`}
-                            onChange={(e) =>
-                                setCheckedboxes({...checkedboxes, 1: e.target.checked})
-                            }
-                        />
-                    </div>
-                    <div className="ms-2 text-sm">
-                        <label
-                            htmlFor="checkbox-1"
-                            className="ml-2 text-sm font-medium text-gray-900 dark:text-gray-300"
-                        >
-                            You confirm that the details submitted in this form are truthful
-                            and comprehensive to the best of your understanding
-                        </label>
-                        <p
-                            id="helper-checkbox-text"
-                            className="text-xs font-normal text-gray-500 dark:text-gray-300"
-                        >
-                            {" "}
-                            By submitting this form, you enter into an Agreement with
-                            QuickTaxClaims Limited and acknowledge that QuickTaxClaims will
-                            help you handle your tax refund claims. This may require sharing
-                            your submitted data with our UK-based partners who are experts in
-                            handling tax refund claims. We process your submitted data to
-                            determine whether you might be entitled to a tax refund for your
-                            PPI payout and/or for acting as an introducer and helping to
-                            connect you with trusted Partners. We rely on contractual
-                            necessity grounds under Article 6 UK GDPR. We share your data with
-                            UK-based Service Providers(Partners) who specialise in managing
-                            tax refund claims on your behalf. You can opt out of sharing your
-                            data or exercise your statutory rights by emailing us at:
-                            info@quicktaxclaims.com You can file a complaint with the UK ICO
-                            on this{" "}
-                            <a
-                                className={"underline cursor-pointer"}
-                                href={"https://ico.org.uk/make-a-complaint/"}
-                                target={"__blank"}
-                            >
-                                page
-                            </a>
-                            .
-                        </p>
-                    </div>
-                </div>
+            <div className="flex items-start mb-4 mt-5 text-sm">
+                <input
+                    id="consent-radio"
+                    type="radio"
+                    value=""
+                    checked={checkedboxes.consent}
+                    className={`w-4 h-4 text-blue-600 bg-gray-100 ${
+                        !firstEvents.summary && !checkedboxes.consent
+                            ? "border-red-600 "
+                            : "border-gray-300 dark:border-gray-600"
+                    } w-4 h-4 text-blue-600 bg-gray-100 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700`}
+                    onChange={(e) =>
+                        setCheckedboxes({...checkedboxes, consent: e.target.checked})
+                    }
+                />
+                <label
+                    htmlFor="consent-radio"
+                    className="ml-2 -mt-1 font-medium text-gray-900 dark:text-gray-400"
+                >
+                    I confirm that the above information is voluntarily supplied by me and I know them to be true
+                    to the best of my knowledge and belief. By clicking Continue, I hereby authorise QuickTaxClaims
+                    and their authorised representatives to process my PPI tax refund claims on my behalf and charge
+                    48% of any rebate received from HMRC as their commission. I further understand certain
+                    processing of my personal data will be made in
+                    accordance with the QuickTaxClaims{" "} <a
+                    href="#"
+                    className="text-blue-600 dark:text-blue-500 hover:underline"
+                    onClick={(e) => {
+                        e.preventDefault();
+                        openPdf("Terms & Conditions.pdf");
+                    }}
+                >
+                    Terms of Engagement
+                </a>{" "}and
+                    <a
+                        href="#"
+                        className="text-blue-600 dark:text-blue-500 hover:underline"
+                        onClick={(e) => {
+                            e.preventDefault();
+                            openPdf("privacy-policy.pdf");
+                        }}
+                    >
+                        {" "}Privacy Policy
+                    </a>
+                    , I have read and accepted the same
+                </label>
             </div>
+
         </div>
     );
 };
