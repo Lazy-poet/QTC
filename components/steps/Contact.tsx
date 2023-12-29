@@ -212,21 +212,21 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
 
             <div className="flex items-start ">
                 <input
-                    id="checkbox-1"
-                    type="checkbox"
+                    id="radio-confirm-1"
+                    type="radio"
                     value=""
                     checked={checked}
                     className={`w-4 h-4 text-blue-600 bg-gray-100 ${
                         !firstEvents.details && !checked
                             ? "border-red-600 "
                             : "border-gray-300 dark:border-gray-600"
-                    } rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700`}
+                    } w-4 h-4 text-blue-600 bg-gray-100 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700`}
                     onChange={(e) =>
                         setChecked(e.target.checked)
                     }
                 />
                 <label
-                    htmlFor="checkbox-1"
+                    htmlFor="raido-confirm-1"
                     className="ml-2 text-sm font-medium text-gray-900 dark:text-gray-400"
                 >
                     Yes, I confirm that I have read and understood the {" "}
