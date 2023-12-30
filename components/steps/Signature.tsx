@@ -4,6 +4,7 @@ import {THEME, useThemeContext} from "@/contexts/ThemeContext";
 import {useSystemValues} from "@/contexts/ValueContext";
 import InputHelper from "../InputHelper";
 import {toast} from "sonner";
+import {ToastError} from "@/libs/constants";
 
 const Signature = () => {
     const canvasRef = useRef<SignatureCanvas>(null);
@@ -79,7 +80,7 @@ const Signature = () => {
 
     useEffect(() => {
         if (!firstEvents.signatureData && userData.signatureData) {
-            toast.dismiss();
+            toast.dismiss(ToastError.SIGNATURE);
         }
     }, [firstEvents, userData.signatureData]);
 

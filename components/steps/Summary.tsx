@@ -4,7 +4,8 @@ import Utils from "@/libs/utils";
 import EditableCurrencyField from "@/components/EditableCurrencyField";
 import {calculateTaxDeduction} from "@/components/steps/Refunds";
 import {FormControl, MenuItem, Select} from "@mui/material";
-import {STEP} from "@/libs/constants";
+import {STEP, ToastError} from "@/libs/constants";
+import {toast} from "sonner";
 
 type Props = {
     title: string;
@@ -16,7 +17,7 @@ const SummarySection = ({title, fields}: Props) => {
             <h3 className="font-semibold text-gray-900 text-lg dark:text-white">
                 {title}
             </h3>
-            <div className="grid gap-4 mb-4 sm:gap-6 sm:mb-5">
+            <div className="grid gap-4 sm:gap-6">
                 <dl className="p-4 border border-gray-200 rounded-lg bg-gray-50 dark:bg-gray-700 dark:border-gray-600">
                     {fields.map((field, index) => (
                         <div key={`${field.key}-${index}`}>
@@ -77,7 +78,7 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
         </h3>
             <div className="relative overflow-x-auto">
                 <table
-                    className="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400  mb-4 sm:mb-5">
+                    className="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
                     <thead
                         className="text-lg text-gray-700 bg-gray-50 dark:bg-gray-700 dark:text-gray-400 text-center ">
                     <tr>
@@ -292,19 +293,35 @@ const Summary = () => {
     });
     const allChecked =
         checkedboxes['consent'] && checkedboxes[2] && checkedboxes[3] && checkedboxes[4];
-    const {openPdf, step, userData, refunds, firstEvents, setSummaryConfirmed} =
+    const {lendersData, openPdf, step, userData, refunds, firstEvents, setSummaryConfirmed} =
         useSystemValues();
 
     useEffect(() => {
         setSummaryConfirmed(allChecked);
+        if (allChecked) {
+            toast.dismiss(ToastError.SUMMARY_TERMS)
+        }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [allChecked]);
+    const can_proceed = lendersData.selectedLenders.length && lendersData.selectedLenders.every((lender) => {
+        return (
+            refunds[lender]?.amount &&
+            Number(refunds[lender].amount.replace(/,/g, "")) > 0 &&
+            Number(refunds[lender].tax_deduction.replace(/,/g, "")) > 0 &&
+            refunds[lender]?.year
+        );
+    });
+    useEffect(() => {
+        if (can_proceed) {
+            toast.dismiss(ToastError.SUMMARY)
+        }
+    }, [can_proceed]);
     if (step !== STEP.SUMMARY) return null;
     return (
         <div className="grid gap-5 mt-6 mb-5 ">
             <SummarySection title="Your details" fields={USER_DETAILS(userData)}/>
             {Utils.isObjectFilled(refunds) && <ClaimTable refunds={refunds}/>}
-            <div className="flex items-start mb-4 mt-5 text-sm">
+            <div className="flex items-start mb-4 mt-1 text-sm">
                 <input
                     id="consent-radio"
                     type="radio"

@@ -1,6 +1,8 @@
-import React from "react";
+import React, {useEffect} from "react";
 import CreatableSelect from "react-select/creatable";
 import {useSystemValues} from "@/contexts/ValueContext";
+import {ToastError} from "@/libs/constants";
+import {toast} from "sonner";
 
 const LENDERS = [
     "Abbey National",
@@ -31,6 +33,13 @@ const LENDERS = [
 const Lenders = () => {
     const {lendersData, setLendersData, refunds, setRefunds} =
         useSystemValues();
+
+    useEffect(() => {
+        if (lendersData.selectedLenders.length) {
+            toast.dismiss(ToastError.LENDER)
+        }
+
+    }, [lendersData.selectedLenders]);
     const handleChange = (values: string[]) => {
         setLendersData({
             firstEvent: false,

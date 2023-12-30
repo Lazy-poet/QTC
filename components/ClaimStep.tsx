@@ -1,7 +1,7 @@
 import React, {useEffect, useRef, useState} from "react";
 import Title from "./Title";
 import {useSystemValues} from "@/contexts/ValueContext";
-import {Brands, STEP} from "@/libs/constants";
+import {Brands, STEP, ToastError} from "@/libs/constants";
 import {NEXT_BUTTON_HELPERS, NEXT_BUTTON_TEXTS, NEXT_BUTTON_TIMERS,} from "@/libs/doms";
 import NextButton from "./NextButton";
 import {nanoid} from "nanoid";
@@ -9,7 +9,7 @@ import {isValid} from "postcode";
 import supabase from "utils/client";
 import {Earnings, EmploymentStatus} from "./steps/Income";
 import Utils from "../libs/utils";
-import {toast} from "sonner"
+import {toast} from "@/libs/utils"
 
 const isNino = require("is-national-insurance-number");
 
@@ -162,6 +162,8 @@ const ClaimStep = ({children, step}: Props) => {
                 if (lendersData.selectedLenders.length) {
                     proceed = true;
                     localStorage.setItem("lenders_data", JSON.stringify(lendersData))
+                } else {
+                    toast("Please select at least one lender", ToastError.LENDER)
                 }
                 break;
             case STEP.REFUNDS:
@@ -293,6 +295,10 @@ const ClaimStep = ({children, step}: Props) => {
                         }
                     }
                     proceed = true;
+                } else {
+                    if (!detailsChecked) {
+                        toast("Please confirm that you have read and understood the Privacy Policy", ToastError.DETAILS_CONFIRMATION)
+                    }
                 }
                 break;
             case STEP.INSURANCE:
@@ -315,6 +321,8 @@ const ClaimStep = ({children, step}: Props) => {
                         }
                     }
                     proceed = true;
+                } else {
+                    toast("Please provide a valid National Insurance (NI) number", ToastError.INSURANCE);
                 }
                 break;
             case STEP.SIGNATURE:
@@ -353,7 +361,7 @@ const ClaimStep = ({children, step}: Props) => {
                     proceed = true;
                     localStorage.clear();
                 } else {
-                    toast.error("Please sign in the box provided", {duration: Infinity});
+                    toast("Please sign in the box provided", ToastError.SIGNATURE);
                 }
                 break;
             case STEP.SUMMARY: {
@@ -409,6 +417,14 @@ const ClaimStep = ({children, step}: Props) => {
                         setShowLoadingPage(false);
                         setStep(getNextStep());
                     }, 5000);
+                } else {
+                    if (!can_proceed) {
+                        toast("Please ensure all fields are filled", ToastError.SUMMARY)
+                    }
+
+                    if (!summaryConfirmed) {
+                        toast("Please confirm you accept the Terms of Engagement and Privacy Policy", ToastError.SUMMARY_TERMS)
+                    }
                 }
             }
                 break;
