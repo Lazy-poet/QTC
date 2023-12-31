@@ -682,3 +682,29 @@ select:focus + .form-icon {
         transform: rotate(360deg);
     }
 }
+
+/*WORKAROUND TO IMPLEMENT HORIZONTAL SLIDING OF SONNER TOAST*/
+[data-sonner-toast][data-y-position='top'] {
+    --y: translateX(100%) !important;
+}
+
+[data-sonner-toast][data-mounted='true'] {
+    --y: translateX(0) !important;
+}
+
+[data-sonner-toast][data-expanded='false'][data-front='false'] {
+    --y: translateY(calc(var(--lift-amount) * var(--toasts-before))) scale(calc(-1 * var(--scale))) !important;
+}
+
+[data-sonner-toast][data-removed='true'][data-front='true'][data-swipe-out='false'] {
+    --y: translateX(calc(var(--lift) * 100%)) !important;
+}
+
+
+[data-sonner-toast][data-removed='true'][data-front='false'][data-swipe-out='false'][data-expanded='true'] {
+    --y: translateX(calc(var(--lift) * var(--offset) + var(--lift) * -100%)) !important;
+}
+
+[data-sonner-toast][data-removed='true'][data-front='false'][data-swipe-out='false'][data-expanded='false'] {
+    --y: translateX(40%) !important;
+}

@@ -113,7 +113,7 @@ const enableScroll = () => {
     };
 };
 export const toast = (message: string, id: ToastError) => {
-    SonnerToast.error(message, {duration: Infinity, id})
+    SonnerToast.error(message, {duration: Infinity, id, dismissible: false})
 }
 
 const exports = {
