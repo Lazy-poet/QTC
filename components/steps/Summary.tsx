@@ -314,6 +314,7 @@ const Summary = () => {
     useEffect(() => {
         if (can_proceed) {
             toast.dismiss(ToastError.SUMMARY)
+            toast.dismiss(ToastError.Refunds)
         }
     }, [can_proceed]);
     if (step !== STEP.SUMMARY) return null;
@@ -324,7 +325,7 @@ const Summary = () => {
             <div className="flex items-start mb-4 mt-1 text-sm">
                 <input
                     id="consent-radio"
-                    type="radio"
+                    type="checkbox"
                     value=""
                     checked={checkedboxes.consent}
                     className={`w-4 h-4 text-blue-600 bg-gray-100 ${

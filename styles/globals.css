@@ -708,3 +708,8 @@ select:focus + .form-icon {
 [data-sonner-toast][data-removed='true'][data-front='false'][data-swipe-out='false'][data-expanded='false'] {
     --y: translateX(40%) !important;
 }
+
+/*RESPONSIBLE FOR EXPANDING STACK ON HOVER*/
+[data-sonner-toast][data-mounted='true'][data-expanded='true'] {
+    --y: translateY(calc(var(--lift) * var(--offset))) !important;
+}

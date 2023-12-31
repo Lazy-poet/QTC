@@ -1,4 +1,4 @@
-import {STEP, ToastError} from "./constants";
+import {ToastError} from "./constants";
 
 import {toast as SonnerToast} from "sonner";
 
@@ -112,8 +112,36 @@ const enableScroll = () => {
     window.onscroll = function () {
     };
 };
-export const toast = (message: string, id: ToastError) => {
-    SonnerToast.error(message, {duration: Infinity, id, dismissible: false})
+export const toast = (id: ToastError) => {
+    let message = "";
+    switch (id) {
+        case ToastError.SUMMARY_TERMS:
+            message = "Please confirm you accept the Terms of Engagement and Privacy Policy";
+            break;
+        case ToastError.LENDER:
+            message = "Please select at least one lender";
+            break;
+        case ToastError.DETAILS_CONFIRMATION:
+            message = "Please confirm that you have read and understood the Privacy Policy";
+            break;
+        case ToastError.INSURANCE:
+            message = "Please provide a valid National Insurance (NI) number";
+            break;
+        case ToastError.SIGNATURE:
+            message = "Please sign in the box provided";
+            break
+        case ToastError.EmploymentStatus:
+            message = "Please select your employment status";
+            break;
+        case ToastError.Income:
+            message = "Please select your annual income";
+            break;
+        default:
+            message = "Please ensure all fields are filled correctly";
+    }
+    if (message) {
+        SonnerToast.error(message, {duration: Infinity, id, dismissible: true})
+    }
 }
 
 const exports = {

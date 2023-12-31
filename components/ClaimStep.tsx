@@ -152,6 +152,15 @@ const ClaimStep = ({children, step}: Props) => {
                         }
                     }
                     proceed = true;
+                } else {
+                    if (!userData.employment_status) {
+                        toast(ToastError.EmploymentStatus)
+                    }
+                    if (!userData.earnings.length && userData.employment_status &&
+                        userData.employment_status !== EmploymentStatus.UNEMPLOYED) {
+                        toast(ToastError.Income)
+                    }
+
                 }
                 break;
             case STEP.LENDERS:
@@ -163,7 +172,7 @@ const ClaimStep = ({children, step}: Props) => {
                     proceed = true;
                     localStorage.setItem("lenders_data", JSON.stringify(lendersData))
                 } else {
-                    toast("Please select at least one lender", ToastError.LENDER)
+                    toast(ToastError.LENDER)
                 }
                 break;
             case STEP.REFUNDS:
@@ -195,6 +204,8 @@ const ClaimStep = ({children, step}: Props) => {
                         setShowLoadingPage(false);
                         setStep(getNextStep());
                     }, 3000);
+                } else {
+                    toast(ToastError.Refunds);
                 }
                 break;
             case STEP.CONTACT:
@@ -296,9 +307,14 @@ const ClaimStep = ({children, step}: Props) => {
                     }
                     proceed = true;
                 } else {
+
                     if (!detailsChecked) {
-                        toast("Please confirm that you have read and understood the Privacy Policy", ToastError.DETAILS_CONFIRMATION)
+                        toast(ToastError.DETAILS_CONFIRMATION);
+                        toast(ToastError.CONTACT_DETAILS)
+                    } else {
+                        toast(ToastError.CONTACT_DETAILS)
                     }
+
                 }
                 break;
             case STEP.INSURANCE:
@@ -322,7 +338,7 @@ const ClaimStep = ({children, step}: Props) => {
                     }
                     proceed = true;
                 } else {
-                    toast("Please provide a valid National Insurance (NI) number", ToastError.INSURANCE);
+                    toast(ToastError.INSURANCE);
                 }
                 break;
             case STEP.SIGNATURE:
@@ -361,7 +377,7 @@ const ClaimStep = ({children, step}: Props) => {
                     proceed = true;
                     localStorage.clear();
                 } else {
-                    toast("Please sign in the box provided", ToastError.SIGNATURE);
+                    toast(ToastError.SIGNATURE);
                 }
                 break;
             case STEP.SUMMARY: {
@@ -419,11 +435,11 @@ const ClaimStep = ({children, step}: Props) => {
                     }, 5000);
                 } else {
                     if (!can_proceed) {
-                        toast("Please ensure all fields are filled", ToastError.SUMMARY)
+                        toast(ToastError.SUMMARY)
                     }
 
                     if (!summaryConfirmed) {
-                        toast("Please confirm you accept the Terms of Engagement and Privacy Policy", ToastError.SUMMARY_TERMS)
+                        toast(ToastError.SUMMARY_TERMS)
                     }
                 }
             }

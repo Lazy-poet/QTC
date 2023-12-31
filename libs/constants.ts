@@ -29,7 +29,11 @@ export enum ToastError {
     SUMMARY = "summary-toast",
     SUMMARY_TERMS = "summary-terms-toast",
     LENDER = "lender-toast",
-    Refunds = "refunds-toast"
+    Refunds = "refunds-toast",
+    HERO_DETAILS = "hero-details-toast",
+    CONTACT_DETAILS = "contact-details-toast",
+    EmploymentStatus = "employment-status-toast",
+    Income = 'income-toast'
 
 }
 

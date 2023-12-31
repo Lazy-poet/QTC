@@ -2,8 +2,11 @@ import {useSystemValues} from "@/contexts/ValueContext";
 import Address from "./Address";
 import InputHelper from "../InputHelper";
 import {useEffect, useState, ChangeEvent} from "react";
-import {STEP} from "@/libs/constants";
+import {STEP, ToastError} from "@/libs/constants";
 import {useEmailValidator} from "@/hooks/useEmailValidator";
+import {toast} from "sonner";
+import Utils from "@/libs/utils";
+import {isValid} from "postcode";
 
 const Details = ({offscreen}: { offscreen?: boolean }) => {
     const {
@@ -37,6 +40,23 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
         }
     }, [titleRef, step]);
 
+    useEffect(() => {
+        const {insurance, signatureData, ...details} = data;
+        if (Utils.isObjectFilled(details, [
+                "phone",
+                "email",
+                "postCode",
+                "address",
+            ]) &&
+            Utils.validateEmail(details.email) &&
+            emailValidation.isValid &&
+            isValid(details.postCode) &&
+            details.phone.length === 11 &&
+            details.phone.startsWith("07")) {
+            toast.dismiss(ToastError.CONTACT_DETAILS)
+        }
+
+    }, [data, emailValidation.isValid]);
     // handles  setting the values of autocompleted inputs from homescreen
     useEffect(() => {
         const {addressLine1, addressLine2, townOrCity, postCode} = manualAddr;
@@ -221,8 +241,12 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
                             ? "border-red-600 "
                             : "border-gray-300 dark:border-gray-600"
                     } w-4 h-4 text-blue-600 bg-gray-100 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700`}
-                    onChange={(e) =>
+                    onChange={(e) => {
+                        if (e.target.checked) {
+                            toast.dismiss(ToastError.DETAILS_CONFIRMATION)
+                        }
                         setChecked(e.target.checked)
+                    }
                     }
                 />
                 <label
