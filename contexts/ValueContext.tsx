@@ -86,7 +86,7 @@ const useValue = () => {
     const [signatureTermsChecked, setSignatureTermsChecked] = useState(true);
     const titleRef = useRef<HTMLDivElement>(null);
     const nextButtonRef = useRef<HTMLButtonElement>(null);
-    const [step, setStep] = useState<STEP>(STEP.INIT);
+    const [step, setStep] = useState<STEP>(STEP.CONTACT);
     const [utmParams, setUtmParams] = useState({} as Record<string, string>);
     const [device, setDevice] = useState("");
     const [selectedAddress, setSelectedAddress] = useState("");
@@ -151,7 +151,7 @@ const useValue = () => {
         postCode: "",
     } as ManualAddr);
     const [detailsChecked, setDetailsChecked] = useState(false)
-
+    const [stepValid, setStepValid] = useState({} as Record<STEP, boolean>)
     const [useManualAddr, setUseManualAddr] = useState(false);
     const [taxYears, setTaxYears] = useState<any>({
         firstEvents: {
@@ -318,22 +318,12 @@ const useValue = () => {
                 return (
                     dbData.earnings?.length &&
                     dbData.earnings !== Earnings.MoreThan50271 &&
-                    userData.earnings?.length &&
-                    userData.earnings !== Earnings.MoreThan50271 &&
-                    dbData.employment_status?.length &&
-                    userData.employment_status?.length
+                    dbData.employment_status?.length && stepValid[STEP.EARNINGS]
                 );
             case STEP.LENDERS:
-                return lendersData.selectedLenders.length;
+                return stepValid[STEP.LENDERS]
             case STEP.REFUNDS:
-                return lendersData.selectedLenders.every((lender) => {
-                    return (
-                        refunds[lender]?.amount &&
-                        Number(refunds[lender].amount.replace(/,/g, "")) > 0 &&
-                        Number(refunds[lender].tax_deduction.replace(/,/g, "")) > 0 &&
-                        refunds[lender]?.year
-                    );
-                });
+                return stepValid[STEP.REFUNDS]
             case STEP.CONTACT:
                 return (
                     Utils.isObjectFilled(dbData, [
@@ -346,26 +336,16 @@ const useValue = () => {
                     emailValidation.isValid &&
                     isValid(dbData.postCode) &&
                     dbData.phone.length === 11 &&
-                    dbData.phone.startsWith("07") &&
-                    Utils.isObjectFilled(userData, [
-                        "phone",
-                        "email",
-                        "postCode",
-                        "address",
-                    ]) &&
-                    Utils.validateEmail(userData.email) &&
-                    isValid(userData.postCode) &&
-                    userData.phone.length === 11 &&
-                    userData.phone.startsWith("07")
+                    dbData.phone.startsWith("07") && stepValid[STEP.CONTACT]
                     && detailsChecked
                 );
             case STEP.SIGNATURE:
                 return (
-                    dbData.signatureUrl && userData.signatureData && signatureTermsChecked
+                    stepValid[STEP.SIGNATURE]
                 );
             case STEP.INSURANCE:
                 return (
-                    dbData.insurance && userData.insurance && isNino(dbData.insurance)
+                    dbData.insurance && stepValid[STEP.INSURANCE]
                 );
             default:
                 return false;
@@ -458,7 +438,8 @@ const useValue = () => {
         brand,
         setBrand,
         detailsChecked,
-        setDetailsChecked
+        setDetailsChecked,
+        stepValid, setStepValid
     };
 };
 
@@ -544,6 +525,8 @@ interface Value {
     brand: Brands;
     setDetailsChecked: Dispatch<SetStateAction<boolean>>;
     detailsChecked: boolean;
+    stepValid: Record<STEP, boolean>,
+    setStepValid: Dispatch<SetStateAction<Record<STEP, boolean>>>
 }
 
 export const ValueContext = createContext({} as Value);

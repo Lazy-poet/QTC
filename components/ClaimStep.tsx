@@ -5,11 +5,10 @@ import {Brands, STEP, ToastError} from "@/libs/constants";
 import {NEXT_BUTTON_HELPERS, NEXT_BUTTON_TEXTS, NEXT_BUTTON_TIMERS,} from "@/libs/doms";
 import NextButton from "./NextButton";
 import {nanoid} from "nanoid";
-import {isValid} from "postcode";
 import supabase from "utils/client";
 import {Earnings, EmploymentStatus} from "./steps/Income";
-import Utils from "../libs/utils";
-import {toast} from "@/libs/utils"
+import Utils, {toast} from "@/libs/utils";
+import {isValid} from "postcode";
 
 const isNino = require("is-national-insurance-number");
 
@@ -55,7 +54,10 @@ const ClaimStep = ({children, step}: Props) => {
         setRefunds,
         summaryConfirmed,
         brand,
-        detailsChecked
+        detailsChecked,
+        stepValid,
+        selectedAddress,
+        addressList
     } = useSystemValues();
 
     const [recalibrate, setRecalibrate] = useState(false);
@@ -108,6 +110,19 @@ const ClaimStep = ({children, step}: Props) => {
     const nextStep = async () => {
         let proceed = false;
         setStepLoading(true);
+        let refund_toast = () => {
+            for (const lender of [...lendersData.selectedLenders].reverse()) {
+                if (!(+refunds[lender]?.tax_deduction.replace(/,/g, "") > 0)) {
+                    toast(ToastError.CUSTOM, `Please enter the tax deduction amount for "${lender}"`, `${lender}-refund-tax-toast`)
+                }
+                if (!(+refunds[lender]?.amount.replace(/,/g, "") > 0)) {
+                    toast(ToastError.CUSTOM, `Please enter the total PPI amount you received from "${lender}"`, `${lender}-refund-amount-toast`)
+                }
+                if (!refunds[lender]?.year) {
+                    toast(ToastError.CUSTOM, `Please select the year you received a refund from "${lender}"`, `${lender}-refund-year-toast`)
+                }
+            }
+        }
         switch (currStep) {
             case STEP.EARNINGS:
                 setFirstEvents({
@@ -117,10 +132,7 @@ const ClaimStep = ({children, step}: Props) => {
                 });
                 const is_unemployed =
                     userData.employment_status === EmploymentStatus.UNEMPLOYED;
-                const should_proceed =
-                    (userData.employment_status && userData.earnings?.length) ||
-                    is_unemployed;
-                if (should_proceed) {
+                if (stepValid[STEP.EARNINGS]) {
                     if (is_unemployed) {
                         userData.earnings = Earnings.LessThan12570;
                         setUserData((prev) => ({
@@ -168,7 +180,7 @@ const ClaimStep = ({children, step}: Props) => {
                     ...lendersData,
                     firstEvent: false,
                 });
-                if (lendersData.selectedLenders.length) {
+                if (stepValid[STEP.LENDERS]) {
                     proceed = true;
                     localStorage.setItem("lenders_data", JSON.stringify(lendersData))
                 } else {
@@ -189,15 +201,7 @@ const ClaimStep = ({children, step}: Props) => {
 
                 setRefunds({...refunds});
 
-                const can_proceed = lendersData.selectedLenders.length && lendersData.selectedLenders.every((lender) => {
-                    return (
-                        refunds[lender]?.amount &&
-                        Number(refunds[lender].amount.replace(/,/g, "")) > 0 &&
-                        Number(refunds[lender].tax_deduction.replace(/,/g, "")) > 0 &&
-                        refunds[lender]?.year
-                    );
-                });
-                if (can_proceed) {
+                if (stepValid[STEP.REFUNDS]) {
                     setShowLoadingPage(true);
                     localStorage.setItem("refunds_data", JSON.stringify(refunds))
                     setTimeout(() => {
@@ -205,7 +209,7 @@ const ClaimStep = ({children, step}: Props) => {
                         setStep(getNextStep());
                     }, 3000);
                 } else {
-                    toast(ToastError.Refunds);
+                    refund_toast()
                 }
                 break;
             case STEP.CONTACT:
@@ -216,7 +220,7 @@ const ClaimStep = ({children, step}: Props) => {
                     postCode: false,
                     ...(useManualAddr
                         ? {addressLine1: false, townOrCity: false}
-                        : {address: false}),
+                        : {address: addressList.length === 0}),
                     details: false
                 });
                 const {insurance, signatureData, ...details} = userData;
@@ -236,20 +240,7 @@ const ClaimStep = ({children, step}: Props) => {
                         setUserData((prev) => ({...prev, ...details}));
                     }
                 }
-                if (
-                    Utils.isObjectFilled(details, [
-                        "phone",
-                        "email",
-                        "postCode",
-                        "address",
-                    ]) &&
-                    Utils.validateEmail(details.email) &&
-                    emailValidation.isValid &&
-                    isValid(details.postCode) &&
-                    details.phone.length === 11 &&
-                    details.phone.startsWith("07") &&
-                    detailsChecked
-                ) {
+                if (stepValid[STEP.CONTACT] && detailsChecked) {
                     const formattedDetails = Utils.formatUserDetails(details);
                     if (Utils.hasObjectValueChanged(formattedDetails, dbData)) {
                         // if email has changed, copy current data to new row, otherwise only update changed fields
@@ -307,12 +298,45 @@ const ClaimStep = ({children, step}: Props) => {
                     }
                     proceed = true;
                 } else {
+                    const field_toasts = () => {
+                        if (useManualAddr) {
+                            const {addressLine1, townOrCity} =
+                                manualAddr;
+                            if (!townOrCity) {
+                                toast(ToastError.TOWN);
+                            }
+                            if (!addressLine1) {
+                                toast(ToastError.ADDRESS_LINE_1);
+                            }
+                        } else {
+                            if (details.postCode &&
+                                addressList?.length > 0 && !selectedAddress) {
+                                toast(ToastError.SELECTED_ADDRESS);
+                            }
+                            if (details.postCode &&
+                                addressList?.length === 0 && !selectedAddress) {
+                                toast(ToastError.ADDRESS_PULSE);
+                            }
 
+                        }
+
+                        if (!isValid(details.postCode)) {
+                            toast(ToastError.POSTCODE);
+                        }
+                        if (!(Utils.validateEmail(details.email) &&
+                            !!emailValidation.isValid)) {
+                            toast(ToastError.EMAIL);
+                        }
+                        if (!(details.phone.length === 11 &&
+                            details.phone.startsWith("07"))) {
+                            toast(ToastError.TELEPHONE);
+                        }
+                    }
                     if (!detailsChecked) {
                         toast(ToastError.DETAILS_CONFIRMATION);
-                        toast(ToastError.CONTACT_DETAILS)
+                        field_toasts()
                     } else {
-                        toast(ToastError.CONTACT_DETAILS)
+                        field_toasts()
                     }
 
                 }
@@ -320,7 +344,7 @@ const ClaimStep = ({children, step}: Props) => {
             case STEP.INSURANCE:
                 setFirstEvents({...firstEvents, insurance: false});
 
-                if (userData.insurance && isNino(userData.insurance)) {
+                if (stepValid[STEP.INSURANCE]) {
                     if (userData.insurance !== dbData.insurance) {
                         const {data, error} = await supabase
                             .from(TABLE_NAME)
@@ -347,7 +371,7 @@ const ClaimStep = ({children, step}: Props) => {
                     signatureData: false,
                     signatureTermsChecked: false,
                 });
-                if (userData.signatureData) {
+                if (stepValid[STEP.SIGNATURE]) {
                     const signatureUrlPrefix =
                         "https://zkfqakvzqywbqfuvgyzt.supabase.co/storage/v1/object/public/signatures/";
 
@@ -382,15 +406,7 @@ const ClaimStep = ({children, step}: Props) => {
                 break;
             case STEP.SUMMARY: {
                 setFirstEvents((prev) => ({...prev, summary: false}));
-                const can_proceed = lendersData.selectedLenders.length && lendersData.selectedLenders.every((lender) => {
-                    return (
-                        refunds[lender]?.amount &&
-                        Number(refunds[lender].amount.replace(/,/g, "")) > 0 &&
-                        Number(refunds[lender].tax_deduction.replace(/,/g, "")) > 0 &&
-                        refunds[lender]?.year
-                    );
-                });
-                if (summaryConfirmed && can_proceed) {
+                if (summaryConfirmed && stepValid[STEP.SUMMARY]) {
                     const refund_data = {} as {
                         [year: string]: {
                             amount: string;
@@ -434,13 +450,10 @@ const ClaimStep = ({children, step}: Props) => {
                         setStep(getNextStep());
                     }, 5000);
                 } else {
-                    if (!can_proceed) {
-                        toast(ToastError.SUMMARY)
-                    }
-
                     if (!summaryConfirmed) {
                         toast(ToastError.SUMMARY_TERMS)
                     }
+                    refund_toast();
                 }
             }
                 break;

@@ -112,7 +112,7 @@ const enableScroll = () => {
     window.onscroll = function () {
     };
 };
-export const toast = (id: ToastError) => {
+export const toast = (id: ToastError, customMessage?: string, customId?: string) => {
     let message = "";
     switch (id) {
         case ToastError.SUMMARY_TERMS:
@@ -136,12 +136,51 @@ export const toast = (id: ToastError) => {
         case ToastError.Income:
             message = "Please select your annual income";
             break;
+        case ToastError.FIRST_NAME:
+            message = "Please provide a valid first name"
+            break;
+        case ToastError.LAST_NAME:
+            message = "Please provide a valid last name"
+            break;
+        case ToastError.BIRTH_DAY:
+            message = "Please provide your day of birth"
+            break;
+        case ToastError.BIRTH_MONTH:
+            message = "Please provide your month of birth"
+            break;
+        case ToastError.BIRTH_YEAR:
+            message = "Please provide your year of birth"
+            break;
+        case ToastError.EMAIL:
+            message = "Please enter a valid email address"
+            break;
+        case ToastError.TELEPHONE:
+            message = "Please enter a valid mobile number"
+            break;
+        case ToastError.POSTCODE:
+            message = "Please enter a valid postcode"
+            break;
+        case ToastError.ADDRESS_LINE_1:
+            message = "Please enter a valid address line 1"
+            break;
+        case ToastError.TOWN:
+            message = "Please enter a valid town or city"
+            break;
+        case ToastError.SELECTED_ADDRESS:
+            message = "Please select your address from the list"
+            break;
+        case ToastError.ADDRESS_PULSE:
+            message = "Please click the search button to find your address"
+            break;
+
+        case ToastError.CUSTOM:
+            message = customMessage!
+            id = customId! as ToastError;
+            break
         default:
             message = "Please ensure all fields are filled correctly";
     }
-    if (message) {
-        SonnerToast.error(message, {duration: Infinity, id, dismissible: true})
-    }
+    SonnerToast.error(message, {duration: Infinity, id, dismissible: true})
 }
 
 const exports = {

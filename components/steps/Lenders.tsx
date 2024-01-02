@@ -1,7 +1,7 @@
 import React, {useEffect} from "react";
 import CreatableSelect from "react-select/creatable";
 import {useSystemValues} from "@/contexts/ValueContext";
-import {ToastError} from "@/libs/constants";
+import {STEP, ToastError} from "@/libs/constants";
 import {toast} from "sonner";
 
 const LENDERS = [
@@ -31,15 +31,17 @@ const LENDERS = [
 ];
 
 const Lenders = () => {
-    const {lendersData, setLendersData, refunds, setRefunds} =
+    const {lendersData, setLendersData, refunds, setRefunds, setStepValid} =
         useSystemValues();
 
+    const valid = !!lendersData.selectedLenders.length;
     useEffect(() => {
-        if (lendersData.selectedLenders.length) {
+        setStepValid(prev => ({...prev, [STEP.LENDERS]: valid}))
+        if (valid) {
             toast.dismiss(ToastError.LENDER)
         }
+    }, [valid]);
 
-    }, [lendersData.selectedLenders]);
     const handleChange = (values: string[]) => {
         setLendersData({
             firstEvent: false,

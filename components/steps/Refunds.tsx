@@ -5,6 +5,7 @@ import {useSystemValues} from "@/contexts/ValueContext";
 import InputHelper from "../InputHelper";
 import TaxDeductionModal from "../TaxDeductionModal";
 import {STEP} from "@/libs/constants";
+import {toast} from "sonner";
 
 export enum TAX_YEARS {
     APR062018_APR052019 = "6 April 2018 and 5 April 2019",
@@ -20,9 +21,41 @@ export const calculateTaxDeduction = (value: string) => {
 };
 
 const Refunds = () => {
-    const {lendersData, setLendersData, refunds, setRefunds, step, setStep} = useSystemValues();
+    const {setStepValid, lendersData, setLendersData, refunds, setRefunds, step, setStep} = useSystemValues();
     const [showModal, setShowModal] = useState(false);
 
+    const can_proceed = lendersData.selectedLenders.length > 0 && lendersData.selectedLenders.every((lender) => {
+        return (
+            refunds[lender]?.amount &&
+            Number(refunds[lender].amount.replace(/,/g, "")) > 0 &&
+            Number(refunds[lender].tax_deduction.replace(/,/g, "")) > 0 &&
+            refunds[lender]?.year
+        );
+    });
+
+    useEffect(() => {
+        setStepValid(prevState => ({...prevState, [STEP.REFUNDS]: can_proceed, [STEP.SUMMARY]: can_proceed}))
+    }, [can_proceed]);
+
+    useEffect(() => {
+        if (step === STEP.REFUNDS && lendersData.selectedLenders.length === 0) {
+            setStep(STEP.LENDERS)
+        }
+    }, [lendersData])
+
+    useEffect(() => {
+        for (const lender of lendersData.selectedLenders) {
+            if (+refunds[lender]?.tax_deduction.replace(/,/g, "") > 0) {
+                toast.dismiss(`${lender}-refund-tax-toast`)
+            }
+            if (+refunds[lender]?.amount.replace(/,/g, "") > 0) {
+                toast.dismiss(`${lender}-refund-amount-toast`)
+            }
+            if (refunds[lender]?.year) {
+                toast.dismiss(`${lender}-refund-year-toast`)
+            }
+        }
+    }, [refunds]);
     const handleChange = (
         field: "year" | "amount" | "tax_deduction",
         lender: string,
@@ -40,11 +73,7 @@ const Refunds = () => {
             },
         }));
     };
-    useEffect(() => {
-        if (step === STEP.REFUNDS && lendersData.selectedLenders.length === 0) {
-            setStep(STEP.LENDERS)
-        }
-    }, [lendersData])
+
 
     const removeLender = (lender: string) => {
         delete refunds[lender];

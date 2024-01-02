@@ -1,20 +1,18 @@
-import {useEffect, useState, MouseEvent} from "react";
+import React, {useEffect, useState, MouseEvent} from "react";
 import {useSystemValues} from "@/contexts/ValueContext";
-import SslSecure from "./SslSecure";
-import {FormControl, MenuItem, Select, useAutocomplete} from "@mui/material";
+import {FormControl, MenuItem, Select} from "@mui/material";
 import {SelectChangeEvent} from "@mui/material/Select";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import Trustpilot from "./Trustpilot";
 import InputHelper from "./InputHelper";
 import TempDetails from "./TempDetails";
-import Image from "next/image";
-import Utils, {toast as customToast} from "../libs/utils";
+import Utils, {toast as customToast} from "@/libs/utils";
 import supabase from "utils/client";
-import CTAImage from "@/public/images/tax-refund-hmrc.jpeg";
 import {STEP, ToastError} from "@/libs/constants";
 import {nanoid} from "nanoid";
 import Features from "./Features";
 import {toast} from "sonner";
+import NextButton from "@/components/NextButton";
 
 const HeroSection: React.FC<{
     handleStart: () => void;
@@ -40,6 +38,7 @@ const HeroSection: React.FC<{
         useAutoComplete,
         linkCode,
         userIp,
+        setStepLoading
     } = useSystemValues();
     const [Dates, setDates] = useState<string[]>([]);
     const [Months, setMonths] = useState<string[]>([
@@ -92,9 +91,26 @@ const HeroSection: React.FC<{
 
     useEffect(() => {
         if (isPageComplete) {
-            toast.dismiss(ToastError.HERO_DETAILS)
+            toast.dismiss();
+            return;
         }
-    }, [isPageComplete]);
+        if (userData.firstName.length > 1) {
+            toast.dismiss(ToastError.FIRST_NAME)
+        }
+        if (userData.lastName.length > 1) {
+            toast.dismiss(ToastError.LAST_NAME)
+        }
+        if (userData.day) {
+            toast.dismiss(ToastError.BIRTH_DAY)
+        }
+        if (userData.month) {
+            toast.dismiss(ToastError.BIRTH_MONTH)
+        }
+        if (userData.year) {
+            toast.dismiss(ToastError.BIRTH_YEAR)
+        }
+
+    }, [userData, isPageComplete]);
     const handleClick = async (e: MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
         setFirstEvents({
@@ -108,11 +124,28 @@ const HeroSection: React.FC<{
 
         if (!isPageComplete) {
             scrollToTop();
-            customToast(ToastError.HERO_DETAILS)
+            if (!userData.year) {
+                customToast(ToastError.BIRTH_YEAR)
+            }
+            if (!userData.month) {
+                customToast(ToastError.BIRTH_MONTH)
+            }
+            if (!userData.day) {
+                customToast(ToastError.BIRTH_DAY)
+            }
+            if (!userData.lastName.length) {
+                customToast(ToastError.LAST_NAME)
+            }
+            if (!userData.firstName.length) {
+                customToast(ToastError.FIRST_NAME)
+            }
+
+
             return;
         }
 
         if (userData.email) {
+            setStepLoading(true);
             let details = {...userData};
             if (useAutoComplete) {
                 const {addressLine1, addressLine2, townOrCity, postCode} = manualAddr;
@@ -195,6 +228,8 @@ const HeroSection: React.FC<{
                 }
             }
         }
+        setStepLoading(false);
+
         handleStart();
     };
     const handleFormChange = (key: string, value: string) => {
@@ -520,56 +555,12 @@ const HeroSection: React.FC<{
                                 </div>
                             </div>
                         </div>
-                        <div className="w-full text-sm text-gray-500 mt-5 sm:col-span-2">
-                            <ul className="grid gap-6 w-full md:grid-cols-2">
-                                <li className="md:col-span-2">
-                                    <div className="text-center">
-                                        <button
-                                            className="inline-flex justify-between items-center p-5 w-full focus:outline-none text-white bg-[#00A400] hover:bg-[#00A100] focus:ring-4 focus:ring-green-300 font-medium rounded-lg dark:bg-[#00A400] dark:hover:bg-[#00A100] dark:focus:ring-green-800"
-                                            onClick={handleClick}
-                                        >
-                                            <div/>
-                                            <div className="block">
-                                                <div className="w-full font-semibold text-center text-lg">
-                                                    Start now
-                                                </div>
-                                                <div className="w-full flex flex-row justify-center items-center">
-                                                    <div className="flex justify-center items-center space-x-2 ">
-                                                        <svg
-                                                            width="14"
-                                                            height="14"
-                                                            viewBox="0 0 24 24"
-                                                            fill="currentColor"
-                                                            xmlns="http://www.w3.org/2000/svg"
-                                                        >
-                                                            <path
-                                                                fillRule="evenodd"
-                                                                clipRule="evenodd"
-                                                                d="M5.11409 6H8V8H2V1.99121H4V4.25645C6.23708 1.91056 8.78663 1 12 1C18.0751 1 23 5.92487 23 12C23 18.0751 18.0751 23 12 23C5.92487 23 1 18.0751 1 12H3C3 16.9706 7.02944 21 12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C9.15922 3 7.04466 3.79137 5.11409 6ZM13 11H17V13H11V6H13V11Z"
-                                                            />
-                                                        </svg>
-                                                        <span>It only takes a minute!</span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <svg
-                                                aria-hidden="true"
-                                                className="ml-3 w-6 h-6"
-                                                fill="currentColor"
-                                                viewBox="0 0 20 20"
-                                                xmlns="http://www.w3.org/2000/svg"
-                                            >
-                                                <path
-                                                    fillRule="evenodd"
-                                                    d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z"
-                                                    clipRule="evenodd"
-                                                ></path>
-                                            </svg>
-                                        </button>
-                                        <SslSecure/>
-                                    </div>
-                                </li>
-                            </ul>
+                        <div className={"sm:col-span-2"}><NextButton
+                            onClick={handleClick}
+                            timer={"It only takes a minute!"}
+                            label={"Start now"}
+                            noRef
+                        />
                         </div>
                         <TempDetails/>
                     </form>

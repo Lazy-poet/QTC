@@ -248,7 +248,7 @@ export default function Home(props: HomeProps) {
           </section> */}
                 </>
             )}
-            <Toaster richColors position="top-right"/>
+            <Toaster richColors position="top-right" visibleToasts={5}/>
         </Layout>
         // </Worker>
     );

@@ -1,7 +1,7 @@
 import {useSystemValues} from "@/contexts/ValueContext";
 import Address from "./Address";
 import InputHelper from "../InputHelper";
-import {useEffect, useState, ChangeEvent} from "react";
+import {ChangeEvent, useEffect, useState} from "react";
 import {STEP, ToastError} from "@/libs/constants";
 import {useEmailValidator} from "@/hooks/useEmailValidator";
 import {toast} from "sonner";
@@ -15,6 +15,7 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
         handleFormChange,
         titleRef,
         manualAddr,
+        useManualAddr,
         setSelectedAddress,
         setUserData,
         setUseAutoComplete,
@@ -22,7 +23,10 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
         emailValidation,
         detailsChecked: checked,
         setDetailsChecked: setChecked,
-        openPdf
+        openPdf,
+        setStepValid,
+        addressList,
+        selectedAddress
     } = useSystemValues();
 
     const {ValidateEmail} = useEmailValidator();
@@ -40,23 +44,70 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
         }
     }, [titleRef, step]);
 
+    const {insurance, signatureData, ...details} = data;
+    const valid = Utils.isObjectFilled(details, [
+            "phone",
+            "email",
+            "postCode",
+            "address",
+        ]) &&
+        Utils.validateEmail(details.email) &&
+        !!emailValidation.isValid &&
+        isValid(details.postCode) &&
+        details.phone.length === 11 &&
+        details.phone.startsWith("07")
+
     useEffect(() => {
-        const {insurance, signatureData, ...details} = data;
-        if (Utils.isObjectFilled(details, [
-                "phone",
-                "email",
-                "postCode",
-                "address",
-            ]) &&
-            Utils.validateEmail(details.email) &&
-            emailValidation.isValid &&
-            isValid(details.postCode) &&
-            details.phone.length === 11 &&
+        toast.dismiss(ToastError.POSTCODE);
+        toast.dismiss(ToastError.ADDRESS_PULSE);
+        toast.dismiss(ToastError.SELECTED_ADDRESS);
+        toast.dismiss(ToastError.ADDRESS_LINE_1);
+        toast.dismiss(ToastError.TOWN);
+    }, [useManualAddr]);
+    useEffect(() => {
+        if (Utils.validateEmail(details.email) &&
+            !!emailValidation.isValid) {
+            toast.dismiss(ToastError.EMAIL);
+        }
+        if (isValid(details.postCode)) {
+            toast.dismiss(ToastError.POSTCODE);
+        }
+        if (details.phone.length === 11 &&
             details.phone.startsWith("07")) {
+            toast.dismiss(ToastError.TELEPHONE);
+        }
+    }, [details, emailValidation.isValid]);
+
+    useEffect(() => {
+        if (useManualAddr) {
+            const {addressLine1, townOrCity,} =
+                manualAddr;
+            if (isValid(details.postCode)) {
+                toast.dismiss(ToastError.POSTCODE);
+            }
+            if (townOrCity) {
+                toast.dismiss(ToastError.TOWN);
+            }
+            if (addressLine1) {
+                toast.dismiss(ToastError.ADDRESS_LINE_1);
+            }
+
+        } else {
+            if (addressList?.length > 0) {
+                toast.dismiss(ToastError.ADDRESS_PULSE);
+                if (selectedAddress) {
+                    toast.dismiss(ToastError.SELECTED_ADDRESS);
+                }
+            }
+        }
+    }, [manualAddr, useManualAddr, details, addressList, selectedAddress]);
+    useEffect(() => {
+        if (valid) {
             toast.dismiss(ToastError.CONTACT_DETAILS)
         }
+        setStepValid(prev => ({...prev, [STEP.CONTACT]: valid}))
+    }, [valid]);
 
-    }, [data, emailValidation.isValid]);
     // handles  setting the values of autocompleted inputs from homescreen
     useEffect(() => {
         const {addressLine1, addressLine2, townOrCity, postCode} = manualAddr;

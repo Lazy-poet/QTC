@@ -1,4 +1,4 @@
-import {Earnings, EmploymentStatus} from "@/components/steps/Income";
+import Income, {Earnings, EmploymentStatus} from "@/components/steps/Income";
 
 export enum TAX_TYPE {
     NONE,
@@ -24,17 +24,23 @@ export enum ToastError {
     INSURANCE = "insurance-toast",
     TELEPHONE = "telephone-toast",
     EMAIL = "email-toast",
-    ADDRESS = "address-toast",
+    POSTCODE = "postcode-toast",
+    SELECTED_ADDRESS = "selected-address-toast",
+    ADDRESS_LINE_1 = 'address-line-1-toast',
+    TOWN = "town-toast",
     DETAILS_CONFIRMATION = "details-confirmation-toast",
-    SUMMARY = "summary-toast",
     SUMMARY_TERMS = "summary-terms-toast",
     LENDER = "lender-toast",
-    Refunds = "refunds-toast",
-    HERO_DETAILS = "hero-details-toast",
+    FIRST_NAME = "first-name-toast",
+    LAST_NAME = "last-name-toast",
+    BIRTH_DAY = "birth-day-toast",
+    BIRTH_MONTH = "birth-month-toast",
+    BIRTH_YEAR = "birth-year-toast",
     CONTACT_DETAILS = "contact-details-toast",
     EmploymentStatus = "employment-status-toast",
-    Income = 'income-toast'
-
+    Income = 'income-toast',
+    ADDRESS_PULSE = "address-pulse-toast",
+    CUSTOM = "custom-toast"
 }
 
 export type DBData = {

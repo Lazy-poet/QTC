@@ -1,12 +1,14 @@
 import {useSystemValues} from "@/contexts/ValueContext";
 import InputHelper from "./InputHelper";
 import SslSecure from "./SslSecure";
+import {MouseEvent} from "react";
 
 type Props = {
-    onClick: VoidFunction;
+    onClick: (e: MouseEvent<HTMLButtonElement>) => void;
     timer?: string;
     label?: string;
     helper?: string | any;
+    noRef?: boolean
 };
 
 const NextButton = ({
@@ -14,6 +16,7 @@ const NextButton = ({
                         timer = "",
                         label = "Next",
                         helper = "",
+                        noRef
                     }: Props) => {
     const {nextButtonRef, stepLoading} = useSystemValues();
     return (
@@ -22,7 +25,7 @@ const NextButton = ({
                 <li className="md:col-span-2">
                     <div>
                         <button
-                            ref={nextButtonRef}
+                            {...(!noRef && {ref: nextButtonRef})}
                             id="btnNext"
                             className="inline-flex justify-between items-center p-5 w-full focus:outline-none text-white ring-4 ring-[#00A400] bg-[#00A400] hover:bg-[#00A100] focus:ring-4 focus:ring-green-300 font-medium rounded-lg dark:bg-[#00A400] dark:hover:bg-[#00A100] dark:focus:ring-green-800"
                             onClick={onClick}

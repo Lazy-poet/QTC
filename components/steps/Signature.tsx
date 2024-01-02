@@ -4,7 +4,7 @@ import {THEME, useThemeContext} from "@/contexts/ThemeContext";
 import {useSystemValues} from "@/contexts/ValueContext";
 import InputHelper from "../InputHelper";
 import {toast} from "sonner";
-import {ToastError} from "@/libs/constants";
+import {STEP, ToastError} from "@/libs/constants";
 
 const Signature = () => {
     const canvasRef = useRef<SignatureCanvas>(null);
@@ -20,6 +20,7 @@ const Signature = () => {
         firstEvents,
         handleFormChange,
         setSignatureTermsChecked,
+        setStepValid,
     } = useSystemValues();
 
     useEffect(() => {
@@ -65,6 +66,7 @@ const Signature = () => {
     const sig_loaded = useRef<boolean>(false)
     useEffect(() => {
         const signatureData = userData.signatureData;
+        setStepValid(prev => ({...prev, [STEP.SIGNATURE]: !!signatureData}))
         if (signatureData && !sig_loaded.current) {
 
             sig_loaded.current = true;

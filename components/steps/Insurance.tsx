@@ -7,7 +7,7 @@ import {STEP, ToastError} from "@/libs/constants";
 const isNino = require("is-national-insurance-number");
 
 const Insurance = () => {
-    const {step, userData, firstEvents, handleFormChange} = useSystemValues();
+    const {setStepValid, step, userData, firstEvents, handleFormChange} = useSystemValues();
     const [showInput, setShowInput] = useState(false);
     const [focused, setFocused] = useState(false);
 
@@ -22,13 +22,14 @@ const Insurance = () => {
         }
         handleFormChange(name, value);
     };
-
+    const valid = userData.insurance && isNino(userData.insurance);
     useEffect(() => {
         if (step !== STEP.INSURANCE) return
-        if (userData.insurance && isNino(userData.insurance)) {
+        setStepValid(prev => ({...prev, [STEP.INSURANCE]: valid}))
+        if (valid) {
             toast.dismiss(ToastError.INSURANCE)
         }
-    }, [step, userData.insurance]);
+    }, [step, valid]);
 
     return (
         <div className="grid gap-5 mt-6 mb-5 sm:grid-cols-2">

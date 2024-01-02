@@ -18,7 +18,17 @@ export enum EmploymentStatus {
 }
 
 const Income = (props: any) => {
-    const {userData, firstEvents, handleFormChange} = useSystemValues();
+    const {userData, firstEvents, handleFormChange, setStepValid} = useSystemValues();
+
+    const is_unemployed =
+        userData.employment_status === EmploymentStatus.UNEMPLOYED;
+    const should_proceed =
+        (userData.employment_status && userData.earnings?.length > 0) ||
+        is_unemployed;
+    useEffect(() => {
+        setStepValid(prev => ({...prev, [STEP.EARNINGS]: should_proceed}))
+    }, [should_proceed]);
+    
     return (
         <div className="grid gap-[40px] mt-6 mb-5 sm:grid-cols-2">
             <div className={`form-group sm:col-span-2 `}>

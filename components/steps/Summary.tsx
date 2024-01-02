@@ -303,20 +303,6 @@ const Summary = () => {
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [allChecked]);
-    const can_proceed = lendersData.selectedLenders.length && lendersData.selectedLenders.every((lender) => {
-        return (
-            refunds[lender]?.amount &&
-            Number(refunds[lender].amount.replace(/,/g, "")) > 0 &&
-            Number(refunds[lender].tax_deduction.replace(/,/g, "")) > 0 &&
-            refunds[lender]?.year
-        );
-    });
-    useEffect(() => {
-        if (can_proceed) {
-            toast.dismiss(ToastError.SUMMARY)
-            toast.dismiss(ToastError.Refunds)
-        }
-    }, [can_proceed]);
     if (step !== STEP.SUMMARY) return null;
     return (
         <div className="grid gap-5 mt-6 mb-5 ">
