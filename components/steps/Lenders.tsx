@@ -40,6 +40,7 @@ const Lenders = () => {
         if (valid) {
             toast.dismiss(ToastError.LENDER)
         }
+        //eslint-disable-next-line
     }, [valid]);
 
     const handleChange = (values: string[]) => {

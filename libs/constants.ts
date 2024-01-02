@@ -1,4 +1,4 @@
-import Income, {Earnings, EmploymentStatus} from "@/components/steps/Income";
+import {Earnings, EmploymentStatus} from "@/components/steps/Income";
 
 export enum TAX_TYPE {
     NONE,

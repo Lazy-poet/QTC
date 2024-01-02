@@ -32,7 +32,6 @@ const HeroSection: React.FC<{
         setUserEmail,
         device,
         scrollToTop,
-        getNextStep,
         setSelectedAddress,
         manualAddr,
         useAutoComplete,
@@ -41,7 +40,7 @@ const HeroSection: React.FC<{
         setStepLoading
     } = useSystemValues();
     const [Dates, setDates] = useState<string[]>([]);
-    const [Months, setMonths] = useState<string[]>([
+    const Months = [
         "January",
         "February",
         "March",
@@ -54,7 +53,7 @@ const HeroSection: React.FC<{
         "October",
         "November",
         "December",
-    ]);
+    ];
     const [Years, setYears] = useState<string[]>([]);
     const [inputFocused, setInputFocused] = useState({
         firstName: false,
@@ -251,9 +250,9 @@ const HeroSection: React.FC<{
             case "lastName":
                 value = value
                     .replace(/\s+(\S)/g, "-$1") //replace spaces with '-'
-                    .replace(/\-+/g, "-") //enforce the occurence of only one consecutive hyphen
+                    .replace(/-+/g, "-") //enforce the occurence of only one consecutive hyphen
                     .replace(/[^a-z\-\s]/gi, "")
-                    .replace(/^\-+/, "");
+                    .replace(/^-+/, "");
                 value = value.charAt(0).toUpperCase() + value.slice(1);
                 break;
         }
@@ -263,7 +262,7 @@ const HeroSection: React.FC<{
         let {name, value} = e.target;
         setInputFocused({...inputFocused, [name]: false});
         if (!value) return;
-        value = value.replace(/\-$/g, "").replace(/\s+$/g, "");
+        value = value.replace(/-$/g, "").replace(/\s+$/g, "");
         handleFormChange(name, value);
     };
     return (

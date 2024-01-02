@@ -10,8 +10,6 @@ import {Earnings, EmploymentStatus} from "./steps/Income";
 import Utils, {toast} from "@/libs/utils";
 import {isValid} from "postcode";
 
-const isNino = require("is-national-insurance-number");
-
 type Props = {
     children: React.ReactNode;
     step: STEP;
@@ -72,18 +70,19 @@ const ClaimStep = ({children, step}: Props) => {
                     }
                 }
             });
-
-            if (ref.current) {
-                resizeObserver.observe(ref.current);
+            let currentRef = ref.current;
+            if (currentRef) {
+                resizeObserver.observe(currentRef);
             }
 
             // Clean up the observer when the component unmounts
             return () => {
-                if (ref.current) {
-                    resizeObserver.unobserve(ref.current);
+                if (currentRef) {
+                    resizeObserver.unobserve(currentRef);
                 }
             };
         }
+        // eslint-disable-next-line
     }, [currStep]);
 
     useEffect(() => {
@@ -99,6 +98,7 @@ const ClaimStep = ({children, step}: Props) => {
                 }, 500); // timeout has to be same duration as slide animation
             }
         }
+        //eslint-disable-next-line
     }, [currStep, recalibrate, ref.current]);
 
     const base64ToFile = async (base64String: string) =>

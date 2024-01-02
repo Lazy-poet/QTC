@@ -35,12 +35,14 @@ const Refunds = () => {
 
     useEffect(() => {
         setStepValid(prevState => ({...prevState, [STEP.REFUNDS]: can_proceed, [STEP.SUMMARY]: can_proceed}))
+        //eslint-disable-next-line
     }, [can_proceed]);
 
     useEffect(() => {
         if (step === STEP.REFUNDS && lendersData.selectedLenders.length === 0) {
             setStep(STEP.LENDERS)
         }
+        //eslint-disable-next-line
     }, [lendersData])
 
     useEffect(() => {
@@ -55,6 +57,7 @@ const Refunds = () => {
                 toast.dismiss(`${lender}-refund-year-toast`)
             }
         }
+        //eslint-disable-next-line
     }, [refunds]);
     const handleChange = (
         field: "year" | "amount" | "tax_deduction",

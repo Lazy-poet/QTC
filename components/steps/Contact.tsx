@@ -106,6 +106,7 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
             toast.dismiss(ToastError.CONTACT_DETAILS)
         }
         setStepValid(prev => ({...prev, [STEP.CONTACT]: valid}))
+        //eslint-disable-next-line
     }, [valid]);
 
     // handles  setting the values of autocompleted inputs from homescreen
@@ -123,6 +124,7 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
             setSelectedAddress(address);
             setUserData((prev) => ({...prev, address}));
         }
+        //eslint-disable-next-line
     }, []);
 
     const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {

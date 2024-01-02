@@ -16,8 +16,6 @@ import {isValid} from "postcode";
 
 import supabase from "utils/client";
 
-const isNino = require("is-national-insurance-number");
-
 export type UserData = {
     firstName: string;
     lastName: string;
@@ -86,7 +84,7 @@ const useValue = () => {
     const [signatureTermsChecked, setSignatureTermsChecked] = useState(true);
     const titleRef = useRef<HTMLDivElement>(null);
     const nextButtonRef = useRef<HTMLButtonElement>(null);
-    const [step, setStep] = useState<STEP>(STEP.CONTACT);
+    const [step, setStep] = useState<STEP>(STEP.INIT);
     const [utmParams, setUtmParams] = useState({} as Record<string, string>);
     const [device, setDevice] = useState("");
     const [selectedAddress, setSelectedAddress] = useState("");
@@ -280,7 +278,7 @@ const useValue = () => {
         }
     };
 
-    const catchError = (e: any) => {
+    const catchError = (_e: any) => {
         // Bugsnag.notify(new Error(e.message), function (event) {
         //   event.severity = "error";
         //   event.context = "Step Error";

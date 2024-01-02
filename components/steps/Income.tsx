@@ -17,8 +17,8 @@ export enum EmploymentStatus {
     RETIRED = "Retired",
 }
 
-const Income = (props: any) => {
-    const {userData, firstEvents, handleFormChange, setStepValid} = useSystemValues();
+const Income = () => {
+    const {userData, firstEvents, setStepValid} = useSystemValues();
 
     const is_unemployed =
         userData.employment_status === EmploymentStatus.UNEMPLOYED;
@@ -27,8 +27,9 @@ const Income = (props: any) => {
         is_unemployed;
     useEffect(() => {
         setStepValid(prev => ({...prev, [STEP.EARNINGS]: should_proceed}))
+        //eslint-disable-next-line
     }, [should_proceed]);
-    
+
     return (
         <div className="grid gap-[40px] mt-6 mb-5 sm:grid-cols-2">
             <div className={`form-group sm:col-span-2 `}>
@@ -81,7 +82,7 @@ const Income = (props: any) => {
 };
 
 const EarningsSection = () => {
-    const {userData, firstEvents, handleFormChange, step} = useSystemValues();
+    const {userData, firstEvents, step} = useSystemValues();
     const earningsInputRef = useRef<HTMLDivElement>(null);
     const show =
         userData.employment_status &&
@@ -105,7 +106,7 @@ const EarningsSection = () => {
             setTimeout(scroll, 550);
             toast.dismiss(ToastError.EmploymentStatus)
         }
-    }, [userData.employment_status]);
+    }, [step, userData.employment_status]);
 
     return (
         <div

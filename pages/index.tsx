@@ -53,7 +53,6 @@ export default function Home(props: HomeProps) {
         getNextStep,
         fileURL,
         setBrand,
-        lendersData,
         setLendersData,
         setRefunds
     } = useSystemValues();
@@ -193,6 +192,7 @@ export default function Home(props: HomeProps) {
             }
         })();
         setInit(false);
+        //eslint-disable-next-line
     }, []);
 
     useEffect(() => {
@@ -209,6 +209,7 @@ export default function Home(props: HomeProps) {
             setStep(nextStep);
             setInit(true);
         }
+        //eslint-disable-next-line
     }, [init, userData]);
 
     return (

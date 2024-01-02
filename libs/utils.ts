@@ -3,11 +3,11 @@ import {ToastError} from "./constants";
 import {toast as SonnerToast} from "sonner";
 
 export const validateEmail = (e: string) => {
-    return /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,3}$/i.test(e) ? true : false;
+    return /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,3}$/i.test(e);
 };
 
 export const validatePAYE = (e: string) => {
-    return /(\w|[0-9])+\/+\w|[0-9]+i/.test(e) ? true : false;
+    return /(\w|[0-9])+\/+\w|[0-9]+i/.test(e)
 };
 
 const hasObjectValueChanged = (
@@ -113,7 +113,7 @@ const enableScroll = () => {
     };
 };
 export const toast = (id: ToastError, customMessage?: string, customId?: string) => {
-    let message = "";
+    let message: string;
     switch (id) {
         case ToastError.SUMMARY_TERMS:
             message = "Please confirm you accept the Terms of Engagement and Privacy Policy";

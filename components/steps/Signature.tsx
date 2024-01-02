@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState} from "react";
+import {useEffect, useRef} from "react";
 import SignatureCanvas from "react-signature-canvas";
 import {THEME, useThemeContext} from "@/contexts/ThemeContext";
 import {useSystemValues} from "@/contexts/ValueContext";
@@ -8,24 +8,23 @@ import {STEP, ToastError} from "@/libs/constants";
 
 const Signature = () => {
     const canvasRef = useRef<SignatureCanvas>(null);
-    const [checkboxes, setCheckboxes] = useState({
-        terms: false,
-        privacy: false,
-        consent: false
-    });
+    // const [checkboxes, setCheckboxes] = useState({
+    //     terms: false,
+    //     privacy: false,
+    //     consent: false
+    // });
     const {theme} = useThemeContext();
 
     const {
         userData,
         firstEvents,
         handleFormChange,
-        setSignatureTermsChecked,
         setStepValid,
     } = useSystemValues();
 
-    useEffect(() => {
-        setSignatureTermsChecked(checkboxes.consent);
-    }, [checkboxes]);
+    // useEffect(() => {
+    //     setSignatureTermsChecked(checkboxes.consent);
+    // }, [checkboxes]);
     const clear = () => {
         if (!userData.signatureData) return;
         // @ts-ignore
@@ -78,6 +77,7 @@ const Signature = () => {
                 canvasRef.current!.fromDataURL(dataUrl);
             })();
         }
+        // eslint-disable-next-line
     }, [theme, userData.signatureData]);
 
     useEffect(() => {

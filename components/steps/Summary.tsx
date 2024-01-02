@@ -293,7 +293,7 @@ const Summary = () => {
     });
     const allChecked =
         checkedboxes['consent'] && checkedboxes[2] && checkedboxes[3] && checkedboxes[4];
-    const {lendersData, openPdf, step, userData, refunds, firstEvents, setSummaryConfirmed} =
+    const {openPdf, step, userData, refunds, firstEvents, setSummaryConfirmed} =
         useSystemValues();
 
     useEffect(() => {

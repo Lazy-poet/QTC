@@ -6,7 +6,7 @@ import {useSystemValues} from "@/contexts/ValueContext";
 import {isValid, parse} from "postcode";
 import InputHelper from "../InputHelper";
 
-const Address = ({offscreen}: { offscreen?: boolean }) => {
+const Address = ({offscreen = false}: { offscreen?: boolean }) => {
     const {
         showPulse,
         setShowPulse,
@@ -37,12 +37,12 @@ const Address = ({offscreen}: { offscreen?: boolean }) => {
             townOrCity: true,
             postCode: true,
         }));
-        setManualAddr((prev) => ({
+        setManualAddr({
             addressLine1: "",
             addressLine2: "",
             townOrCity: "",
             postCode: "",
-        }));
+        });
         setUserData((prev) => ({...prev, postCode: "", address: ""}));
         setShowPulse(false);
         currentAddressListPostCode!.current = "";
@@ -64,12 +64,14 @@ const Address = ({offscreen}: { offscreen?: boolean }) => {
     useEffect(() => {
         scrollToTop();
         currentAddressListPostCode.current = data.postCode;
+        //eslint-disable-next-line
     }, []);
 
     useEffect(() => {
         if (data.postCode && isValid(data.postCode) && !addressList.length) {
             setShowPulse(true);
         }
+        //eslint-disable-next-line
     }, [addressList.length, data.postCode]);
 
     // Turn off pulse if addresses have been fetched
@@ -77,10 +79,12 @@ const Address = ({offscreen}: { offscreen?: boolean }) => {
         if (addressList.length) {
             setShowPulse(false);
         }
+        //eslint-disable-next-line
     }, [addressList]);
 
     useEffect(() => {
         setSelectedAddress(data.address);
+        //eslint-disable-next-line
     }, [data.address]);
 
     const isAddressValid = addressList.some(
@@ -98,7 +102,7 @@ const Address = ({offscreen}: { offscreen?: boolean }) => {
                     value = parse(value.trim()).postcode!;
                 }
                 if (value !== currentAddressListPostCode.current) {
-                    const show = !!value && !!isValid(value);
+                    const show = !!value && isValid(value);
                     setShowPulse(show);
                 }
                 break;
@@ -115,6 +119,7 @@ const Address = ({offscreen}: { offscreen?: boolean }) => {
         if (data.address && data.postCode === currentAddressListPostCode.current) {
             setShowPulse(false);
         }
+        //eslint-disable-next-line
     }, [data.address]);
 
     useEffect(() => {
@@ -123,6 +128,7 @@ const Address = ({offscreen}: { offscreen?: boolean }) => {
             setFirstEvents((prev) => ({...prev, address: true}));
             setShowPulse(false);
         }
+        //eslint-disable-next-line
     }, [data.postCode]);
 
     const handleMUISelectChange = (e: SelectChangeEvent) => {
@@ -173,6 +179,7 @@ const Address = ({offscreen}: { offscreen?: boolean }) => {
                 searchAddressByPostcode(data.postCode);
             }
         }
+        //eslint-disable-next-line
     }, []);
 
     return (
@@ -384,7 +391,7 @@ const Address = ({offscreen}: { offscreen?: boolean }) => {
                     )}
                     {useManualAddr && !selectedAddress && (
                         <ManualAddress
-                            offscreen={!!offscreen}
+                            offscreen={offscreen}
                             cleanup={manualAddrCleanup}
                         />
                     )}
@@ -411,7 +418,6 @@ const ManualAddress = ({
     const {
         firstEvents,
         manualAddr,
-        useManualAddr,
         setManualAddr,
         setFirstEvents,
         setUseManualAddr,
@@ -441,11 +447,11 @@ const ManualAddress = ({
     };
 
     const handleInputFocus = (e: FocusEvent<HTMLInputElement>) => {
-        const {name, value} = e.target;
+        const {name} = e.target;
         setInputFocused((prev) => ({...prev, [name]: true}));
     };
     const handleInputBlur = (e: FocusEvent<HTMLInputElement>) => {
-        const {name, value} = e.target;
+        const {name} = e.target;
         setInputFocused((prev) => ({...prev, [name]: false}));
     };
     return (
