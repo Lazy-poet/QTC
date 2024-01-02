@@ -300,7 +300,7 @@ const ClaimStep = ({children, step}: Props) => {
                 } else {
                     const field_toasts = () => {
                         if (useManualAddr) {
-                            const {addressLine1, townOrCity} =
+                            const {addressLine1, townOrCity, postCode} =
                                 manualAddr;
                             if (!townOrCity) {
                                 toast(ToastError.TOWN);
@@ -320,7 +320,7 @@ const ClaimStep = ({children, step}: Props) => {
 
                         }
 
-                        if (!isValid(details.postCode)) {
+                        if (!isValid(details.postCode) || (useManualAddr && !isValid(manualAddr.postCode))) {
                             toast(ToastError.POSTCODE);
                         }
                         if (!(Utils.validateEmail(details.email) &&
