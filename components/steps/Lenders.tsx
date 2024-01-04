@@ -75,7 +75,7 @@ const Lenders = () => {
     return (
         <div>
             <p
-                className={`mt-8 mb-4 text-lg font-bold text-gray-900 dark:text-white ${
+                className={`mt-8 mb-2 text-lg font-bold text-gray-900 dark:text-white ${
                     !lendersData.firstEvent && !lendersData.selectedLenders.length
                         ? "error"
                         : ""

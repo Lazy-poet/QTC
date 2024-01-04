@@ -13,8 +13,8 @@ type Props = {
 };
 const SummarySection = ({title, fields}: Props) => {
     return (
-        <>
-            <h3 className="font-semibold text-gray-900 text-lg dark:text-white">
+        <div>
+            <h3 className="font-semibold text-gray-900 text-lg dark:text-white mb-2">
                 {title}
             </h3>
             <div className="grid gap-4 sm:gap-6">
@@ -31,7 +31,7 @@ const SummarySection = ({title, fields}: Props) => {
                     ))}
                 </dl>
             </div>
-        </>
+        </div>
     );
 };
 
@@ -73,7 +73,7 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
         tax_deduction: refunds[key].tax_deduction,
     }));
     return (
-        <> <h3 className="font-semibold text-gray-900 text-lg dark:text-white">
+        <div><h3 className="font-semibold text-gray-900 text-lg dark:text-white mb-2">
             Your claim(s)
         </h3>
             <div className="relative overflow-x-auto">
@@ -265,7 +265,7 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
                     </tbody>
                 </table>
             </div>
-        </>
+        </div>
     );
 };
 
