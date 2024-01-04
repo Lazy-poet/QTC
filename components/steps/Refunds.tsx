@@ -84,22 +84,23 @@ const Refunds = () => {
         setRefunds({...refunds})
     }
     return (
-        <div className="grid gap-10 mt-6 mb-5">
-            {lendersData.selectedLenders.map((lender) => (
-                <div key={lender}>
-                    <div
-                        className={`mb-5 ${
-                            refunds[lender]?.firstEvent?.year
-                                ? ""
-                                : refunds[lender]?.year
-                                    ? "success"
-                                    : "error"
-                        }`}
-                    >
-                        <label
-                            htmlFor={`${lender}-refund-year`}
-                            className="mb-2.5 text-lg font-bold text-gray-900 dark:text-white block"
+        <div className="grid gap-5 mt-6 mb-5">
+            {lendersData.selectedLenders.map((lender, index) => (
+                <>
+                    <div key={lender}>
+                        <div
+                            className={`mb-5 ${
+                                refunds[lender]?.firstEvent?.year
+                                    ? ""
+                                    : refunds[lender]?.year
+                                        ? "success"
+                                        : "error"
+                            }`}
                         >
+                            <label
+                                htmlFor={`${lender}-refund-year`}
+                                className="mb-2.5 text-lg font-bold text-gray-900 dark:text-white block"
+                            >
                <span
                    className=" w-fit gap-2 flex items-center justify-between bg-blue-100 text-blue-800 text-base sm:text-lg font-medium  px-2.5 py-1 rounded-full dark:bg-blue-900 dark:text-blue-300">
                 {lender}
@@ -113,121 +114,121 @@ const Refunds = () => {
               </span>
               </span>
 
-                        </label>
-                        <FormControl className="w-full mui-select">
-                            <Select
-                                id={`${lender}-refund-year`}
-                                name={`${lender}-refund-year`}
-                                className="p-1 bg-gray-50 border border-gray-300 text-gray-900 sm:text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                                value={refunds[lender]?.year || ""}
-                                onChange={(e) => handleChange("year", lender, e.target.value)}
-                                displayEmpty
-                                // IconComponent={ExpandMoreIcon}
-                            >
-                                <MenuItem sx={{fontSize: {xs: "16px", sm: '18px'}}} value="" disabled selected>
-                                    Select Year
-                                </MenuItem>
-                                <MenuItem value="2019" sx={{fontSize: {xs: "16px", sm: '18px'}}}>2019</MenuItem>
-                                <MenuItem value="2020" sx={{fontSize: {xs: "16px", sm: '18px'}}}>2020</MenuItem>
-                                <MenuItem value="2021" sx={{fontSize: {xs: "16px", sm: '18px'}}}>2021</MenuItem>
-                                <MenuItem value="2022" sx={{fontSize: {xs: "16px", sm: '18px'}}}>2022</MenuItem>
-                            </Select>
-                            <span className="form-icon"></span>
-                        </FormControl>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-4 gap-5 flex-col sm:flex-row w-full">
-                        <CustomCurrencyField
-                            id={`${lender}-amount`}
-                            value={refunds[lender]?.amount + "" || ""}
-                            label="Total Amount Received"
-                            onChange={(e: ChangeEvent<HTMLInputElement>) => {
-                                handleChange("amount", lender, e.target.value);
-                                if (Number(e.target.value.replace(",", "")) > 0) {
-                                    handleChange(
-                                        "tax_deduction",
-                                        lender,
-                                        calculateTaxDeduction(e.target.value)
-                                    );
-                                } else {
-                                    handleChange("tax_deduction", lender, "");
-                                    setRefunds((prev) => ({
-                                        ...prev,
-                                        [lender]: {
-                                            ...prev[lender],
-                                            firstEvent: {
-                                                ...prev[lender].firstEvent,
-                                                tax_deduction: true,
-                                            },
-                                        },
-                                    }));
-                                }
-                            }}
-                            errorClass={
-                                refunds[lender]?.firstEvent?.amount
-                                    ? ""
-                                    : !!refunds[lender]?.amount &&
-                                    Number(refunds[lender].amount.replace(/,/g, "")) > 0
-                                        ? "success"
-                                        : "error"
-                            }
-                            helperClass={
-                                refunds[lender]?.firstEvent?.amount
-                                    ? ""
-                                    : !!refunds[lender]?.amount &&
-                                    Number(refunds[lender].amount.replace(/,/g, "")) > 0
-                                        ? "success"
-                                        : "error"
-                            }
-                            helperText={
-                                !refunds[lender]?.firstEvent?.amount && !refunds[lender]?.amount
-                                    ? "Please enter the total PPI refund amount."
-                                    : ""
-                            }
-                        />
-                        <div className="sm:col-span-2">
+                            </label>
+                            <FormControl className="w-full mui-select">
+                                <Select
+                                    id={`${lender}-refund-year`}
+                                    name={`${lender}-refund-year`}
+                                    className="p-1 bg-gray-50 border border-gray-300 text-gray-900 sm:text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                    value={refunds[lender]?.year || ""}
+                                    onChange={(e) => handleChange("year", lender, e.target.value)}
+                                    displayEmpty
+                                    // IconComponent={ExpandMoreIcon}
+                                >
+                                    <MenuItem sx={{fontSize: {xs: "16px", sm: '18px'}}} value="" disabled selected>
+                                        Select Year
+                                    </MenuItem>
+                                    <MenuItem value="2019" sx={{fontSize: {xs: "16px", sm: '18px'}}}>2019</MenuItem>
+                                    <MenuItem value="2020" sx={{fontSize: {xs: "16px", sm: '18px'}}}>2020</MenuItem>
+                                    <MenuItem value="2021" sx={{fontSize: {xs: "16px", sm: '18px'}}}>2021</MenuItem>
+                                    <MenuItem value="2022" sx={{fontSize: {xs: "16px", sm: '18px'}}}>2022</MenuItem>
+                                </Select>
+                                <span className="form-icon"></span>
+                            </FormControl>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-4 gap-5 flex-col sm:flex-row w-full">
                             <CustomCurrencyField
-                                id={`${lender}-tax`}
-                                value={refunds[lender]?.tax_deduction + "" || ""}
-                                label="Tax Deduction"
-                                onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                                    handleChange("tax_deduction", lender, e.target.value)
-                                }
+                                id={`${lender}-amount`}
+                                value={refunds[lender]?.amount + "" || ""}
+                                label="Total Amount Received"
+                                onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                                    handleChange("amount", lender, e.target.value);
+                                    if (Number(e.target.value.replace(",", "")) > 0) {
+                                        handleChange(
+                                            "tax_deduction",
+                                            lender,
+                                            calculateTaxDeduction(e.target.value)
+                                        );
+                                    } else {
+                                        handleChange("tax_deduction", lender, "");
+                                        setRefunds((prev) => ({
+                                            ...prev,
+                                            [lender]: {
+                                                ...prev[lender],
+                                                firstEvent: {
+                                                    ...prev[lender].firstEvent,
+                                                    tax_deduction: true,
+                                                },
+                                            },
+                                        }));
+                                    }
+                                }}
                                 errorClass={
-                                    refunds[lender]?.firstEvent?.tax_deduction
+                                    refunds[lender]?.firstEvent?.amount
                                         ? ""
-                                        : !!refunds[lender]?.tax_deduction &&
-                                        Number(refunds[lender].tax_deduction.replace(/,/g, "")) >
-                                        0
+                                        : !!refunds[lender]?.amount &&
+                                        Number(refunds[lender].amount.replace(/,/g, "")) > 0
                                             ? "success"
                                             : "error"
                                 }
                                 helperClass={
-                                    refunds[lender]?.firstEvent?.tax_deduction
+                                    refunds[lender]?.firstEvent?.amount
                                         ? ""
-                                        : !!refunds[lender]?.tax_deduction &&
-                                        Number(refunds[lender].tax_deduction.replace(/,/g, "")) >
-                                        0
+                                        : !!refunds[lender]?.amount &&
+                                        Number(refunds[lender].amount.replace(/,/g, "")) > 0
                                             ? "success"
                                             : "error"
                                 }
-                                // helperText={
-                                // !refunds[lender]?.firstEvent?.tax_deduction &&
-                                // !refunds[lender]?.tax_deduction
-                                //     ? "Please enter the tax deduction amount."
-                                //     : ""
-                                // }
-                                noHelper
+                                helperText={
+                                    !refunds[lender]?.firstEvent?.amount && !refunds[lender]?.amount
+                                        ? "Please enter the total PPI refund amount."
+                                        : ""
+                                }
                             />
-                            {!(
-                                refunds[lender]?.firstEvent?.tax_deduction ||
-                                refunds[lender]?.tax_deduction
-                            ) && (
-                                <InputHelper
-                                    error={
-                                        !refunds[lender]?.firstEvent?.tax_deduction &&
-                                        !refunds[lender]?.tax_deduction
+                            <div className="sm:col-span-2">
+                                <CustomCurrencyField
+                                    id={`${lender}-tax`}
+                                    value={refunds[lender]?.tax_deduction + "" || ""}
+                                    label="Tax Deduction"
+                                    onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                                        handleChange("tax_deduction", lender, e.target.value)
                                     }
-                                >
+                                    errorClass={
+                                        refunds[lender]?.firstEvent?.tax_deduction
+                                            ? ""
+                                            : !!refunds[lender]?.tax_deduction &&
+                                            Number(refunds[lender].tax_deduction.replace(/,/g, "")) >
+                                            0
+                                                ? "success"
+                                                : "error"
+                                    }
+                                    helperClass={
+                                        refunds[lender]?.firstEvent?.tax_deduction
+                                            ? ""
+                                            : !!refunds[lender]?.tax_deduction &&
+                                            Number(refunds[lender].tax_deduction.replace(/,/g, "")) >
+                                            0
+                                                ? "success"
+                                                : "error"
+                                    }
+                                    // helperText={
+                                    // !refunds[lender]?.firstEvent?.tax_deduction &&
+                                    // !refunds[lender]?.tax_deduction
+                                    //     ? "Please enter the tax deduction amount."
+                                    //     : ""
+                                    // }
+                                    noHelper
+                                />
+                                {!(
+                                    refunds[lender]?.firstEvent?.tax_deduction ||
+                                    refunds[lender]?.tax_deduction
+                                ) && (
+                                    <InputHelper
+                                        error={
+                                            !refunds[lender]?.firstEvent?.tax_deduction &&
+                                            !refunds[lender]?.tax_deduction
+                                        }
+                                    >
                   <span>
                     Please enter the tax deduction amount.{" "}
                       <svg
@@ -245,40 +246,43 @@ const Refunds = () => {
                       ></path>
                     </svg>
                   </span>
-                                </InputHelper>
-                            )}
-                            <InputHelper
-                                noIcon={
-                                    (
-                                        !refunds[lender]?.firstEvent?.tax_deduction &&
-                                        !refunds[lender]?.tax_deduction
-                                    )
-                                }
-                            >
-                                {(refunds[lender]?.firstEvent?.tax_deduction ||
-                                    refunds[lender]?.tax_deduction) && (
-                                    <span className=" whitespace-pre-line ">
+                                    </InputHelper>
+                                )}
+                                <InputHelper
+                                    noIcon={
+                                        (
+                                            !refunds[lender]?.firstEvent?.tax_deduction &&
+                                            !refunds[lender]?.tax_deduction
+                                        )
+                                    }
+                                >
+                                    {(refunds[lender]?.firstEvent?.tax_deduction ||
+                                        refunds[lender]?.tax_deduction) && (
+                                        <span className=" whitespace-pre-line ">
                    We have estimated the amount
 of tax deducted based on
 average values. If this amount
 is incorrect, you can click to
 update and enter manually.{" "}
-                                        <a
-                                            href="#"
-                                            className="text-blue-600 dark:text-blue-500 underline"
-                                            onClick={(e) => {
-                                                e.preventDefault();
-                                                setShowModal(true)
-                                            }}
-                                        >
+                                            <a
+                                                href="#"
+                                                className="text-blue-600 dark:text-blue-500 underline"
+                                                onClick={(e) => {
+                                                    e.preventDefault();
+                                                    setShowModal(true)
+                                                }}
+                                            >
                             Tell me more
                         </a>
                   </span>
-                                )}
-                            </InputHelper>
+                                    )}
+                                </InputHelper>
+                            </div>
                         </div>
                     </div>
-                </div>
+                    {index < lendersData.selectedLenders.length - 1 &&
+                        <div className={"border-b-2 border-gray-200 border-dashed dark:border-gray-700 my-3"}/>}
+                </>
             ))}
             <TaxDeductionModal show={showModal} onClose={() => setShowModal(false)}/>
         </div>
