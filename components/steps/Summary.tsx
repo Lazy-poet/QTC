@@ -18,13 +18,13 @@ const SummarySection = ({title, fields}: Props) => {
                 {title}
             </h3>
             <div className="grid gap-4 sm:gap-6">
-                <dl className="p-4 border border-gray-200 rounded-lg bg-gray-50 dark:bg-gray-700 dark:border-gray-600">
+                <dl className="p-4 border border-gray-200 rounded-lg bg-gray-50 dark:bg-gray-700 dark:border-gray-600 flex flex-col gap-4 sm:gap-5">
                     {fields.map((field, index) => (
-                        <div key={`${field.key}-${index}`}>
+                        <div key={`${field.key}-${index}`} className={""}>
                             <dt className="mb-2 leading-none text-gray-500 dark:text-gray-400">
                                 {field.key}
                             </dt>
-                            <dd className="mb-4 font-medium text-gray-900 sm:mb-5 dark:text-white ">
+                            <dd className="font-medium text-gray-900 dark:text-white ">
                                 {field.value}
                             </dd>
                         </div>
