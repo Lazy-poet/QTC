@@ -429,12 +429,14 @@ const HeroSection: React.FC<{
                                                         setInputFocused({...inputFocused, day: false})
                                                     }
                                                 >
-                                                    <MenuItem value="" disabled>
+                                                    <MenuItem value="" disabled
+                                                              sx={{fontSize: {xs: "16px", sm: '18px'}}}>
                                                         Select...
                                                     </MenuItem>
                                                     {Dates &&
                                                         Dates.map((item: string, index: number) => (
-                                                            <MenuItem key={index} value={item}>
+                                                            <MenuItem key={index} value={item}
+                                                                      sx={{fontSize: {xs: "16px", sm: '18px'}}}>
                                                                 {item}
                                                             </MenuItem>
                                                         ))}
@@ -479,7 +481,8 @@ const HeroSection: React.FC<{
                                                     displayEmpty
                                                     IconComponent={ExpandMoreIcon}
                                                 >
-                                                    <MenuItem value="" disabled>
+                                                    <MenuItem value="" disabled
+                                                              sx={{fontSize: {xs: "16px", sm: '18px'}}}>
                                                         Select...
                                                     </MenuItem>
                                                     {Months &&
@@ -487,6 +490,7 @@ const HeroSection: React.FC<{
                                                             <MenuItem
                                                                 key={index}
                                                                 value={("0" + (index + 1)).slice(-2)}
+                                                                sx={{fontSize: {xs: "16px", sm: '18px'}}}
                                                             >
                                                                 {item}
                                                             </MenuItem>
@@ -533,12 +537,13 @@ const HeroSection: React.FC<{
                                                 displayEmpty
                                                 IconComponent={ExpandMoreIcon}
                                             >
-                                                <MenuItem value="" disabled>
+                                                <MenuItem value="" disabled sx={{fontSize: {xs: "16px", sm: '18px'}}}>
                                                     Select...
                                                 </MenuItem>
                                                 {Years &&
                                                     Years.map((item: string, index: number) => (
-                                                        <MenuItem key={index} value={item}>
+                                                        <MenuItem key={index} value={item}
+                                                                  sx={{fontSize: {xs: "16px", sm: '18px'}}}>
                                                             {item}
                                                         </MenuItem>
                                                     ))}
