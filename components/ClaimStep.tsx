@@ -183,6 +183,7 @@ const ClaimStep = ({children, step}: Props) => {
                 if (stepValid[STEP.LENDERS]) {
                     proceed = true;
                     localStorage.setItem("lenders_data", JSON.stringify(lendersData))
+                    localStorage.setItem("refunds_data", JSON.stringify(refunds))
                 } else {
                     toast(ToastError.LENDER)
                 }
@@ -300,7 +301,7 @@ const ClaimStep = ({children, step}: Props) => {
                 } else {
                     const field_toasts = () => {
                         if (useManualAddr) {
-                            const {addressLine1, townOrCity, postCode} =
+                            const {addressLine1, townOrCity} =
                                 manualAddr;
                             if (!townOrCity) {
                                 toast(ToastError.TOWN);
