@@ -8,28 +8,44 @@ import {STEP, ToastError} from "@/libs/constants";
 import {toast} from "sonner";
 
 type Props = {
-    title: string;
-    fields: { key: string; value: string }[];
+    fields: { key: string; value: string, step: STEP }[];
 };
-const SummarySection = ({title, fields}: Props) => {
+const UserDetailsTable = ({fields}: Props) => {
+
+    const {setStep} = useSystemValues()
     return (
-        <div>
+        <div className={"overflow-x-auto"}>
             <h3 className="font-semibold text-gray-900 text-lg dark:text-white mb-2">
-                {title}
+                Your details
             </h3>
-            <div className="grid gap-4 sm:gap-6">
-                <dl className="p-4 border border-gray-200 rounded-lg bg-gray-50 dark:bg-gray-700 dark:border-gray-600 flex flex-col gap-4 sm:gap-5">
-                    {fields.map((field, index) => (
-                        <div key={`${field.key}-${index}`} className={""}>
-                            <dt className="mb-2 leading-none text-gray-500 dark:text-gray-400">
+            <div className="relative overflow-x-auto">
+                <table className="w-full whitespace-nowrap text-left rtl:text-right text-gray-500 dark:text-gray-400">
+                    <tbody>
+                    {fields.map((field) => {
+                        return <tr key={`${field.key}`}
+                                   className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+                            <th scope="row"
+                                className="px-6 py-6 font-medium text-gray-900 whitespace-nowrap dark:text-white">
                                 {field.key}
-                            </dt>
-                            <dd className="font-medium text-gray-900 dark:text-white ">
+                            </th>
+                            <td className="px-6 py-4">
                                 {field.value}
-                            </dd>
-                        </div>
-                    ))}
-                </dl>
+                            </td>
+                            <td className="px-6 py-4 text-center">
+                                <a
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        setStep(field.step)
+                                    }}
+                                    className="cursor-pointer font-medium text-blue-600 dark:text-blue-500 hover:underline text-center block text-base"
+                                >
+                                    Edit
+                                </a>
+                            </td>
+                        </tr>
+                    })}
+                    </tbody>
+                </table>
             </div>
         </div>
     );
@@ -73,16 +89,17 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
         tax_deduction: refunds[key].tax_deduction,
     }));
     return (
-        <div><h3 className="font-semibold text-gray-900 text-lg dark:text-white mb-2">
-            Your claim(s)
-        </h3>
+        <div className="relative overflow-x-auto">
+            <h3 className="font-semibold text-gray-900 text-lg dark:text-white mb-2">
+                Your claim(s)
+            </h3>
             <div className="relative overflow-x-auto">
                 <table
                     className="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
                     <thead
-                        className="text-lg text-gray-700 bg-gray-50 dark:bg-gray-700 dark:text-gray-400 text-center ">
+                        className="text-xs text-gray-700 bg-gray-50 dark:bg-gray-700 dark:text-gray-400 text-center ">
                     <tr>
-                        <th scope="col" className="px-6 py-3">
+                        <th scope="col" className="px-6 py-3 ">
                             Lender
                         </th>
                         <th scope="col" className="px-6 py-3">
@@ -108,7 +125,7 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
                             >
                                 <th
                                     scope="row"
-                                    className="px-5 py-7 font-medium text-gray-900 whitespace-nowrap dark:text-white text-base"
+                                    className="px-6 py-7 font-medium text-gray-900 whitespace-nowrap dark:text-white text-base"
                                 >
                                     {refund.bank}
                                 </th>
@@ -272,15 +289,21 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
 const USER_DETAILS = (details: UserData) => {
     const {firstName, lastName, address, day, month, year, insurance} = details;
     const initial_obj = {
-        "Full name": `${firstName} ${lastName}`,
-        Address: address,
-        "Date of birth": `${day}/${month}/${year}`,
-        "NI Number": insurance,
+        "Full name": {
+            value: `${firstName} ${lastName}`,
+            step: STEP.INIT
+        },
+        Address: {value: address, step: STEP.CONTACT},
+        "Date of birth": {
+            step: STEP.INIT, value: `${day}/${month}/${year}`
+        },
+        "NI Number": {step: STEP.INSURANCE, value: insurance},
     };
 
     return Object.entries(initial_obj).map((entry) => ({
         key: entry[0],
-        value: entry[1],
+        value: entry[1].value,
+        step: entry[1].step
     }));
 };
 
@@ -306,7 +329,7 @@ const Summary = () => {
     if (step !== STEP.SUMMARY) return null;
     return (
         <div className="grid gap-5 mt-6 mb-5 ">
-            <SummarySection title="Your details" fields={USER_DETAILS(userData)}/>
+            <UserDetailsTable fields={USER_DETAILS(userData)}/>
             {Utils.isObjectFilled(refunds) && <ClaimTable refunds={refunds}/>}
             <div className="flex items-start mb-4 mt-1 text-sm">
                 <input

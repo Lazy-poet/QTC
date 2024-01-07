@@ -314,9 +314,7 @@ const useValue = () => {
         switch (step) {
             case STEP.EARNINGS:
                 return (
-                    dbData.earnings?.length &&
-                    dbData.earnings !== Earnings.MoreThan50271 &&
-                    dbData.employment_status?.length && stepValid[STEP.EARNINGS]
+                    stepValid[STEP.EARNINGS]
                 );
             case STEP.LENDERS:
                 return stepValid[STEP.LENDERS]
