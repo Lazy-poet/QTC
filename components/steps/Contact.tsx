@@ -309,7 +309,7 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
                     Yes, I confirm that I have read and understood the {" "}
                     <a
                         href="#"
-                        className="text-blue-600 dark:text-blue-500 hover:underline"
+                        className="text-blue-600 dark:text-blue-500 underline"
                         onClick={(e) => {
                             e.preventDefault();
                             openPdf("privacy-policy.pdf");

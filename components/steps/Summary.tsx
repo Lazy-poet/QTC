@@ -347,23 +347,23 @@ const Summary = () => {
                     further understand certain processing of my personal data will be made in accordance with the
                     QuickTaxClaims {" "} <a
                     href="#"
-                    className="text-blue-600 dark:text-blue-500 hover:underline"
+                    className="text-blue-600 dark:text-blue-500 underline"
                     onClick={(e) => {
                         e.preventDefault();
                         openPdf("Terms & Conditions.pdf");
                     }}
                 >
                     Terms of Engagement
-                </a>{" "}and
+                </a>{" "}and {" "}
                     <a
                         href="#"
-                        className="text-blue-600 dark:text-blue-500 hover:underline"
+                        className="text-blue-600 dark:text-blue-500 underline"
                         onClick={(e) => {
                             e.preventDefault();
                             openPdf("privacy-policy.pdf");
                         }}
                     >
-                        {" "}Privacy Policy
+                        Privacy Policy
                     </a>
                     , and I agree that I have read and accepted the same.
                 </label>
