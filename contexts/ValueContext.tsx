@@ -160,6 +160,7 @@ const useValue = () => {
         },
         tax_years: {},
     });
+    const [editingSummary, setEditingSummary] = useState(false)
     const TABLE_NAME = useAutoComplete
         ? "AutoComplete"
         : userData.employment_status === EmploymentStatus.SELF_EMPLOYED
@@ -435,7 +436,10 @@ const useValue = () => {
         setBrand,
         detailsChecked,
         setDetailsChecked,
-        stepValid, setStepValid
+        stepValid,
+        setStepValid,
+        editingSummary,
+        setEditingSummary
     };
 };
 
@@ -523,6 +527,8 @@ interface Value {
     detailsChecked: boolean;
     stepValid: Record<STEP, boolean>,
     setStepValid: Dispatch<SetStateAction<Record<STEP, boolean>>>
+    editingSummary: boolean,
+    setEditingSummary: Dispatch<SetStateAction<boolean>>
 }
 
 export const ValueContext = createContext({} as Value);

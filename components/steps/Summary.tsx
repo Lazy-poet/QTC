@@ -12,7 +12,7 @@ type Props = {
 };
 const UserDetailsTable = ({fields}: Props) => {
 
-    const {setStep} = useSystemValues()
+    const {setStep, setEditingSummary} = useSystemValues()
     return (
         <div className={"overflow-x-auto"}>
             <h3 className="font-semibold text-gray-900 text-lg dark:text-white mb-2">
@@ -35,6 +35,7 @@ const UserDetailsTable = ({fields}: Props) => {
                                 <a
                                     onClick={(e) => {
                                         e.preventDefault();
+                                        setEditingSummary(true)
                                         setStep(field.step)
                                     }}
                                     className="cursor-pointer font-medium text-blue-600 dark:text-blue-500 hover:underline text-center block text-base"
@@ -52,15 +53,15 @@ const UserDetailsTable = ({fields}: Props) => {
 };
 
 const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
-    const {setRefunds} = useSystemValues();
-    const focusCol = (id: string) => {
-        const el = document.getElementById(`row-${id}`);
-        if (el) {
-            setTimeout(() => {
-                (el.children[1] as HTMLElement).focus();
-            }, 0);
-        }
-    };
+    const {setRefunds, setStep, setEditingSummary} = useSystemValues();
+    // const focusCol = (id: string) => {
+    //     const el = document.getElementById(`row-${id}`);
+    //     if (el) {
+    //         setTimeout(() => {
+    //             (el.children[1] as HTMLElement).focus();
+    //         }, 0);
+    //     }
+    // };
 
 
     const handleChange = (
@@ -80,7 +81,7 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
             },
         }));
     };
-    const [editableLender, setEditableLender] = useState<string | null>(null);
+    const [editableLender, _] = useState<string | null>(null);
 
     const arr = Object.keys(refunds).map((key) => ({
         bank: key,
@@ -258,22 +259,12 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
                                     <a
                                         onClick={(e) => {
                                             e.preventDefault();
-                                            let lender = refund.bank;
-                                            if (editable) {
-                                                const can_save = refunds[lender]?.amount &&
-                                                    Number(refunds[lender].amount.replace(/,/g, "")) > 0 &&
-                                                    Number(refunds[lender].tax_deduction.replace(/,/g, "")) > 0;
-                                                if (can_save) {
-                                                    setEditableLender(null);
-                                                }
-                                            } else {
-                                                setEditableLender(refund.bank);
-                                                focusCol(refund.bank);
-                                            }
+                                            setEditingSummary(true)
+                                            setStep(STEP.REFUNDS)
                                         }}
                                         className="cursor-pointer font-medium text-blue-600 dark:text-blue-500 hover:underline text-center block text-base"
                                     >
-                                        {editable ? "Save" : "Edit"}
+                                        Edit
                                     </a>
                                 </td>
                             </tr>
@@ -287,13 +278,13 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
 };
 
 const USER_DETAILS = (details: UserData) => {
-    const {firstName, lastName, address, day, month, year, insurance} = details;
+    const {firstName, lastName, address, postCode, day, month, year, insurance} = details;
     const initial_obj = {
         "Full name": {
             value: `${firstName} ${lastName}`,
             step: STEP.INIT
         },
-        Address: {value: address, step: STEP.CONTACT},
+        Address: {value: `${address}, ${postCode}`, step: STEP.CONTACT},
         "Date of birth": {
             step: STEP.INIT, value: `${day}/${month}/${year}`
         },
@@ -316,7 +307,7 @@ const Summary = () => {
     });
     const allChecked =
         checkedboxes['consent'] && checkedboxes[2] && checkedboxes[3] && checkedboxes[4];
-    const {openPdf, step, userData, refunds, firstEvents, setSummaryConfirmed} =
+    const {openPdf, userData, refunds, firstEvents, setSummaryConfirmed} =
         useSystemValues();
 
     useEffect(() => {
@@ -326,7 +317,6 @@ const Summary = () => {
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [allChecked]);
-    if (step !== STEP.SUMMARY) return null;
     return (
         <div className="grid gap-5 mt-6 mb-5 ">
             <UserDetailsTable fields={USER_DETAILS(userData)}/>

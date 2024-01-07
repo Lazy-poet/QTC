@@ -55,7 +55,9 @@ const ClaimStep = ({children, step}: Props) => {
         detailsChecked,
         stepValid,
         selectedAddress,
-        addressList
+        addressList,
+        editingSummary,
+        setEditingSummary
     } = useSystemValues();
 
     const [recalibrate, setRecalibrate] = useState(false);
@@ -81,6 +83,10 @@ const ClaimStep = ({children, step}: Props) => {
                     resizeObserver.unobserve(currentRef);
                 }
             };
+        }
+
+        if (currStep === STEP.SUMMARY) {
+            setEditingSummary(false)
         }
         // eslint-disable-next-line
     }, [currStep]);
@@ -203,12 +209,16 @@ const ClaimStep = ({children, step}: Props) => {
                 setRefunds({...refunds});
 
                 if (stepValid[STEP.REFUNDS]) {
-                    setShowLoadingPage(true);
-                    localStorage.setItem("refunds_data", JSON.stringify(refunds))
-                    setTimeout(() => {
-                        setShowLoadingPage(false);
-                        setStep(getNextStep());
-                    }, 3000);
+                    if (editingSummary) {
+                        proceed = true
+                    } else {
+                        setShowLoadingPage(true);
+                        localStorage.setItem("refunds_data", JSON.stringify(refunds))
+                        setTimeout(() => {
+                            setShowLoadingPage(false);
+                            setStep(getNextStep());
+                        }, 3000);
+                    }
                 } else {
                     refund_toast()
                 }
@@ -466,7 +476,7 @@ const ClaimStep = ({children, step}: Props) => {
         }
         document.getElementById("btnNext")?.blur();
         if (proceed) {
-            setStep(getNextStep());
+            setStep(editingSummary ? STEP.SUMMARY : getNextStep());
         }
         setStepLoading(false);
         scrollToTop();
