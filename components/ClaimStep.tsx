@@ -498,12 +498,14 @@ const ClaimStep = ({children, step}: Props) => {
             <Title step={step}/>
             {children}
             {step !== STEP.ALL_DONE && (
-                <NextButton
-                    onClick={nextStep}
-                    timer={NEXT_BUTTON_TIMERS[step]}
-                    label={NEXT_BUTTON_TEXTS[step]}
-                    helper={NEXT_BUTTON_HELPERS(step, openPdf)}
-                />
+                <div className={"mt-10 mb-8 md:mb-20"}>
+                    <NextButton
+                        onClick={nextStep}
+                        timer={NEXT_BUTTON_TIMERS[step]}
+                        label={NEXT_BUTTON_TEXTS[step]}
+                        helper={NEXT_BUTTON_HELPERS(step, openPdf)}
+                    />
+                </div>
             )}
         </div>
     );

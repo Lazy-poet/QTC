@@ -559,12 +559,13 @@ const HeroSection: React.FC<{
                                 </div>
                             </div>
                         </div>
-                        <div className={"sm:col-span-2"}><NextButton
-                            onClick={handleClick}
-                            timer={"It only takes a minute!"}
-                            label={"Start now"}
-                            noRef
-                        />
+                        <div className={"sm:col-span-2 mt-1"}>
+                            <NextButton
+                                onClick={handleClick}
+                                timer={"It only takes a minute!"}
+                                label={"Start now"}
+                                noRef
+                            />
                         </div>
                         <TempDetails/>
                     </form>
