@@ -124,6 +124,9 @@ const Lenders = () => {
                     menu: (base) => ({
                         ...base,
                         fontSize: '16px',
+                        '@media (min-width: 640px)': {
+                            fontSize: "18px",
+                        }
 
                     }),
                     multiValue: (base) => ({
@@ -153,6 +156,9 @@ const Lenders = () => {
                         ...base,
                         marginLeft: "5px",
                         fontSize: '16px',
+                        '@media (min-width: 640px)': {
+                            fontSize: "18px",
+                        }
                     }),
                 }}
                 formatCreateLabel={(val) => (
