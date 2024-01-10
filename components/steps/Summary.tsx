@@ -25,7 +25,7 @@ const UserDetailsTable = ({fields}: Props) => {
                         return <tr key={`${field.key}`}
                                    className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
                             <th scope="row"
-                                className="px-6 py-6 font-medium text-gray-900 whitespace-nowrap dark:text-white">
+                                className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
                                 {field.key}
                             </th>
                             <td className="px-6 py-4">
@@ -96,7 +96,7 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
             </h3>
             <div className="relative overflow-x-auto">
                 <table
-                    className="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
+                    className="w-full whitespace-nowrap text-left rtl:text-right text-gray-500 dark:text-gray-400 ">
                     <thead
                         className="text-xs text-gray-700 bg-gray-50 dark:bg-gray-700 dark:text-gray-400 text-center ">
                     <tr>
@@ -126,11 +126,11 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
                             >
                                 <th
                                     scope="row"
-                                    className="px-6 py-7 font-medium text-gray-900 whitespace-nowrap dark:text-white text-base"
+                                    className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
                                 >
                                     {refund.bank}
                                 </th>
-                                <td className="px-5 py-4 text-center ">
+                                <td className="px-6 py-4 text-center ">
                                     {editable ? (
                                         <EditableCurrencyField
                                             className={"hidden"}
@@ -170,18 +170,18 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
                                         />
                                     ) : (
                                         <span
-                                            className="mx-auto border-2 border-transparent rounded-lg focus:ring-primary-600 focus:border-primary-600 block text-base"
+                                            className="mx-auto rounded-lg focus:ring-primary-600 focus:border-primary-600 block text-base"
                                             style={{
                                                 width: (refund.amount.length || 0) + 2 + "ch",
                                                 minWidth: "2-0= ch",
-                                                padding: 5,
+                                                // padding: 5,
                                             }}
                                         >
                       {refund.amount}
                     </span>
                                     )}
                                 </td>
-                                <td className="px-5 py-4 text-center">
+                                <td className="px-6 py-4 text-center">
                                     {editable ? (
                                         <EditableCurrencyField
                                             id={`editabble-${refund.bank}-taxd`}
@@ -209,18 +209,18 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
                                         />
                                     ) : (
                                         <span
-                                            className={` mx-auto border-2 border-transparent rounded-lg focus:ring-primary-600 focus:border-primary-600 block text-base`}
+                                            className={` mx-auto  rounded-lg focus:ring-primary-600 focus:border-primary-600 block text-base`}
                                             style={{
                                                 width: refund.tax_deduction.length + 2 + "ch",
                                                 minWidth: "2ch",
-                                                padding: 5,
+                                                // padding: 5,
                                             }}
                                         >
                       {refund.tax_deduction}
                     </span>
                                     )}
                                 </td>
-                                <td className="px-5 py-4 text-center">
+                                <td className="px-6 py-4 text-center">
                                     {editable ? (
                                         <FormControl className="w-full mui-select editable">
                                             <Select
@@ -243,19 +243,18 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
                                         </FormControl>
                                     ) : (
                                         <span
-                                            className="mx-auto
-                             border-2 border-transparent rounded-lg focus:ring-primary-600 focus:border-primary-600 block text-base"
+                                            className="mx-auto rounded-lg focus:ring-primary-600 focus:border-primary-600 block text-base"
                                             style={{
                                                 width: refund.amount.length + 2 + "ch",
                                                 minWidth: "2ch",
-                                                padding: 5,
+                                                // padding: 5,
                                             }}
                                         >
                       {refund.year}
                     </span>
                                     )}
                                 </td>
-                                <td className="px-5 py-4 text-center">
+                                <td className="px-6 py-4 text-center">
                                     <a
                                         onClick={(e) => {
                                             e.preventDefault();
@@ -284,7 +283,7 @@ const USER_DETAILS = (details: UserData) => {
             value: `${firstName} ${lastName}`,
             step: STEP.INIT
         },
-        Address: {value: `${address}, ${postCode}`, step: STEP.CONTACT},
+        Address: {value: `${address.split(', ')[0]}, ${postCode}`, step: STEP.CONTACT},
         "Date of birth": {
             step: STEP.INIT, value: `${day}/${month}/${year}`
         },
