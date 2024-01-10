@@ -3,7 +3,7 @@ import Link from "next/link";
 import Logo from "./Logo";
 
 const Footer = () => {
-    const {openPdf, brand} = useSystemValues();
+    const {openPdf} = useSystemValues();
     return (
         <footer className="px-4 py-16 bg-white dark:bg-gray-800 relative z-20">
             <div className="mx-auto max-w-screen-xl text-center">
@@ -23,7 +23,7 @@ const Footer = () => {
                             className="text-blue-600 dark:text-blue-500 underline"
                             onClick={(e) => {
                                 e.preventDefault();
-                                openPdf("Terms & Conditions.pdf");
+                                openPdf("Terms of Engagement.pdf");
                             }}
                         >
                             Terms of Engagement

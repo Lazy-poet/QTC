@@ -46,7 +46,7 @@ const ALL_DONE = () => {
           </svg>
         </span>
 
-              Your claim has now been forwarded to one of our authorised representatives for processing.
+              We have received your claim documentation and will start processing it soon.
       </span>
 
             <div
@@ -63,11 +63,11 @@ const ALL_DONE = () => {
                 <strong>What happens next?</strong>
             </h2>
             <p className={"text-lg"}>
-                Our authorised representative will be in touch with updates on your claim as soon as they hear anything.
-                All you have to do is sit back, relax, and wait until then!
+                We and/or our authorised representatives will be in touch with you with further updates about your claim
+                through the contact details you have shared with us.
                 <br/>
                 <br/>
-                You can download a copy of our terms and conditions by clicking the button below.
+                You can also download and save a copy of our Terms of Engagement by clicking on the button below.
             </p>
             <div className="flex items-start my-2.5 bg-gray-50 dark:bg-gray-600 rounded-xl p-2 w-fit max-w-[250px] ">
                 <div className="me-2">
@@ -110,8 +110,8 @@ const ALL_DONE = () => {
                 </div>
                 <div className="inline-flex self-center items-center">
                     <a
-                        href="/Terms & Conditions.pdf"
-                        download={"Terms & Conditions.pdf"}
+                        href="/Terms%20of%20Engagement.pdf"
+                        download={"Terms of Engagement.pdf"}
                         className="inline-flex self-center items-center p-2 text-sm font-medium text-center text-gray-900 bg-gray-50 rounded-lg hover:bg-gray-100 focus:ring-4 focus:outline-none dark:text-white focus:ring-gray-50 dark:bg-gray-600 dark:hover:bg-gray-500 dark:focus:ring-gray-600"
                     >
                         <svg
@@ -165,7 +165,7 @@ export const SUB_TITLES = (
       </span>{" "}
             form and used to submit your claim to HMRC.
     </span>,
-        "Please carefully review the details you've entered below and grant your consent. This information will be utilised to process and submit your claim to HMRC",
+        "Please review the details you have entered below and provide your consent. This information will be used to submit your claim to HMRC",
         <div key="what-happens-next" className="block">
             <ALL_DONE/>
         </div>,

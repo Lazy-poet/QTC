@@ -349,7 +349,7 @@ const Summary = () => {
                     className="text-blue-600 dark:text-blue-500 underline"
                     onClick={(e) => {
                         e.preventDefault();
-                        openPdf("Terms & Conditions.pdf");
+                        openPdf("Terms of Engagement.pdf");
                     }}
                 >
                     Terms of Engagement
