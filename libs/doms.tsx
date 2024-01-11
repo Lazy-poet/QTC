@@ -46,7 +46,7 @@ const ALL_DONE = () => {
           </svg>
         </span>
 
-              We have received your claim documentation and will start processing it soon.
+             We have received your claim information and will start processing it soon.
       </span>
 
             <div
@@ -63,13 +63,14 @@ const ALL_DONE = () => {
                 <strong>What happens next?</strong>
             </h2>
             <p className={"text-lg"}>
-                We and/or our authorised representatives will be in touch with you with further updates about your claim
-                through the contact details you have shared with us.
+                We and/or our authorised representatives will be in touch with further updates about your claim through
+                the contact details you have shared with us. All you have to do is sit back, relax, and wait until then.
                 <br/>
                 <br/>
                 You can also download and save a copy of our Terms of Engagement by clicking on the button below.
             </p>
-            <div className="flex items-start my-2.5 bg-gray-50 dark:bg-gray-600 rounded-xl p-2 w-fit max-w-[250px] ">
+            <div
+                className="flex items-start my-2.5 bg-gray-50 dark:bg-gray-600 rounded-xl p-5 w-fit mt-10 mb-8 md:mb-20">
                 <div className="me-2">
 
                <span className="flex items-center gap-2 text-sm font-medium text-gray-900 dark:text-white pb-2 pr-2">
@@ -92,7 +93,7 @@ const ALL_DONE = () => {
                         </clipPath>
                      </defs>
                   </svg>
-                  Terms & Conditions
+                  Terms of Engagement
                </span>
                     <span className="flex text-xs font-normal text-gray-500 dark:text-gray-400 gap-2">
                   2 Pages

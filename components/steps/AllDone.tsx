@@ -25,7 +25,6 @@ const AllDone = () => {
     return (
         <>
             {showConfetti && <Confetti width={800} height={300} opacity={opacity}/>}
-            <div className="mb-8 md:mb-20"/>
         </>
 
     );
