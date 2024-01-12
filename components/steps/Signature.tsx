@@ -122,7 +122,7 @@ const Signature = () => {
                                 className: "w-full h-[200px] md:h-[220px]",
                             }}
                             clearOnResize={false}
-                            penColor={theme === THEME.DARK ? "gray" : "black"}
+                            penColor={"gray"}
                             onEnd={() => trim()}
                         />
                     </div>
