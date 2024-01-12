@@ -16,8 +16,8 @@ const Footer = () => {
                         61 Mosley Street, Manchester, M2 3HZ, United Kingdom{" "}
                     </p>
                     <p className="max-w-2xl mx-auto text-gray-500 dark:text-gray-400">
-                        Quick Tax Claims and their authorized representatives will process your claim according
-                        to these {" "}
+                        Quick Tax Claims and their authorised representatives will process your claim according to
+                        these{" "}
                         <a
                             href="#"
                             className="text-blue-600 dark:text-blue-500 underline"
