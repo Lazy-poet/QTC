@@ -182,7 +182,7 @@ const EarningsRadioInput: React.FC<{
                 onChange={(e) => {
                     if (!e.target.checked) return;
                     handleFormChange("earnings", value);
-                    setTimeout(() => nextButtonRef.current!.click(), 0);
+                    setTimeout(() => nextButtonRef.current!.click(), 100);
                 }}
             />
             <span className="ml-4 w-full sm:text-lg font-medium">{value}</span>
@@ -220,7 +220,7 @@ const EmploymentRadioInput: React.FC<{
                     if (!e.target.checked) return;
                     handleFormChange("employment_status", value);
                     if (value === EmploymentStatus.UNEMPLOYED) {
-                        setTimeout(() => nextButtonRef.current!.click(), 0);
+                        setTimeout(() => nextButtonRef.current!.click(), 100);
                     }
                 }}
             />
