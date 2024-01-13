@@ -82,7 +82,7 @@ const Lenders = () => {
                 }`}
             >
                 {" "}
-                Select Lenders
+                Select lenders
             </p>
             <CreatableSelect
                 instanceId={"custom-select"}

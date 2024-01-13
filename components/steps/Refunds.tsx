@@ -101,8 +101,8 @@ const Refunds = () => {
                                 htmlFor={`${lender}-refund-year`}
                                 className="mb-2.5 font-bold text-gray-900 dark:text-white block"
                             >
-                                <div className={"flex justify-between items-center"}>
-                                    <span className={"sm:text-lg"}>Select year</span>
+                                <div className={"flex justify-between items-end"}>
+                                    <span className={"text-lg leading-tight"}>Select year</span>
                                     <span
                                         className=" w-fit gap-2 flex items-center justify-between bg-blue-100 text-blue-800 font-medium  px-2.5 py-1 rounded-full dark:bg-blue-900 dark:text-blue-300">
                 {lender}
@@ -143,7 +143,7 @@ const Refunds = () => {
                             <CustomCurrencyField
                                 id={`${lender}-amount`}
                                 value={refunds[lender]?.amount + "" || ""}
-                                label="Total Amount Received"
+                                label="Total amount received"
                                 onChange={(e: ChangeEvent<HTMLInputElement>) => {
                                     handleChange("amount", lender, e.target.value);
                                     if (Number(e.target.value.replace(",", "")) > 0) {
@@ -192,7 +192,7 @@ const Refunds = () => {
                                 <CustomCurrencyField
                                     id={`${lender}-tax`}
                                     value={refunds[lender]?.tax_deduction + "" || ""}
-                                    label="Tax Deduction"
+                                    label="Tax deduction"
                                     onChange={(e: ChangeEvent<HTMLInputElement>) =>
                                         handleChange("tax_deduction", lender, e.target.value)
                                     }
