@@ -279,7 +279,7 @@ const Address = ({offscreen = false}: { offscreen?: boolean }) => {
                                 </button>
                             </div>
                             <InputHelper noIcon>
-                                or{" "}
+                                <span className={"font-medium text-base"}>or</span>{" "}
                                 <a
                                     href="#"
                                     className="inline-block font-medium text-base text-blue-600 dark:text-blue-500 underline "
