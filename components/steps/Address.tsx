@@ -279,16 +279,17 @@ const Address = ({offscreen = false}: { offscreen?: boolean }) => {
                                 </button>
                             </div>
                             <InputHelper noIcon>
+                                or{" "}
                                 <a
                                     href="#"
-                                    className="font-medium text-base block text-blue-600 dark:text-blue-500 hover:underline "
+                                    className="inline-block font-medium text-base text-blue-600 dark:text-blue-500 underline "
                                     onClick={(e) => {
                                         e.preventDefault();
                                         setUseManualAddr(true);
                                         setFirstEvents((prev) => ({...prev, postCode: true}));
                                     }}
                                 >
-                                    or enter your address manually instead
+                                    enter your address manually instead
                                 </a>
                             </InputHelper>
                         </div>
@@ -589,7 +590,7 @@ const ManualAddress = ({
                     setUseManualAddr(false);
                 }}
                 href="#"
-                className="font-medium text-blue-600 dark:text-blue-500 hover:underline -mt-4"
+                className="font-medium text-blue-600 dark:text-blue-500 underline -mt-4"
             >
                 Try the lookup again
             </a>
