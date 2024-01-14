@@ -107,10 +107,10 @@ const Signature = () => {
                 <div
                     className="w-full border border-gray-200 rounded-lg bg-gray-50 dark:bg-gray-700 dark:border-gray-600">
                     <div
-                        className={` rounded-t-lg   ${
+                        className={` rounded-t-lg dark:bg-gray-800  ${
                             firstEvents.signatureData || userData.signatureData
-                                ? "bg-[#F9FAFB] dark:bg-gray-800"
-                                : "bg-red-50 dark:bg-[#374151]"
+                                ? "bg-[#F9FAFB] "
+                                : "bg-red-50 "
                         } relative`}
                     >
                         <div
