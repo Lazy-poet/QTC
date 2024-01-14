@@ -1,22 +1,17 @@
-import React, {useEffect, useState, MouseEvent} from "react";
+import React, {MouseEvent} from "react";
 import {useSystemValues} from "@/contexts/ValueContext";
-import {FormControl, MenuItem, Select} from "@mui/material";
-import {SelectChangeEvent} from "@mui/material/Select";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import Trustpilot from "./Trustpilot";
-import InputHelper from "./InputHelper";
 import TempDetails from "./TempDetails";
 import Utils, {toast as customToast} from "@/libs/utils";
 import supabase from "utils/client";
-import {STEP, ToastError} from "@/libs/constants";
+import {Brands, STEP, ToastError} from "@/libs/constants";
 import {nanoid} from "nanoid";
 import Features from "./Features";
-import {toast} from "sonner";
 import NextButton from "@/components/NextButton";
+import BasicInfo from "@/components/BasicInfo";
+import QtcHero from "@/components/QtcHero";
 
-const HeroSection: React.FC<{
-    handleStart: () => void;
-}> = ({handleStart}) => {
+const HeroSection = () => {
     const {
         step,
         userData,
@@ -37,48 +32,13 @@ const HeroSection: React.FC<{
         useAutoComplete,
         linkCode,
         userIp,
-        setStepLoading
+        setStepLoading,
+        brand,
+        setStep,
+        setReady,
+        getNextStep
     } = useSystemValues();
-    const [Dates, setDates] = useState<string[]>([]);
-    const Months = [
-        "January",
-        "February",
-        "March",
-        "April",
-        "May",
-        "June",
-        "July",
-        "August",
-        "September",
-        "October",
-        "November",
-        "December",
-    ];
-    const [Years, setYears] = useState<string[]>([]);
-    const [inputFocused, setInputFocused] = useState({
-        firstName: false,
-        lastName: false,
-        day: false,
-        month: false,
-        year: false,
-    });
-    const handleMUISelectChange = (e: SelectChangeEvent) => {
-        const value = e.target.value;
-        handleFormChange(e.target.name, value);
-    };
 
-    useEffect(() => {
-        const _dates = [];
-        for (let d = 1; d <= 31; d++) {
-            _dates.push(("0" + d).slice(-2));
-        }
-        setDates(_dates);
-        const _years = [];
-        for (let y = 2005; y >= 1923; y--) {
-            _years.push(y.toString());
-        }
-        setYears(_years);
-    }, []);
 
     const isPageComplete =
         userData &&
@@ -88,30 +48,9 @@ const HeroSection: React.FC<{
         userData.month &&
         userData.year;
 
-    useEffect(() => {
-        if (isPageComplete) {
-            toast.dismiss();
-            return;
-        }
-        if (userData.firstName.length > 1) {
-            toast.dismiss(ToastError.FIRST_NAME)
-        }
-        if (userData.lastName.length > 1) {
-            toast.dismiss(ToastError.LAST_NAME)
-        }
-        if (userData.day) {
-            toast.dismiss(ToastError.BIRTH_DAY)
-        }
-        if (userData.month) {
-            toast.dismiss(ToastError.BIRTH_MONTH)
-        }
-        if (userData.year) {
-            toast.dismiss(ToastError.BIRTH_YEAR)
-        }
-
-    }, [userData, isPageComplete]);
     const handleClick = async (e: MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
+
         setFirstEvents({
             ...firstEvents,
             firstName: false,
@@ -138,7 +77,6 @@ const HeroSection: React.FC<{
             if (!userData.firstName.length) {
                 customToast(ToastError.FIRST_NAME)
             }
-
 
             return;
         }
@@ -228,348 +166,41 @@ const HeroSection: React.FC<{
             }
         }
         setStepLoading(false);
+        setStep(getNextStep());
+        setReady(true);
+    };
 
-        handleStart();
-    };
-    const handleFormChange = (key: string, value: string) => {
-        const data = {
-            ...userData,
-            [key]: value,
-        };
-        setUserData(data);
-        setFirstEvents({
-            ...firstEvents,
-            [key]: false,
-        });
-        localStorage.setItem("usr_data", JSON.stringify(data));
-    };
-    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        let {name, value} = e.target;
-        switch (name) {
-            case "firstName":
-            case "lastName":
-                value = value
-                    .replace(/\s+(\S)/g, "-$1") //replace spaces with '-'
-                    .replace(/-+/g, "-") //enforce the occurence of only one consecutive hyphen
-                    .replace(/[^a-z\-\s]/gi, "")
-                    .replace(/^-+/, "");
-                value = value.charAt(0).toUpperCase() + value.slice(1);
-                break;
-        }
-        handleFormChange(name, value);
-    };
-    const handleInputBlur = (e: React.FocusEvent<HTMLInputElement>) => {
-        let {name, value} = e.target;
-        setInputFocused({...inputFocused, [name]: false});
-        if (!value) return;
-        value = value.replace(/-$/g, "").replace(/\s+$/g, "");
-        handleFormChange(name, value);
-    };
     return (
         <>
             <section className="bg-gradient-to-b from-gray-50 to-transparent dark:from-gray-900 dark:to-gray-900">
-                <div className="py-8 px-4 mx-auto max-w-screen-lg lg:py-16 lg:px-12">
-                    <h1 className="mb-4 text-4xl font-extrabold tracking-tight text-center leading-none text-gray-900 md:text-5xl lg:text-6xl dark:text-white">
-                        Claim Your PPI Tax Refund Today!
-                    </h1>
-                    <p className="mb-8 lg:mb-10 text-lg font-normal text-gray-500 lg:text-xl text-center sm:px-16 xl:px-24 dark:text-gray-400">
-                        Now you can see if you qualify for a tax refund in 60 seconds…
-                        <i>Guaranteed!</i> – simply enter your details below to get started!
-                    </p>
-                    {step === STEP.INIT && (
-                        <div className="mt-2 mb-10">
-                            <Trustpilot/>
-                        </div>
-                    )}
-                    <form
-                        className="max-w-2xl grid grid-cols-1 gap-5  p-5 mx-auto bg-white rounded-lg border border-gray-200 shadow-sm dark:bg-gray-800 dark:border-gray-700 sm:grid-cols-2">
-                        <div
-                            className={`form-group ${
-                                firstEvents.firstName
-                                    ? ""
-                                    : userData.firstName.length > 1
-                                        ? "success"
-                                        : inputFocused.firstName
-                                            ? ""
-                                            : "error"
-                            }`}
-                        >
-                            <label
-                                htmlFor="first-name"
-                                className="block mb-2 text-lg font-bold text-gray-900 dark:text-white"
-                            >
-                                First name(s)
-                            </label>
-                            <div className="icon-input">
-                                <input
-                                    type="text"
-                                    name="firstName"
-                                    id="first-name"
-                                    className="bg-gray-50 border-2 border-gray-300 text-gray-900 sm:text-lg rounded-lg block w-full p-4 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white"
-                                    placeholder="e.g. Joe"
-                                    required
-                                    maxLength={64}
-                                    value={userData.firstName}
-                                    onFocus={() =>
-                                        setInputFocused((prev) => ({...prev, firstName: true}))
-                                    }
-                                    onBlur={handleInputBlur}
-                                    onChange={handleInputChange}
-                                    autoComplete="given-name"
+                {brand === Brands.QTC ? <QtcHero/> :
+                    <div className="py-8 px-4 mx-auto max-w-screen-lg lg:py-16 lg:px-12">
+                        <h1 className="mb-4 text-4xl font-extrabold tracking-tight text-center leading-none text-gray-900 md:text-5xl lg:text-6xl dark:text-white">
+                            Claim Your PPI Tax Refund Today!
+                        </h1>
+                        <p className="mb-8 lg:mb-10 text-lg font-normal text-gray-500 lg:text-xl text-center sm:px-16 xl:px-24 dark:text-gray-400">
+                            Now you can see if you qualify for a tax refund in 60 seconds…
+                            <i>Guaranteed!</i> – simply enter your details below to get started!
+                        </p>
+                        {step === STEP.INIT && (
+                            <div className="mt-2 mb-10">
+                                <Trustpilot/>
+                            </div>
+                        )}
+                        <form
+                            className="max-w-2xl grid grid-cols-1 gap-5  p-5 mx-auto bg-white rounded-lg border border-gray-200 shadow-sm dark:bg-gray-800 dark:border-gray-700 sm:grid-cols-2">
+                            <BasicInfo/>
+                            <div className={"sm:col-span-2 mt-1"}>
+                                <NextButton
+                                    onClick={handleClick}
+                                    timer={"It only takes a minute!"}
+                                    label={"Start now"}
+                                    noRef
                                 />
-                                <span className="form-icon"></span>
                             </div>
-                            {firstEvents.firstName ? (
-                                ""
-                            ) : !userData.firstName && !inputFocused.firstName ? (
-                                <InputHelper text="Please let us know your first name" error/>
-                            ) : (
-                                userData.firstName.length === 1 &&
-                                !inputFocused.firstName && (
-                                    <InputHelper text="Please enter a valid name" error/>
-                                )
-                            )}
-                        </div>
-                        <div
-                            className={`form-group ${
-                                firstEvents.lastName
-                                    ? ""
-                                    : userData.lastName.length > 1
-                                        ? "success"
-                                        : inputFocused.lastName
-                                            ? ""
-                                            : "error"
-                            }`}
-                        >
-                            <label
-                                htmlFor="last-name"
-                                className="block mb-2 text-lg font-bold text-gray-900 dark:text-white"
-                            >
-                                Last name
-                            </label>
-                            <div className="icon-input">
-                                <input
-                                    type="text"
-                                    name="lastName"
-                                    id="last-name"
-                                    className="bg-gray-50 border-2 border-gray-300 text-gray-900 sm:text-lg rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-4 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white"
-                                    placeholder="e.g. Bloggs"
-                                    required
-                                    maxLength={64}
-                                    value={userData.lastName}
-                                    onBlur={handleInputBlur}
-                                    onFocus={() =>
-                                        setInputFocused((prev) => ({...prev, lastName: true}))
-                                    }
-                                    onChange={handleInputChange}
-                                    autoComplete="family-name"
-                                />
-                                <span className="form-icon"></span>
-                            </div>
-                            {firstEvents.lastName ? (
-                                ""
-                            ) : !userData.lastName && !inputFocused.lastName ? (
-                                <InputHelper text="Please let us know your last name" error/>
-                            ) : (
-                                userData.lastName.length === 1 &&
-                                !inputFocused.lastName && (
-                                    <InputHelper text="Please enter a valid name" error/>
-                                )
-                            )}
-                        </div>
-                        <div className="form-group w-full sm:col-span-2">
-                            <div
-                                className={`w-full mb-2 ${
-                                    firstEvents.day && firstEvents.month && firstEvents.year
-                                        ? ""
-                                        : userData.day && userData.month && userData.year
-                                            ? "success"
-                                            : inputFocused.day ||
-                                            inputFocused.month ||
-                                            inputFocused.year
-                                                ? ""
-                                                : "error"
-                                }`}
-                            >
-                                <label
-                                    htmlFor="birthday"
-                                    className="block text-lg font-bold text-gray-900 dark:text-white"
-                                >
-                                    Date of birth
-                                </label>
-                            </div>
-
-                            <div id="birthday" className="grid gap-5 sm:grid-cols-3">
-                                <div className="grid gap-5 grid-cols-2 sm:col-span-2">
-                                    <div
-                                        className={
-                                            firstEvents.day
-                                                ? ""
-                                                : userData.day
-                                                    ? "success"
-                                                    : inputFocused.day
-                                                        ? ""
-                                                        : "error"
-                                        }
-                                    >
-                                        <div className="icon-input">
-                                            <FormControl className="w-full mui-select">
-                                                <Select
-                                                    id="day"
-                                                    name="day"
-                                                    className="bg-gray-50 border-2 border-gray-300 text-gray-900 sm:text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                                                    value={userData.day}
-                                                    onChange={(e) => handleMUISelectChange(e)}
-                                                    displayEmpty
-                                                    IconComponent={ExpandMoreIcon}
-                                                    onFocus={() =>
-                                                        setInputFocused((prev) => ({...prev, day: true}))
-                                                    }
-                                                    onBlur={() =>
-                                                        setInputFocused({...inputFocused, day: false})
-                                                    }
-                                                >
-                                                    <MenuItem value="" disabled
-                                                              sx={{fontSize: {xs: "16px", sm: '18px'}}}>
-                                                        Select...
-                                                    </MenuItem>
-                                                    {Dates &&
-                                                        Dates.map((item: string, index: number) => (
-                                                            <MenuItem key={index} value={item}
-                                                                      sx={{fontSize: {xs: "16px", sm: '18px'}}}>
-                                                                {item}
-                                                            </MenuItem>
-                                                        ))}
-                                                </Select>
-                                                <span className="form-icon"></span>
-                                            </FormControl>
-                                        </div>
-                                        {!userData.day && !firstEvents.day && !inputFocused.day ? (
-                                            <InputHelper text="Select day" error/>
-                                        ) : (
-                                            <InputHelper text="Day"/>
-                                        )}
-                                    </div>
-                                    <div
-                                        className={
-                                            firstEvents.month
-                                                ? ""
-                                                : userData.month
-                                                    ? "success"
-                                                    : inputFocused.month
-                                                        ? ""
-                                                        : "error"
-                                        }
-                                    >
-                                        <div className="icon-input">
-                                            <FormControl className="w-full mui-select">
-                                                <Select
-                                                    id="month"
-                                                    name="month"
-                                                    className="bg-gray-50 border-2 border-gray-300 text-gray-900 sm:text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                                                    value={userData.month}
-                                                    onChange={(e) => handleMUISelectChange(e)}
-                                                    onFocus={() =>
-                                                        setInputFocused((prev) => ({
-                                                            ...prev,
-                                                            month: true,
-                                                        }))
-                                                    }
-                                                    onBlur={() =>
-                                                        setInputFocused({...inputFocused, month: false})
-                                                    }
-                                                    displayEmpty
-                                                    IconComponent={ExpandMoreIcon}
-                                                >
-                                                    <MenuItem value="" disabled
-                                                              sx={{fontSize: {xs: "16px", sm: '18px'}}}>
-                                                        Select...
-                                                    </MenuItem>
-                                                    {Months &&
-                                                        Months.map((item: string, index: number) => (
-                                                            <MenuItem
-                                                                key={index}
-                                                                value={("0" + (index + 1)).slice(-2)}
-                                                                sx={{fontSize: {xs: "16px", sm: '18px'}}}
-                                                            >
-                                                                {item}
-                                                            </MenuItem>
-                                                        ))}
-                                                </Select>
-                                                <span className="form-icon"></span>
-                                            </FormControl>
-                                        </div>
-                                        {!userData.month &&
-                                        !firstEvents.month &&
-                                        !inputFocused.month ? (
-                                            <InputHelper text="Select month" error/>
-                                        ) : (
-                                            <InputHelper text="Month"/>
-                                        )}
-                                    </div>
-                                </div>
-
-                                <div
-                                    className={
-                                        firstEvents.year
-                                            ? ""
-                                            : userData.year
-                                                ? "success"
-                                                : inputFocused.year
-                                                    ? ""
-                                                    : "error"
-                                    }
-                                >
-                                    <div className="icon-input">
-                                        <FormControl className="w-full mui-select">
-                                            <Select
-                                                id="year"
-                                                name="year"
-                                                className="bg-gray-50 border-2 border-gray-300 text-gray-900 sm:text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                                                value={userData.year}
-                                                onChange={(e) => handleMUISelectChange(e)}
-                                                onFocus={() =>
-                                                    setInputFocused((prev) => ({...prev, year: true}))
-                                                }
-                                                onBlur={() =>
-                                                    setInputFocused({...inputFocused, year: false})
-                                                }
-                                                displayEmpty
-                                                IconComponent={ExpandMoreIcon}
-                                            >
-                                                <MenuItem value="" disabled sx={{fontSize: {xs: "16px", sm: '18px'}}}>
-                                                    Select...
-                                                </MenuItem>
-                                                {Years &&
-                                                    Years.map((item: string, index: number) => (
-                                                        <MenuItem key={index} value={item}
-                                                                  sx={{fontSize: {xs: "16px", sm: '18px'}}}>
-                                                            {item}
-                                                        </MenuItem>
-                                                    ))}
-                                            </Select>
-                                            <span className="form-icon"></span>
-                                        </FormControl>
-                                    </div>
-                                    {!userData.year && !firstEvents.year && !inputFocused.year ? (
-                                        <InputHelper text="Select year" error/>
-                                    ) : (
-                                        <InputHelper text="Year"/>
-                                    )}
-                                </div>
-                            </div>
-                        </div>
-                        <div className={"sm:col-span-2 mt-1"}>
-                            <NextButton
-                                onClick={handleClick}
-                                timer={"It only takes a minute!"}
-                                label={"Start now"}
-                                noRef
-                            />
-                        </div>
-                        <TempDetails/>
-                    </form>
-                </div>
+                            <TempDetails/>
+                        </form>
+                    </div>}
             </section>
             <Features/>
 

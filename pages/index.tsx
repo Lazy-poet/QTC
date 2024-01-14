@@ -220,12 +220,7 @@ export default function Home(props: HomeProps) {
                 <Claim setReady={setReady} data={props.data}/>
             ) : (
                 <>
-                    <HeroSection
-                        handleStart={() => {
-                            setStep(getNextStep());
-                            setReady(true);
-                        }}
-                    />
+                    <HeroSection/>
                     {/* <ReviewSection /> */}
                     {/* <Testimonials /> */}
                     <Faq/>

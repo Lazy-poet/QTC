@@ -2,11 +2,12 @@ import {useSystemValues} from "@/contexts/ValueContext";
 import Address from "./Address";
 import InputHelper from "../InputHelper";
 import {ChangeEvent, useEffect, useState} from "react";
-import {STEP, ToastError} from "@/libs/constants";
+import {Brands, STEP, ToastError} from "@/libs/constants";
 import {useEmailValidator} from "@/hooks/useEmailValidator";
 import {toast} from "sonner";
 import Utils from "@/libs/utils";
 import {isValid} from "postcode";
+import BasicInfo from "@/components/BasicInfo";
 
 const Details = ({offscreen}: { offscreen?: boolean }) => {
     const {
@@ -26,7 +27,8 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
         openPdf,
         setStepValid,
         addressList,
-        selectedAddress
+        selectedAddress,
+        brand
     } = useSystemValues();
 
     const {ValidateEmail} = useEmailValidator();
@@ -146,6 +148,7 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
     return (
         <>
             <div className="grid gap-5 mt-6 mb-5 sm:grid-cols-2">
+                {brand === Brands.QTC && <BasicInfo/>}
                 <div
                     className={`form-group sm:col-span-2 ${
                         firstEvents.phone || inputFocused.phone

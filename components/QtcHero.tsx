@@ -1,0 +1,49 @@
+import React, {MouseEvent} from 'react';
+import NextButton from "@/components/NextButton";
+import Image from "next/image";
+import HeroImg from "../public/images/hero.png";
+import {useSystemValues} from "@/contexts/ValueContext";
+
+const QtcHero = () => {
+    const {setStep, setReady, getNextStep} = useSystemValues()
+    const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
+        e.preventDefault();
+        setStep(getNextStep());
+        setReady(true);
+
+    }
+    return (
+        <>
+            <div className="grid max-w-screen-xl px-4 py-8 mx-auto lg:gap-8 xl:gap-0 lg:py-16 lg:grid-cols-12">
+                <div className="mr-auto place-self-center lg:col-span-7">
+                    <h1 className="max-w-2xl mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl dark:text-white">
+                        Claim Your PPI Tax Refund Today!
+                    </h1>
+                    <p className="max-w-2xl mb-6 font-light text-gray-500 lg:mb-8 md:text-lg lg:text-xl dark:text-gray-400">
+                        Now you can see if you qualify for a tax refund in 60 seconds…
+                        <i>Guaranteed!</i> – simply click the button below to get started!</p>
+
+                    <NextButton
+                        onClick={handleClick}
+                        timer={"It only takes a minute!"}
+                        label={"Start now"}
+                        noRef
+                        secure={false}
+                    />
+                </div>
+                <div className="hidden lg:mt-0 lg:col-span-5 lg:flex">
+                    <Image
+                        className="object-cover min-h-[460px]"
+                        src={HeroImg}
+                        alt="mockup"
+                        quality={100}
+                        priority
+                    />
+                </div>
+            </div>
+
+        </>
+    );
+};
+
+export default QtcHero;

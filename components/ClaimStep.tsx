@@ -7,7 +7,7 @@ import NextButton from "./NextButton";
 import {nanoid} from "nanoid";
 import supabase from "utils/client";
 import {Earnings, EmploymentStatus} from "./steps/Income";
-import Utils, {toast} from "@/libs/utils";
+import Utils, {toast as customToast, toast} from "@/libs/utils";
 import {isValid} from "postcode";
 
 type Props = {
@@ -232,8 +232,22 @@ const ClaimStep = ({children, step}: Props) => {
                     ...(useManualAddr
                         ? {addressLine1: false, townOrCity: false}
                         : {address: addressList.length === 0}),
-                    details: false
+                    details: false,
+                    ...(brand === Brands.QTC && {
+                        firstName: false,
+                        lastName: false,
+                        day: false,
+                        month: false,
+                        year: false,
+                    })
                 });
+                const basicInfoComplete =
+                    userData &&
+                    userData.firstName?.length > 1 &&
+                    userData.lastName?.length > 1 &&
+                    userData.day &&
+                    userData.month &&
+                    userData.year;
                 const {insurance, signatureData, ...details} = userData;
                 if (useManualAddr) {
                     const {addressLine1, addressLine2, townOrCity, postCode} =
@@ -251,7 +265,7 @@ const ClaimStep = ({children, step}: Props) => {
                         setUserData((prev) => ({...prev, ...details}));
                     }
                 }
-                if (stepValid[STEP.CONTACT] && detailsChecked) {
+                if (stepValid[STEP.CONTACT] && detailsChecked && (brand !== Brands.QTC || (brand === Brands.QTC && basicInfoComplete))) {
                     const formattedDetails = Utils.formatUserDetails(details);
                     if (Utils.hasObjectValueChanged(formattedDetails, dbData)) {
                         // if email has changed, copy current data to new row, otherwise only update changed fields
@@ -341,6 +355,23 @@ const ClaimStep = ({children, step}: Props) => {
                         if (!(details.phone.length === 11 &&
                             details.phone.startsWith("07"))) {
                             toast(ToastError.TELEPHONE);
+                        }
+                        if (brand === Brands.QTC && !basicInfoComplete) {
+                            if (!userData.year) {
+                                customToast(ToastError.BIRTH_YEAR)
+                            }
+                            if (!userData.month) {
+                                customToast(ToastError.BIRTH_MONTH)
+                            }
+                            if (!userData.day) {
+                                customToast(ToastError.BIRTH_DAY)
+                            }
+                            if (!userData.lastName.length) {
+                                customToast(ToastError.LAST_NAME)
+                            }
+                            if (!userData.firstName.length) {
+                                customToast(ToastError.FIRST_NAME)
+                            }
                         }
                     }
                     if (!detailsChecked) {

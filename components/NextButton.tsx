@@ -9,6 +9,7 @@ type Props = {
     label?: string;
     helper?: string | any;
     noRef?: boolean
+    secure?: boolean
 };
 
 const NextButton = ({
@@ -16,7 +17,8 @@ const NextButton = ({
                         timer = "",
                         label = "Next",
                         helper = "",
-                        noRef
+                        noRef,
+                        secure = true
                     }: Props) => {
     const {nextButtonRef, stepLoading} = useSystemValues();
     return (
@@ -94,7 +96,7 @@ const NextButton = ({
                             </svg>
                         </button>
                         {helper && <InputHelper>{helper}</InputHelper>}
-                        <SslSecure/>
+                        {secure && <SslSecure/>}
                     </div>
                 </li>
             </ul>
