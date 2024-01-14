@@ -136,6 +136,9 @@ export default function Home(props: HomeProps) {
     };
 
     useEffect(() => {
+        const minutes = new Date().getMinutes();
+        const brand = Math.floor(minutes / 10) % 2;
+        setBrand(brand);
         if (!props.link_code) {
             const usr_dat = localStorage.getItem("usr_data");
             if (usr_dat) {
@@ -177,10 +180,7 @@ export default function Home(props: HomeProps) {
             const {userIp} = await (await fetch("/api/ip")).json();
             // const currentHour = new Date().getHours();
             // const brand = Number(currentHour > 12);
-            const minutes = new Date().getMinutes();
-            const brand = Math.floor(minutes / 10) % 2;
             setUserIp(userIp);
-            setBrand(brand);
             if (props.link_code) {
                 await getPrevData(props.data);
                 await supabase

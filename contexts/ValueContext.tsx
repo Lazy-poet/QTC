@@ -98,7 +98,7 @@ const useValue = () => {
     const [summaryConfirmed, setSummaryConfirmed] = useState(false);
     const [stepLoading, setStepLoading] = useState(false);
     const [refunds, setRefunds] = useState({} as REFUNDS);
-    const [brand, setBrand] = useState(Brands.QTC);
+    const [brand, setBrand] = useState<Brands | null>(null);
     const [lendersData, setLendersData] = useState<LendersData>({
         selectedLenders: [],
         firstEvent: true,
@@ -521,8 +521,8 @@ interface Value {
     setLendersData: Dispatch<SetStateAction<LendersData>>;
     summaryConfirmed: boolean;
     setSummaryConfirmed: Dispatch<SetStateAction<boolean>>;
-    setBrand: Dispatch<SetStateAction<Brands>>;
-    brand: Brands;
+    setBrand: Dispatch<SetStateAction<Brands | null>>;
+    brand: Brands | null;
     setDetailsChecked: Dispatch<SetStateAction<boolean>>;
     detailsChecked: boolean;
     stepValid: Record<STEP, boolean>,
