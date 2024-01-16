@@ -3,6 +3,7 @@ import CreatableSelect from "react-select/creatable";
 import {useSystemValues} from "@/contexts/ValueContext";
 import {STEP, ToastError} from "@/libs/constants";
 import {toast} from "sonner";
+import InputHelper from "@/components/InputHelper";
 
 const LENDERS = [
     "Abbey National",
@@ -161,8 +162,8 @@ const Lenders = () => {
                         }
                     }),
                 }}
-                formatCreateLabel={(val) => (
-                    <span>Create lender &ldquo;{val}&rdquo;</span>
+                formatCreateLabel={(_) => (
+                    <span>create new</span>
                 )}
                 value={lendersData.selectedLenders.map((lender) => ({
                     label: lender,
@@ -172,6 +173,9 @@ const Lenders = () => {
                 isMulti
                 options={LENDERS.map((lender) => ({value: lender, label: lender}))}
             />
+            <InputHelper
+                error={!lendersData.firstEvent && !lendersData.selectedLenders.length}
+                text="Select an option from the dropdown or type to search. You can also create a new option by typing and selecting 'Create new'"/>
         </div>
     );
 };

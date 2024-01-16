@@ -142,8 +142,7 @@ export const SUB_TITLES = (
         "We now need to know which lenders you received a PPI refund from",
         "Enter the year, total amount received, and tax deduction for each lender selected.",
         <span key="contact-page">
-      You qualify for a tax refund! We just need a few more details to complete
-      your claim
+      You qualify for our service. To initiate your claim, please provide your details below
     </span>,
         <span key="insurance">
       Your National Insurance (NI) number is required for HMRC to verify your

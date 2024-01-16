@@ -390,12 +390,13 @@ const Address = ({offscreen = false}: { offscreen?: boolean }) => {
                             </blockquote>
                         </div>
                     )}
-                    {useManualAddr && !selectedAddress && (
+                    <div className={"sm:col-span-2"}
+                         style={{...(!(useManualAddr && !selectedAddress) && {maxHeight: 0, overflow: 'hidden'})}}>
                         <ManualAddress
                             offscreen={offscreen}
                             cleanup={manualAddrCleanup}
                         />
-                    )}
+                    </div>
                 </>
             </div>
         </>
@@ -421,10 +422,26 @@ const ManualAddress = ({
         manualAddr,
         setManualAddr,
         setFirstEvents,
+        useManualAddr,
         setUseManualAddr,
         setUseAutoComplete,
+        setSelectedAddress,
+        setUserData,
+        selectedAddress
     } = useSystemValues();
 
+    useEffect(() => {
+        if (useManualAddr && !selectedAddress) return;
+        const {addressLine1, addressLine2, townOrCity, postCode} = manualAddr;
+        if (postCode && isValid(postCode) && addressLine1 && townOrCity) {
+            let address = `${addressLine1}, ${
+                addressLine2 ? addressLine2 + ", " : ""
+            }${townOrCity}`
+            setSelectedAddress(address);
+            setUserData((prev) => ({...prev, address, postCode}))
+        }
+        // eslint-disable-next-line
+    }, [manualAddr]);
     const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
         let {name: key, value} = e.target;
         if (key === "postCode") {
@@ -445,6 +462,7 @@ const ManualAddress = ({
         if (offscreen) {
             setUseAutoComplete(true);
         }
+
     };
 
     const handleInputFocus = (e: FocusEvent<HTMLInputElement>) => {
