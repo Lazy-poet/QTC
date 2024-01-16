@@ -7,7 +7,7 @@ import {SelectChangeEvent} from "@mui/material/Select";
 import {toast} from "sonner";
 import {ToastError} from "@/libs/constants";
 
-const BasicInfo = () => {
+const BasicInfo = ({hero = true}: { hero?: boolean }) => {
     const {
         userData,
         setUserData,
@@ -108,7 +108,7 @@ const BasicInfo = () => {
     return (
         <>
             <div
-                className={`form-group ${
+                className={`form-group ${!hero ? "w-full sm:col-span-2 " : ""} ${
                     firstEvents.firstName
                         ? ""
                         : userData.firstName.length > 1
@@ -155,7 +155,7 @@ const BasicInfo = () => {
                 )}
             </div>
             <div
-                className={`form-group ${
+                className={`form-group ${!hero ? "w-full sm:col-span-2 " : ""} ${
                     firstEvents.lastName
                         ? ""
                         : userData.lastName.length > 1

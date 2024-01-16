@@ -129,7 +129,7 @@ const Refunds = () => {
                                     // IconComponent={ExpandMoreIcon}
                                 >
                                     <MenuItem sx={{fontSize: {xs: "16px", sm: '18px'}}} value="" disabled selected>
-                                        Select Year
+                                        Select...
                                     </MenuItem>
                                     <MenuItem value="2019" sx={{fontSize: {xs: "16px", sm: '18px'}}}>2019</MenuItem>
                                     <MenuItem value="2020" sx={{fontSize: {xs: "16px", sm: '18px'}}}>2020</MenuItem>
@@ -144,6 +144,7 @@ const Refunds = () => {
                                 id={`${lender}-amount`}
                                 value={refunds[lender]?.amount + "" || ""}
                                 label="Total amount received"
+                                placeholder={" "}
                                 onChange={(e: ChangeEvent<HTMLInputElement>) => {
                                     handleChange("amount", lender, e.target.value);
                                     if (Number(e.target.value.replace(",", "")) > 0) {
@@ -193,9 +194,11 @@ const Refunds = () => {
                                     id={`${lender}-tax`}
                                     value={refunds[lender]?.tax_deduction + "" || ""}
                                     label="Tax deduction"
+                                    placeholder={" "}
                                     onChange={(e: ChangeEvent<HTMLInputElement>) =>
                                         handleChange("tax_deduction", lender, e.target.value)
                                     }
+
                                     errorClass={
                                         refunds[lender]?.firstEvent?.tax_deduction
                                             ? ""

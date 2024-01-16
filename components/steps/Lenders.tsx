@@ -162,8 +162,8 @@ const Lenders = () => {
                         }
                     }),
                 }}
-                formatCreateLabel={(_) => (
-                    <span>create new</span>
+                formatCreateLabel={(val) => (
+                    <span>create new &ldquo;{val}&rdquo;</span>
                 )}
                 value={lendersData.selectedLenders.map((lender) => ({
                     label: lender,
