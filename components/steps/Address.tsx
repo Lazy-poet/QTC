@@ -5,6 +5,9 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import {useSystemValues} from "@/contexts/ValueContext";
 import {isValid, parse} from "postcode";
 import InputHelper from "../InputHelper";
+import {toast} from "sonner";
+import {STEP, ToastError} from "@/libs/constants";
+import Utils from "@/libs/utils";
 
 const Address = ({offscreen = false}: { offscreen?: boolean }) => {
     const {
@@ -18,12 +21,14 @@ const Address = ({offscreen = false}: { offscreen?: boolean }) => {
         setFirstEvents,
         setUserData,
         setManualAddr,
+        manualAddr,
         useManualAddr: useManualAddress,
         setUseManualAddr,
         selectedAddress,
         setSelectedAddress,
         scrollToTop,
         setUseAutoComplete,
+        setStepValid
     } = useSystemValues();
 
     const useManualAddr = offscreen || useManualAddress;
@@ -60,6 +65,64 @@ const Address = ({offscreen = false}: { offscreen?: boolean }) => {
     const currentAddressListPostCode = useRef<string>(
         parse(data.postCode)?.postcode || ""
     );
+
+    const step_valid = useManualAddr ? Utils.isObjectFilled(manualAddr, ["postCode", 'addressLine1', 'townOrCity']) : !!data.postCode && isValid(data.postCode) && !!data.address
+    useEffect(() => {
+        setStepValid(prev => ({...prev, [STEP.ADDRESS]: step_valid}))
+        // eslint-disable-next-line
+    }, [step_valid]);
+    useEffect(() => {
+        if (useManualAddr) {
+            const {addressLine1, townOrCity,} =
+                manualAddr;
+            if (isValid(data.postCode)) {
+                toast.dismiss(ToastError.POSTCODE);
+            }
+            if (townOrCity) {
+                toast.dismiss(ToastError.TOWN);
+            }
+            if (addressLine1) {
+                toast.dismiss(ToastError.ADDRESS_LINE_1);
+            }
+
+        } else {
+            if (addressList?.length > 0) {
+                toast.dismiss(ToastError.ADDRESS_PULSE);
+                if (selectedAddress) {
+                    toast.dismiss(ToastError.SELECTED_ADDRESS);
+                }
+            }
+        }
+    }, [manualAddr, useManualAddr, data.postCode, addressList, selectedAddress]);
+    useEffect(() => {
+        toast.dismiss(ToastError.POSTCODE);
+        toast.dismiss(ToastError.ADDRESS_PULSE);
+        toast.dismiss(ToastError.SELECTED_ADDRESS);
+        toast.dismiss(ToastError.ADDRESS_LINE_1);
+        toast.dismiss(ToastError.TOWN);
+    }, [useManualAddr]);
+    useEffect(() => {
+        if (isValid(data.postCode)) {
+            toast.dismiss(ToastError.POSTCODE);
+        }
+    }, [data.postCode]);
+    // handles  setting the values of autocompleted inputs from homescreen
+    useEffect(() => {
+        const {addressLine1, addressLine2, townOrCity, postCode} = manualAddr;
+        if (postCode) {
+            setUserData((prev) => ({...prev, postCode}));
+        }
+        if (!addressLine1 || !townOrCity) {
+            return;
+        } else {
+            const address = `${addressLine1}, ${
+                addressLine2 ? addressLine2 + ", " : ""
+            }${townOrCity}`;
+            setSelectedAddress(address);
+            setUserData((prev) => ({...prev, address}));
+        }
+        //eslint-disable-next-line
+    }, []);
 
     useEffect(() => {
         scrollToTop();
@@ -390,8 +453,14 @@ const Address = ({offscreen = false}: { offscreen?: boolean }) => {
                             </blockquote>
                         </div>
                     )}
-                    <div className={"sm:col-span-2"}
-                         style={{...(!(useManualAddr && !selectedAddress) && {maxHeight: 0, overflow: 'hidden'})}}>
+                    <div className={"sm:col-span-2 grid gap-5 sm:grid-cols-2"}
+                         style={{
+                             ...(!(useManualAddr && !selectedAddress) && {
+                                 maxHeight: 0,
+                                 overflow: 'hidden',
+                                 position: 'absolute'
+                             })
+                         }}>
                         <ManualAddress
                             offscreen={offscreen}
                             cleanup={manualAddrCleanup}

@@ -5,6 +5,7 @@ export const TITLES = [
     (_?: string) => "Your Lenders",
     (_?: string) => "Your PPI refund(s)",
     (name?: string) => `Great News, ${name}!`,
+    (_?: string) => "Home Address",
     (_?: string) => "Confirm your identity",
     (_?: string) => "Your signature",
     (_?: string) => "Summary",
@@ -144,6 +145,7 @@ export const SUB_TITLES = (
         <span key="contact-page">
       You qualify for our service. To initiate your claim, please provide your details below
     </span>,
+        "Please enter you current address",
         <span key="insurance">
       Your National Insurance (NI) number is required for HMRC to verify your
       identity
@@ -204,6 +206,7 @@ export const NEXT_BUTTON_TEXTS = [
     "Continue",
     "Continue",
     "Continue",
+    "Continue",
     "Submit",
 ];
 
@@ -213,11 +216,12 @@ export const NEXT_BUTTON_TIMERS = [
     "45 seconds remaining...",
     "36 seconds remaining...",
     "27 seconds remaining...",
+    "22 seconds remaining...",
     "18 seconds remaining...",
     "9 seconds remaining...",
     "0 seconds remaining...",
 ];
-export const PERCENTS = [10, 25, 40, 55, 70, 85, 95, 100];
+export const PERCENTS = [10, 25, 40, 55, 60, 70, 85, 95, 100];
 
 export const NEXT_BUTTON_HELPERS = (step: any, _onClick: any) => {
     const nextButtonHelpers = ["", "", "", "", "", "", ""];

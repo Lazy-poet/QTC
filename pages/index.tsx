@@ -39,7 +39,6 @@ export default function Home(props: HomeProps) {
         setUserIp,
         setUserEmail,
         setUserPhone,
-        setReady,
         showLoadingPage,
         userData,
         setUserData,
@@ -217,7 +216,7 @@ export default function Home(props: HomeProps) {
             {fileURL && <PdfViewer/>}
             {showLoadingPage && <Loading/>}
             {step > STEP.INIT ? (
-                <Claim setReady={setReady} data={props.data}/>
+                <Claim/>
             ) : (
                 <>
                     <HeroSection/>

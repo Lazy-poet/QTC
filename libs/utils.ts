@@ -172,7 +172,6 @@ export const toast = (id: ToastError, customMessage?: string, customId?: string)
         case ToastError.ADDRESS_PULSE:
             message = "Please click the search button to find your address"
             break;
-
         case ToastError.CUSTOM:
             message = customMessage!
             id = customId! as ToastError;

@@ -228,10 +228,6 @@ const ClaimStep = ({children, step}: Props) => {
                     ...firstEvents,
                     phone: false,
                     email: false,
-                    postCode: false,
-                    ...(useManualAddr
-                        ? {addressLine1: false, townOrCity: false}
-                        : {address: addressList.length === 0}),
                     details: false,
                     ...(brand === Brands.QTC && {
                         firstName: false,
@@ -249,22 +245,7 @@ const ClaimStep = ({children, step}: Props) => {
                     userData.month &&
                     userData.year;
                 const {insurance, signatureData, ...details} = userData;
-                if (useManualAddr) {
-                    const {addressLine1, addressLine2, townOrCity, postCode} =
-                        manualAddr;
-                    if (!addressLine1 || !townOrCity) {
-                        details.address = ""; //prevent proceeding
-                    } else {
-                        Object.assign(details, {
-                            address: `${addressLine1}, ${
-                                addressLine2 ? addressLine2 + ", " : ""
-                            }${townOrCity}`,
-                            postCode,
-                        });
-                        setSelectedAddress(details.address);
-                        setUserData((prev) => ({...prev, ...details}));
-                    }
-                }
+
                 if (stepValid[STEP.CONTACT] && detailsChecked && (brand !== Brands.QTC || (brand === Brands.QTC && basicInfoComplete))) {
                     const formattedDetails = Utils.formatUserDetails(details);
                     if (Utils.hasObjectValueChanged(formattedDetails, dbData)) {
@@ -324,30 +305,6 @@ const ClaimStep = ({children, step}: Props) => {
                     proceed = true;
                 } else {
                     const field_toasts = () => {
-                        if (useManualAddr) {
-                            const {addressLine1, townOrCity} =
-                                manualAddr;
-                            if (!townOrCity) {
-                                toast(ToastError.TOWN);
-                            }
-                            if (!addressLine1) {
-                                toast(ToastError.ADDRESS_LINE_1);
-                            }
-                        } else {
-                            if (details.postCode &&
-                                addressList?.length > 0 && !selectedAddress) {
-                                toast(ToastError.SELECTED_ADDRESS);
-                            }
-                            if (details.postCode &&
-                                addressList?.length === 0 && !selectedAddress) {
-                                toast(ToastError.ADDRESS_PULSE);
-                            }
-
-                        }
-
-                        if (!isValid(details.postCode) || (useManualAddr && !isValid(manualAddr.postCode))) {
-                            toast(ToastError.POSTCODE);
-                        }
                         if (!(Utils.validateEmail(details.email) &&
                             !!emailValidation.isValid)) {
                             toast(ToastError.EMAIL);
@@ -381,6 +338,75 @@ const ClaimStep = ({children, step}: Props) => {
                         field_toasts()
                     }
 
+                }
+                break;
+            case STEP.ADDRESS:
+                setFirstEvents({
+                    ...firstEvents,
+                    postCode: false,
+                    ...(useManualAddr
+                        ? {addressLine1: false, townOrCity: false}
+                        : {address: addressList.length === 0}),
+                });
+                let {address, postCode} = userData
+                if (useManualAddr) {
+                    const {addressLine1, addressLine2, townOrCity, postCode: pc} =
+                        manualAddr;
+                    if (!addressLine1 || !townOrCity) {
+                        address = ""; //prevent proceeding
+                    } else {
+                        address = `${addressLine1}, ${
+                            addressLine2 ? addressLine2 + ", " : ""
+                        }${townOrCity}`
+                        postCode = pc;
+                        setSelectedAddress(address);
+                        setUserData((prev) => ({...prev, address, postCode: pc}));
+                    }
+                }
+                if (stepValid[STEP.ADDRESS]) {
+                    if (address !== dbData.address) {
+                        const {data, error} = await supabase
+                            .from(TABLE_NAME)
+                            .update({
+                                address, postCode, brand:
+                                    Brands[brand!]
+                            })
+                            .match({email: userEmail})
+                            .select();
+
+                        if (data?.length) {
+                            setDbData(data[0]);
+                            await updateSecondaryTable(data[0]);
+                        }
+                        if (error) {
+                            catchError(error);
+                        }
+                    }
+                    proceed = true;
+                } else {
+                    if (useManualAddr) {
+                        const {addressLine1, townOrCity} =
+                            manualAddr;
+                        if (!townOrCity) {
+                            toast(ToastError.TOWN);
+                        }
+                        if (!addressLine1) {
+                            toast(ToastError.ADDRESS_LINE_1);
+                        }
+                    } else {
+                        if (postCode &&
+                            addressList?.length > 0 && !selectedAddress) {
+                            toast(ToastError.SELECTED_ADDRESS);
+                        }
+                        if (postCode &&
+                            addressList?.length === 0 && !selectedAddress) {
+                            toast(ToastError.ADDRESS_PULSE);
+                        }
+
+                    }
+                    if (!isValid(postCode) || (useManualAddr && !isValid(manualAddr.postCode))) {
+                        toast(ToastError.POSTCODE);
+                    }
                 }
                 break;
             case STEP.INSURANCE:

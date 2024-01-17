@@ -1,12 +1,10 @@
 import {useSystemValues} from "@/contexts/ValueContext";
-import Address from "./Address";
 import InputHelper from "../InputHelper";
 import {ChangeEvent, useEffect, useState} from "react";
 import {Brands, STEP, ToastError} from "@/libs/constants";
 import {useEmailValidator} from "@/hooks/useEmailValidator";
 import {toast} from "sonner";
 import Utils from "@/libs/utils";
-import {isValid} from "postcode";
 import BasicInfo from "@/components/BasicInfo";
 
 const Details = ({offscreen}: { offscreen?: boolean }) => {
@@ -15,10 +13,6 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
         firstEvents,
         handleFormChange,
         titleRef,
-        manualAddr,
-        useManualAddr,
-        setSelectedAddress,
-        setUserData,
         setUseAutoComplete,
         step,
         emailValidation,
@@ -26,8 +20,6 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
         setDetailsChecked: setChecked,
         openPdf,
         setStepValid,
-        addressList,
-        selectedAddress,
         brand
     } = useSystemValues();
 
@@ -50,29 +42,16 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
     const valid = Utils.isObjectFilled(details, [
             "phone",
             "email",
-            "postCode",
-            "address",
         ]) &&
         Utils.validateEmail(details.email) &&
         !!emailValidation.isValid &&
-        isValid(details.postCode) &&
         details.phone.length === 11 &&
         details.phone.startsWith("07")
 
     useEffect(() => {
-        toast.dismiss(ToastError.POSTCODE);
-        toast.dismiss(ToastError.ADDRESS_PULSE);
-        toast.dismiss(ToastError.SELECTED_ADDRESS);
-        toast.dismiss(ToastError.ADDRESS_LINE_1);
-        toast.dismiss(ToastError.TOWN);
-    }, [useManualAddr]);
-    useEffect(() => {
         if (Utils.validateEmail(details.email) &&
             !!emailValidation.isValid) {
             toast.dismiss(ToastError.EMAIL);
-        }
-        if (isValid(details.postCode)) {
-            toast.dismiss(ToastError.POSTCODE);
         }
         if (details.phone.length === 11 &&
             details.phone.startsWith("07")) {
@@ -81,53 +60,10 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
     }, [details, emailValidation.isValid]);
 
     useEffect(() => {
-        if (useManualAddr) {
-            const {addressLine1, townOrCity,} =
-                manualAddr;
-            if (isValid(details.postCode)) {
-                toast.dismiss(ToastError.POSTCODE);
-            }
-            if (townOrCity) {
-                toast.dismiss(ToastError.TOWN);
-            }
-            if (addressLine1) {
-                toast.dismiss(ToastError.ADDRESS_LINE_1);
-            }
-
-        } else {
-            if (addressList?.length > 0) {
-                toast.dismiss(ToastError.ADDRESS_PULSE);
-                if (selectedAddress) {
-                    toast.dismiss(ToastError.SELECTED_ADDRESS);
-                }
-            }
-        }
-    }, [manualAddr, useManualAddr, details, addressList, selectedAddress]);
-    useEffect(() => {
-        if (valid) {
-            toast.dismiss(ToastError.CONTACT_DETAILS)
-        }
         setStepValid(prev => ({...prev, [STEP.CONTACT]: valid}))
         //eslint-disable-next-line
     }, [valid]);
 
-    // handles  setting the values of autocompleted inputs from homescreen
-    useEffect(() => {
-        const {addressLine1, addressLine2, townOrCity, postCode} = manualAddr;
-        if (postCode) {
-            setUserData((prev) => ({...prev, postCode}));
-        }
-        if (!addressLine1 || !townOrCity) {
-            return;
-        } else {
-            const address = `${addressLine1}, ${
-                addressLine2 ? addressLine2 + ", " : ""
-            }${townOrCity}`;
-            setSelectedAddress(address);
-            setUserData((prev) => ({...prev, address}));
-        }
-        //eslint-disable-next-line
-    }, []);
 
     const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
         let {name, value} = e.target;
@@ -284,8 +220,6 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
                     )}
                 </div>
             </div>
-            <Address offscreen={offscreen}/>
-
             <div className="flex items-start ">
                 <input
                     id="radio-confirm-1"

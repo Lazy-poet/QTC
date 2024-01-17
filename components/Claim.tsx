@@ -12,10 +12,10 @@ import {toast} from "sonner";
 const Contact = dynamic(() => import("@/components/steps/Contact"), {
     loading: () => <Spinner/>,
 });
-const Income = dynamic(() => import("@/components/steps/Income"), {
+const Address = dynamic(() => import("@/components/steps/Address"), {
     loading: () => <Spinner/>,
 });
-const Payouts = dynamic(() => import("@/components/steps/Payouts"), {
+const Income = dynamic(() => import("@/components/steps/Income"), {
     loading: () => <Spinner/>,
 });
 
@@ -40,17 +40,13 @@ const AllDone = dynamic(() => import("@/components/steps/AllDone"), {
     loading: () => <Spinner/>,
 });
 
-type ClaimProps = {
-    setReady: Dispatch<SetStateAction<boolean>>;
-    data: DBData[];
-};
 
 export const calculateOurFee = (value: number) => {
     let feePercentage = 48;
     return +((value / 100) * feePercentage).toFixed(2);
 };
 
-function Claim({setReady, data}: ClaimProps) {
+function Claim() {
     const {
         taxYears,
         setTaxYears,
@@ -61,24 +57,12 @@ function Claim({setReady, data}: ClaimProps) {
         currentStepHeight,
     } = useSystemValues();
 
-    const handleTaxYearsChange = (key: string, value: string) => {
-        setTaxYears({
-            firstEvents: {
-                ...taxYears.firstEvents,
-                [key]: false,
-            },
-            tax_years: {
-                ...taxYears.tax_years,
-                [key]: value,
-            },
-        });
-    };
-
     useEffect(() => {
         // always scroll to top on step change
         scrollToTop()
         // dismiss all toasts on step change
         toast.dismiss()
+        // eslint-disable-next-line
     }, [step]);
 
     return (
@@ -100,6 +84,9 @@ function Claim({setReady, data}: ClaimProps) {
                         >
                             <ClaimStep step={STEP.CONTACT}>
                                 <Contact/>
+                            </ClaimStep>
+                            <ClaimStep step={STEP.ADDRESS}>
+                                <Address/>
                             </ClaimStep>
                             <ClaimStep step={STEP.EARNINGS}>
                                 <Income/>

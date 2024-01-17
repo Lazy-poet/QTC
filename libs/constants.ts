@@ -13,6 +13,7 @@ export enum STEP {
     LENDERS,
     REFUNDS,
     CONTACT,
+    ADDRESS,
     INSURANCE,
     SIGNATURE,
     SUMMARY,
