@@ -6,6 +6,7 @@ import {useEmailValidator} from "@/hooks/useEmailValidator";
 import {toast} from "sonner";
 import Utils from "@/libs/utils";
 import BasicInfo from "@/components/BasicInfo";
+import Address from "./Address";
 
 const Details = ({offscreen}: { offscreen?: boolean }) => {
     const {
@@ -219,6 +220,10 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
                         <InputHelper text="Please enter a valid email address." error/>
                     )}
                 </div>
+                {brand === Brands.ACG && <div className="sm:col-span-2">
+                    <Address/>
+                </div>
+                }
             </div>
             <div className="flex items-start ">
                 <input

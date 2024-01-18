@@ -351,6 +351,10 @@ const useValue = () => {
     const getNextStep = () => {
         let i = step + 1;
         while (i < Object.keys(STEP).length * 0.5) {
+            if (brand !== Brands.QTC && i === STEP.ADDRESS) {
+                i++
+                continue
+            }
             if (!checkStepCompleteness(i)) break;
             i++;
         }

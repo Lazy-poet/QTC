@@ -1,6 +1,6 @@
-import {Dispatch, SetStateAction, useEffect} from "react";
+import {useEffect} from "react";
 import ProgressBar from "@/components/ProgressBar";
-import {STEP, DBData} from "@/libs/constants";
+import {Brands, STEP} from "@/libs/constants";
 import SidePanel from "@/components/SidePanel";
 import StepAlert from "@/components/StepAlert";
 import {useSystemValues} from "@/contexts/ValueContext";
@@ -48,13 +48,12 @@ export const calculateOurFee = (value: number) => {
 
 function Claim() {
     const {
-        taxYears,
-        setTaxYears,
         claimValue,
         step,
         setStep,
         scrollToTop,
         currentStepHeight,
+        brand,
     } = useSystemValues();
 
     useEffect(() => {
@@ -72,7 +71,9 @@ function Claim() {
                     <div className="w-full relative">
                         <ProgressBar
                             step={step}
-                            goToPrevStep={() => setStep((step) => step - 1)}
+                            goToPrevStep={() => setStep((step) => {
+                                return brand !== Brands.QTC && step - 1 === STEP.ADDRESS ? step - 2 : step - 1
+                            })}
                         />
 
                         <StepAlert step={step}/>
@@ -85,9 +86,11 @@ function Claim() {
                             <ClaimStep step={STEP.CONTACT}>
                                 <Contact/>
                             </ClaimStep>
-                            <ClaimStep step={STEP.ADDRESS}>
-                                <Address/>
-                            </ClaimStep>
+                            {brand === Brands.QTC && <ClaimStep step={STEP.ADDRESS}>
+                                <div className="mt-6 mb-5">
+                                    <Address/>
+                                </div>
+                            </ClaimStep>}
                             <ClaimStep step={STEP.EARNINGS}>
                                 <Income/>
                             </ClaimStep>

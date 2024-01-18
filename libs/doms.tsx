@@ -145,7 +145,7 @@ export const SUB_TITLES = (
         <span key="contact-page">
       You qualify for our service. To initiate your claim, please provide your details below
     </span>,
-        "Please enter you current address",
+        "Please enter your current address",
         <span key="insurance">
       Your National Insurance (NI) number is required for HMRC to verify your
       identity
