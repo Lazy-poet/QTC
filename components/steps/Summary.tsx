@@ -4,7 +4,7 @@ import Utils from "@/libs/utils";
 import EditableCurrencyField from "@/components/EditableCurrencyField";
 import {calculateTaxDeduction} from "@/components/steps/Refunds";
 import {FormControl, MenuItem, Select} from "@mui/material";
-import {STEP, ToastError} from "@/libs/constants";
+import {Brands, STEP, ToastError} from "@/libs/constants";
 import {toast} from "sonner";
 
 type Props = {
@@ -276,16 +276,19 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
     );
 };
 
-const USER_DETAILS = (details: UserData) => {
+const USER_DETAILS = (details: UserData, brand: Brands) => {
     const {firstName, lastName, address, postCode, day, month, year, insurance} = details;
     const initial_obj = {
         "Full name": {
             value: `${firstName} ${lastName}`,
-            step: STEP.INIT
+            step: brand === Brands.QTC ? STEP.CONTACT : STEP.INIT
         },
-        Address: {value: `${address.split(', ')[0]}, ${postCode}`, step: STEP.CONTACT},
+        Address: {
+            value: `${address.split(', ')[0]}, ${postCode}`,
+            step: brand === Brands.QTC ? STEP.ADDRESS : STEP.CONTACT
+        },
         "Date of birth": {
-            step: STEP.INIT, value: `${day}/${month}/${year}`
+            step: brand === Brands.QTC ? STEP.CONTACT : STEP.INIT, value: `${day}/${month}/${year}`
         },
         "NI Number": {step: STEP.INSURANCE, value: insurance},
     };
@@ -306,7 +309,7 @@ const Summary = () => {
     });
     const allChecked =
         checkedboxes['consent'] && checkedboxes[2] && checkedboxes[3] && checkedboxes[4];
-    const {openPdf, userData, refunds, firstEvents, setSummaryConfirmed} =
+    const {openPdf, brand, userData, refunds, firstEvents, setSummaryConfirmed} =
         useSystemValues();
 
     useEffect(() => {
@@ -318,7 +321,7 @@ const Summary = () => {
     }, [allChecked]);
     return (
         <div className="grid gap-5 mt-6 mb-5 ">
-            <UserDetailsTable fields={USER_DETAILS(userData)}/>
+            <UserDetailsTable fields={USER_DETAILS(userData, brand!)}/>
             {Utils.isObjectFilled(refunds) && <ClaimTable refunds={refunds}/>}
             <div className="flex items-start mb-4 mt-1 text-sm">
                 <input

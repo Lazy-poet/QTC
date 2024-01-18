@@ -211,13 +211,13 @@ export const NEXT_BUTTON_TEXTS = [
 ];
 
 export const NEXT_BUTTON_TIMERS = [
-    "60 seconds remaining...",
-    "54 seconds remaining...",
+    "52 seconds remaining...",
     "48 seconds remaining...",
-    "42 seconds remaining...",
-    "24 seconds remaining...",
+    "36 seconds remaining...",
+    "16 seconds remaining...",
     "12 seconds remaining...",
     "8 seconds remaining...",
+    "4 seconds remaining...",
     "0 seconds remaining...",
 ];
 export const PERCENTS = [13, 20, 40, 73, 80, 87, 93, 100];
