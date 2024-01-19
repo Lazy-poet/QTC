@@ -257,6 +257,12 @@ select:focus + .form-icon {
     background-image: url(../public/images/icons/exclamation-circle.svg) !important;
 }
 
+.success .form-icon.loading {
+    background-image: url(../public/images/icons/spinner.svg) !important;
+    /*color:*/
+    color: #0E9F6E
+}
+
 /* MUI Select */
 .MuiPopover-root .MuiMenu-list .MuiMenuItem-root {
     white-space: nowrap;

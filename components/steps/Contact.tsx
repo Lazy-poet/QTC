@@ -208,6 +208,7 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
                                 }}
                             />
                             <span className="form-icon"></span>
+                            {emailValidation.loading && <span className="form-icon loading"></span>}
                         </div>
                     </div>
                     {firstEvents.email ||
