@@ -2,7 +2,7 @@ import React, {useEffect, useRef, useState} from "react";
 import Title from "./Title";
 import {useSystemValues} from "@/contexts/ValueContext";
 import {Brands, STEP, ToastError} from "@/libs/constants";
-import {NEXT_BUTTON_HELPERS, NEXT_BUTTON_TEXTS, NEXT_BUTTON_TIMERS,} from "@/libs/doms";
+import {ACG_NEXT_BUTTON_TIMERS, NEXT_BUTTON_HELPERS, NEXT_BUTTON_TEXTS, QTC_NEXT_BUTTON_TIMERS,} from "@/libs/doms";
 import NextButton from "./NextButton";
 import {nanoid} from "nanoid";
 import supabase from "utils/client";
@@ -583,7 +583,7 @@ const ClaimStep = ({children, step}: Props) => {
                 <div className={"mt-10 mb-8 md:mb-20"}>
                     <NextButton
                         onClick={nextStep}
-                        timer={NEXT_BUTTON_TIMERS[step]}
+                        timer={brand === Brands.QTC ? QTC_NEXT_BUTTON_TIMERS[step] : ACG_NEXT_BUTTON_TIMERS[step]}
                         label={NEXT_BUTTON_TEXTS[step]}
                         helper={NEXT_BUTTON_HELPERS(step, openPdf)}
                     />

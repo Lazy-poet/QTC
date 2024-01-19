@@ -210,7 +210,7 @@ export const NEXT_BUTTON_TEXTS = [
     "Submit",
 ];
 
-export const NEXT_BUTTON_TIMERS = [
+export const QTC_NEXT_BUTTON_TIMERS = [
     "52 seconds remaining...",
     "48 seconds remaining...",
     "36 seconds remaining...",
@@ -220,7 +220,18 @@ export const NEXT_BUTTON_TIMERS = [
     "4 seconds remaining...",
     "0 seconds remaining...",
 ];
-export const PERCENTS = [13, 20, 40, 73, 80, 87, 93, 100];
+export const ACG_NEXT_BUTTON_TIMERS = [
+    "48 seconds remaining...",
+    "40 seconds remaining...",
+    "36 seconds remaining...",
+    "24 seconds remaining...",
+    "12 seconds remaining...",
+    "8 seconds remaining...",
+    "4 seconds remaining...",
+    "0 seconds remaining...",
+];
+export const QTC_PERCENTS = [13, 20, 40, 73, 80, 87, 93, 100];
+export const ACG_PERCENTS = [20, 33, 40, 60, 80, 87, 93, 100];
 
 export const NEXT_BUTTON_HELPERS = (step: any, _onClick: any) => {
     const nextButtonHelpers = ["", "", "", "", "", "", ""];
