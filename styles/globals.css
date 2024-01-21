@@ -227,6 +227,20 @@ select:focus + .form-icon {
     color: #f05252 !important;
 }
 
+.mui-select .MuiInputBase-root.Mui-focused {
+    border: 2px solid #1c64f2 !important;
+}
+
+.dark .mui-select .MuiInputBase-root.Mui-focused {
+    border: 2px solid #3f83f8 !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important
+}
+
+.dark .mui-select .MuiInputBase-root.Mui-focused + .form-icon {
+    display: none
+}
+
 /* ./Form Validation */
 .icon-input {
     position: relative;
@@ -290,7 +304,7 @@ select:focus + .form-icon {
 }
 
 .mui-select .Mui-focused .MuiOutlinedInput-notchedOutline {
-    border-width: 2px !important;
+    border-width: 0 !important;
 }
 
 /* PREVENTS DOUBLE BORDERS */

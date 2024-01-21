@@ -157,6 +157,7 @@ const Lenders = () => {
                         ...base,
                         marginLeft: "5px",
                         fontSize: '16px',
+                        color: "#6B7280",
                         '@media (min-width: 640px)': {
                             fontSize: "18px",
                         }
