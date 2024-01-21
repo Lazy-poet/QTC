@@ -277,20 +277,30 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
 };
 
 const USER_DETAILS = (details: UserData, brand: Brands) => {
-    const {firstName, lastName, address, postCode, day, month, year, insurance} = details;
+    const {firstName, lastName, address, postCode, day, month, year, insurance, phone, email} = details;
     const initial_obj = {
         "Full name": {
             value: `${firstName} ${lastName}`,
             step: brand === Brands.QTC ? STEP.CONTACT : STEP.INIT
         },
-        Address: {
-            value: `${address.split(', ')[0]}, ${postCode}`,
-            step: brand === Brands.QTC ? STEP.ADDRESS : STEP.CONTACT
-        },
         "Date of birth": {
             step: brand === Brands.QTC ? STEP.CONTACT : STEP.INIT, value: `${day}/${month}/${year}`
         },
         "NI Number": {step: STEP.INSURANCE, value: insurance},
+
+        Phone: {
+            value: phone,
+            step: STEP.CONTACT
+        },
+        Email: {
+            value: email,
+            step: STEP.CONTACT
+        },
+        Address: {
+            value: `${address.split(', ')[0]}, ${postCode}`,
+            step: brand === Brands.QTC ? STEP.ADDRESS : STEP.CONTACT
+        },
+
     };
 
     return Object.entries(initial_obj).map((entry) => ({
