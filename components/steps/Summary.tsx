@@ -286,7 +286,7 @@ const USER_DETAILS = (details: UserData, brand: Brands) => {
         "Date of birth": {
             step: brand === Brands.QTC ? STEP.CONTACT : STEP.INIT, value: `${day}/${month}/${year}`
         },
-        "NI Number": {step: STEP.INSURANCE, value: insurance},
+        "NI number": {step: STEP.INSURANCE, value: insurance},
 
         Phone: {
             value: phone,
