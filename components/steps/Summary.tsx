@@ -104,13 +104,13 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
                             Lender
                         </th>
                         <th scope="col" className="px-6 py-3">
+                            Year
+                        </th>
+                        <th scope="col" className="px-6 py-3">
                             Payout
                         </th>
                         <th scope="col" className="px-6 py-3">
                             Tax
-                        </th>
-                        <th scope="col" className="px-6 py-3">
-                            Year
                         </th>
                         <th scope="col" className="px-6 py-3"></th>
                     </tr>
@@ -130,6 +130,38 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
                                 >
                                     {refund.bank}
                                 </th>
+                                <td className="px-6 py-4 text-center">
+                                    {editable ? (
+                                        <FormControl className="w-full mui-select editable">
+                                            <Select
+                                                className="py-[5px] px-[2px] bg-gray-50 border border-gray-300 text-gray-900 text-base rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                                value={refund.year || ""}
+                                                onChange={(e) => handleChange("year", refund.bank, e.target.value)}
+                                                displayEmpty
+                                            >
+                                                <MenuItem sx={{fontSize: '16px'}} value="" disabled selected>
+                                                    Select Year
+                                                </MenuItem>
+                                                <MenuItem sx={{fontSize: '16px'}} value="2019">2019</MenuItem>
+                                                <MenuItem sx={{fontSize: '16px'}} value="2020">2020</MenuItem>
+                                                <MenuItem sx={{fontSize: '16px'}} value="2021">2021</MenuItem>
+                                                <MenuItem sx={{fontSize: '16px'}} value="2022">2022</MenuItem>
+                                            </Select>
+                                            <span className="form-icon"></span>
+                                        </FormControl>
+                                    ) : (
+                                        <span
+                                            className="mx-auto rounded-lg focus:ring-primary-600 focus:border-primary-600 block text-base"
+                                            style={{
+                                                width: refund.amount.length + 2 + "ch",
+                                                minWidth: "2ch",
+                                                // padding: 5,
+                                            }}
+                                        >
+                      {refund.year}
+                    </span>
+                                    )}
+                                </td>
                                 <td className="px-6 py-4 text-center ">
                                     {editable ? (
                                         <EditableCurrencyField
@@ -220,40 +252,7 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
                     </span>
                                     )}
                                 </td>
-                                <td className="px-6 py-4 text-center">
-                                    {editable ? (
-                                        <FormControl className="w-full mui-select editable">
-                                            <Select
-                                                id="address"
-                                                name="address"
-                                                className="py-[5px] px-[2px] bg-gray-50 border border-gray-300 text-gray-900 text-base rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                                                value={refund.year || ""}
-                                                onChange={(e) => handleChange("year", refund.bank, e.target.value)}
-                                                displayEmpty
-                                            >
-                                                <MenuItem sx={{fontSize: '16px'}} value="" disabled selected>
-                                                    Select Year
-                                                </MenuItem>
-                                                <MenuItem sx={{fontSize: '16px'}} value="2019">2019</MenuItem>
-                                                <MenuItem sx={{fontSize: '16px'}} value="2020">2020</MenuItem>
-                                                <MenuItem sx={{fontSize: '16px'}} value="2021">2021</MenuItem>
-                                                <MenuItem sx={{fontSize: '16px'}} value="2022">2022</MenuItem>
-                                            </Select>
-                                            <span className="form-icon"></span>
-                                        </FormControl>
-                                    ) : (
-                                        <span
-                                            className="mx-auto rounded-lg focus:ring-primary-600 focus:border-primary-600 block text-base"
-                                            style={{
-                                                width: refund.amount.length + 2 + "ch",
-                                                minWidth: "2ch",
-                                                // padding: 5,
-                                            }}
-                                        >
-                      {refund.year}
-                    </span>
-                                    )}
-                                </td>
+
                                 <td className="px-6 py-4 text-center">
                                     <a
                                         onClick={(e) => {

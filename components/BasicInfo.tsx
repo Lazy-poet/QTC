@@ -204,7 +204,7 @@ const BasicInfo = ({hero = true}: { hero?: boolean }) => {
             <div className="form-group w-full sm:col-span-2">
                 <div
                     className={`w-full mb-2 ${
-                        firstEvents.day && firstEvents.month && firstEvents.year
+                        firstEvents.day || firstEvents.month || firstEvents.year
                             ? ""
                             : userData.day && userData.month && userData.year
                                 ? "success"
