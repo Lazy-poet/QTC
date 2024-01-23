@@ -22,7 +22,7 @@ const QtcHero = () => {
                             Claim Your PPI Tax Refund Today!
                         </h1>
                         <p className="max-w-2xl mb-6 font-light text-gray-500 lg:mb-8 md:text-lg lg:text-xl dark:text-gray-400">
-                            Now you can see if you qualify for a tax refund in 60 seconds…
+                            Now you can claim a tax refund in 60 seconds…
                             <i>Guaranteed!</i> – simply click the button below to get started!</p>
 
                         <NextButton
