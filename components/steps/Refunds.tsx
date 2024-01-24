@@ -80,6 +80,10 @@ const Refunds = () => {
 
     const removeLender = (lender: string) => {
         delete refunds[lender];
+        toast.dismiss(`${lender}-refund-tax-toast`)
+        toast.dismiss(`${lender}-refund-amount-toast`)
+        toast.dismiss(`${lender}-refund-year-toast`)
+
         setLendersData({...lendersData, selectedLenders: lendersData.selectedLenders.filter(l => l !== lender)})
         setRefunds({...refunds})
     }
