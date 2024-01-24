@@ -361,8 +361,8 @@ const useValue = () => {
         return i;
     };
 
-    const scrollToTop = () => {
-        setTimeout(() => window.scrollTo({top: 0, behavior: "smooth"}), 100);
+    const scrollToTop = (top?: number) => {
+        setTimeout(() => window.scrollTo({top: top ?? 0, behavior: "smooth"}), 100);
     };
     return {
         checkedYears,
@@ -510,7 +510,7 @@ interface Value {
     useAutoComplete: boolean;
     setUseAutoComplete: Dispatch<SetStateAction<boolean>>;
     getNextStep: () => STEP;
-    scrollToTop: () => void;
+    scrollToTop: (top?: number) => void;
     showBanner: boolean;
     setShowBanner: Dispatch<SetStateAction<boolean>>;
     stepLoading: boolean;

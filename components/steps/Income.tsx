@@ -82,7 +82,7 @@ const Income = () => {
 };
 
 const EarningsSection = () => {
-    const {userData, firstEvents, step} = useSystemValues();
+    const {userData, firstEvents, step, scrollToTop} = useSystemValues();
     const earningsInputRef = useRef<HTMLDivElement>(null);
     const show =
         userData.employment_status &&
@@ -90,9 +90,8 @@ const EarningsSection = () => {
 
     const scroll = () => {
         if (earningsInputRef.current) {
-            earningsInputRef.current.scrollIntoView({
-                behavior: "smooth",
-            });
+            const top = earningsInputRef.current.getBoundingClientRect().top;
+            scrollToTop(top)
         }
     };
     useEffect(() => {
@@ -102,11 +101,11 @@ const EarningsSection = () => {
     }, [userData.earnings]);
     useEffect(() => {
         if (userData.employment_status === EmploymentStatus.UNEMPLOYED) return;
-        if (step === STEP.EARNINGS) {
+        if (step === STEP.EARNINGS && !userData.earnings) {
             setTimeout(scroll, 550);
             toast.dismiss(ToastError.EmploymentStatus)
         }
-    }, [step, userData.employment_status]);
+    }, [step, userData.employment_status, userData.earnings]);
 
     return (
         <div
