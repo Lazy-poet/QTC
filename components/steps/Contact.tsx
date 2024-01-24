@@ -7,6 +7,7 @@ import {toast} from "sonner";
 import Utils from "@/libs/utils";
 import BasicInfo from "@/components/BasicInfo";
 import Address from "./Address";
+import {SectionIds} from "@/libs/constants";
 
 const Details = ({offscreen}: { offscreen?: boolean }) => {
     const {
@@ -94,6 +95,7 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
                                 ? "success"
                                 : "error"
                     }`}
+                    id={SectionIds.PHONE}
                 >
                     <label
                         htmlFor="phone"
@@ -156,6 +158,7 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
                                 ? "success"
                                 : "error"
                     }`}
+                    id={SectionIds.EMAIL}
                 >
                     <label
                         htmlFor="email"
@@ -226,7 +229,7 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
                 </div>
                 }
             </div>
-            <div className="flex items-start ">
+            <div className="flex items-start " id={SectionIds.CONTACT_CONFIRM}>
                 <input
                     id="radio-confirm-1"
                     type="radio"

@@ -3,6 +3,7 @@ import InputHelper from "../InputHelper";
 import {useEffect, useRef} from "react";
 import {STEP, ToastError} from "@/libs/constants";
 import {toast} from "sonner";
+import {SectionIds} from "@/libs/constants";
 
 export enum Earnings {
     LessThan12570 = "Less than £12,570",
@@ -32,7 +33,7 @@ const Income = () => {
 
     return (
         <div className="grid gap-[40px] mt-6 mb-5 sm:grid-cols-2">
-            <div className={`form-group sm:col-span-2 `}>
+            <div className={`form-group sm:col-span-2 `} id={SectionIds.EMPLOYMENT_STATUS}>
                 <label
                     htmlFor="employer"
                     className={`block mb-2 text-lg font-bold text-gray-900 dark:text-white ${
@@ -111,6 +112,7 @@ const EarningsSection = () => {
         <div
             className={`form-group sm:col-span-2 ${show ? "block" : "hidden"}`}
             ref={earningsInputRef}
+            id={SectionIds.EARNINGS}
         >
             <label
                 htmlFor="employer"

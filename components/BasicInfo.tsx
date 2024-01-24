@@ -5,7 +5,7 @@ import React, {useEffect, useState} from "react";
 import {useSystemValues} from "@/contexts/ValueContext";
 import {SelectChangeEvent} from "@mui/material/Select";
 import {toast} from "sonner";
-import {ToastError} from "@/libs/constants";
+import {SectionIds, ToastError} from "@/libs/constants";
 
 const BasicInfo = ({hero = true}: { hero?: boolean }) => {
     const {
@@ -117,6 +117,7 @@ const BasicInfo = ({hero = true}: { hero?: boolean }) => {
                                 ? ""
                                 : "error"
                 }`}
+                id={SectionIds.NAME}
             >
                 <label
                     htmlFor="first-name"
@@ -201,7 +202,7 @@ const BasicInfo = ({hero = true}: { hero?: boolean }) => {
                     )
                 )}
             </div>
-            <div className="form-group w-full sm:col-span-2">
+            <div className="form-group w-full sm:col-span-2" id={SectionIds.DOB}>
                 <div
                     className={`w-full mb-2 ${
                         firstEvents.day || firstEvents.month || firstEvents.year

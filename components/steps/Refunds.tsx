@@ -4,7 +4,7 @@ import {FormControl, MenuItem, Select} from "@mui/material";
 import {useSystemValues} from "@/contexts/ValueContext";
 import InputHelper from "../InputHelper";
 import TaxDeductionModal from "../TaxDeductionModal";
-import {STEP} from "@/libs/constants";
+import {SectionIds, STEP} from "@/libs/constants";
 import {toast} from "sonner";
 
 export enum TAX_YEARS {
@@ -91,7 +91,7 @@ const Refunds = () => {
         <div className="grid gap-5 mt-6 mb-5">
             {lendersData.selectedLenders.map((lender, index) => (
                 <>
-                    <div key={lender}>
+                    <div key={lender} id={`${lender}-${SectionIds.REFUNDS}`}>
                         <div
                             className={`mb-5 ${
                                 refunds[lender]?.firstEvent?.year

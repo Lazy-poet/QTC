@@ -1,5 +1,5 @@
 import {Earnings, EmploymentStatus} from "@/components/steps/Income";
-import {Brands, DBData, STEP} from "@/libs/constants";
+import {Brands, DBData, SectionIds, STEP} from "@/libs/constants";
 import {useRouter} from "next/router";
 import React, {
     createContext,
@@ -219,6 +219,53 @@ const useValue = () => {
         }
     }, [router.query, router]);
 
+    const scrollToIncompleteSection = () => {
+        const getElementTop = (id: string) => {
+            const element = document.getElementById(id);
+            if (element) {
+                const {top} = element.getBoundingClientRect();
+                return top + window.scrollY - 20; // allow 20px space at top of page
+            }
+            return 0;
+        };
+        switch (step) {
+            case STEP.EARNINGS:
+                if (!userData.employment_status) {
+                    scrollToTop()
+                } else if (!userData.earnings) {
+                    scrollToTop(getElementTop(SectionIds.EARNINGS))
+                }
+                break;
+            case STEP.REFUNDS:
+                for (const lender of lendersData.selectedLenders) {
+                    if (!(refunds[lender]?.amount &&
+                        Number(refunds[lender].amount.replace(/,/g, "")) > 0 &&
+                        Number(refunds[lender].tax_deduction.replace(/,/g, "")) > 0 &&
+                        refunds[lender]?.year)) {
+                        scrollToTop(getElementTop(lender + '-' + SectionIds.REFUNDS))
+                        break;
+                    }
+                }
+                break;
+            case STEP.CONTACT:
+                const {firstName, lastName, email, phone, address, day, month, year} = userData;
+                if (!firstName || !lastName) {
+                    if (brand === Brands.QTC) scrollToTop(getElementTop(SectionIds.NAME))
+                } else if (!day || !year || !month) {
+                    scrollToTop(getElementTop(SectionIds.DOB))
+                } else if (!phone) {
+                    scrollToTop(getElementTop(SectionIds.PHONE))
+                } else if (!email) {
+                    scrollToTop(getElementTop(SectionIds.EMAIL))
+                } else if (!address || !detailsChecked) {
+                    scrollToTop(getElementTop(SectionIds.CONTACT_CONFIRM))
+                }
+                break;
+            default:
+                scrollToTop()
+
+        }
+    }
     const cleanupTable = async (email: string) => {
         await supabase.from(TABLE_NAME).delete().match({email});
     };
@@ -365,6 +412,7 @@ const useValue = () => {
         setTimeout(() => window.scrollTo({top: top ?? 0, behavior: "smooth"}), 100);
     };
     return {
+        scrollToIncompleteSection,
         checkedYears,
         setCheckedYears,
         taxYears,
@@ -511,6 +559,7 @@ interface Value {
     setUseAutoComplete: Dispatch<SetStateAction<boolean>>;
     getNextStep: () => STEP;
     scrollToTop: (top?: number) => void;
+    scrollToIncompleteSection: () => void;
     showBanner: boolean;
     setShowBanner: Dispatch<SetStateAction<boolean>>;
     stepLoading: boolean;

@@ -42,7 +42,6 @@ const ClaimStep = ({children, step}: Props) => {
         manualAddr,
         setSelectedAddress,
         getNextStep,
-        scrollToTop,
         setCurrentStepHeight,
         emailValidation,
         setStepLoading,
@@ -57,7 +56,8 @@ const ClaimStep = ({children, step}: Props) => {
         selectedAddress,
         addressList,
         editingSummary,
-        setEditingSummary
+        setEditingSummary,
+        scrollToIncompleteSection
     } = useSystemValues();
 
     const [recalibrate, setRecalibrate] = useState(false);
@@ -559,9 +559,10 @@ const ClaimStep = ({children, step}: Props) => {
         document.getElementById("btnNext")?.blur();
         if (proceed) {
             setStep(editingSummary ? STEP.SUMMARY : getNextStep());
+        } else {
+            scrollToIncompleteSection()
         }
         setStepLoading(false);
-        scrollToTop();
     };
 
     return (

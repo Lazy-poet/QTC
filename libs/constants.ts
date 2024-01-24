@@ -44,6 +44,17 @@ export enum ToastError {
     CUSTOM = "custom-toast"
 }
 
+export enum SectionIds {
+    EMPLOYMENT_STATUS = "employment-status-section",
+    EARNINGS = "earnings-section",
+    NAME = "name-section",
+    DOB = "dob-section",
+    PHONE = "phone-section",
+    EMAIL = "email-section",
+    REFUNDS = "refunds-section",
+    CONTACT_CONFIRM = "contact-confirm-section",
+}
+
 export type DBData = {
     id?: string;
     createdAt: Date;
