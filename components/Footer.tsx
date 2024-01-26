@@ -16,8 +16,7 @@ const Footer = () => {
                         61 Mosley Street, Manchester, M2 3HZ, United Kingdom{" "}
                     </p>
                     <p className="max-w-2xl mx-auto text-gray-500 dark:text-gray-400">
-                        Quick Tax Claims and their authorised representatives will process your claim according to
-                        these{" "}
+                        Quick Tax Claims Limited provides services in line with its {" "}
                         <a
                             href="#"
                             className="text-blue-600 dark:text-blue-500 underline"
@@ -42,7 +41,7 @@ const Footer = () => {
                     <span className="w-full text-gray-500 sm:text-center dark:text-gray-400 text-sm">
             © 2023&nbsp;
                         <Link href="/" className="hover:underline">
-              Quick Tax Claims
+              Quick Tax Claims Limited
             </Link>
             . All Rights Reserved.
           </span>
