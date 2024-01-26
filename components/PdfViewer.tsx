@@ -13,7 +13,7 @@ import {useSystemValues} from "@/contexts/ValueContext";
 import {useRouter} from "next/router";
 
 export default function PdfViewer() {
-    const {fileURL, setFileURL, setUtmParams} = useSystemValues();
+    const {fileURL, setFileURL} = useSystemValues();
     const router = useRouter();
 
     const defaultLayoutPluginInstance = defaultLayoutPlugin();
@@ -25,8 +25,8 @@ export default function PdfViewer() {
                 open={!!fileURL}
                 onClose={() => {
                     setFileURL(null);
-                    // delete router.query["open-pdf"];
-                    // router.push({ pathname: router.pathname, query: router.query });
+                    delete router.query["open-pdf"];
+                    void router.push({pathname: router.pathname, query: router.query});
                 }}
                 PaperProps={{
                     style: {
@@ -40,8 +40,8 @@ export default function PdfViewer() {
                         aria-label="close"
                         onClick={() => {
                             setFileURL(null);
-                            // delete router.query["open-pdf"];
-                            // router.push({ pathname: router.pathname, query: router.query });
+                            delete router.query["open-pdf"];
+                            void router.push({pathname: router.pathname, query: router.query});
                         }}
                         sx={{
                             position: "absolute",
