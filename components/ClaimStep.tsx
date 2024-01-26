@@ -558,7 +558,7 @@ const ClaimStep = ({children, step}: Props) => {
         }
         document.getElementById("btnNext")?.blur();
         if (proceed) {
-            setStep(editingSummary ? STEP.SUMMARY : getNextStep());
+            setStep(editingSummary ? step === STEP.LENDERS && !stepValid[STEP.REFUNDS] ? STEP.REFUNDS : STEP.SUMMARY : getNextStep());
         } else {
             scrollToIncompleteSection()
         }
