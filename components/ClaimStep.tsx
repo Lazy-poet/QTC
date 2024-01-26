@@ -64,6 +64,10 @@ const ClaimStep = ({children, step}: Props) => {
 
     // recalculate dynamic height when height of element changes
     useEffect(() => {
+
+        if (currStep > STEP.SUMMARY) {
+            localStorage.clear();
+        }
         if (step === currStep) {
             const resizeObserver = new ResizeObserver((entries) => {
                 for (const entry of entries) {
@@ -492,7 +496,6 @@ const ClaimStep = ({children, step}: Props) => {
                         catchError(error);
                     }
                     proceed = true;
-                    localStorage.clear();
                 } else {
                     toast(ToastError.SIGNATURE);
                 }
