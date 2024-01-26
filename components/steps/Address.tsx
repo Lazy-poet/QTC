@@ -430,7 +430,7 @@ const Address = ({offscreen = false}: { offscreen?: boolean }) => {
                                 className="block text-gray-700 dark:text-gray-400 relative p-6 bg-white border border-gray-200 rounded-lg shadow hover:bg-gray-100 dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700">
                 <span
                     onClick={clearAddresses}
-                    className="absolute right-2.5 top-2.5 cursor-pointer inline-flex items-center justify-center w-10 h-10 text-sm font-semibold text-blue-800 bg-blue-100 rounded-full dark:bg-gray-800 dark:text-blue-400 hover:opacity-90"
+                    className="absolute right-2.5 top-2.5 cursor-pointer inline-flex items-center justify-center w-10 h-10 text-sm font-semibold text-blue-800 bg-blue-100 rounded-full dark:bg-gray-900  dark:text-blue-400 hover:opacity-90"
                 >
                   <svg
                       className="w-5 h-5"
