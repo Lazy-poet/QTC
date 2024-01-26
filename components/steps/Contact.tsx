@@ -252,7 +252,7 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
                     htmlFor="raido-confirm-1"
                     className="ml-2 text-sm font-medium text-gray-900 dark:text-gray-400"
                 >
-                    Yes, I confirm that I have read and understood the {" "}
+                    I confirm that I have read the {" "}
                     <a
                         href="#"
                         className="text-blue-600 dark:text-blue-500 underline"
@@ -262,8 +262,8 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
                         }}
                     >
                         Privacy Policy
-                    </a> of QuickTaxClaims and consent to
-                    the collection, processing, and use of my personal information as described in it.
+                    </a> of Quick Tax Claims Limited and authorise the company to process my personal data as set out
+                    therein.
                 </label>
             </div>
         </>
