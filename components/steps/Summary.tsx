@@ -355,12 +355,9 @@ const Summary = () => {
                     htmlFor="consent-radio"
                     className="ml-2 -mt-1 font-medium text-gray-900 dark:text-gray-400"
                 >
-                    I confirm that the information displayed and summarised in this form is voluntarily supplied by me
-                    and I know them to be true to the best of my knowledge and belief. By clicking Submit, I hereby
-                    authorise and nominate QuickTaxClaims and their authorised representatives to process my PPI tax
-                    refund claims on my behalf and charge 48% of any rebate received from HMRC as their commission. I
-                    further understand certain processing of my personal data will be made in accordance with the
-                    QuickTaxClaims {" "} <a
+                    I confirm that the information voluntarily provided by me to Quick Tax Claims Limited (the
+                    “Company”) through this form is true, accurate and correct to the best of my knowledge and belief.
+                    By submitting this information to the Company, I acknowledge and agree with the company’s{" "} <a
                     href="#"
                     className="text-blue-600 dark:text-blue-500 underline"
                     onClick={(e) => {
@@ -369,7 +366,7 @@ const Summary = () => {
                     }}
                 >
                     Terms of Engagement
-                </a>{" "}and {" "}
+                </a>{" "}and authorise the Company to process my personal data in line with the Company’s{" "}
                     <a
                         href="#"
                         className="text-blue-600 dark:text-blue-500 underline"
@@ -380,7 +377,10 @@ const Summary = () => {
                     >
                         Privacy Policy
                     </a>
-                    , and I agree that I have read and accepted the same.
+                    . I further authorise the Company to process my personal data for the purpose of submitting a claim
+                    for an overpayment of tax on my behalf from HMRC, and I acknowledge and agree that in consideration
+                    for its services the Company may charge me a commission of 48% of any rebate received on my behalf
+                    from HMRC.
                 </label>
             </div>
 
