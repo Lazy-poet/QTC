@@ -582,7 +582,7 @@ const ClaimStep = ({children, step}: Props) => {
             }`}
         >
             <Title step={step}/>
-            {children}
+            <form>{children}</form>
             {step !== STEP.ALL_DONE && (
                 <div className={"mt-10 mb-8 md:mb-20"}>
                     <NextButton
