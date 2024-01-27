@@ -36,7 +36,8 @@ const HeroSection = () => {
         brand,
         setStep,
         setReady,
-        getNextStep
+        getNextStep,
+        editingSummary
     } = useSystemValues();
 
 
@@ -166,7 +167,7 @@ const HeroSection = () => {
             }
         }
         setStepLoading(false);
-        setStep(getNextStep());
+        setStep(editingSummary ? STEP.SUMMARY : getNextStep());
         setReady(true);
     };
 
