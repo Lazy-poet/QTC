@@ -1,6 +1,6 @@
 import {useSystemValues} from "@/contexts/ValueContext";
 import InputHelper from "../InputHelper";
-import {ChangeEvent, useEffect, useState} from "react";
+import React, {ChangeEvent, useEffect, useState} from "react";
 import {Brands, STEP, ToastError} from "@/libs/constants";
 import {useEmailValidator} from "@/hooks/useEmailValidator";
 import {toast} from "sonner";
@@ -265,6 +265,9 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
                     </a> of Quick Tax Claims Limited and authorise the company to process my personal data as set out
                     therein.
                 </label>
+            </div>
+            <div className="max-h-0 absolute overflow-hidden">
+                <Address offscreen/>
             </div>
         </>
     );
