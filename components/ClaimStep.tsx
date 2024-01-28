@@ -238,11 +238,11 @@ const ClaimStep = ({children, step}: Props) => {
                 setRefunds({...refunds});
 
                 if (stepValid[STEP.REFUNDS]) {
+                    localStorage.setItem("refunds_data", JSON.stringify(refunds))
                     if (editingSummary) {
                         proceed = true
                     } else {
                         setShowLoadingPage(true);
-                        localStorage.setItem("refunds_data", JSON.stringify(refunds))
                         setTimeout(() => {
                             setShowLoadingPage(false);
                             setStep(getNextStep());

@@ -394,13 +394,14 @@ const MobileClaimSection = () => {
     const fields = (Object.keys(refunds) as (keyof REFUNDS)[]).reduce((acc, lender) => {
         const {year, amount, tax_deduction} = refunds[lender];
         return acc.concat(
-            {key: "Lender", value: lender},
-            {key: "Year", value: year},
-            {key: "Payout", value: amount},
-            {key: "Tax", value: tax_deduction},
-            {key: "edit", value: ""},
+            {
+                "Lender": lender,
+                "Year": year,
+                "Payout": amount,
+                "Tax": tax_deduction,
+            }
         );
-    }, [] as { key: string; value: string }[]);
+    }, [] as Record<"Lender" | "Year" | "Payout" | "Tax", string>[]);
 
     return (
         <div className={"block table:hidden"}>
@@ -408,29 +409,61 @@ const MobileClaimSection = () => {
                 Your claim(s)
             </h3>
             <div className="grid gap-4 mb-4 sm:gap-6 sm:mb-5">
-                <dl className="border py-4 border-gray-200 rounded-lg dark:border-gray-700 bg-white dark:bg-gray-800">
+                <dl className="border border-gray-200 rounded-lg dark:border-gray-700 bg-white dark:bg-gray-800">
                     {fields.map((field, index) => {
-                        return field.key === "edit" ? <div className={"border-b dark:border-gray-700 w-full my-4"}>
+                        return <div
+                            className={`py-4 ${index === fields.length - 1 ? "" : " border-b "} dark:border-gray-700`}
+                            key={field.Lender}>
+                            <div
+                                className={" mb-4 sm:mb-5 px-6 "}>
+                                <dt className="mb-2 font-medium text-gray-900 dark:text-white ">
+                                    Lender
+                                </dt>
+                                <dd className="mb-4 sm:mb-5 leading-none text-gray-500 dark:text-gray-400">
+                                    {field.Lender}
+                                </dd>
+                            </div>
+                            <div
+                                className={" mb-4 sm:mb-5 px-6 "}>
+                                <dt className="mb-2 font-medium text-gray-900 dark:text-white ">
+                                    Year
+                                </dt>
+                                <dd className="mb-4 sm:mb-5 leading-none text-gray-500 dark:text-gray-400">
+                                    {field.Year}
+                                </dd>
+                            </div>
+                            <div
+                                className={"mb-4 sm:mb-5 px-6 "}>
+                                <dt className="mb-2 font-medium text-gray-900 dark:text-white ">
+                                    Payout
+                                </dt>
+                                <dd className="mb-4 sm:mb-5 leading-none text-gray-500 dark:text-gray-400">
+                                    {field.Payout}
+                                </dd>
+                            </div>
+                            <div
+                                className={" mb-4 sm:mb-5 px-6 "}>
+                                <dt className="mb-2 font-medium text-gray-900 dark:text-white ">
+                                    Tax
+                                </dt>
+                                <dd className="mb-4 sm:mb-5 leading-none text-gray-500 dark:text-gray-400">
+                                    {field.Tax}
+                                </dd>
+                            </div>
+                            <div
+                                className={``}>
                                 <a
                                     onClick={(e) => {
                                         e.preventDefault();
                                         setEditingSummary(true)
                                         setStep(STEP.REFUNDS)
                                     }}
-                                    className="my-2 cursor-pointer font-medium text-blue-600 dark:text-blue-500 hover:underline text-left ml-6 block text-base"
+                                    className="cursor-pointer font-medium text-blue-600 dark:text-blue-500 hover:underline text-left ml-6 block text-base"
                                 >
                                     Edit
                                 </a>
-                            </div> :
-                            <div key={`${field.key}-${index}`}
-                                 className={" mb-4 sm:mb-5 px-6 "}>
-                                <dt className="mb-2 leading-none text-gray-500 dark:text-gray-400">
-                                    {field.key}
-                                </dt>
-                                <dd className="mb-4 font-medium text-gray-900 sm:mb-5 dark:text-white ">
-                                    {field.value}
-                                </dd>
                             </div>
+                        </div>
 
                     })}
                 </dl>
