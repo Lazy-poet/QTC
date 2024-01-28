@@ -65,7 +65,7 @@ const ClaimStep = ({children, step}: Props) => {
     // recalculate dynamic height when height of element changes
     useEffect(() => {
 
-        if (currStep > STEP.SUMMARY) {
+        if (currStep > STEP.SIGNATURE) {
             localStorage.clear();
         }
         if (step === currStep) {
@@ -462,44 +462,6 @@ const ClaimStep = ({children, step}: Props) => {
                     toast(ToastError.INSURANCE);
                 }
                 break;
-            case STEP.SIGNATURE:
-                setFirstEvents({
-                    ...firstEvents,
-                    signatureData: false,
-                    signatureTermsChecked: false,
-                });
-                if (stepValid[STEP.SIGNATURE]) {
-                    const signatureUrlPrefix =
-                        "https://zkfqakvzqywbqfuvgyzt.supabase.co/storage/v1/object/public/signatures/";
-
-                    const {data: sigData} = await supabase.storage
-                        .from("signatures")
-                        .upload(
-                            `claim-form/${+new Date()}.png`,
-                            await base64ToFile(userData.signatureData)
-                        );
-
-                    const {data, error} = await supabase
-                        .from(TABLE_NAME)
-                        .update({
-                            signatureUrl: signatureUrlPrefix + sigData?.path,
-                            completed: true,
-                            brand: Brands[brand!],
-                        })
-                        .match({email: userEmail})
-                        .select();
-                    if (data?.length) {
-                        setDbData(data[0]);
-                        await updateSecondaryTable(data[0]);
-                    }
-                    if (error) {
-                        catchError(error);
-                    }
-                    proceed = true;
-                } else {
-                    toast(ToastError.SIGNATURE);
-                }
-                break;
             case STEP.SUMMARY: {
                 setFirstEvents((prev) => ({...prev, summary: false}));
                 if (summaryConfirmed && stepValid[STEP.SUMMARY]) {
@@ -538,13 +500,23 @@ const ClaimStep = ({children, step}: Props) => {
                         }
                     }
                     if (Utils.hasObjectValueChanged(refund_data, dbData.refunds || {})) {
-                        await updateSecondaryTable({...dbData, refunds: refund_data});
+                        const {data, error} = await supabase
+                            .from(TABLE_NAME)
+                            .update({
+                                refunds: refund_data,
+                                brand: Brands[brand!],
+                            })
+                            .match({email: userEmail})
+                            .select();
+                        if (data?.length) {
+                            setDbData(data[0]);
+                            await updateSecondaryTable(data[0]);
+                        }
+                        if (error) {
+                            catchError(error);
+                        }
+                        proceed = true;
                     }
-                    setShowLoadingPage(true);
-                    setTimeout(() => {
-                        setShowLoadingPage(false);
-                        setStep(getNextStep());
-                    }, 5000);
                 } else {
                     if (!summaryConfirmed) {
                         toast(ToastError.SUMMARY_TERMS)
@@ -552,6 +524,48 @@ const ClaimStep = ({children, step}: Props) => {
                     refund_toast();
                 }
             }
+                break;
+            case STEP.SIGNATURE:
+                setFirstEvents({
+                    ...firstEvents,
+                    signatureData: false,
+                    signatureTermsChecked: false,
+                });
+                if (stepValid[STEP.SIGNATURE]) {
+                    const signatureUrlPrefix =
+                        "https://zkfqakvzqywbqfuvgyzt.supabase.co/storage/v1/object/public/signatures/";
+
+                    const {data: sigData} = await supabase.storage
+                        .from("signatures")
+                        .upload(
+                            `claim-form/${+new Date()}.png`,
+                            await base64ToFile(userData.signatureData)
+                        );
+
+                    const {data, error} = await supabase
+                        .from(TABLE_NAME)
+                        .update({
+                            signatureUrl: signatureUrlPrefix + sigData?.path,
+                            completed: true,
+                            brand: Brands[brand!],
+                        })
+                        .match({email: userEmail})
+                        .select();
+                    if (data?.length) {
+                        setDbData(data[0]);
+                        await updateSecondaryTable(data[0]);
+                    }
+                    if (error) {
+                        catchError(error);
+                    }
+                    setShowLoadingPage(true);
+                    setTimeout(() => {
+                        setShowLoadingPage(false);
+                        setStep(getNextStep());
+                    }, 5000);
+                } else {
+                    toast(ToastError.SIGNATURE);
+                }
                 break;
             case STEP.ALL_DONE:
                 setStep(STEP.INIT);

@@ -7,8 +7,8 @@ export const TITLES = [
     (name?: string) => `Great News, ${name}!`,
     (_?: string) => "Home Address",
     (_?: string) => "Confirm your identity",
-    (_?: string) => "Your signature",
     (_?: string) => "Summary",
+    (_?: string) => "Your signature",
     (name?: string) => (
         <span className="block leading-10">Thank you, {name}!</span>
     ),
@@ -150,6 +150,7 @@ export const SUB_TITLES = (
       Your National Insurance (NI) number is required for HMRC to verify your
       identity
     </span>,
+        "Please review the details you have entered below and provide your consent. This information will be used to submit your claim to HMRC",
         <span key="tos">
       Your signature will be applied to an{" "}
             <span
@@ -167,7 +168,6 @@ export const SUB_TITLES = (
       </span>{" "}
             form and used to submit your claim to HMRC.
     </span>,
-        "Please review the details you have entered below and provide your consent. This information will be used to submit your claim to HMRC",
         <div key="what-happens-next" className="block">
             <ALL_DONE/>
         </div>,
