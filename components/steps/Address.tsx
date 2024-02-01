@@ -66,7 +66,7 @@ const Address = ({offscreen = false}: { offscreen?: boolean }) => {
         parse(data.postCode)?.postcode || ""
     );
 
-    const step_valid = useManualAddr ? Utils.isObjectFilled(manualAddr, ["postCode", 'addressLine1', 'townOrCity']) : !!data.postCode && isValid(data.postCode) && !!data.address
+    const step_valid = !!selectedAddress || (useManualAddr ? Utils.isObjectFilled(manualAddr, ["postCode", 'addressLine1', 'townOrCity']) : !!data.postCode && isValid(data.postCode) && !!data.address)
     useEffect(() => {
         setStepValid(prev => ({...prev, [STEP.ADDRESS]: step_valid}))
         // eslint-disable-next-line
@@ -543,6 +543,7 @@ const ManualAddress = ({
         const {name} = e.target;
         setInputFocused((prev) => ({...prev, [name]: false}));
     };
+    const idPrefix = offscreen ? 'offscreen-' : ''
     return (
         <>
             <div
@@ -555,7 +556,7 @@ const ManualAddress = ({
                 }`}
             >
                 <label
-                    htmlFor="addressLine1"
+                    htmlFor={`${idPrefix}addressLine1`}
                     className="block mb-2 text-lg font-bold text-gray-900 dark:text-white"
                 >
                     Address line 1
@@ -563,8 +564,8 @@ const ManualAddress = ({
                 <div className="relative">
                     <input
                         type="text"
-                        id="addressLine1"
-                        name="addressLine1"
+                        id={`${idPrefix}addressLine1`}
+                        name={`${idPrefix}addressLine1`}
                         className=" block w-full p-4 sm:text-lg text-gray-900 border-2 border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                         // placeholder="e.g. CH5 3UZ"
                         autoComplete="address-line1"
@@ -588,7 +589,7 @@ const ManualAddress = ({
                 }`}
             >
                 <label
-                    htmlFor="addressLine2"
+                    htmlFor={`${idPrefix}addressLine2`}
                     className="block mb-2 text-lg font-bold text-gray-900 dark:text-white"
                 >
                     Address line 2
@@ -596,8 +597,8 @@ const ManualAddress = ({
                 <div className="relative">
                     <input
                         type="text"
-                        id="addressLine2"
-                        name="addressLine2"
+                        id={`${idPrefix}addressLine2`}
+                        name={`${idPrefix}addressLine2`}
                         autoComplete="address-line2"
                         className=" block w-full p-4 sm:text-lg text-gray-900 border-2 border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                         // placeholder="e.g. CH5 3UZ"
@@ -619,7 +620,7 @@ const ManualAddress = ({
                 }`}
             >
                 <label
-                    htmlFor="townOrCity"
+                    htmlFor={`${idPrefix}townOrCity`}
                     className="block mb-2 text-lg font-bold text-gray-900 dark:text-white"
                 >
                     Town or city
@@ -627,8 +628,8 @@ const ManualAddress = ({
                 <div className="relative">
                     <input
                         type="text"
-                        id="townOrCity"
-                        name="townOrCity"
+                        id={`${idPrefix}townOrCity`}
+                        name={`${idPrefix}townOrCity`}
                         autoComplete="address-level2"
                         className=" block w-full p-4 sm:text-lg text-gray-900 border-2 border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                         // placeholder="e.g. CH5 3UZ"
@@ -650,7 +651,7 @@ const ManualAddress = ({
                 }`}
             >
                 <label
-                    htmlFor="postCode"
+                    htmlFor={`${idPrefix}postCode`}
                     className="block mb-2 text-lg font-bold text-gray-900 dark:text-white"
                 >
                     Postcode
@@ -658,8 +659,8 @@ const ManualAddress = ({
                 <div className="relative">
                     <input
                         type="text"
-                        id="postCode"
-                        name="postCode"
+                        id={`${idPrefix}postCode`}
+                        name={`${idPrefix}postCode`}
                         autoComplete="postal-code"
                         className=" block w-full p-4 sm:text-lg text-gray-900 border-2 border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                         placeholder="e.g. CH5 3UZ"
