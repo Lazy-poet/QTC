@@ -103,6 +103,12 @@ const useValue = () => {
         selectedLenders: [],
         firstEvent: true,
     });
+    const [showTableMenu, setShowTableMenu] = useState(false)
+    const [tableMenuPosition, setTableMenuPosition] = useState({
+        x: 0, y: 0, show: false, id: ''
+    });
+
+
     const [userData, setUserData] = useState({
         firstName: "",
         lastName: "",
@@ -491,7 +497,9 @@ const useValue = () => {
         stepValid,
         setStepValid,
         editingSummary,
-        setEditingSummary
+        setEditingSummary,
+        tableMenuPosition,
+        setTableMenuPosition
     };
 };
 
@@ -581,7 +589,9 @@ interface Value {
     stepValid: Record<STEP, boolean>,
     setStepValid: Dispatch<SetStateAction<Record<STEP, boolean>>>
     editingSummary: boolean,
-    setEditingSummary: Dispatch<SetStateAction<boolean>>
+    setEditingSummary: Dispatch<SetStateAction<boolean>>,
+    tableMenuPosition: { x: number, y: number, show: boolean, id: string }
+    setTableMenuPosition: Dispatch<SetStateAction<{ x: number, y: number, show: boolean, id: string }>>,
 }
 
 export const ValueContext = createContext({} as Value);

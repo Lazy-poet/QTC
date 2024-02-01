@@ -6,6 +6,7 @@ import {calculateTaxDeduction} from "@/components/steps/Refunds";
 import {FormControl, MenuItem, Select} from "@mui/material";
 import {Brands, STEP, ToastError} from "@/libs/constants";
 import {toast} from "sonner";
+import DropdownMenu, {Meatballs} from "@/components/Dropdown";
 
 type Props = {
     fields: { key: string; value: string, step: STEP }[];
@@ -254,16 +255,8 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
                                 </td>
 
                                 <td className="px-6 py-4 text-center">
-                                    <a
-                                        onClick={(e) => {
-                                            e.preventDefault();
-                                            setEditingSummary(true)
-                                            setStep(STEP.REFUNDS)
-                                        }}
-                                        className="cursor-pointer font-medium text-blue-600 dark:text-blue-500 hover:underline text-center block text-base"
-                                    >
-                                        Edit
-                                    </a>
+                                    <Meatballs id={refund.bank}/>
+
                                 </td>
                             </tr>
                         );
@@ -318,7 +311,18 @@ const Summary = () => {
     });
     const allChecked =
         checkedboxes['consent1'] && checkedboxes['consent2'] && checkedboxes[3] && checkedboxes[4];
-    const {openPdf, brand, userData, refunds, firstEvents, setSummaryConfirmed} =
+    const {
+        lendersData,
+        setEditingSummary,
+        step,
+        setStep,
+        openPdf,
+        brand,
+        userData,
+        refunds,
+        firstEvents,
+        setSummaryConfirmed
+    } =
         useSystemValues();
 
     useEffect(() => {
@@ -328,6 +332,13 @@ const Summary = () => {
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [allChecked]);
+    useEffect(() => {
+        if (step === STEP.SUMMARY && !lendersData.selectedLenders.length) {
+            setStep(STEP.LENDERS);
+            setEditingSummary(true)
+        }
+    }, [lendersData.selectedLenders]);
+
     return (
         <div className="grid gap-5 mt-6 mb-5 ">
             <UserDetailsTable fields={USER_DETAILS(userData, brand!)}/>
@@ -335,6 +346,7 @@ const Summary = () => {
                 <>
                     <ClaimTable refunds={refunds}/>
                     <MobileClaimSection/>
+                    <DropdownMenu/>
                 </>}
             <div className="flex flex-col gap-3 items-start mb-4 mt-1 text-sm">
                 <div>
@@ -497,6 +509,7 @@ const MobileClaimSection = () => {
                                 >
                                     Edit
                                 </a>
+                                {/*<Meatballs id={field.Lender}/>*/}
                             </div>
                         </div>
 
