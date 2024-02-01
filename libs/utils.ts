@@ -103,6 +103,7 @@ const disableScroll = () => {
     const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
     const scrollLeft = window.pageXOffset || document.documentElement.scrollLeft;
     // if any scroll is attempted, set this to the previous value
+    document.body.style.overflow = 'hidden'
     window.onscroll = function () {
         window.scrollTo(scrollLeft, scrollTop);
     };
@@ -111,6 +112,8 @@ const disableScroll = () => {
 const enableScroll = () => {
     window.onscroll = function () {
     };
+    document.body.style.overflow = 'auto'
+
 };
 export const toast = (id: ToastError, customMessage?: string, customId?: string) => {
     let message: string;

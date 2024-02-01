@@ -54,7 +54,7 @@ const UserDetailsTable = ({fields}: Props) => {
 };
 
 const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
-    const {setRefunds, setStep, setEditingSummary} = useSystemValues();
+    const {setRefunds} = useSystemValues();
     // const focusCol = (id: string) => {
     //     const el = document.getElementById(`row-${id}`);
     //     if (el) {
@@ -337,6 +337,7 @@ const Summary = () => {
             setStep(STEP.LENDERS);
             setEditingSummary(true)
         }
+        //eslint-disable-next-line
     }, [lendersData.selectedLenders]);
 
     return (
@@ -437,7 +438,7 @@ const Summary = () => {
 
 
 const MobileClaimSection = () => {
-    const {refunds, setEditingSummary, setStep} = useSystemValues()
+    const {refunds} = useSystemValues()
     const fields = (Object.keys(refunds) as (keyof REFUNDS)[]).reduce((acc, lender) => {
         const {year, amount, tax_deduction} = refunds[lender];
         return acc.concat(
@@ -459,7 +460,7 @@ const MobileClaimSection = () => {
                 <dl className="border border-gray-200 rounded-lg dark:border-gray-700 bg-white dark:bg-gray-800">
                     {fields.map((field, index) => {
                         return <div
-                            className={`py-4 ${index === fields.length - 1 ? "" : " border-b "} dark:border-gray-700`}
+                            className={`relative py-4 ${index === fields.length - 1 ? "" : " border-b "} dark:border-gray-700`}
                             key={field.Lender}>
                             <div
                                 className={" mb-4 sm:mb-5 px-6 "}>
@@ -498,18 +499,9 @@ const MobileClaimSection = () => {
                                 </dd>
                             </div>
                             <div
-                                className={``}>
-                                <a
-                                    onClick={(e) => {
-                                        e.preventDefault();
-                                        setEditingSummary(true)
-                                        setStep(STEP.REFUNDS)
-                                    }}
-                                    className="cursor-pointer font-medium text-blue-600 dark:text-blue-500 hover:underline text-left ml-6 block text-base"
-                                >
-                                    Edit
-                                </a>
-                                {/*<Meatballs id={field.Lender}/>*/}
+                                className={`absolute top-2 right-4`}>
+
+                                <Meatballs id={field.Lender}/>
                             </div>
                         </div>
 
