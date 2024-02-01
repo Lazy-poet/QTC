@@ -17,7 +17,9 @@ const Dropdown = () => {
         setTableMenuPosition
     } = useSystemValues()
     const clear = () => {
-        setTableMenuPosition(prev => ({...prev, show: false, id: ''}))
+        setTableMenuPosition(prev => ({...prev, show: false, id: ''}));
+        Utils.enableScroll()
+
     }
     useEffect(() => {
         if (tableMenuPosition.show) {
@@ -84,6 +86,7 @@ export const Meatballs = ({id}: { id: string }) => {
         if (!tableMenuPosition.show || tableMenuPosition.id !== id) {
             setTableMenuPosition({x: e.clientX + -170, y: y + 20, show: true, id});
         }
+
     }
     return <button
         onClick={handleClick}
