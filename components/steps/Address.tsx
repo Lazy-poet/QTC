@@ -565,7 +565,7 @@ const ManualAddress = ({
                     <input
                         type="text"
                         id={`${idPrefix}addressLine1`}
-                        name={`${idPrefix}addressLine1`}
+                        name={`addressLine1`}
                         className=" block w-full p-4 sm:text-lg text-gray-900 border-2 border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                         // placeholder="e.g. CH5 3UZ"
                         autoComplete="address-line1"
@@ -598,7 +598,7 @@ const ManualAddress = ({
                     <input
                         type="text"
                         id={`${idPrefix}addressLine2`}
-                        name={`${idPrefix}addressLine2`}
+                        name={`addressLine2`}
                         autoComplete="address-line2"
                         className=" block w-full p-4 sm:text-lg text-gray-900 border-2 border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                         // placeholder="e.g. CH5 3UZ"
@@ -629,7 +629,7 @@ const ManualAddress = ({
                     <input
                         type="text"
                         id={`${idPrefix}townOrCity`}
-                        name={`${idPrefix}townOrCity`}
+                        name={`townOrCity`}
                         autoComplete="address-level2"
                         className=" block w-full p-4 sm:text-lg text-gray-900 border-2 border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                         // placeholder="e.g. CH5 3UZ"
@@ -660,7 +660,7 @@ const ManualAddress = ({
                     <input
                         type="text"
                         id={`${idPrefix}postCode`}
-                        name={`${idPrefix}postCode`}
+                        name={`postCode`}
                         autoComplete="postal-code"
                         className=" block w-full p-4 sm:text-lg text-gray-900 border-2 border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                         placeholder="e.g. CH5 3UZ"
