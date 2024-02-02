@@ -64,8 +64,8 @@ const ALL_DONE = () => {
                 <strong>What happens next?</strong>
             </h2>
             <p className={"text-lg"}>
-                We and/or our authorised representatives will be in touch with further updates about your claim through
-                the contact details you have shared with us. All you have to do is sit back, relax, and wait until then.
+                You will receive further updates about your claim through the contact details you have shared with us.
+                All you have to do is sit back, relax, and wait until then.
                 <br/>
                 <br/>
                 You can also download and save a copy of our Terms of Engagement by clicking on the button below.
