@@ -119,7 +119,7 @@ export const toast = (id: ToastError, customMessage?: string, customId?: string)
     let message: string;
     switch (id) {
         case ToastError.SUMMARY_TERMS:
-            message = "Please provide consent by checking the boxes below";
+            message = "Please confirm you accept the Terms of Engagement and Privacy Policy";
             break;
         case ToastError.LENDER:
             message = "Please select at least one lender";

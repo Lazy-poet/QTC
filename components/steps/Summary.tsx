@@ -305,7 +305,7 @@ const USER_DETAILS = (details: UserData, brand: Brands) => {
 const Summary = () => {
     const [checkedboxes, setCheckedboxes] = useState({
         consent1: false,
-        consent2: false,
+        consent2: true,
         3: true,
         4: true,
     });
@@ -402,33 +402,33 @@ const Summary = () => {
                         from HMRC.
                     </label>
                 </div>
-                <div>
-                    <input
-                        id="consent-radio-2"
-                        type="radio"
-                        value=""
-                        checked={checkedboxes.consent2}
-                        className={`w-4 h-4 text-blue-600 bg-gray-100 ${
-                            !firstEvents.summary && !checkedboxes.consent2
-                                ? "border-red-600 "
-                                : "border-gray-300 dark:border-gray-600"
-                        } w-4 h-4 text-blue-600 bg-gray-100 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700`}
-                        onChange={(e) =>
-                            setCheckedboxes({...checkedboxes, consent2: e.target.checked})
-                        }
-                    />
-                    <label
-                        htmlFor="consent-radio-2"
-                        className="ml-2 -mt-1 font-medium text-gray-900 dark:text-gray-400"
-                    >
-                        I consent and authorise Quick Tax Claims Limited (the “Company”) to process the personal data
-                        which I’ve provided to the Company using the above online form, including for the purpose of
-                        further transfers of my personal data to third parties selected by the Company. I acknowledge
-                        that such third parties may process my personal data at their discretion, including for
-                        contacting me by texts, emails and/or calls. I further acknowledge that I may withhold my
-                        consent at any time, by contacting the Company or the relevant third party.
-                    </label>
-                </div>
+                {/*<div>*/}
+                {/*    <input*/}
+                {/*        id="consent-radio-2"*/}
+                {/*        type="radio"*/}
+                {/*        value=""*/}
+                {/*        checked={checkedboxes.consent2}*/}
+                {/*        className={`w-4 h-4 text-blue-600 bg-gray-100 ${*/}
+                {/*            !firstEvents.summary && !checkedboxes.consent2*/}
+                {/*                ? "border-red-600 "*/}
+                {/*                : "border-gray-300 dark:border-gray-600"*/}
+                {/*        } w-4 h-4 text-blue-600 bg-gray-100 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700`}*/}
+                {/*        onChange={(e) =>*/}
+                {/*            setCheckedboxes({...checkedboxes, consent2: e.target.checked})*/}
+                {/*        }*/}
+                {/*    />*/}
+                {/*    <label*/}
+                {/*        htmlFor="consent-radio-2"*/}
+                {/*        className="ml-2 -mt-1 font-medium text-gray-900 dark:text-gray-400"*/}
+                {/*    >*/}
+                {/*        I consent and authorise Quick Tax Claims Limited (the “Company”) to process the personal data*/}
+                {/*        which I’ve provided to the Company using the above online form, including for the purpose of*/}
+                {/*        further transfers of my personal data to third parties selected by the Company. I acknowledge*/}
+                {/*        that such third parties may process my personal data at their discretion, including for*/}
+                {/*        contacting me by texts, emails and/or calls. I further acknowledge that I may withhold my*/}
+                {/*        consent at any time, by contacting the Company or the relevant third party.*/}
+                {/*    </label>*/}
+                {/*</div>*/}
 
             </div>
 
