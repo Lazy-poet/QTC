@@ -15,7 +15,7 @@ const UserDetailsTable = ({fields}: Props) => {
 
     const {setStep, setEditingSummary} = useSystemValues()
     return (
-        <div className={"overflow-x-auto"}>
+        <div className={"overflow-x-auto hidden table:table-header-group"}>
             <h3 className="font-semibold text-gray-900 text-lg dark:text-white mb-2">
                 Your details
             </h3>
@@ -333,16 +333,18 @@ const Summary = () => {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [allChecked]);
     useEffect(() => {
+        if (lendersData.firstEvent) return
         if (step === STEP.SUMMARY && !lendersData.selectedLenders.length) {
             setStep(STEP.LENDERS);
             setEditingSummary(true)
         }
         //eslint-disable-next-line
-    }, [lendersData.selectedLenders]);
+    }, [lendersData]);
 
     return (
         <div className="grid gap-5 mt-6 mb-5 ">
             <UserDetailsTable fields={USER_DETAILS(userData, brand!)}/>
+            <MobileUserDetails/>
             {Utils.isObjectFilled(refunds) &&
                 <>
                     <ClaimTable refunds={refunds}/>
@@ -456,7 +458,7 @@ const MobileClaimSection = () => {
             <h3 className="font-semibold text-gray-900 text-lg dark:text-white mb-2">
                 Your claim(s)
             </h3>
-            <div className="grid gap-4 mb-4 sm:gap-6 sm:mb-5">
+            <div className="grid gap-4 sm:gap-6">
                 <dl className="border border-gray-200 rounded-lg dark:border-gray-700 bg-white dark:bg-gray-800">
                     {fields.map((field, index) => {
                         return <div
@@ -467,7 +469,7 @@ const MobileClaimSection = () => {
                                 <dt className="mb-2 font-medium text-gray-900 dark:text-white ">
                                     Lender
                                 </dt>
-                                <dd className="mb-4 sm:mb-5 leading-none text-gray-500 dark:text-gray-400">
+                                <dd className="leading-none text-gray-500 dark:text-gray-400">
                                     {field.Lender}
                                 </dd>
                             </div>
@@ -476,7 +478,7 @@ const MobileClaimSection = () => {
                                 <dt className="mb-2 font-medium text-gray-900 dark:text-white ">
                                     Year
                                 </dt>
-                                <dd className="mb-4 sm:mb-5 leading-none text-gray-500 dark:text-gray-400">
+                                <dd className="leading-none text-gray-500 dark:text-gray-400">
                                     {field.Year}
                                 </dd>
                             </div>
@@ -485,16 +487,16 @@ const MobileClaimSection = () => {
                                 <dt className="mb-2 font-medium text-gray-900 dark:text-white ">
                                     Payout
                                 </dt>
-                                <dd className="mb-4 sm:mb-5 leading-none text-gray-500 dark:text-gray-400">
+                                <dd className="leading-none text-gray-500 dark:text-gray-400">
                                     {field.Payout}
                                 </dd>
                             </div>
                             <div
-                                className={" mb-4 sm:mb-5 px-6 "}>
+                                className={"px-6 "}>
                                 <dt className="mb-2 font-medium text-gray-900 dark:text-white ">
                                     Tax
                                 </dt>
-                                <dd className="mb-4 sm:mb-5 leading-none text-gray-500 dark:text-gray-400">
+                                <dd className=" leading-none text-gray-500 dark:text-gray-400">
                                     {field.Tax}
                                 </dd>
                             </div>
@@ -502,6 +504,50 @@ const MobileClaimSection = () => {
                                 className={`absolute top-2 right-4`}>
 
                                 <Meatballs id={field.Lender}/>
+                            </div>
+                        </div>
+
+                    })}
+                </dl>
+            </div>
+        </div>
+    );
+};
+const MobileUserDetails = () => {
+    const {userData, brand, setEditingSummary, setStep} = useSystemValues()
+    const fields = USER_DETAILS(userData, brand!)
+    return (
+        <div className={"table:hidden"}>
+            <h3 className="font-semibold text-gray-900 text-lg dark:text-white mb-2">
+                Your details
+            </h3>
+            <div className="grid gap-4 sm:gap-6">
+                <dl className="border border-gray-200 rounded-lg dark:border-gray-700 bg-white dark:bg-gray-800 max-w-[calc(100vw-32px)]">
+                    {fields.map((field, index) => {
+                        return <div
+                            className={`relative py-4 ${index === fields.length - 1 ? "" : " border-b "} dark:border-gray-700`}
+                            key={field.key}>
+                            <div
+                                className={"px-6 "}>
+                                <dt className="mb-2 font-medium text-gray-900 dark:text-white ">
+                                    {field.key}
+                                </dt>
+                                <dd className="leading-none text-gray-500 dark:text-gray-400 mx-w-5/6 truncate ... pr-6">
+                                    {field.value}
+                                </dd>
+                            </div>
+                            <div
+                                className={`absolute top-1/2 -translate-y-1/2 right-4`}>
+                                <a
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        setEditingSummary(true)
+                                        setStep(field.step)
+                                    }}
+                                    className="cursor-pointer font-medium text-blue-600 dark:text-blue-500 hover:underline text-center block text-base"
+                                >
+                                    Edit
+                                </a>
                             </div>
                         </div>
 

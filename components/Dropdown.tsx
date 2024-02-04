@@ -29,7 +29,7 @@ const Dropdown = () => {
         }
     }, [tableMenuPosition.show]);
     return (
-        <div className={"relative w-fit"}>
+        <div className={"absolute w-fit"}>
             {tableMenuPosition.show && <Portal>
                 <div className={'fixed top-0 left-0 w-screen h-screen bg-gray-50/0.5'} onClick={clear}/>
                 <div id="dropdownDots"

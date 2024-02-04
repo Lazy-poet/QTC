@@ -1,5 +1,5 @@
-import { useState, useLayoutEffect, } from 'react';
-import { createPortal } from 'react-dom';
+import {useState, useLayoutEffect,} from 'react';
+import {createPortal} from 'react-dom';
 
 const createWrapperAndAppendToBody = (wrapperId: string) => {
     const wrapperElement = document.createElement('div');
@@ -8,7 +8,10 @@ const createWrapperAndAppendToBody = (wrapperId: string) => {
     return wrapperElement;
 }
 
-const ReactPortal = ({ children, wrapperId = "react-portal-wrapper" }: { children: React.ReactNode, wrapperId?: string }) => {
+const ReactPortal = ({children, wrapperId = "react-portal-wrapper"}: {
+    children: React.ReactNode,
+    wrapperId?: string
+}) => {
     const [wrapperElement, setWrapperElement] = useState<HTMLElement | null>(null);
 
     useLayoutEffect(() => {
@@ -31,7 +34,6 @@ const ReactPortal = ({ children, wrapperId = "react-portal-wrapper" }: { childre
     }, [wrapperId]);
 
 
-    
     // wrapperElement state will be null on the very first render.
     if (wrapperElement === null) return null;
 

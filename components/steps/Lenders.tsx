@@ -45,8 +45,10 @@ const Lenders = () => {
     }, [valid]);
 
     useEffect(() => {
-        localStorage.setItem("lenders_data", JSON.stringify(lendersData))
-        localStorage.setItem("refunds_data", JSON.stringify(refunds))
+        if (!lendersData.firstEvent) {
+            localStorage.setItem("lenders_data", JSON.stringify(lendersData))
+            localStorage.setItem("refunds_data", JSON.stringify(refunds))
+        }
     }, [lendersData, refunds]);
     const handleChange = (values: string[]) => {
         setLendersData({
