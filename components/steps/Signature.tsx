@@ -22,9 +22,6 @@ const Signature = () => {
         setStepValid,
     } = useSystemValues();
 
-    // useEffect(() => {
-    //     setSignatureTermsChecked(checkboxes.consent);
-    // }, [checkboxes]);
     const clear = () => {
         if (!userData.signatureData) return;
         // @ts-ignore
@@ -68,12 +65,8 @@ const Signature = () => {
         setStepValid(prev => ({...prev, [STEP.SIGNATURE]: !!signatureData}))
         if (signatureData && !sig_loaded.current) {
 
-            sig_loaded.current = true;
             (async () => {
-                const dataUrl =
-                    theme === THEME.DARK
-                        ? await convertToGrayScaleOrBlack(signatureData, "gray")
-                        : signatureData;
+                const dataUrl = await convertToGrayScaleOrBlack(signatureData, theme === THEME.DARK ? "gray" : "black")
                 canvasRef.current!.fromDataURL(dataUrl);
             })();
         }
@@ -122,7 +115,7 @@ const Signature = () => {
                                 className: "w-full h-[200px] md:h-[220px]",
                             }}
                             clearOnResize={false}
-                            penColor={"gray"}
+                            {...(theme === THEME.DARK && {penColor: 'gray'})}
                             onEnd={() => trim()}
                         />
                     </div>
@@ -132,7 +125,10 @@ const Signature = () => {
                             <strong>Name:</strong> {userData.firstName} {userData.lastName}
                         </p>
                         <button
-                            onClick={() => clear()}
+                            onClick={(e) => {
+                                e.preventDefault();
+                                clear()
+                            }}
                             className="inline-flex items-center gap-2 py-2.5 px-5 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-200 darkring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 "
                         >
                             <svg

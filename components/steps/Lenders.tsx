@@ -4,6 +4,7 @@ import {useSystemValues} from "@/contexts/ValueContext";
 import {STEP, ToastError} from "@/libs/constants";
 import {toast} from "sonner";
 import InputHelper from "@/components/InputHelper";
+import {THEME, useThemeContext} from "@/contexts/ThemeContext";
 
 const LENDERS = [
     "Abbey National",
@@ -34,6 +35,7 @@ const LENDERS = [
 const Lenders = () => {
     const {lendersData, setLendersData, refunds, setRefunds, setStepValid} =
         useSystemValues();
+    const {theme} = useThemeContext()
 
     const valid = !!lendersData.selectedLenders.length;
     useEffect(() => {
@@ -96,12 +98,12 @@ const Lenders = () => {
                 styles={{
                     control: (base, state) => ({
                         ...base,
-                        background: "#374151",
+                        background: theme === THEME.LIGHT ? lendersData.firstEvent || state.isFocused ? "#f9fafb" : lendersData.selectedLenders.length ? "#f3faf7" : "#fdf2f2" : "#374151",
                         color: "#9ca3af",
                         border: state.isFocused
                             ? "2px solid #3f83f8"
                             : lendersData.firstEvent
-                                ? "2px solid #4B5563"
+                                ? `2px solid ${theme === THEME.LIGHT ? "#D1D5DB" : "#4B5563"}`
                                 : !lendersData.selectedLenders.length
                                     ? "2px solid #f05252"
                                     : "2px solid #0e9f6e",
