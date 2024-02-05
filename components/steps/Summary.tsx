@@ -15,21 +15,21 @@ const UserDetailsTable = ({fields}: Props) => {
 
     const {setStep, setEditingSummary} = useSystemValues()
     return (
-        <div className={"overflow-x-auto hidden table:table-header-group"}>
+        <div className={"hidden table:table-header-group"}>
             <h3 className="font-semibold text-gray-900 text-lg dark:text-white mb-2">
                 Your details
             </h3>
-            <div className="relative overflow-x-auto">
-                <table className="w-full whitespace-nowrap text-left rtl:text-right text-gray-500 dark:text-gray-400">
+            <div className="relative">
+                <table className="w-full whitespace-nowrap text-left text-gray-500 dark:text-gray-400">
                     <tbody>
                     {fields.map((field) => {
                         return <tr key={`${field.key}`}
-                                   className="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
+                                   className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 grid grid-cols-[150px_1fr_auto]">
                             <th scope="row"
                                 className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
                                 {field.key}
                             </th>
-                            <td className="px-6 py-4">
+                            <td className="px-6 py-4 truncate">
                                 {field.value}
                             </td>
                             <td className="px-6 py-4 text-center">
@@ -522,7 +522,7 @@ const MobileUserDetails = () => {
                 Your details
             </h3>
             <div className="grid gap-4 sm:gap-6">
-                <dl className="border border-gray-200 rounded-lg dark:border-gray-700 bg-white dark:bg-gray-800 max-w-[calc(100vw-32px)]">
+                <dl className="border border-gray-200 rounded-lg dark:border-gray-700 bg-white dark:bg-gray-800 max-w-[calc(100vw-32px)] sm:max-w-[calc(100vw-64px)]">
                     {fields.map((field, index) => {
                         return <div
                             className={`relative py-4 ${index === fields.length - 1 ? "" : " border-b "} dark:border-gray-700`}
@@ -532,7 +532,7 @@ const MobileUserDetails = () => {
                                 <dt className="mb-2 font-medium text-gray-900 dark:text-white ">
                                     {field.key}
                                 </dt>
-                                <dd className="leading-none text-gray-500 dark:text-gray-400 mx-w-5/6 truncate ... pr-6">
+                                <dd className="leading-none text-gray-500 dark:text-gray-400 mx-w-5/6 truncate pr-6">
                                     {field.value}
                                 </dd>
                             </div>
