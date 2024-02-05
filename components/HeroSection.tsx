@@ -1,6 +1,5 @@
 import React, {MouseEvent} from "react";
 import {useSystemValues} from "@/contexts/ValueContext";
-import Trustpilot from "./Trustpilot";
 import TempDetails from "./TempDetails";
 import Utils, {toast as customToast} from "@/libs/utils";
 import supabase from "utils/client";
@@ -13,7 +12,6 @@ import QtcHero from "@/components/QtcHero";
 
 const HeroSection = () => {
     const {
-        step,
         userData,
         setUserData,
         firstEvents,
@@ -184,11 +182,11 @@ const HeroSection = () => {
                             Now you can claim a tax refund in 60 seconds…
                             <i>Guaranteed!</i> – simply enter your details below to get started!
                         </p>
-                        {step === STEP.INIT && (
-                            <div className="mt-2 mb-10">
-                                <Trustpilot/>
-                            </div>
-                        )}
+                        {/*{step === STEP.INIT && (*/}
+                        {/*    <div className="mt-2 mb-10">*/}
+                        {/*        <Trustpilot/>*/}
+                        {/*    </div>*/}
+                        {/*)}*/}
                         <form
                             className="max-w-2xl grid grid-cols-1 gap-5  p-5 mx-auto bg-white rounded-lg border border-gray-200 shadow-sm dark:bg-gray-800 dark:border-gray-700 sm:grid-cols-2">
                             <BasicInfo/>
