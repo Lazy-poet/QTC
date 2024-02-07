@@ -63,7 +63,7 @@ const ALL_DONE = () => {
             <h2 className="block my-4 text-4xl text-white">
                 <strong>What happens next?</strong>
             </h2>
-            <p className={"text-lg"}>
+            <p className={"text-base sm:text-lg"}>
                 You will receive further updates about your claim through the contact details you have shared with us.
                 All you have to do is sit back, relax, and wait until then.
                 <br/>
