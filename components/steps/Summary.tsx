@@ -522,7 +522,7 @@ const MobileUserDetails = () => {
                 Your details
             </h3>
             <div className="grid gap-4 sm:gap-6">
-                <dl className="border border-gray-200 rounded-lg dark:border-gray-700 bg-white dark:bg-gray-800 max-w-[calc(100vw-32px)] sm:max-w-[calc(100vw-64px)]">
+                <dl className="border border-gray-200 rounded-lg dark:border-gray-700 bg-white dark:bg-gray-800 max-w-[calc(100vw-40px)] sm:max-w-[calc(100vw-72px)]">
                     {fields.map((field, index) => {
                         return <div
                             className={`relative py-4 ${index === fields.length - 1 ? "" : " border-b "} dark:border-gray-700`}
