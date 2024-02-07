@@ -298,7 +298,7 @@ const useValue = () => {
                         ...(linkCode &&
                             !data.link_code && {
                                 link_code: linkCode,
-                                link: `https://ppitaxrefund.uk?c=${linkCode}`,
+                                link: `https://quicktaxclaims.co.uk?c=${linkCode}`,
                             }),
                     },
                     {

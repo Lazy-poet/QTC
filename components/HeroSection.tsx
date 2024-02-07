@@ -140,10 +140,10 @@ const HeroSection = () => {
                             ...utmParams,
                             ...formattedDetails,
                             link_code,
-                            link: `https://ppitaxrefund.uk?c=${link_code}`,
+                            link: `https://quicktaxclaims.co.uk?c=${link_code}`,
                             user_ip: userIp,
                             device,
-                            domain: "https://ppitaxrefund.uk",
+                            domain: "https://quicktaxclaims.co.uk",
                         },
                         {
                             ignoreDuplicates: false,

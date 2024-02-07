@@ -319,14 +319,14 @@ const ClaimStep = ({children, step}: Props) => {
                                     ...utmParams,
                                     ...diff,
                                     link_code,
-                                    link: `https://ppitaxrefund.uk?c=${link_code}`,
+                                    link: `https://quicktaxclaims.co.uk?c=${link_code}`,
                                     email: details.email,
                                     user_ip: userIp,
                                     estimated_total: userData.amount,
                                     estimated_total_difference: Number(
                                         userData.amount.replace(/,/g, "")
                                     ),
-                                    domain: "https://ppitaxrefund.uk",
+                                    domain: "https://quicktaxclaims.co.uk",
                                     device,
                                     brand: Brands[brand!],
                                 },
