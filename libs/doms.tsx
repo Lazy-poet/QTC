@@ -60,7 +60,7 @@ const ALL_DONE = () => {
                     {deduction_value}
                 </h2>
             </div>
-            <h2 className="block my-4 text-4xl text-white">
+            <h2 className="block my-4 text-4xl text-gray-900 dark:text-white">
                 <strong>What happens next?</strong>
             </h2>
             <p className={"text-base sm:text-lg"}>

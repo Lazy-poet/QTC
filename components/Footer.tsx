@@ -1,14 +1,16 @@
 import {useSystemValues} from "@/contexts/ValueContext";
 import Link from "next/link";
 import Logo from "./Logo";
+import {THEME, useThemeContext} from "@/contexts/ThemeContext";
 
 const Footer = () => {
     const {openPdf} = useSystemValues();
+    const {theme} = useThemeContext()
     return (
         <footer className="px-4 py-16 bg-white dark:bg-gray-800 relative z-20">
             <div className="mx-auto max-w-screen-xl text-center">
                 <div className="w-max mx-auto">
-                    <Logo/>
+                    <Logo dark={theme === THEME.LIGHT}/>
                 </div>
                 <div className="flex flex-col justify-start items-center gap-8 mt-6 text-center">
                     <p className="max-w-2xl mx-auto text-gray-500 dark:text-gray-400">
