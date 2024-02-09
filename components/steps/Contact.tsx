@@ -250,7 +250,7 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
                 />
                 <label
                     htmlFor="raido-confirm-1"
-                    className="ml-2 text-sm font-medium text-gray-900 dark:text-gray-400"
+                    className="ml-2 text-sm font-medium text-gray-500 dark:text-gray-300"
                 >
                     I confirm that I have read the {" "}
                     <a
