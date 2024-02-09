@@ -116,7 +116,7 @@ const Lenders = () => {
                             border: state.isFocused
                                 ? "2px solid #3f83f8"
                                 : lendersData.firstEvent
-                                    ? "2px solid #4B5563"
+                                    ? `2px solid ${theme === THEME.LIGHT ? "#D1D5DB" : "#4B5563"}`
                                     : !lendersData.selectedLenders.length
                                         ? "2px solid #f05252"
                                         : "2px solid #0e9f6e",
@@ -140,14 +140,14 @@ const Lenders = () => {
                     }),
                     multiValue: (base) => ({
                         ...base,
-                        background: "#1F2937",
-                        color: "#fff",
-                        padding: "4px 6px",
+                        background: theme === THEME.LIGHT ? "#E1EFFE" : "#1F2937",
+                        color: theme === THEME.LIGHT ? "#1E429F" : "#fff",
+                        padding: "4px 10px",
                         borderRadius: "20px"
                     }),
                     multiValueRemove: (base) => ({
                         ...base,
-                        background: "#374151",
+                        background: theme === THEME.LIGHT ? "#A4CAFE" : "#374151",
                         height: '20px',
                         width: '20px',
                         borderRadius: '50%',
@@ -158,7 +158,7 @@ const Lenders = () => {
                     }),
                     multiValueLabel: (base) => ({
                         ...base,
-                        color: "#fff",
+                        color: theme === THEME.LIGHT ? "#1E429F" : "#fff",
                         fontSize: '16px',
                     }),
                     placeholder: (base) => ({
