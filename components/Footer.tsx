@@ -41,7 +41,7 @@ const Footer = () => {
                         </a>
                     </p>
                     <span className="w-full text-gray-500 sm:text-center dark:text-gray-400 text-sm">
-            © 2024&nbsp;
+            © 2023&nbsp;
                         <Link href="/" className="hover:underline">
               Quick Tax Claims Limited
             </Link>
