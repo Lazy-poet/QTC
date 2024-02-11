@@ -101,12 +101,12 @@ const Lenders = () => {
                         background: theme === THEME.LIGHT ? lendersData.firstEvent || state.isFocused ? "#f9fafb" : lendersData.selectedLenders.length ? "#f3faf7" : "#fdf2f2" : "#374151",
                         color: "#9ca3af",
                         border: state.isFocused
-                            ? "2px solid #3f83f8"
+                            ? "1px solid #3f83f8"
                             : lendersData.firstEvent
-                                ? `2px solid ${theme === THEME.LIGHT ? "#D1D5DB" : "#4B5563"}`
+                                ? `1px solid ${theme === THEME.LIGHT ? "#D1D5DB" : "#4B5563"}`
                                 : !lendersData.selectedLenders.length
-                                    ? "2px solid #f05252"
-                                    : "2px solid #0e9f6e",
+                                    ? "1px solid #f05252"
+                                    : "1px solid #0e9f6e",
                         boxShadow: 'none',
                         padding: "5px",
                         borderRadius: "8px",
@@ -114,12 +114,12 @@ const Lenders = () => {
                             outline: "none",
                             transform: state.isFocused ? "none" : "",
                             border: state.isFocused
-                                ? "2px solid #3f83f8"
+                                ? "1px solid #3f83f8"
                                 : lendersData.firstEvent
-                                    ? `2px solid ${theme === THEME.LIGHT ? "#D1D5DB" : "#4B5563"}`
+                                    ? `1px solid ${theme === THEME.LIGHT ? "#D1D5DB" : "#4B5563"}`
                                     : !lendersData.selectedLenders.length
-                                        ? "2px solid #f05252"
-                                        : "2px solid #0e9f6e",
+                                        ? "1px solid #f05252"
+                                        : "1px solid #0e9f6e",
                             boxShadow: 'none'
 
                         },
@@ -128,6 +128,8 @@ const Lenders = () => {
                         ...base,
                         height: '50px',
                         fontSize: '16px',
+                        outline: "none",
+                        border: "none"
 
                     }),
                     menu: (base) => ({

@@ -165,7 +165,7 @@ const EarningsRadioInput: React.FC<{
     return (
         <label
             htmlFor={id}
-            className={`radio-wrapper icon-input cursor-pointer flex items-center p-5 pr-10 border-2 border-gray-200 rounded-lg dark:border-gray-700 ${
+            className={`radio-wrapper icon-input cursor-pointer flex items-center p-5 pr-10 border border-gray-200 rounded-lg dark:border-gray-700 ${
                 firstEvent || (earnings && earnings !== value)
                     ? ""
                     : earnings === value
@@ -202,7 +202,7 @@ const EmploymentRadioInput: React.FC<{
     return (
         <label
             htmlFor={id}
-            className={`radio-wrapper icon-input cursor-pointer flex items-center p-5 pr-10 border-2 border-gray-200 rounded-lg dark:border-gray-700 ${
+            className={`radio-wrapper icon-input cursor-pointer flex items-center p-5 pr-10 border border-gray-200 rounded-lg dark:border-gray-700 ${
                 firstEvent || (status && status !== value)
                     ? ""
                     : status === value
