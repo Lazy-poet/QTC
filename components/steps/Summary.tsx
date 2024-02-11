@@ -369,12 +369,12 @@ const Summary = () => {
                     />
                     <label
                         htmlFor="consent-radio-1"
-                        className="ml-2 -mt-1 font-medium text-gray-900 dark:text-gray-400"
+                        className="ml-2 -mt-1 font-medium text-sm text-gray-500 dark:text-gray-300"
                     >
                         I confirm that the information voluntarily provided by me to Quick Tax Claims Limited (the
                         “Company”) through this form is true, accurate and correct to the best of my knowledge and
-                        belief.
-                        By submitting this information to the Company, I acknowledge and agree with the company’s{" "}
+                        belief. By submitting this information to the Company, I acknowledge and agree with the
+                        company’s{" "}
                         <a
                             href="#"
                             className="text-blue-600 dark:text-blue-500 underline"
@@ -396,12 +396,10 @@ const Summary = () => {
                             Privacy Policy
                         </a>
                         . I further authorise the Company to process my personal data for the purpose of submitting a
-                        claim
-                        for an overpayment of tax on my behalf from HMRC, and I acknowledge and agree that in
-                        consideration
-                        for its services the Company may charge me a commission of 48% of any rebate received on my
-                        behalf
-                        from HMRC.
+                        claim for an overpayment of tax on my behalf from HMRC, I agree to appoint the Company or its
+                        representatives as my nominee in relation to the relevant claim, and I acknowledge and agree
+                        that in consideration for its services the Company may charge me a commission of 48% of any
+                        rebate received on my behalf from HMRC.
                     </label>
                 </div>
                 {/*<div>*/}
