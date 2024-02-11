@@ -1,27 +1,33 @@
+import Confetti from "react-confetti";
+import {useEffect, useState} from "react";
+import {useSystemValues} from "@/contexts/ValueContext";
+import {STEP} from "@/libs/constants";
+import {useInterval} from "@/hooks/useInterval";
+
 const AllDone = () => {
-  return (
-    <div className="mt-6 mb-5">
-      <svg
-        className="checkmark"
-        xmlns="http://www.w3.org/2000/svg"
-        style={{ width: 170, height: 170 }}
-        viewBox="0 0 52 52"
-      >
-        <circle
-          className="checkmark__circle"
-          cx="26"
-          cy="26"
-          r="25"
-          fill="none"
-        />
-        <path
-          className="checkmark__check"
-          fill="none"
-          d="M14.1 27.2l7.1 7.2 16.7-16.8"
-        />
-      </svg>
-    </div>
-  );
+    const {step} = useSystemValues()
+    const [showConfetti, setShowConfetti] = useState(false)
+    const [opacity, setOpacity] = useState(1)
+    const intervalFn = () => {
+        if (step === STEP.ALL_DONE) {
+            setOpacity(op => +(op - .1).toFixed(2));
+        }
+    }
+    useInterval(intervalFn, opacity > 0 ? 500 : null)
+
+    useEffect(() => {
+        if (step === STEP.ALL_DONE) {
+            setOpacity(1)
+            setShowConfetti(true);
+            setTimeout(() => setShowConfetti(false), 6000)
+        }
+    }, [step])
+    return (
+        <>
+            {showConfetti && <Confetti width={800} height={300} opacity={opacity}/>}
+        </>
+
+    );
 };
 
 export default AllDone;

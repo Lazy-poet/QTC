@@ -9,7 +9,7 @@ import { ThemeProvider } from "@/contexts/ThemeContext";
 import React, { useEffect } from "react";
 import getConfig from "next/config";
 
-start();
+// start();
 export const ErrorBoundary = Bugsnag.isStarted()
   ? Bugsnag.getPlugin("react")!.createErrorBoundary(React)
   : () => null;
@@ -27,9 +27,7 @@ export default function App({ Component, pageProps }: AppProps) {
   return (
     <ValueProvider>
       <ThemeProvider>
-        <ErrorBoundary>
           <Component {...pageProps} />
-        </ErrorBoundary>
       </ThemeProvider>
     </ValueProvider>
   );

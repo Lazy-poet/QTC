@@ -1,7 +1,7 @@
 /**DAN ABRAMOV's useInterval hook */
 import { useEffect, useRef } from "react";
 
-export function useInterval(callback: () => void, delay: number) {
+export function useInterval(callback: () => void, delay: number | null) {
   const savedCallback = useRef<any>();
 
   // Remember the latest callback.

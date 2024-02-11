@@ -3,7 +3,7 @@ import Bugsnag from "@bugsnag/js";
 import ip from "ip";
 import type { NextApiRequest, NextApiResponse } from "next";
 
-start();
+// start();
 
 export default function handler(req: NextApiRequest, res: NextApiResponse<{}>) {
   try {
@@ -22,11 +22,11 @@ export default function handler(req: NextApiRequest, res: NextApiResponse<{}>) {
     }
     res.json({ userIp });
   } catch (e: any) {
-    Bugsnag.notify(e, function (event) {
-      event.severity = "error";
-      event.context = "calling-ip-api";
-      event.addMetadata("request", req);
-    });
+    // Bugsnag.notify(e, function (event) {
+    //   event.severity = "error";
+    //   event.context = "calling-ip-api";
+    //   event.addMetadata("request", req);
+    // });
     res.status(500).json(
       JSON.stringify({
         error: e.message,
