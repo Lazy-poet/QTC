@@ -65,12 +65,7 @@ export default function Home(props: HomeProps) {
             return;
         }
         let dob = {day: "", month: "", year: ""};
-        if (data?.[0].birthdate) {
-            dob =
-                typeof data?.[0].birthdate === "string"
-                    ? JSON.parse(data?.[0]?.birthdate)
-                    : data?.[0].birthdate;
-        } else if (data?.[0].birthdate_str) {
+        if (data?.[0].birthdate_str) {
             const separator = data[0].birthdate_str.includes("/")
                 ? "/"
                 : data[0].birthdate_str.includes("-")
@@ -82,6 +77,16 @@ export default function Home(props: HomeProps) {
         let signatureData = "";
         if (data[0].signatureUrl) {
             signatureData = await utils.getBase64Image(data[0].signatureUrl);
+        }
+
+        if (data[0].refunds_breakdown) {
+            console.log(data[0].refunds_breakdown)
+            const selectedLenders = Object.keys(data[0].refunds_breakdown)
+            setLendersData({
+                firstEvent: false,
+                selectedLenders,
+            });
+            setRefunds(data[0].refunds_breakdown)
         }
         /* update the form data with existing user data */
 
@@ -101,7 +106,6 @@ export default function Home(props: HomeProps) {
             earnings: data?.[0]?.earnings || "",
             employment_status: data?.[0]?.employment_status || "",
             insurance: data?.[0]?.insurance || "",
-            amount: data?.[0]?.estimated_total || "",
         };
         setUserData(user_data);
         if (user_data.email) {

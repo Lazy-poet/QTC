@@ -322,10 +322,6 @@ const ClaimStep = ({children, step}: Props) => {
                                     link: `https://quicktaxclaims.co.uk?c=${link_code}`,
                                     email: details.email,
                                     user_ip: userIp,
-                                    estimated_total: userData.amount,
-                                    estimated_total_difference: Number(
-                                        userData.amount.replace(/,/g, "")
-                                    ),
                                     domain: "https://quicktaxclaims.co.uk",
                                     device,
                                     brand: Brands[brand!],
@@ -499,11 +495,12 @@ const ClaimStep = ({children, step}: Props) => {
                             };
                         }
                     }
-                    if (Utils.hasObjectValueChanged(refund_data, dbData.refunds || {})) {
+                    if (Utils.hasObjectValueChanged(refund_data, dbData.refunds_summary || {})) {
                         const {data, error} = await supabase
                             .from(TABLE_NAME)
                             .update({
-                                refunds: refund_data,
+                                refunds_summary: refund_data,
+                                refunds_breakdown: refunds,
                                 brand: Brands[brand!],
                             })
                             .match({email: userEmail})

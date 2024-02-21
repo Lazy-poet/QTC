@@ -144,8 +144,12 @@ const Lenders = () => {
                         ...base,
                         background: theme === THEME.LIGHT ? "#E1EFFE" : "#1F2937",
                         color: theme === THEME.LIGHT ? "#1E429F" : "#fff",
-                        padding: "4px 10px",
-                        borderRadius: "20px"
+                        padding: "6px 12px",
+                        borderRadius: "20px",
+                        '> div:first-child': {
+                            padding: 0,
+                            paddingLeft: 0,
+                        }
                     }),
                     multiValueRemove: (base) => ({
                         ...base,
@@ -153,11 +157,13 @@ const Lenders = () => {
                         height: '20px',
                         width: '20px',
                         borderRadius: '50%',
-                        margin: "auto 5px",
+                        margin: "auto 0px auto 8px",
                         padding: 0,
                         display: 'grid',
-                        placeItems: 'center'
+                        placeItems: 'center',
+
                     }),
+
                     multiValueLabel: (base) => ({
                         ...base,
                         color: theme === THEME.LIGHT ? "#1E429F" : "#fff",

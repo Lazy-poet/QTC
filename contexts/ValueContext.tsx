@@ -27,7 +27,6 @@ export type UserData = {
     month: string;
     year: string;
     earnings: Earnings;
-    amount: string;
     employment_status: EmploymentStatus;
     signatureData: string;
     insurance: string;
@@ -103,7 +102,6 @@ const useValue = () => {
         selectedLenders: [],
         firstEvent: true,
     });
-    const [showTableMenu, setShowTableMenu] = useState(false)
     const [tableMenuPosition, setTableMenuPosition] = useState({
         x: 0, y: 0, show: false, id: ''
     });

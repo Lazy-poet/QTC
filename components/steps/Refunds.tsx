@@ -108,7 +108,7 @@ const Refunds = () => {
                                 <div className={"flex justify-between items-end"}>
                                     <span className={"text-lg leading-tight"}>Select year</span>
                                     <span
-                                        className={" w-fit gap-2 flex items-center justify-between bg-blue-100 text-blue-800 font-medium  px-2.5 py-1 rounded-full dark:bg-blue-900 dark:text-blue-300"}>
+                                        className={" w-fit gap-2 flex items-center justify-between bg-blue-100 text-blue-800 font-medium  px-3 py-1.5 rounded-full dark:bg-blue-900 dark:text-blue-300"}>
                 {lender}
                                         <span role="button"
                                               className="dark:bg-gray-800 bg-blue-300  hover:bg-[#FFBDAD] hover:text-[#DE350B] h-5 w-5 rounded-full inline-flex items-center justify-center"
