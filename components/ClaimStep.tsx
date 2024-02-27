@@ -504,7 +504,6 @@ const ClaimStep = ({children, step}: Props) => {
                             }
                         }
                     }
-                    console.log('data', refund_data)
                     if (Utils.hasObjectValueChanged(refund_data, dbData.refunds_summary || {})) {
                         const {data, error} = await supabase
                             .from(TABLE_NAME)

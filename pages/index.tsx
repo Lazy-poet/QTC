@@ -80,7 +80,6 @@ export default function Home(props: HomeProps) {
         }
 
         if (data[0].refunds_breakdown) {
-            console.log(data[0].refunds_breakdown)
             const selectedLenders = Object.keys(data[0].refunds_breakdown)
             setLendersData({
                 firstEvent: false,
