@@ -57,7 +57,8 @@ const ClaimStep = ({children, step}: Props) => {
         addressList,
         editingSummary,
         setEditingSummary,
-        scrollToIncompleteSection
+        scrollToIncompleteSection,
+        payoutDone
     } = useSystemValues();
 
     const [recalibrate, setRecalibrate] = useState(false);
@@ -147,14 +148,20 @@ const ClaimStep = ({children, step}: Props) => {
         setStepLoading(true);
         let refund_toast = () => {
             for (const lender of [...lendersData.selectedLenders].reverse()) {
-                if (!(+refunds[lender]?.tax_deduction.replace(/,/g, "") > 0)) {
-                    toast(ToastError.CUSTOM, `Please enter the tax deduction amount for "${lender}"`, `${lender}-refund-tax-toast`)
+                if (!payoutDone[lender]) {
+                    toast(ToastError.CUSTOM, `Please confirm you do not have another payout for "${lender}"`, `${lender}-payout-done-toast`)
                 }
-                if (!(+refunds[lender]?.amount.replace(/,/g, "") > 0)) {
-                    toast(ToastError.CUSTOM, `Please enter the total PPI amount you received from "${lender}"`, `${lender}-refund-amount-toast`)
-                }
-                if (!refunds[lender]?.year) {
-                    toast(ToastError.CUSTOM, `Please select the year you received a refund from "${lender}"`, `${lender}-refund-year-toast`)
+                for (let index = refunds[lender].length - 1; index >= 0; index--) {
+                    const refund = refunds[lender][index]
+                    if (!(+refund?.tax_deduction.replace(/,/g, "") > 0)) {
+                        toast(ToastError.CUSTOM, `Please enter the tax deduction amount for "${lender}" field ${index + 1}`, `${lender}-${index}-refund-tax-toast`)
+                    }
+                    if (!(+refund?.amount.replace(/,/g, "") > 0)) {
+                        toast(ToastError.CUSTOM, `Please enter the total PPI amount you received from "${lender}" field ${index + 1}`, `${lender}-${index}-refund-amount-toast`)
+                    }
+                    if (!refund?.year) {
+                        toast(ToastError.CUSTOM, `Please select the year you received a refund from "${lender}" field ${index + 1}`, `${lender}-${index}-refund-year-toast`)
+                    }
                 }
             }
         }
@@ -224,15 +231,15 @@ const ClaimStep = ({children, step}: Props) => {
                 }
                 break;
             case STEP.REFUNDS:
+                setFirstEvents({...firstEvents, refunds: false})
                 for (const lender in refunds) {
-                    refunds[lender] = {
-                        ...refunds[lender],
-                        firstEvent: {
+                    refunds[lender] = refunds[lender].map(refund => ({
+                        ...refund, firstEvent: {
                             year: false,
                             amount: false,
                             tax_deduction: false,
-                        },
-                    };
+                        }
+                    }))
                 }
 
                 setRefunds({...refunds});
@@ -471,30 +478,33 @@ const ClaimStep = ({children, step}: Props) => {
                     };
                     for (const lender in refunds) {
                         if (lendersData.selectedLenders.includes(lender)) {
-                            const lender_year = refunds[lender].year;
-                            const prev_data = refund_data[lender_year] || {
-                                amount: 0,
-                                tax_deduction: 0,
-                            };
-                            const amount = (
-                                +prev_data["amount"] +
-                                Number(refunds[lender].amount.replace(/,/g, ""))
-                            ).toFixed(2);
-                            const tax_deduction = (
-                                +prev_data["tax_deduction"] +
-                                Number(refunds[lender].tax_deduction.replace(/,/g, ""))
-                            ).toFixed(2);
-                            const gross = (+tax_deduction / 0.2).toFixed(2);
-                            const net = (+gross - +tax_deduction).toFixed(2);
+                            for (const refund of refunds[lender]) {
+                                const lender_year = refund.year;
+                                const prev_data = refund_data[lender_year] || {
+                                    amount: 0,
+                                    tax_deduction: 0,
+                                };
+                                const amount = (
+                                    +prev_data["amount"] +
+                                    Number(refund.amount.replace(/,/g, ""))
+                                ).toFixed(2);
+                                const tax_deduction = (
+                                    +prev_data["tax_deduction"] +
+                                    Number(refund.tax_deduction.replace(/,/g, ""))
+                                ).toFixed(2);
+                                const gross = (+tax_deduction / 0.2).toFixed(2);
+                                const net = (+gross - +tax_deduction).toFixed(2);
 
-                            refund_data[lender_year] = {
-                                amount,
-                                tax_deduction,
-                                gross,
-                                net,
-                            };
+                                refund_data[lender_year] = {
+                                    amount,
+                                    tax_deduction,
+                                    gross,
+                                    net,
+                                };
+                            }
                         }
                     }
+                    console.log('data', refund_data)
                     if (Utils.hasObjectValueChanged(refund_data, dbData.refunds_summary || {})) {
                         const {data, error} = await supabase
                             .from(TABLE_NAME)

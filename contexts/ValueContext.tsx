@@ -44,6 +44,7 @@ export type FirstEvents = {
     lendersData: boolean;
     otherLender: boolean;
     amount: boolean;
+    refunds: boolean;
     signatureTermsChecked: boolean;
     summary: boolean;
     details: boolean
@@ -58,7 +59,7 @@ export type REFUNDS = Record<
         firstEvent: {
             [key: string]: boolean;
         };
-    }
+    }[]
 >;
 export type LendersData = {
     selectedLenders: string[];
@@ -105,8 +106,6 @@ const useValue = () => {
     const [tableMenuPosition, setTableMenuPosition] = useState({
         x: 0, y: 0, show: false, id: ''
     });
-
-
     const [userData, setUserData] = useState({
         firstName: "",
         lastName: "",
@@ -144,7 +143,8 @@ const useValue = () => {
         lendersData: true,
         otherLender: true,
         summary: true,
-        details: true
+        details: true,
+        refunds: true
     });
     const [manualAddr, setManualAddr] = useState({
         addressLine1: "",
@@ -165,6 +165,10 @@ const useValue = () => {
         tax_years: {},
     });
     const [editingSummary, setEditingSummary] = useState(false)
+    const [payoutDone, setPayoutDone] = useState<Record<string, boolean>>(lendersData.selectedLenders.reduce((obj, key) => ({
+        ...obj,
+        [key]: false
+    }), {}))
     const TABLE_NAME = useAutoComplete
         ? "AutoComplete"
         : userData.employment_status === EmploymentStatus.SELF_EMPLOYED
@@ -241,14 +245,22 @@ const useValue = () => {
                 }
                 break;
             case STEP.REFUNDS:
-                for (const lender of lendersData.selectedLenders) {
-                    if (!(refunds[lender]?.amount &&
-                        Number(refunds[lender].amount.replace(/,/g, "")) > 0 &&
-                        Number(refunds[lender].tax_deduction.replace(/,/g, "")) > 0 &&
-                        refunds[lender]?.year)) {
-                        scrollToTop(getElementTop(lender + '-' + SectionIds.REFUNDS))
-                        break;
+                parentLoop: for (const i in [...lendersData.selectedLenders]) {
+                    const lender = lendersData.selectedLenders[i]
+                    for (let j = 0; j < refunds[lender].length; j++) {
+                        if (!(refunds[lender][j]?.amount &&
+                            Number(refunds[lender][j].amount.replace(/,/g, "")) > 0 &&
+                            Number(refunds[lender][j].tax_deduction.replace(/,/g, "")) > 0 &&
+                            refunds[lender][j]?.year)) {
+                            scrollToTop(getElementTop(lender + '-' + j + '-' + SectionIds.REFUNDS))
+                            break parentLoop;
+                        }
+                        if (j === refunds[lender].length - 1 && !payoutDone[lender]) {
+                            scrollToTop(getElementTop(lender + '-' + j + '-' + SectionIds.REFUNDS))
+                            break parentLoop;
+                        }
                     }
+
                 }
                 break;
             case STEP.CONTACT:
@@ -264,6 +276,8 @@ const useValue = () => {
                 } else if (!address || !detailsChecked) {
                     scrollToTop(getElementTop(SectionIds.CONTACT_CONFIRM))
                 }
+                break;
+            case STEP.SUMMARY:
                 break;
             default:
                 scrollToTop()
@@ -497,7 +511,9 @@ const useValue = () => {
         editingSummary,
         setEditingSummary,
         tableMenuPosition,
-        setTableMenuPosition
+        setTableMenuPosition,
+        payoutDone,
+        setPayoutDone
     };
 };
 
@@ -590,6 +606,8 @@ interface Value {
     setEditingSummary: Dispatch<SetStateAction<boolean>>,
     tableMenuPosition: { x: number, y: number, show: boolean, id: string }
     setTableMenuPosition: Dispatch<SetStateAction<{ x: number, y: number, show: boolean, id: string }>>,
+    payoutDone: Record<string, boolean>,
+    setPayoutDone: Dispatch<SetStateAction<Record<string, boolean>>>
 }
 
 export const ValueContext = createContext({} as Value);

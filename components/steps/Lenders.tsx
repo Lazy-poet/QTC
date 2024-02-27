@@ -64,8 +64,8 @@ const Lenders = () => {
             }
         }
         for (const value of values) {
-            if (!(value in refunds)) {
-                refunds[value] = {
+            if (!(value in refunds) || refunds[value].length === 0) {
+                refunds[value] = [{
                     year: "",
                     amount: "",
                     tax_deduction: "",
@@ -74,7 +74,7 @@ const Lenders = () => {
                         amount: true,
                         tax_deduction: true,
                     },
-                };
+                }];
             }
         }
 
