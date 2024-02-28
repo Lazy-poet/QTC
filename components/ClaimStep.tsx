@@ -142,6 +142,7 @@ const ClaimStep = ({children, step}: Props) => {
             toast(ToastError.POSTCODE);
         }
     }
+    const INDEXES = ["first", "second", "third", "fourth", "fifth"];
 
     const nextStep = async () => {
         let proceed = false;
@@ -154,13 +155,13 @@ const ClaimStep = ({children, step}: Props) => {
                 for (let index = refunds[lender].length - 1; index >= 0; index--) {
                     const refund = refunds[lender][index]
                     if (!(+refund?.tax_deduction.replace(/,/g, "") > 0)) {
-                        toast(ToastError.CUSTOM, `Please enter the tax deduction amount for "${lender}" field ${index + 1}`, `${lender}-${index}-refund-tax-toast`)
+                        toast(ToastError.CUSTOM, `Please enter the ${INDEXES[index]} tax deduction amount for "${lender}"`, `${lender}-${index}-refund-tax-toast`)
                     }
                     if (!(+refund?.amount.replace(/,/g, "") > 0)) {
-                        toast(ToastError.CUSTOM, `Please enter the total PPI amount you received from "${lender}" field ${index + 1}`, `${lender}-${index}-refund-amount-toast`)
+                        toast(ToastError.CUSTOM, `Please enter the ${INDEXES[index]} total PPI amount you received from "${lender}"`, `${lender}-${index}-refund-amount-toast`)
                     }
                     if (!refund?.year) {
-                        toast(ToastError.CUSTOM, `Please select the year you received a refund from "${lender}" field ${index + 1}`, `${lender}-${index}-refund-year-toast`)
+                        toast(ToastError.CUSTOM, `Please select the year you received a ${INDEXES[index]} refund from "${lender}"`, `${lender}-${index}-refund-year-toast`)
                     }
                 }
             }
