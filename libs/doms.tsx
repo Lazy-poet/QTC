@@ -22,7 +22,7 @@ const ALL_DONE = () => {
     });
     const deduction_value = GBP.format(Math.round(
         Object.keys(refunds).reduce((total, item) => {
-            return (total + +refunds[item].reduce((totalDeduction, refund) => totalDeduction + +refund.tax_deduction.replace(/,/g, ""), 0));
+            return (total + (0.52 * +refunds[item].reduce((totalDeduction, refund) => totalDeduction + +refund.tax_deduction.replace(/,/g, ""), 0)));
         }, 0)
     ));
 
