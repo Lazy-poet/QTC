@@ -174,6 +174,7 @@ const Lenders = () => {
                         marginLeft: "5px",
                         fontSize: '16px',
                         color: "#6B7280",
+                        opacity: theme === THEME.DARK ? 0.75 : 0.25,
                         '@media (min-width: 640px)': {
                             fontSize: "18px",
                         }

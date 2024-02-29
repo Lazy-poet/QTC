@@ -294,17 +294,18 @@ const Summary = () => {
                     <DropdownMenu/>
                 </>}
             <div className="flex flex-col gap-3 items-start mb-4 mt-1 text-sm">
-                <div onClick={() => setCheckedboxes({...checkedboxes, consent1: !checkedboxes.consent1})}>
+                <div className={"w-fit"}
+                     onClick={() => setCheckedboxes({...checkedboxes, consent1: !checkedboxes.consent1})}>
                     <input
                         id="consent-radio-1"
-                        type="radio"
+                        type="checkbox"
                         value=""
                         checked={checkedboxes.consent1}
                         className={`w-4 h-4 text-blue-600 bg-gray-100 ${
                             !firstEvents.summary && !checkedboxes.consent1
                                 ? "border-red-600 "
                                 : "border-gray-300 dark:border-gray-600"
-                        } w-4 h-4 text-blue-600 bg-gray-100 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 cursor-pointer`}
+                        } w-4 h-4 text-blue-600 bg-gray-100 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 cursor-pointer`}
                         onChange={(e) =>
                             setCheckedboxes({...checkedboxes, consent1: e.target.checked})
                         }

@@ -111,9 +111,9 @@ const Refunds = () => {
                                }
                                setRefunds({...refunds})
                            }}
-                           className={`w-fit flex items-center flex-shrink-0 text-base font-medium text-primary-600 dark:text-primary-500  ${refunds[lender].length === 5 || payoutDone[lender] ? "cursor-not-allowed opacity-50 text-[currentColor] dark:text-[currentColor] hover:none" : "hover:underline"}`}>
+                           className={`w-fit flex items-center flex-shrink-0 text-base font-medium text-primary-600 dark:text-primary-500  ${refunds[lender].length === 5 || payoutDone[lender] ? "cursor-not-allowed opacity-50 text-[currentColor] dark:text-[currentColor] no-underline" : "underline"}`}>
                             <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"
-                                 className="mr-1"
+                                 className="mr-2"
                                  aria-hidden="true"
                                  xmlns="http://www.w3.org/2000/svg">
                                 <path fillRule="evenodd" clipRule="evenodd"
@@ -124,7 +124,7 @@ const Refunds = () => {
 
                             Add another payout for {lender}
                         </a>
-                        <div className={"flex items-center"} onClick={() => {
+                        <div className={"flex items-center w-fit"} onClick={() => {
                             setPayoutDone({
                                 ...payoutDone,
                                 [lender]: !payoutDone[lender] && refunds[lender].length < 5
@@ -133,13 +133,13 @@ const Refunds = () => {
                         }>
                             <input
                                 id={`payout-done-${lender}`}
-                                type="radio"
+                                type="checkbox"
                                 value=""
-                                className={`w-4 h-4 mr-1 text-blue-600 bg-gray-100 ${
+                                className={`w-4 h-4 mr-2 text-blue-600 bg-gray-100 ${
                                     !firstEvents.refunds && !payoutDone[lender]
                                         ? "border-red-600 "
                                         : "border-gray-300 dark:border-gray-600"
-                                } w-4 h-4 text-blue-600 bg-gray-100 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 cursor-pointer`}
+                                }w-4 h-4 text-blue-600 bg-gray-100 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700`}
                                 checked={payoutDone[lender] || refunds[lender].length === 5}
                                 onChange={(e) => {
                                     setPayoutDone({...payoutDone, [lender]: e.target.checked})
@@ -148,10 +148,10 @@ const Refunds = () => {
                             />
                             <label
                                 htmlFor={`payout-done-${lender}`}
-                                className=" font-medium text-gray-900 dark:text-gray-400 cursor-pointer"
+                                className="font-medium text-gray-900 dark:text-gray-400 cursor-pointer"
                                 onClick={e => e.preventDefault()}
                             >
-                                <span>I don&apos;t have another payout</span>
+                                <span>I don&apos;t have another payout for {lender}</span>
                             </label>
                         </div>
                     </div>
