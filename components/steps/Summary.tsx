@@ -1,8 +1,7 @@
 import {REFUNDS, UserData, useSystemValues} from "@/contexts/ValueContext";
-import {ChangeEvent, FocusEvent, useEffect, useState} from "react";
+import {useEffect, useState} from "react";
 import Utils from "@/libs/utils";
 import EditableCurrencyField from "@/components/EditableCurrencyField";
-import {calculateTaxDeduction} from "@/components/steps/Refunds";
 import {FormControl, MenuItem, Select} from "@mui/material";
 import {Brands, STEP, ToastError} from "@/libs/constants";
 import {toast} from "sonner";
@@ -54,7 +53,6 @@ const UserDetailsTable = ({fields}: Props) => {
 };
 
 const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
-    const {setRefunds} = useSystemValues();
     // const focusCol = (id: string) => {
     //     const el = document.getElementById(`row-${id}`);
     //     if (el) {
@@ -65,31 +63,14 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
     // };
 
 
-    const handleChange = (
-        field: "year" | "amount" | "tax_deduction",
-        lender: string,
-        value: string
-    ) => {
-        setRefunds((prev) => ({
-            ...prev,
-            [lender]: {
-                ...prev[lender],
-                [field]: value,
-                firstEvent: {
-                    ...prev[lender].firstEvent,
-                    [field]: false,
-                },
-            },
-        }));
-    };
     const [editableLender, _] = useState<string | null>(null);
 
-    const arr = Object.keys(refunds).map((key) => ({
-        bank: key,
-        amount: refunds[key].amount,
-        year: refunds[key].year,
-        tax_deduction: refunds[key].tax_deduction,
-    }));
+    const arr = Object.keys(refunds).reduce((result, key) => {
+        for (const {amount, year, tax_deduction} of refunds[key]) {
+            result.push({bank: key, amount, year, tax_deduction})
+        }
+        return result
+    }, [] as Record<string, any>[]);
     return (
         <div className="relative overflow-x-auto hidden table:table-header-group  ">
             <h3 className="font-semibold text-gray-900 text-lg dark:text-white mb-2">
@@ -137,7 +118,6 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
                                             <Select
                                                 className="py-[5px] px-[2px] bg-gray-50 border border-gray-300 text-gray-900 text-base rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                                                 value={refund.year || ""}
-                                                onChange={(e) => handleChange("year", refund.bank, e.target.value)}
                                                 displayEmpty
                                             >
                                                 <MenuItem sx={{fontSize: '16px'}} value="" disabled selected>
@@ -168,33 +148,8 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
                                         <EditableCurrencyField
                                             className={"hidden"}
                                             id={`editabble-${refund.bank}-amt`}
-                                            value={refunds[refund.bank]?.amount + "" || ""}
+                                            value={refund.amount + "" || ""}
                                             label=""
-                                            onChange={(e: ChangeEvent<HTMLInputElement>) => {
-                                                handleChange("amount", refund.bank, e.target.value);
-                                                if (Number(e.target.value.replace(",", "")) > 0) {
-                                                    handleChange(
-                                                        "tax_deduction",
-                                                        refund.bank,
-                                                        calculateTaxDeduction(e.target.value)
-                                                    );
-                                                } else {
-                                                    handleChange("tax_deduction", refund.bank, "");
-                                                    setRefunds((prev) => ({
-                                                        ...prev,
-                                                        [refund.bank]: {
-                                                            ...prev[refund.bank],
-                                                            firstEvent: {
-                                                                ...prev[refund.bank].firstEvent,
-                                                                tax_deduction: true,
-                                                            },
-                                                        },
-                                                    }));
-                                                }
-                                            }}
-                                            onBlur={(e: FocusEvent<HTMLInputElement>) => {
-                                                handleChange("amount", refund.bank, e.target.value);
-                                            }}
                                             errorClass={
                                                 Number(refund.amount.replace(/,/g, "")) > 0
                                                     ? ""
@@ -218,22 +173,8 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
                                     {editable ? (
                                         <EditableCurrencyField
                                             id={`editabble-${refund.bank}-taxd`}
-                                            value={refunds[refund.bank]?.tax_deduction + "" || ""}
+                                            value={refund?.tax_deduction + "" || ""}
                                             label=""
-                                            onChange={(e: ChangeEvent<HTMLInputElement>) => {
-                                                handleChange(
-                                                    "tax_deduction",
-                                                    refund.bank,
-                                                    e.target.value
-                                                );
-                                            }}
-                                            onBlur={(e: FocusEvent<HTMLInputElement>) => {
-                                                handleChange(
-                                                    "tax_deduction",
-                                                    refund.bank,
-                                                    e.target.value
-                                                );
-                                            }}
                                             errorClass={
                                                 Number(refund.tax_deduction.replace(/,/g, "")) > 0
                                                     ? ""
@@ -255,7 +196,8 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
                                 </td>
 
                                 <td className="px-6 py-4 text-center">
-                                    <Meatballs id={refund.bank}/>
+                                    {/*id is passed like this so we can extract both lender and year when we need them*/}
+                                    <Meatballs id={`${refund.bank}-${refund.year}`}/>
 
                                 </td>
                             </tr>
@@ -352,17 +294,18 @@ const Summary = () => {
                     <DropdownMenu/>
                 </>}
             <div className="flex flex-col gap-3 items-start mb-4 mt-1 text-sm">
-                <div>
+                <div className={"w-fit"}
+                     onClick={() => setCheckedboxes({...checkedboxes, consent1: !checkedboxes.consent1})}>
                     <input
                         id="consent-radio-1"
-                        type="radio"
+                        type="checkbox"
                         value=""
                         checked={checkedboxes.consent1}
                         className={`w-4 h-4 text-blue-600 bg-gray-100 ${
                             !firstEvents.summary && !checkedboxes.consent1
                                 ? "border-red-600 "
                                 : "border-gray-300 dark:border-gray-600"
-                        } w-4 h-4 text-blue-600 bg-gray-100 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700`}
+                        } w-4 h-4 text-blue-600 bg-gray-100 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 cursor-pointer`}
                         onChange={(e) =>
                             setCheckedboxes({...checkedboxes, consent1: e.target.checked})
                         }
@@ -370,6 +313,7 @@ const Summary = () => {
                     <label
                         htmlFor="consent-radio-1"
                         className="ml-2 -mt-1 font-medium text-sm text-gray-500 dark:text-gray-300"
+                        onClick={e => e.preventDefault()}
                     >
                         I confirm that the information voluntarily provided by me to Quick Tax Claims Limited (the
                         “Company”) through this form is true, accurate and correct to the best of my knowledge and
@@ -440,15 +384,15 @@ const Summary = () => {
 const MobileClaimSection = () => {
     const {refunds} = useSystemValues()
     const fields = (Object.keys(refunds) as (keyof REFUNDS)[]).reduce((acc, lender) => {
-        const {year, amount, tax_deduction} = refunds[lender];
-        return acc.concat(
-            {
+        for (const {amount, year, tax_deduction} of refunds[lender]) {
+            acc.push({
                 "Lender": lender,
                 "Year": year,
                 "Payout": amount,
                 "Tax": tax_deduction,
-            }
-        );
+            })
+        }
+        return acc
     }, [] as Record<"Lender" | "Year" | "Payout" | "Tax", string>[]);
 
     return (
@@ -461,7 +405,7 @@ const MobileClaimSection = () => {
                     {fields.map((field, index) => {
                         return <div
                             className={`relative py-4 ${index === fields.length - 1 ? "" : " border-b "} dark:border-gray-700`}
-                            key={field.Lender}>
+                            key={field.Lender + field.Year + index}>
                             <div
                                 className={" mb-4 sm:mb-5 px-6 "}>
                                 <dt className="mb-2 font-medium text-gray-900 dark:text-white ">

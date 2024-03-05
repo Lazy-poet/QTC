@@ -2,7 +2,6 @@ import React, {MouseEvent, useEffect} from 'react';
 import Portal from "@/components/Portal";
 import {useSystemValues} from "@/contexts/ValueContext";
 import {STEP} from "@/libs/constants";
-import {toast} from "sonner";
 import Utils from "@/libs/utils";
 
 const Dropdown = () => {
@@ -54,15 +53,15 @@ const Dropdown = () => {
                             <a href="#"
                                onClick={(e) => {
                                    e.preventDefault();
-                                   const lender = tableMenuPosition.id;
-                                   delete refunds[lender];
-                                   toast.dismiss(`${lender}-refund-tax-toast`)
-                                   toast.dismiss(`${lender}-refund-amount-toast`)
-                                   toast.dismiss(`${lender}-refund-year-toast`)
-                                   setLendersData({
-                                       ...lendersData,
-                                       selectedLenders: lendersData.selectedLenders.filter(l => l !== lender)
-                                   })
+                                   const [lender, year] = tableMenuPosition.id.split('-');
+                                   refunds[lender] = refunds[lender].filter(({year: payout_year}) => payout_year.toString() !== year.toString())
+                                   if (refunds[lender].length === 0) {
+                                       setLendersData({
+                                           ...lendersData,
+                                           selectedLenders: lendersData.selectedLenders.filter((l) => l !== lender),
+                                       });
+                                   }
+
                                    setRefunds({...refunds});
                                    clear()
                                }}

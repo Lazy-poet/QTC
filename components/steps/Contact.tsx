@@ -229,7 +229,8 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
                 </div>
                 }
             </div>
-            <div className="flex items-start " id={SectionIds.CONTACT_CONFIRM}>
+            <div className="flex items-start " id={SectionIds.CONTACT_CONFIRM}
+                 onClick={() => setChecked(!checked)}>
                 <input
                     id="radio-confirm-1"
                     type="radio"
@@ -239,7 +240,7 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
                         !firstEvents.details && !checked
                             ? "border-red-600 "
                             : "border-gray-300 dark:border-gray-600"
-                    } w-4 h-4 text-blue-600 bg-gray-100 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700`}
+                    } w-4 h-4 text-blue-600 bg-gray-100 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 cursor-pointer`}
                     onChange={(e) => {
                         if (e.target.checked) {
                             toast.dismiss(ToastError.DETAILS_CONFIRMATION)
@@ -251,6 +252,8 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
                 <label
                     htmlFor="raido-confirm-1"
                     className="ml-2 text-sm font-medium text-gray-500 dark:text-gray-300"
+                    onClick={e => e.preventDefault()}
+
                 >
                     I confirm that I have read the {" "}
                     <a

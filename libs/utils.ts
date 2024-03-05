@@ -1,6 +1,7 @@
 import {ToastError} from "./constants";
 
 import {toast as SonnerToast} from "sonner";
+import {REFUNDS} from "@/contexts/ValueContext";
 
 export const validateEmail = (e: string) => {
     return /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,3}$/i.test(e);
@@ -115,6 +116,13 @@ const enableScroll = () => {
     document.body.style.overflow = 'auto'
 
 };
+
+const validateRefund = (refund: REFUNDS[string][number]) => {
+    return refund?.amount &&
+        Number(refund.amount.replace(/,/g, "")) > 0 &&
+        Number(refund.tax_deduction.replace(/,/g, "")) > 0 &&
+        refund?.year
+}
 export const toast = (id: ToastError, customMessage?: string, customId?: string) => {
     let message: string;
     switch (id) {
@@ -187,6 +195,7 @@ export const toast = (id: ToastError, customMessage?: string, customId?: string)
 
 const exports = {
     validateEmail,
+    validateRefund,
     validatePAYE,
     hasObjectValueChanged,
     isObjectFilled,

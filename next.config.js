@@ -1,11 +1,7 @@
 const execSync = require("child_process").execSync;
 
 const lastCommitCommand = "git rev-parse HEAD";
-/** @type {import('next').NextConfig} */
-const {
-    BugsnagSourceMapUploaderPlugin,
-    BugsnagBuildReporterPlugin,
-} = require("webpack-bugsnag-plugins");
+
 
 const nextConfig = {
     reactStrictMode: true,
@@ -17,15 +13,15 @@ const nextConfig = {
     // assetPrefix: process.env.NODE_ENV === "development" ? "https://work-from-home-2.vercel.app" : 'https://ppi.claimingmadeeasy.com',
     publicRuntimeConfig: {
         site: {
-            name: "QUICK TAX CLAIMS LIMITED",
+            name: "Quick Tax Claims Limited™",
             url:
                 process.env.NODE_ENV === "development"
-                    ? "https://work-from-home-2.vercel.app"
+                    ? "http://localhost:3000"
                     : "https://quicktaxclaims.co.uk/",
-            title: "QUICK TAX CLAIMS LIMITED™ - Refund Tax Claim Platform",
+            title: "Quick Tax Claims Limited™ - Refund Tax Claim Platform",
             description:
-                "QUICK TAX CLAIMS LIMITED™ is a trading style of Ortex Marketing Ltd",
-            socialPreview: "/images/logo.png",
+                "Quick Tax Claims Limited | Company Number: 14377745 | Address: International House, 61 Mosley Street, Manchester, M2 3HZ | info@quicktaxclaims.co.uk",
+            socialPreview: "/images/favicon.png",
             domain: "https://quicktaxclaims.co.uk/",
         },
     },
