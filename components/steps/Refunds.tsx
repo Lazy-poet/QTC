@@ -93,7 +93,7 @@ const Refunds = () => {
                         <a href="#"
                            onClick={(e) => {
                                e.preventDefault();
-                               if (refunds[lender].length === 5 || payoutDone[lender]) {
+                               if (refunds[lender].length === 5) {
                                    return
                                }
                                refunds[lender].push({
@@ -111,7 +111,7 @@ const Refunds = () => {
                                }
                                setRefunds({...refunds})
                            }}
-                           className={`w-fit flex items-center flex-shrink-0 text-base font-medium text-primary-600 dark:text-primary-500  ${refunds[lender].length === 5 || payoutDone[lender] ? "cursor-not-allowed opacity-50 text-[currentColor] dark:text-[currentColor] no-underline" : "underline"}`}>
+                           className={`w-fit mb-4 flex items-center flex-shrink-0 text-base font-medium text-primary-600 dark:text-primary-500  ${refunds[lender].length === 5 ? "cursor-not-allowed opacity-50 text-[currentColor] dark:text-[currentColor] no-underline" : "underline"}`}>
                             <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"
                                  className="mr-2"
                                  aria-hidden="true"
@@ -122,7 +122,7 @@ const Refunds = () => {
                             </svg>
 
 
-                            Add another payout for {lender}
+                            <span>Add another payout for <strong>{lender}</strong></span>
                         </a>
                         <div className={"flex items-center w-fit"} onClick={() => {
                             setPayoutDone({
@@ -148,10 +148,10 @@ const Refunds = () => {
                             />
                             <label
                                 htmlFor={`payout-done-${lender}`}
-                                className="font-medium text-gray-900 dark:text-gray-400 cursor-pointer"
+                                className={`font-medium ${!firstEvents.refunds && !payoutDone[lender] && refunds[lender].length < 5 ? "text-red-600 dark:text-red-500" : "text-gray-900 dark:text-gray-400"} cursor-pointer`}
                                 onClick={e => e.preventDefault()}
                             >
-                                <span>I don&apos;t have another payout for {lender}</span>
+                                <span>I don&apos;t have another payout for <strong>{lender}</strong></span>
                             </label>
                         </div>
                     </div>
@@ -396,20 +396,16 @@ const RefundSection = ({refund, lender, index, setShowModal}: {
                         >
                     <span>
                       Please enter the tax deduction amount.{" "}
-                        <svg
-                            className="w-4 h-4 ms-2 text-gray-400 hover:text-gray-500 inline -mt-1 cursor-pointer text-inherit"
-                            aria-hidden="true"
-                            fill="currentColor"
-                            viewBox="0 0 20 20"
-                            xmlns="http://www.w3.org/2000/svg"
-                            onClick={() => setShowModal(true)}
+                        <a
+                            href="#"
+                            className="text-blue-600 dark:text-blue-500 underline"
+                            onClick={(e) => {
+                                e.preventDefault();
+                                setShowModal(true);
+                            }}
                         >
-                        <path
-                            fillRule="evenodd"
-                            d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z"
-                            clipRule="evenodd"
-                        ></path>
-                      </svg>
+                        Tell me more
+                      </a>
                     </span>
                         </InputHelper>
                     )}
