@@ -127,17 +127,14 @@ const Lenders = () => {
                     input: (base) => ({
                         ...base,
                         height: '50px',
-                        fontSize: '16px',
+                        fontSize: '18px',
                         outline: "none",
                         border: "none"
 
                     }),
                     menu: (base) => ({
                         ...base,
-                        fontSize: '16px',
-                        '@media (min-width: 640px)': {
-                            fontSize: "18px",
-                        }
+                        fontSize: '18px',
 
                     }),
                     multiValue: (base) => ({
@@ -167,12 +164,12 @@ const Lenders = () => {
                     multiValueLabel: (base) => ({
                         ...base,
                         color: theme === THEME.LIGHT ? "#1E429F" : "#fff",
-                        fontSize: '16px',
+                        fontSize: '18px',
                     }),
                     placeholder: (base) => ({
                         ...base,
                         marginLeft: "5px",
-                        fontSize: '16px',
+                        fontSize: '18px',
                         color: "#6B7280",
                         opacity: theme === THEME.DARK ? 0.75 : 0.25,
                         '@media (min-width: 640px)': {

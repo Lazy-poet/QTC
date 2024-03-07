@@ -266,14 +266,14 @@ const RefundSection = ({refund, lender, index, setShowModal}: {
                     <Select
                         id={`${lender}-${index}-refund-year`}
                         name={`${lender}-${index}-refund-year`}
-                        className="p-1 bg-gray-50 border border-gray-300 text-gray-900 sm:text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                        className="p-1 bg-gray-50 border border-gray-300 text-gray-900 text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                         value={refund?.year || ""}
                         onChange={(e) => handleChange("year", lender, e.target.value)}
                         displayEmpty
                         // IconComponent={ExpandMoreIcon}
                     >
                         <MenuItem
-                            sx={{fontSize: {xs: "16px", sm: "18px"}}}
+                            sx={{fontSize: '18px'}}
                             value=""
                             disabled
                             selected
@@ -282,7 +282,7 @@ const RefundSection = ({refund, lender, index, setShowModal}: {
                         </MenuItem>
                         {REFUND_YEARS.map(key => <MenuItem
                             value={key}
-                            sx={{fontSize: {xs: "16px", sm: "18px"}}}
+                            sx={{fontSize: "18px"}}
                             key={key}
                             disabled={!!selectedYears.find(({
                                                                 year,

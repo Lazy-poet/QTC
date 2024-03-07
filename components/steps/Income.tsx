@@ -186,7 +186,7 @@ const EarningsRadioInput: React.FC<{
                     setTimeout(() => nextButtonRef.current!.click(), 100);
                 }}
             />
-            <span className="ml-4 w-full sm:text-lg font-medium">{value}</span>
+            <span className="ml-4 w-full text-lg font-medium">{value}</span>
         </label>
     );
 };
@@ -225,7 +225,7 @@ const EmploymentRadioInput: React.FC<{
                     }
                 }}
             />
-            <span className="ml-4 w-full sm:text-lg font-medium">{value}</span>
+            <span className="ml-4 w-full text-lg font-medium">{value}</span>
         </label>
     );
 };
