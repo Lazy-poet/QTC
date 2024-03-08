@@ -89,7 +89,7 @@ const Refunds = () => {
                         refund
                     }} key={`${lender}-${index}`}/>)
                 }
-                    <div>
+                    <div className={"flex flex-col gap-4"}>
                         <a href="#"
                            onClick={(e) => {
                                e.preventDefault();
@@ -111,7 +111,7 @@ const Refunds = () => {
                                }
                                setRefunds({...refunds})
                            }}
-                           className={`w-fit mb-4 flex items-center flex-shrink-0 text-base font-medium text-primary-600 dark:text-primary-500  ${refunds[lender].length === 5 ? "cursor-not-allowed opacity-50 text-[currentColor] dark:text-[currentColor] no-underline" : "underline"}`}>
+                           className={`w-fit flex items-center flex-shrink-0 text-base font-medium text-primary-600 dark:text-primary-500  ${refunds[lender].length === 5 ? "cursor-not-allowed opacity-50 text-[currentColor] dark:text-[currentColor] no-underline" : "underline"}`}>
                             <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"
                                  className="mr-2"
                                  aria-hidden="true"
