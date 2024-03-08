@@ -93,7 +93,7 @@ const CurrencyTextField = (props: Props) => {
                             placeholder={props.placeholder || "Enter Total Amount"}
                             className="
               bg-gray-50 border border-gray-300 text-gray-900
-              sm:text-lg rounded-lg focus:ring-primary-600 focus:border-primary-600 
+              text-lg rounded-lg focus:ring-primary-600 focus:border-primary-600
               block w-full 
               pl-10
               p-5

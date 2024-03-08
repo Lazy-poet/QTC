@@ -130,7 +130,7 @@ const BasicInfo = ({hero = true}: { hero?: boolean }) => {
                         type="text"
                         name="firstName"
                         id="first-name"
-                        className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-lg rounded-lg block w-full p-4 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white"
+                        className="bg-gray-50 border border-gray-300 text-gray-900 text-lg rounded-lg block w-full p-4 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white"
                         placeholder="e.g. Joe"
                         required
                         maxLength={64}
@@ -177,7 +177,7 @@ const BasicInfo = ({hero = true}: { hero?: boolean }) => {
                         type="text"
                         name="lastName"
                         id="last-name"
-                        className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-lg rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-4 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white"
+                        className="bg-gray-50 border border-gray-300 text-gray-900 text-lg rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-4 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white"
                         placeholder="e.g. Bloggs"
                         required
                         maxLength={64}
@@ -242,7 +242,7 @@ const BasicInfo = ({hero = true}: { hero?: boolean }) => {
                                     <Select
                                         id="day"
                                         name="day"
-                                        className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                        className="bg-gray-50 border border-gray-300 text-gray-900 text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                                         value={userData.day}
                                         onChange={(e) => handleMUISelectChange(e)}
                                         displayEmpty
@@ -255,13 +255,13 @@ const BasicInfo = ({hero = true}: { hero?: boolean }) => {
                                         }
                                     >
                                         <MenuItem value="" disabled
-                                                  sx={{fontSize: {xs: "16px", sm: '18px'}}}>
+                                                  sx={{fontSize: '18px'}}>
                                             Select...
                                         </MenuItem>
                                         {Dates &&
                                             Dates.map((item: string, index: number) => (
                                                 <MenuItem key={index} value={item}
-                                                          sx={{fontSize: {xs: "16px", sm: '18px'}}}>
+                                                          sx={{fontSize: '18px'}}>
                                                     {item}
                                                 </MenuItem>
                                             ))}
@@ -291,7 +291,7 @@ const BasicInfo = ({hero = true}: { hero?: boolean }) => {
                                     <Select
                                         id="month"
                                         name="month"
-                                        className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                        className="bg-gray-50 border border-gray-300 text-gray-900 text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                                         value={userData.month}
                                         onChange={(e) => handleMUISelectChange(e)}
                                         onFocus={() =>
@@ -307,7 +307,7 @@ const BasicInfo = ({hero = true}: { hero?: boolean }) => {
                                         IconComponent={ExpandMoreIcon}
                                     >
                                         <MenuItem value="" disabled
-                                                  sx={{fontSize: {xs: "16px", sm: '18px'}}}>
+                                                  sx={{fontSize: '18px'}}>
                                             Select...
                                         </MenuItem>
                                         {Months &&
@@ -315,7 +315,7 @@ const BasicInfo = ({hero = true}: { hero?: boolean }) => {
                                                 <MenuItem
                                                     key={index}
                                                     value={("0" + (index + 1)).slice(-2)}
-                                                    sx={{fontSize: {xs: "16px", sm: '18px'}}}
+                                                    sx={{fontSize: '18px'}}
                                                 >
                                                     {item}
                                                 </MenuItem>
@@ -350,7 +350,7 @@ const BasicInfo = ({hero = true}: { hero?: boolean }) => {
                                 <Select
                                     id="year"
                                     name="year"
-                                    className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                    className="bg-gray-50 border border-gray-300 text-gray-900 text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                                     value={userData.year}
                                     onChange={(e) => handleMUISelectChange(e)}
                                     onFocus={() =>
@@ -362,13 +362,13 @@ const BasicInfo = ({hero = true}: { hero?: boolean }) => {
                                     displayEmpty
                                     IconComponent={ExpandMoreIcon}
                                 >
-                                    <MenuItem value="" disabled sx={{fontSize: {xs: "16px", sm: '18px'}}}>
+                                    <MenuItem value="" disabled sx={{fontSize: '18px'}}>
                                         Select...
                                     </MenuItem>
                                     {Years &&
                                         Years.map((item: string, index: number) => (
                                             <MenuItem key={index} value={item}
-                                                      sx={{fontSize: {xs: "16px", sm: '18px'}}}>
+                                                      sx={{fontSize: '18px'}}>
                                                 {item}
                                             </MenuItem>
                                         ))}

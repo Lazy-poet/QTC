@@ -3,7 +3,7 @@ import {useSystemValues} from "@/contexts/ValueContext";
 export const TITLES = [
     (_?: string) => "Your income",
     (_?: string) => "Your lenders",
-    (_?: string) => "Your refund(s)",
+    (_?: string) => "Your PPI refund(s)",
     (name?: string) => `Great News, ${name}!`,
     (_?: string) => "Home Address",
     (_?: string) => "Confirm your identity",
@@ -139,8 +139,8 @@ export const SUB_TITLES = (
     onClick: any,
 ) => {
     const subtitles = [
-        "Tell us about your income when you received your refund",
-        "Who issued the refund for your financial mis-selling claim(s)?",
+        "Tell us about your income when you received your PPI refund(s)",
+        "Tell us who issued your PPI refund(s)",
         "Select the year, and input the total amount received and tax deduction for each lender",
         <span key="contact-page">
       You qualify for our service. To initiate your claim, please provide your details below

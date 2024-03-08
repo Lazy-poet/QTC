@@ -89,7 +89,7 @@ const Refunds = () => {
                         refund
                     }} key={`${lender}-${index}`}/>)
                 }
-                    <div>
+                    <div className={"flex flex-col gap-4"}>
                         <a href="#"
                            onClick={(e) => {
                                e.preventDefault();
@@ -111,7 +111,7 @@ const Refunds = () => {
                                }
                                setRefunds({...refunds})
                            }}
-                           className={`w-fit mb-4 flex items-center flex-shrink-0 text-base font-medium text-primary-600 dark:text-primary-500  ${refunds[lender].length === 5 ? "cursor-not-allowed opacity-50 text-[currentColor] dark:text-[currentColor] no-underline" : "underline"}`}>
+                           className={`w-fit flex items-center flex-shrink-0 text-base font-medium text-primary-600 dark:text-primary-500  ${refunds[lender].length === 5 ? "cursor-not-allowed opacity-50 text-[currentColor] dark:text-[currentColor] no-underline" : "underline"}`}>
                             <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"
                                  className="mr-2"
                                  aria-hidden="true"
@@ -266,14 +266,14 @@ const RefundSection = ({refund, lender, index, setShowModal}: {
                     <Select
                         id={`${lender}-${index}-refund-year`}
                         name={`${lender}-${index}-refund-year`}
-                        className="p-1 bg-gray-50 border border-gray-300 text-gray-900 sm:text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                        className="p-1 bg-gray-50 border border-gray-300 text-gray-900 text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                         value={refund?.year || ""}
                         onChange={(e) => handleChange("year", lender, e.target.value)}
                         displayEmpty
                         // IconComponent={ExpandMoreIcon}
                     >
                         <MenuItem
-                            sx={{fontSize: {xs: "16px", sm: "18px"}}}
+                            sx={{fontSize: '18px'}}
                             value=""
                             disabled
                             selected
@@ -282,7 +282,7 @@ const RefundSection = ({refund, lender, index, setShowModal}: {
                         </MenuItem>
                         {REFUND_YEARS.map(key => <MenuItem
                             value={key}
-                            sx={{fontSize: {xs: "16px", sm: "18px"}}}
+                            sx={{fontSize: "18px"}}
                             key={key}
                             disabled={!!selectedYears.find(({
                                                                 year,
