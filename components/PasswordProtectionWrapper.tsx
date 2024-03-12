@@ -1,16 +1,11 @@
-import {createContext, ReactNode, useState, Dispatch, SetStateAction, FC} from "react";
+import {ReactNode, useState, Dispatch, SetStateAction, FC} from "react";
 
-export const PasswordProtectionContext = createContext({} as {
-    authenticated: boolean,
-    setAuthenticated: Dispatch<SetStateAction<boolean>>
-})
 
-const PasswordProtectionProvider = ({children}: { children: ReactNode }) => {
+const PasswordProtectionWrapper = ({children}: { children: ReactNode }) => {
     const [authenticated, setAuthenticated] = useState(false)
-    const enabled = false;
-    return <PasswordProtectionContext.Provider
-        value={{authenticated, setAuthenticated}}>{authenticated || !enabled ? children :
-        <PasswordForm setAuthenticated={setAuthenticated}/>}</PasswordProtectionContext.Provider>
+    const enabled = true;
+    return <>{authenticated || !enabled ? children :
+        <PasswordForm setAuthenticated={setAuthenticated}/>}</>
 }
 
 const PasswordForm: FC<{ setAuthenticated: Dispatch<SetStateAction<boolean>> }> = ({setAuthenticated}) => {
@@ -77,4 +72,4 @@ const PasswordForm: FC<{ setAuthenticated: Dispatch<SetStateAction<boolean>> }> 
         </div>
     </section>
 }
-export default PasswordProtectionProvider
+export default PasswordProtectionWrapper

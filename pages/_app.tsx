@@ -4,7 +4,7 @@ import {ValueProvider} from "@/contexts/ValueContext";
 import {ThemeProvider} from "@/contexts/ThemeContext";
 import React, {useEffect} from "react";
 import getConfig from "next/config";
-import PasswordProtectionProvider from "@/contexts/PasswordProtectionContext";
+import PasswordProtectionWrapper from "@/components/PasswordProtectionWrapper";
 
 export default function App({Component, pageProps}: AppProps) {
     const {publicRuntimeConfig} = getConfig();
@@ -21,9 +21,9 @@ export default function App({Component, pageProps}: AppProps) {
     return (
         <ValueProvider>
             <ThemeProvider>
-                <PasswordProtectionProvider>
+                <PasswordProtectionWrapper>
                     <Component {...pageProps} />
-                </PasswordProtectionProvider>
+                </PasswordProtectionWrapper>
             </ThemeProvider>
         </ValueProvider>
     );
