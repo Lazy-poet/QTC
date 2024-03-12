@@ -1,14 +1,23 @@
 import React, {MouseEvent} from "react";
 import {useSystemValues} from "@/contexts/ValueContext";
-import TempDetails from "./TempDetails";
 import Utils, {toast as customToast} from "@/libs/utils";
 import supabase from "utils/client";
 import {Brands, STEP, ToastError} from "@/libs/constants";
 import {nanoid} from "nanoid";
-import Features from "./Features";
 import NextButton from "@/components/NextButton";
 import BasicInfo from "@/components/BasicInfo";
-import QtcHero from "@/components/QtcHero";
+import dynamic from "next/dynamic";
+import Spinner from "@/components/Spinner";
+
+const QtcHero = dynamic(() => import("@/components/QtcHero"), {
+    loading: () => <Spinner/>,
+});
+const Features = dynamic(() => import("@/components/Features"), {
+    loading: () => <Spinner/>,
+});
+const TempDetails = dynamic(() => import("@/components/TempDetails"), {
+    loading: () => <Spinner/>,
+});
 
 const HeroSection = () => {
     const {

@@ -39,7 +39,7 @@ const QtcHero = () => {
                             src={HeroImg}
                             alt="mockup"
                             quality={100}
-                            priority
+                            loading={"lazy"}
                         />
                     </div>
                 </div>

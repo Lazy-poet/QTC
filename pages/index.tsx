@@ -2,18 +2,15 @@ import {useEffect, useState} from "react";
 import {DBData, STEP} from "@/libs/constants";
 import supabase from "utils/client";
 import {LendersData, REFUNDS, UserData, useSystemValues} from "@/contexts/ValueContext";
-import HeroSection from "@/components/HeroSection";
 import {GetServerSidePropsContext} from "next";
 import Spinner from "@/components/Spinner";
 import dynamic from "next/dynamic";
 import {useRouter} from "next/router";
 import Layout from "@/components/Layout";
-import Loading from "@/components/Loading";
 import {TAX_YEARS} from "@/components/steps/Refunds";
 import {parse} from "postcode";
 import utils from "@/libs/utils";
 import {isMobile, isTablet, mobileModel, mobileVendor,} from "react-device-detect";
-import Faq from "@/components/Faq";
 import {useEmailValidator} from "@/hooks/useEmailValidator";
 import {Toaster} from "sonner";
 
@@ -26,12 +23,36 @@ const Claim = dynamic(() => import("@/components/Claim"), {
         </div>
     ),
 });
+const Faq = dynamic(() => import("@/components/Faq"), {
+    loading: () => (
+        <div
+            className="w-screen h-screen bg-white dark:bg-gray-800 flex items-center justify-center text-gray-600 dark:text-white ">
+            <Spinner/>
+        </div>
+    ),
+});
+const Loading = dynamic(() => import("@/components/Loading"), {
+    loading: () => (
+        <div
+            className="w-screen h-screen bg-white dark:bg-gray-800 flex items-center justify-center text-gray-600 dark:text-white ">
+            <Spinner/>
+        </div>
+    ),
+});
+const HeroSection = dynamic(() => import("@/components/HeroSection"), {
+    loading: () => (
+        <div
+            className="w-screen h-screen bg-white dark:bg-gray-800 flex items-center justify-center text-gray-600 dark:text-white ">
+            <Spinner/>
+        </div>
+    ),
+});
+const PdfViewer = dynamic(() => import("@/components/PdfViewer"));
 
 type HomeProps = {
     link_code: string;
     data: DBData[];
 };
-const PdfViewer = dynamic(() => import("@/components/PdfViewer"));
 export default function Home(props: HomeProps) {
     const {
         setLinkCode,
