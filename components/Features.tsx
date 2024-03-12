@@ -34,7 +34,8 @@ const Features = () => {
                             src={Feature2}
                             alt=""
                             className="mx-auto text-gray-600 dark:text-gray-400"
-                            priority
+                            loading={'lazy'}
+
                         />
                     </a>
                     <a
@@ -46,8 +47,7 @@ const Features = () => {
                             src={Feature3}
                             alt=""
                             className="mx-auto text-gray-600 dark:text-gray-400"
-                            priority
-
+                            loading={'lazy'}
                         />
                     </a>
                     <a
@@ -59,7 +59,7 @@ const Features = () => {
                             src={Feature4}
                             alt=""
                             className="mx-auto text-gray-600 dark:text-gray-400"
-                            priority
+                            loading={'lazy'}
                         />
                     </a>
                 </div>
