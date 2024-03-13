@@ -524,6 +524,14 @@ select:focus + .form-icon {
     outline: 1px solid #fff;
 }
 
+.radio-wrapper:hover {
+    background: #F3F4F6;
+}
+
+.dark .radio-wrapper:hover {
+    background: #4B5563;
+}
+
 .dark .radio-wrapper input:focus {
     outline: 1px solid #111;
 }
