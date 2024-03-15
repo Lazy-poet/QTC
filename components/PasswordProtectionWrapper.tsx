@@ -1,4 +1,5 @@
 import {ReactNode, useState, Dispatch, SetStateAction, FC} from "react";
+import TextInput from "@/components/TextInput";
 
 
 const PasswordProtectionWrapper = ({children}: { children: ReactNode }) => {
@@ -25,15 +26,15 @@ const PasswordForm: FC<{ setAuthenticated: Dispatch<SetStateAction<boolean>> }> 
                     <form className="space-y-6 " action="#">
 
                         <div className={error ? 'error' : ''}>
-                            <label htmlFor="password"
-                                   className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Password</label>
-                            <input type="password" name="password" id="password" placeholder="••••••••"
-                                   value={input}
-                                   onChange={e => setInput(e.target.value)}
-                                   className="bg-gray-50 border border-gray-300 text-gray-900 text-lg rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-4 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white"
-                                   required/>
+                            <TextInput label={"Password"}
+                                       type="password"
+                                       name="password"
+                                       id="password"
+                                       placeholder="••••••••"
+                                       value={input}
+                                       onChange={e => setInput(e.target.value)}
+                            />
                         </div>
-
                         <button type="submit"
                                 onClick={e => {
                                     e.preventDefault();

@@ -3,6 +3,7 @@ import InputHelper from "../InputHelper";
 import {ChangeEvent, useEffect, useState} from "react";
 import {toast} from "sonner";
 import {STEP, ToastError} from "@/libs/constants";
+import TextInput from "@/components/TextInput";
 
 const isNino = require("is-national-insurance-number");
 
@@ -44,48 +45,30 @@ const Insurance = () => {
                                 : "error"
                 }`}
             >
-                <label
-                    htmlFor="insurance"
-                    className="block mb-2 text-lg font-bold text-gray-900 dark:text-white"
+                <TextInput label={"National Insurance number"} icon={<svg
+                    className={`w-5 h-5 text-gray-500 dark:text-gray-400 ${
+                        !firstEvents.insurance &&
+                        !(userData.insurance && isNino(userData.insurance)) &&
+                        !focused &&
+                        "error"
+                    }`}
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 18 20"
                 >
-                    National Insurance number
-                </label>
-
-                <div className="flex">
-                    <div className="icon-input w-full">
-                        <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                            <svg
-                                className={`w-5 h-5 text-gray-500 dark:text-gray-400 ${
-                                    !firstEvents.insurance &&
-                                    !(userData.insurance && isNino(userData.insurance)) &&
-                                    !focused &&
-                                    "error"
-                                }`}
-                                aria-hidden="true"
-                                xmlns="http://www.w3.org/2000/svg"
-                                fill="currentColor"
-                                viewBox="0 0 18 20"
-                            >
-                                <path
-                                    d="m17.351 3.063-8-3a1.009 1.009 0 0 0-.7 0l-8 3A1 1 0 0 0 0 4a19.394 19.394 0 0 0 8.47 15.848 1 1 0 0 0 1.06 0A19.394 19.394 0 0 0 18 4a1 1 0 0 0-.649-.937Zm-3.644 4.644-5 5A1 1 0 0 1 8 13c-.033 0-.065 0-.1-.005a1 1 0 0 1-.733-.44l-2-3a1 1 0 0 1 1.664-1.11l1.323 1.986 4.138-4.138a1 1 0 0 1 1.414 1.414h.001Z"/>
-                            </svg>
-                        </div>
-                        <input
-                            type="text"
-                            name="insurance"
-                            id="insurance"
-                            placeholder="e.g. AB123456C"
-                            className="bg-gray-50 border border-gray-300 text-gray-900 text-lg rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full pl-10 p-4 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white"
-                            required
-                            maxLength={9}
-                            value={userData.insurance}
-                            onChange={handleInputChange}
-                            onFocus={() => setFocused(true)}
-                            onBlur={() => setFocused(false)}
-                        />
-                        <span className="form-icon"></span>
-                    </div>
-                </div>
+                    <path
+                        d="m17.351 3.063-8-3a1.009 1.009 0 0 0-.7 0l-8 3A1 1 0 0 0 0 4a19.394 19.394 0 0 0 8.47 15.848 1 1 0 0 0 1.06 0A19.394 19.394 0 0 0 18 4a1 1 0 0 0-.649-.937Zm-3.644 4.644-5 5A1 1 0 0 1 8 13c-.033 0-.065 0-.1-.005a1 1 0 0 1-.733-.44l-2-3a1 1 0 0 1 1.664-1.11l1.323 1.986 4.138-4.138a1 1 0 0 1 1.414 1.414h.001Z"/>
+                </svg>}
+                           type="text"
+                           name="insurance"
+                           id="insurance"
+                           placeholder="e.g. AB123456C"
+                           value={userData.insurance}
+                           onChange={handleInputChange}
+                           onFocus={() => setFocused(true)}
+                           onBlur={() => setFocused(false)}
+                />
                 {firstEvents.insurance ? (
                     <InputHelper
                         text="You can find your NI number on your payslip, P60, or any letters

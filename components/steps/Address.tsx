@@ -8,6 +8,7 @@ import InputHelper from "../InputHelper";
 import {toast} from "sonner";
 import {STEP, ToastError} from "@/libs/constants";
 import Utils from "@/libs/utils";
+import TextInput from "../TextInput";
 
 const Address = ({offscreen = false}: { offscreen?: boolean }) => {
     const {
@@ -555,29 +556,19 @@ const ManualAddress = ({
                             : "error"
                 }`}
             >
-                <label
-                    htmlFor={`${idPrefix}addressLine1`}
-                    className="block mb-2 text-lg font-bold text-gray-900 dark:text-white"
-                >
-                    Address line 1
-                </label>
-                <div className="relative">
-                    <input
-                        type="text"
-                        id={`${idPrefix}addressLine1`}
-                        name={`addressLine1`}
-                        className=" block w-full p-4 text-lg text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                        // placeholder="e.g. CH5 3UZ"
-                        autoComplete="address-line1"
-                        required
-                        value={manualAddr.addressLine1}
-                        onChange={(e) => {
-                            handleInputChange(e);
-                        }}
-                        onFocus={handleInputFocus}
-                        onBlur={handleInputBlur}
-                    />
-                </div>
+                <TextInput
+                    label={"Address line 1"}
+                    type="text"
+                    id={`${idPrefix}addressLine1`}
+                    name={`addressLine1`}
+                    autoComplete="address-line1"
+                    value={manualAddr.addressLine1}
+                    onChange={(e) => {
+                        handleInputChange(e);
+                    }}
+                    onFocus={handleInputFocus}
+                    onBlur={handleInputBlur}
+                />
             </div>
             <div
                 className={`form-group sm:col-span-2 ${
@@ -588,27 +579,14 @@ const ManualAddress = ({
                             : ""
                 }`}
             >
-                <label
-                    htmlFor={`${idPrefix}addressLine2`}
-                    className="block mb-2 text-lg font-bold text-gray-900 dark:text-white"
-                >
-                    Address line 2
-                </label>
-                <div className="relative">
-                    <input
-                        type="text"
-                        id={`${idPrefix}addressLine2`}
-                        name={`addressLine2`}
-                        autoComplete="address-line2"
-                        className=" block w-full p-4 text-lg text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                        // placeholder="e.g. CH5 3UZ"
-                        required
-                        value={manualAddr.addressLine2}
-                        onChange={(e) => handleInputChange(e)}
-                        onFocus={handleInputFocus}
-                        onBlur={handleInputBlur}
-                    />
-                </div>
+                <TextInput label={"Address line 2"}
+                           id={`${idPrefix}addressLine2`}
+                           name={`addressLine2`}
+                           autoComplete="address-line2"
+                           value={manualAddr.addressLine2 || ''}
+                           onChange={(e) => handleInputChange(e)}
+                           onFocus={handleInputFocus}
+                           onBlur={handleInputBlur}/>
             </div>
             <div
                 className={`form-group sm:col-span-2 ${
@@ -619,27 +597,14 @@ const ManualAddress = ({
                             : "error"
                 }`}
             >
-                <label
-                    htmlFor={`${idPrefix}townOrCity`}
-                    className="block mb-2 text-lg font-bold text-gray-900 dark:text-white"
-                >
-                    Town or city
-                </label>
-                <div className="relative">
-                    <input
-                        type="text"
-                        id={`${idPrefix}townOrCity`}
-                        name={`townOrCity`}
-                        autoComplete="address-level2"
-                        className=" block w-full p-4 text-lg text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                        // placeholder="e.g. CH5 3UZ"
-                        required
-                        value={manualAddr.townOrCity}
-                        onChange={(e) => handleInputChange(e)}
-                        onFocus={handleInputFocus}
-                        onBlur={handleInputBlur}
-                    />
-                </div>
+                <TextInput label={"Town or city"}
+                           id={`${idPrefix}townOrCity`}
+                           name={`townOrCity`}
+                           autoComplete="address-level2"
+                           value={manualAddr.townOrCity}
+                           onChange={(e) => handleInputChange(e)}
+                           onFocus={handleInputFocus}
+                           onBlur={handleInputBlur}/>
             </div>
             <div
                 className={`form-group sm:col-span-2 ${
@@ -650,27 +615,14 @@ const ManualAddress = ({
                             : "error"
                 }`}
             >
-                <label
-                    htmlFor={`${idPrefix}postCode`}
-                    className="block mb-2 text-lg font-bold text-gray-900 dark:text-white"
-                >
-                    Postcode
-                </label>
-                <div className="relative">
-                    <input
-                        type="text"
-                        id={`${idPrefix}postCode`}
-                        name={`postCode`}
-                        autoComplete="postal-code"
-                        className=" block w-full p-4 text-lg text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                        placeholder="e.g. CH5 3UZ"
-                        required
-                        value={manualAddr.postCode}
-                        onChange={(e) => handleInputChange(e)}
-                        onFocus={handleInputFocus}
-                        onBlur={handleInputBlur}
-                    />
-                </div>
+                <TextInput label={"Postcode"} id={`${idPrefix}postCode`}
+                           name={`postCode`}
+                           autoComplete="postal-code"
+                           placeholder="e.g. CH5 3UZ"
+                           value={manualAddr.postCode}
+                           onChange={(e) => handleInputChange(e)}
+                           onFocus={handleInputFocus}
+                           onBlur={handleInputBlur}/>
             </div>
             <a
                 onClick={(e) => {

@@ -6,6 +6,7 @@ import {useSystemValues} from "@/contexts/ValueContext";
 import {SelectChangeEvent} from "@mui/material/Select";
 import {toast} from "sonner";
 import {SectionIds, ToastError} from "@/libs/constants";
+import TextInput from "@/components/TextInput";
 
 const BasicInfo = ({hero = true}: { hero?: boolean }) => {
     const {
@@ -118,32 +119,18 @@ const BasicInfo = ({hero = true}: { hero?: boolean }) => {
                                 : "error"
                 }`}
                 id={SectionIds.NAME}
-            >
-                <label
-                    htmlFor="first-name"
-                    className="block mb-2 text-lg font-bold text-gray-900 dark:text-white"
-                >
-                    First name(s)
-                </label>
-                <div className="icon-input">
-                    <input
-                        type="text"
-                        name="firstName"
+            ><TextInput name="firstName"
                         id="first-name"
-                        className="bg-gray-50 border border-gray-300 text-gray-900 text-lg rounded-lg block w-full p-4 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white"
                         placeholder="e.g. Joe"
-                        required
-                        maxLength={64}
-                        value={userData.firstName}
                         onFocus={() =>
                             setInputFocused((prev) => ({...prev, firstName: true}))
                         }
                         onBlur={handleInputBlur}
                         onChange={handleInputChange}
-                        autoComplete="given-name"
-                    />
-                    <span className="form-icon"></span>
-                </div>
+                        value={userData.firstName}
+                        label={'First name(s)'}
+                        autoComplete="given-name"/>
+
                 {firstEvents.firstName ? (
                     ""
                 ) : !userData.firstName && !inputFocused.firstName ? (
@@ -166,31 +153,17 @@ const BasicInfo = ({hero = true}: { hero?: boolean }) => {
                                 : "error"
                 }`}
             >
-                <label
-                    htmlFor="last-name"
-                    className="block mb-2 text-lg font-bold text-gray-900 dark:text-white"
-                >
-                    Last name
-                </label>
-                <div className="icon-input">
-                    <input
-                        type="text"
-                        name="lastName"
-                        id="last-name"
-                        className="bg-gray-50 border border-gray-300 text-gray-900 text-lg rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-4 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white"
-                        placeholder="e.g. Bloggs"
-                        required
-                        maxLength={64}
-                        value={userData.lastName}
-                        onBlur={handleInputBlur}
-                        onFocus={() =>
-                            setInputFocused((prev) => ({...prev, lastName: true}))
-                        }
-                        onChange={handleInputChange}
-                        autoComplete="family-name"
-                    />
-                    <span className="form-icon"></span>
-                </div>
+                <TextInput label={"Last name"}
+                           name="lastName"
+                           placeholder="e.g. Bloggs"
+                           autoComplete="family-name"
+                           value={userData.lastName}
+                           onFocus={() =>
+                               setInputFocused((prev) => ({...prev, lastName: true}))
+                           }
+                           onBlur={handleInputBlur}
+                           onChange={handleInputChange}
+                           id="last-name"/>
                 {firstEvents.lastName ? (
                     ""
                 ) : !userData.lastName && !inputFocused.lastName ? (

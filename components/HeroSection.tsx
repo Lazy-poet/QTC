@@ -5,7 +5,7 @@ import supabase from "utils/client";
 import {Brands, STEP, ToastError} from "@/libs/constants";
 import {nanoid} from "nanoid";
 import NextButton from "@/components/NextButton";
-import BasicInfo from "@/components/BasicInfo";
+import BasicInfo from "@/components/BasicInfo/BasicInfo";
 import dynamic from "next/dynamic";
 import Spinner from "@/components/Spinner";
 
