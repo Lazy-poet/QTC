@@ -14,7 +14,7 @@ const Insurance = () => {
     const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
         //accept only letters and numbers
         let {name, value} = e.target;
-        value = value.toUpperCase().trim();
+        value = value.toUpperCase().trim().replace(/-/g, '');
 
         const regex = /^[A-Z]{0,2}$|^[A-Z]{2}\d{1,6}$|^[A-Z]{2}\d{6}[A-Z]{1}$/;
         if (value.length && !regex.test(value)) {
@@ -22,7 +22,23 @@ const Insurance = () => {
         }
         handleFormChange(name, value);
     };
-    const valid = userData.insurance && isNino(userData.insurance);
+    const valid = !!(userData.insurance && isNino(userData.insurance.replace(/-/g, '')));
+
+    useEffect(() => {
+        if (focused) {
+            handleFormChange('insurance', userData.insurance.replace(/-/g, ''))
+        } else {
+            if (valid) {
+                handleFormChange('insurance', userData.insurance.replace(/-/g, '').split("").reduce((result, val, i) => {
+                    if (i % 2 === 1) result += val + '-'
+                    else result += val
+                    return result
+                }, ""))
+
+            }
+        }
+    }, [focused, valid]);
+
     useEffect(() => {
         if (step !== STEP.INSURANCE) return
         setStepValid(prev => ({...prev, [STEP.INSURANCE]: valid}))
@@ -38,7 +54,7 @@ const Insurance = () => {
                 className={`form-group sm:col-span-2 ${
                     firstEvents.insurance
                         ? ""
-                        : userData.insurance && isNino(userData.insurance)
+                        : userData.insurance && isNino(userData.insurance.replace(/-/g, ''))
                             ? "success"
                             : focused
                                 ? ""
@@ -48,7 +64,7 @@ const Insurance = () => {
                 <TextInput label={"National Insurance number"} icon={<svg
                     className={`w-5 h-5 text-gray-500 dark:text-gray-400 ${
                         !firstEvents.insurance &&
-                        !(userData.insurance && isNino(userData.insurance)) &&
+                        !(userData.insurance && isNino(userData.insurance.replace(/-/g, ''))) &&
                         !focused &&
                         "error"
                     }`}
@@ -74,7 +90,7 @@ const Insurance = () => {
                         text="You can find your NI number on your payslip, P60, or any letters
             sent to you by HMRC relating to tax and benefits."
                     />
-                ) : (!userData.insurance || !isNino(userData.insurance)) && !focused ? (
+                ) : (!userData.insurance || !isNino(userData.insurance.replace(/-/g, ''))) && !focused ? (
                     <InputHelper
                         text="Please provide a valid National Insurance (NI) number"
                         error
