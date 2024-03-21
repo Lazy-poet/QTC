@@ -395,6 +395,48 @@ const ClaimStep = ({children, step}: Props) => {
 
                 }
                 break;
+            case STEP.NAME:
+                setFirstEvents({...firstEvents, firstName: false, lastName: false});
+                if (stepValid[STEP.NAME]) {
+                    proceed = true
+                } else {
+                    if (userData?.firstName.length < 2) toast(ToastError.FIRST_NAME)
+                    if (userData?.lastName.length < 2) toast(ToastError.LAST_NAME)
+                }
+                break;
+            case STEP.DOB:
+                setFirstEvents({...firstEvents, day: false, year: false, month: false});
+                if (stepValid[STEP.DOB]) {
+                    proceed = true;
+                } else {
+                    if (!userData.year) {
+                        toast(ToastError.BIRTH_YEAR)
+                    }
+
+                    if (!userData.month) {
+                        toast(ToastError.BIRTH_MONTH)
+                    }
+                    if (!userData.day) {
+                        toast(ToastError.BIRTH_DAY)
+                    }
+                }
+                break;
+            case STEP.EMAIL:
+                setFirstEvents({...firstEvents, email: false});
+                if (stepValid[STEP.EMAIL]) {
+                    proceed = true
+                } else {
+                    toast(ToastError.EMAIL)
+                }
+                break;
+            case STEP.PHONE:
+                setFirstEvents({...firstEvents, phone: false});
+                if (stepValid[STEP.PHONE]) {
+                    proceed = true
+                } else {
+                    toast(ToastError.TELEPHONE)
+                }
+                break;
             case STEP.ADDRESS:
                 setFirstEvents({
                     ...firstEvents,

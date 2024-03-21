@@ -401,6 +401,18 @@ const useValue = () => {
                     dbData.phone.startsWith("07") && stepValid[STEP.CONTACT]
                     && detailsChecked
                 );
+            case STEP.NAME:
+                return userData &&
+                    userData.firstName?.length > 1 &&
+                    userData.lastName?.length > 1
+            case STEP.EMAIL:
+                return Utils.validateEmail(userData.email) &&
+                    emailValidation.isValid
+            case STEP.PHONE:
+                return userData.phone?.length === 11 &&
+                    userData.phone?.startsWith("07")
+            case STEP.DOB:
+                return !!(userData.day && userData.month && userData.year)
             case STEP.SIGNATURE:
                 return (
                     stepValid[STEP.SIGNATURE]
@@ -416,7 +428,7 @@ const useValue = () => {
     const getNextStep = () => {
         let i = step + 1;
         while (i < Object.keys(STEP).length * 0.5) {
-            if (brand !== Brands.QTC && i === STEP.ADDRESS) {
+            if ((brand === Brands.QTC && i === STEP.CONTACT) || (brand === Brands.ACG && (i >= STEP.NAME && i <= STEP.ADDRESS))) {
                 i++
                 continue
             }

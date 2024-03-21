@@ -4,7 +4,11 @@ export const TITLES = [
     (_?: string) => "Your income",
     (_?: string) => "Your lenders",
     (_?: string) => "Your PPI refund(s)",
-    (name?: string) => `Great News, ${name}!`,
+    (name?: string) => `Great News${name && name?.length > 1 ? ", " + name : ''}!`,
+    (name?: string) => `Great News${name && name?.length > 1 ? ", " + name : ''}!`,
+    (name?: string) => `Great News${name && name?.length > 1 ? ", " + name : ''}!`,
+    (name?: string) => `Great News${name && name?.length > 1 ? ", " + name : ''}!`,
+    (name?: string) => `Great News${name && name?.length > 1 ? ", " + name : ''}!`,
     (_?: string) => "Home Address",
     (_?: string) => "Confirm your identity",
     (_?: string) => "Summary",
@@ -145,6 +149,19 @@ export const SUB_TITLES = (
         <span key="contact-page">
       You qualify for our service. To initiate your claim, please provide your details below
     </span>,
+
+        <span key="name-page">
+      You qualify for our service. To initiate your claim, please provide your details below
+    </span>,
+        <span key="dob-page">
+      You qualify for our service. To initiate your claim, please provide your details below
+    </span>,
+        <span key="email-page">
+      You qualify for our service. To initiate your claim, please provide your details below
+    </span>,
+        <span key="phone-page">
+      You qualify for our service. To initiate your claim, please provide your details below
+    </span>,
         "Please enter your current address",
         <span key="insurance">
       Your National Insurance (NI) number is required for HMRC to verify your
@@ -207,6 +224,10 @@ export const NEXT_BUTTON_TEXTS = [
     "Continue",
     "Continue",
     "Continue",
+    "Continue",
+    "Continue",
+    "Continue",
+    "Continue",
     "Submit",
 ];
 
@@ -230,8 +251,8 @@ export const ACG_NEXT_BUTTON_TIMERS = [
     "4 seconds remaining...",
     "0 seconds remaining...",
 ];
-export const QTC_PERCENTS = [13, 20, 40, 73, 80, 87, 93, 100];
-export const ACG_PERCENTS = [20, 33, 40, 60, 80, 87, 93, 100];
+export const QTC_PERCENTS = [13, 20, 40, "", 50, 55, 60, 73, 80, 87, 93, 100];
+export const ACG_PERCENTS = [20, 33, 40, 60, "", "", "", "", 80, 87, 93, 100];
 
 export const NEXT_BUTTON_HELPERS = (step: any, _onClick: any) => {
     const nextButtonHelpers = ["", "", "", "", "", "", ""];

@@ -1,36 +1,25 @@
+import {useEffect} from "react";
 import {useSystemValues} from "@/contexts/ValueContext";
-import InputHelper from "../InputHelper";
-import React, {ChangeEvent, useEffect, useState} from "react";
 import {Brands, STEP, ToastError} from "@/libs/constants";
-import {useEmailValidator} from "@/hooks/useEmailValidator";
 import {toast} from "sonner";
-import Utils from "@/libs/utils";
 import BasicInfo from "@/components/BasicInfo/BasicInfo";
 import Address from "./Address";
 import {SectionIds} from "@/libs/constants";
-import TextInput from "@/components/TextInput";
+import {Email, Phone} from "@/components/Contact";
 
 const Details = ({offscreen}: { offscreen?: boolean }) => {
     const {
-        userData: data,
         firstEvents,
-        handleFormChange,
         titleRef,
-        setUseAutoComplete,
         step,
-        emailValidation,
         detailsChecked: checked,
         setDetailsChecked: setChecked,
         openPdf,
         setStepValid,
-        brand
+        brand,
+        stepValid
     } = useSystemValues();
 
-    const {ValidateEmail} = useEmailValidator();
-    const [inputFocused, setInputFocused] = useState({
-        email: false,
-        phone: false,
-    });
 
     useEffect(() => {
         if (!titleRef.current) return;
@@ -41,160 +30,20 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
         }
     }, [titleRef, step]);
 
-    const {insurance, signatureData, ...details} = data;
-    const valid = Utils.isObjectFilled(details, [
-            "phone",
-            "email",
-        ]) &&
-        Utils.validateEmail(details.email) &&
-        !!emailValidation.isValid &&
-        details.phone.length === 11 &&
-        details.phone.startsWith("07")
-
-    useEffect(() => {
-        if (Utils.validateEmail(details.email) &&
-            !!emailValidation.isValid) {
-            toast.dismiss(ToastError.EMAIL);
-        }
-        if (details.phone.length === 11 &&
-            details.phone.startsWith("07")) {
-            toast.dismiss(ToastError.TELEPHONE);
-        }
-    }, [details, emailValidation.isValid]);
+    const valid = stepValid[STEP.PHONE] && stepValid[STEP.EMAIL];
 
     useEffect(() => {
         setStepValid(prev => ({...prev, [STEP.CONTACT]: valid}))
         //eslint-disable-next-line
     }, [valid]);
 
-
-    const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
-        let {name, value} = e.target;
-        switch (name) {
-            case "email":
-                value = value.trim();
-                break;
-            case "phone":
-                value = value.slice(0, 11).replace(/\D/g, "");
-                break;
-        }
-        handleFormChange(name, value);
-        if (offscreen) {
-            setUseAutoComplete(true);
-        }
-    };
-    const isPhoneValid = data.phone.length === 11 && data.phone.startsWith("07");
     return (
         <>
             <div className="grid gap-5 mt-6 mb-5 sm:grid-cols-2">
                 {brand === Brands.QTC && <BasicInfo/>}
-                <div
-                    className={`form-group sm:col-span-2 ${
-                        firstEvents.phone || inputFocused.phone
-                            ? ""
-                            : isPhoneValid
-                                ? "success"
-                                : "error"
-                    }`}
-                    id={SectionIds.PHONE}
-                >
-                    <TextInput
-                        icon={<svg
-                            width="20"
-                            height="20"
-                            viewBox="0 0 20 20"
-                            fill="currentColor"
-                            className={`w-5 h-5 text-gray-500 dark:text-gray-400 ${
-                                !(
-                                    firstEvents.phone ||
-                                    isPhoneValid ||
-                                    inputFocused.phone
-                                ) && "error"
-                            }`}
-                            xmlns="http://www.w3.org/2000/svg"
-                        >
-                            <path
-                                d="M2 3C2 2.73478 2.10536 2.48043 2.29289 2.29289C2.48043 2.10536 2.73478 2 3 2H5.153C5.38971 2.00011 5.6187 2.08418 5.79924 2.23726C5.97979 2.39034 6.10018 2.6025 6.139 2.836L6.879 7.271C6.91436 7.48222 6.88097 7.69921 6.78376 7.89003C6.68655 8.08085 6.53065 8.23543 6.339 8.331L4.791 9.104C5.34611 10.4797 6.17283 11.7293 7.22178 12.7782C8.27072 13.8272 9.52035 14.6539 10.896 15.209L11.67 13.661C11.7655 13.4695 11.9199 13.3138 12.1106 13.2166C12.3012 13.1194 12.5179 13.0859 12.729 13.121L17.164 13.861C17.3975 13.8998 17.6097 14.0202 17.7627 14.2008C17.9158 14.3813 17.9999 14.6103 18 14.847V17C18 17.2652 17.8946 17.5196 17.7071 17.7071C17.5196 17.8946 17.2652 18 17 18H15C7.82 18 2 12.18 2 5V3Z"/>
-                        </svg>}
-                        label={'Mobile telephone number'}
-                        type="tel"
-                        name="phone"
-                        id="phone"
-                        placeholder="07123 456789"
-                        value={data.phone}
-                        onChange={(e) => handleInputChange(e)}
-                        onFocus={() =>
-                            setInputFocused({...inputFocused, phone: true})
-                        }
-                        onBlur={() =>
-                            setInputFocused({...inputFocused, phone: false})
-                        }
-                    />
-                    {firstEvents.phone || isPhoneValid || inputFocused.phone ? (
-                        <InputHelper text="We need this so we can keep you updated on your claim by sms"/>
-                    ) : (
-                        <InputHelper text=" Please enter a valid mobile number." error/>
-                    )}
-                </div>
-                <div
-                    className={`form-group sm:col-span-2 ${
-                        firstEvents.email || inputFocused.email
-                            ? ""
-                            : data.email && emailValidation.isValid
-                                ? "success"
-                                : "error"
-                    }`}
-                    id={SectionIds.EMAIL}
-                >
-                    <TextInput icon={<svg
-                        aria-hidden="true"
-                        className={`w-5 h-5 text-gray-500 dark:text-gray-400 ${
-                            !(
-                                firstEvents.email ||
-                                emailValidation.isValid ||
-                                inputFocused.email
-                            ) && "error"
-                        }`}
-                        fill="currentColor"
-                        viewBox="0 0 20 20"
-                        xmlns="http://www.w3.org/2000/svg"
-                    >
-                        <path
-                            d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
-                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
-                    </svg>}
-                               label={"Email address"}
-                               type="email"
-                               name="email"
-                               id="email"
-                               placeholder="e.g. john.doe@example.com"
-                               value={data.email}
-                               onChange={async (e) => {
-                                   handleInputChange(e);
-                                   if (offscreen) {
-                                       await ValidateEmail(e.target.value.trim());
-                                   }
-                               }}
-                               onFocus={() =>
-                                   setInputFocused({...inputFocused, email: true})
-                               }
-                               onBlur={async () => {
-                                   await ValidateEmail(data.email);
-                                   setInputFocused({...inputFocused, email: false});
-                               }}
-                               loading={emailValidation.loading}
-                    />
+                <Phone offscreen={offscreen}/>
+                <Email offscreen={offscreen}/>
 
-                    {firstEvents.email ||
-                    emailValidation.isValid ||
-                    inputFocused.email ? (
-                        <InputHelper>
-                            We need this so we can keep you updated on your claim by email
-                        </InputHelper>
-                    ) : (
-                        <InputHelper text="Please enter a valid email address." error/>
-                    )}
-                </div>
                 {brand === Brands.ACG && <div className="sm:col-span-2">
                     <Address/>
                 </div>
