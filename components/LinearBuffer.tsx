@@ -1,0 +1,54 @@
+import LinearProgress from '@mui/material/LinearProgress';
+import {useEffect, useRef, useState} from "react";
+
+function createRandomArray(n: number) {
+    let numbers = [];
+    let total = 100;
+
+    for (let i = 0; i < n - 1; i++) {
+        let number = Math.min(25, Math.max(
+            5, Math.random() * total));
+        total -= number;
+        numbers.push(number);
+    }
+
+    // balancing the deficit
+    numbers[0] = numbers[0] + total
+    return numbers
+}
+
+export default function LinearBuffer({timer}: { timer: number }) {
+    const numBuffers = Math.ceil(timer / 500)
+    const incrementRef = useRef<{ index: number, arr: number[] }>({index: 0, arr: []});
+    const [progress, setProgress] = useState(0);
+    const [buffer, setBuffer] = useState(10);
+
+    const progressRef = useRef(() => {
+    });
+    useEffect(() => {
+        progressRef.current = () => {
+            if (progress < 100) {
+                const incrementValue = incrementRef.current.arr[incrementRef.current.index]
+                setProgress(progress + incrementValue);
+                setBuffer(progress + incrementValue + Math.random() * 10); // Random increment for buffer
+                incrementRef.current.index++
+            }
+        };
+    });
+    useEffect(() => {
+        incrementRef.current.arr = createRandomArray(numBuffers)
+        const timer = setInterval(() => {
+            progressRef.current();
+        }, 500);
+
+        return () => {
+            clearInterval(timer);
+        };
+    }, []);
+
+    return (
+        <div className={'w-full'}>
+            <LinearProgress variant="buffer" value={progress} valueBuffer={buffer}/>
+        </div>
+    );
+}

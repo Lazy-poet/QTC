@@ -1,7 +1,7 @@
-import React, {useState} from "react";
-import {useInterval} from "@/hooks/useInterval";
+import React from "react";
 import {useSystemValues} from "@/contexts/ValueContext";
 import {STEP} from "@/libs/constants";
+import LinearBuffer from "@/components/LinearBuffer";
 
 const Spinner = ({
                      className,
@@ -14,17 +14,6 @@ const Spinner = ({
     timer?: number;
 }) => {
     const {step} = useSystemValues();
-    const [progress, setProgress] = useState(0);
-    const intervalFn = () => {
-        if (!timer) return;
-        if (progress < 100) {
-            setProgress((prog) =>
-                Math.min(Math.trunc(prog + 100 / (timer / 100)), 100)
-            );
-        }
-    };
-    useInterval(intervalFn, 80); //using 80ms delay just to create some visual delay after 100% before moving to next step
-
     return (
         <div
             role="status"
@@ -39,11 +28,8 @@ const Spinner = ({
             <span className="sr-only">Loading...</span>
             {step === STEP.SIGNATURE ? (
                 <div className="">
-                    <div className="w-full min-w-[400px] bg-gray-200 rounded-full h-1.5 ">
-                        <div
-                            className="bg-[#00a400] h-1.5 rounded-full transition-width duration-100 ease-linear"
-                            style={{width: progress + "%"}}
-                        ></div>
+                    <div className="w-full min-w-[400px]">
+                        <LinearBuffer timer={timer!}/>
                     </div>
                     <p className="block mx-auto text-center text-[25px] text-[#0E1428] font-bold mt-[30px]">
                         Submitting your claim
