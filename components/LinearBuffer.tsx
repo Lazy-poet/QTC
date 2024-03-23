@@ -47,8 +47,8 @@ export default function LinearBuffer({timer}: { timer: number }) {
     }, []);
 
     return (
-        <div className={'w-full'}>
-            <LinearProgress variant="buffer" value={progress} valueBuffer={buffer}/>
+        <div className={'w-full text-[#00A400]'}>
+            <LinearProgress variant="buffer" value={progress} valueBuffer={buffer} color={'inherit'}/>
         </div>
     );
 }
