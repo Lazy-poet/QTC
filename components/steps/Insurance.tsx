@@ -15,29 +15,19 @@ const Insurance = () => {
         //accept only letters and numbers
         let {name, value} = e.target;
         value = value.toUpperCase().trim().replace(/-/g, '');
-
         const regex = /^[A-Z]{0,2}$|^[A-Z]{2}\d{1,6}$|^[A-Z]{2}\d{6}[A-Z]{1}$/;
         if (value.length && !regex.test(value)) {
             return;
         }
+        value = value.split('').reduce((result, val, i) => {
+            if (i % 2 === 1 && i !== value.length - 1) result += val + '-'
+            else result += val
+            return result
+        }, "");
+
         handleFormChange(name, value);
     };
     const valid = !!(userData.insurance && isNino(userData.insurance.replace(/-/g, '')));
-
-    useEffect(() => {
-        if (focused) {
-            handleFormChange('insurance', userData.insurance.replace(/-/g, ''))
-        } else {
-            if (valid) {
-                handleFormChange('insurance', userData.insurance.replace(/-/g, '').split("").reduce((result, val, i) => {
-                    if (i % 2 === 1) result += val + '-'
-                    else result += val
-                    return result
-                }, ""))
-
-            }
-        }
-    }, [focused, valid]);
 
     useEffect(() => {
         if (step !== STEP.INSURANCE) return

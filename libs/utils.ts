@@ -49,7 +49,7 @@ const excludeEmptyFields = (obj: Record<string, any>) => {
     }, {} as Record<string, any>);
 };
 
-const formatUserDetails = (details: Record<string, any>) => {
+const formatUserDetails = (details: Record<string, any>): Record<string, any> & { birthdate_str: string } => {
     const {day, month, year, signatureData, amount, ...others} = details;
     return {
         ...others,
