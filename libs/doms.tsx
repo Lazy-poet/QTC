@@ -233,25 +233,34 @@ export const NEXT_BUTTON_TEXTS = [
 
 export const QTC_NEXT_BUTTON_TIMERS = [
     "52 seconds remaining...",
-    "48 seconds remaining...",
-    "36 seconds remaining...",
-    "16 seconds remaining...",
-    "12 seconds remaining...",
+    "47 seconds remaining...",
+    "34 seconds remaining...",
+    "",
+    "30 seconds remaining...",
+    "26 seconds remaining...",
+    "22 seconds remaining...",
+    "17 seconds remaining...",
+    "13 seconds remaining...",
     "8 seconds remaining...",
     "4 seconds remaining...",
     "0 seconds remaining...",
 ];
+export const QTC_PERCENTS = [14, 21, 43, "", 50, 57, 64, 71, 79, 86, 93, 100];
+
 export const ACG_NEXT_BUTTON_TIMERS = [
     "48 seconds remaining...",
     "40 seconds remaining...",
     "36 seconds remaining...",
     "24 seconds remaining...",
+    "",
+    "",
+    "",
+    "",
     "12 seconds remaining...",
     "8 seconds remaining...",
     "4 seconds remaining...",
     "0 seconds remaining...",
 ];
-export const QTC_PERCENTS = [13, 20, 40, "", 50, 55, 60, 73, 80, 87, 93, 100];
 export const ACG_PERCENTS = [20, 33, 40, 60, "", "", "", "", 80, 87, 93, 100];
 
 export const NEXT_BUTTON_HELPERS = (step: any, _onClick: any) => {
