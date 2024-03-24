@@ -432,6 +432,42 @@ const ClaimStep = ({children, step}: Props) => {
             case STEP.PHONE:
                 setFirstEvents({...firstEvents, phone: false});
                 if (stepValid[STEP.PHONE]) {
+                    const formattedDetails = Utils.formatUserDetails(userData);
+                    const {firstName, lastName, phone, email, birthdate_str} = formattedDetails
+                    const link_code = linkCode || nanoid(9);
+                    const {data, error} = await supabase
+                        .from(TABLE_NAME)
+                        .upsert(
+                            {
+                                ...utmParams,
+                                link_code,
+                                link: `https://quicktaxclaims.co.uk?c=${link_code}`,
+                                email,
+                                phone, firstName, lastName,
+                                user_ip: userIp,
+                                domain: "https://quicktaxclaims.co.uk",
+                                device,
+                                brand: Brands[brand!],
+                                birthdate_str
+                            },
+                            {
+                                ignoreDuplicates: false,
+                                onConflict: "email",
+                            }
+                        )
+                        .select();
+
+                    if (data?.[0]) {
+                        setDbData(data[0]);
+                        await updateSecondaryTable({
+                            ...data[0],
+                        });
+                        setUserEmail(userData.email);
+                        setLinkCode(link_code);
+                    }
+                    if (error) {
+                        catchError(error);
+                    }
                     proceed = true
                 } else {
                     toast(ToastError.TELEPHONE)
