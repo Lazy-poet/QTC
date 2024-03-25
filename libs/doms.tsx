@@ -71,9 +71,6 @@ const ALL_DONE = () => {
                 You will receive further updates about your claim through the contact details you have shared with us.
                 All you have to do is sit back, relax, and wait until then.
             </p>
-            <p className={"text-base sm:text-lg mt-2"}>
-                You can also download and save a copy of our Terms of Engagement by clicking on the button below.
-            </p>
             <div
                 className="flex items-start my-2.5 bg-gray-50 dark:bg-gray-600 rounded-xl p-5 w-fit mt-10 mb-8 md:mb-20">
                 <div className="me-2">
