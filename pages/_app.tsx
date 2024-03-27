@@ -5,6 +5,8 @@ import {ThemeProvider} from "@/contexts/ThemeContext";
 import React, {useEffect} from "react";
 import getConfig from "next/config";
 import PasswordProtectionWrapper from "@/components/PasswordProtectionWrapper";
+import {LocalizationProvider} from '@mui/x-date-pickers';
+import {AdapterDayjs} from '@mui/x-date-pickers/AdapterDayjs'
 
 export default function App({Component, pageProps}: AppProps) {
     const {publicRuntimeConfig} = getConfig();
@@ -19,12 +21,14 @@ export default function App({Component, pageProps}: AppProps) {
         }
     }, [domain]);
     return (
-        <ValueProvider>
-            <ThemeProvider>
-                <PasswordProtectionWrapper>
-                    <Component {...pageProps} />
-                </PasswordProtectionWrapper>
-            </ThemeProvider>
-        </ValueProvider>
+        <LocalizationProvider dateAdapter={AdapterDayjs}>
+            <ValueProvider>
+                <ThemeProvider>
+                    <PasswordProtectionWrapper>
+                        <Component {...pageProps} />
+                    </PasswordProtectionWrapper>
+                </ThemeProvider>
+            </ValueProvider>
+        </LocalizationProvider>
     );
 }

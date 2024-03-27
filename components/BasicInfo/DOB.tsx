@@ -6,6 +6,7 @@ import InputHelper from "@/components/InputHelper";
 import {useSystemValues} from "@/contexts/ValueContext";
 import {SelectChangeEvent} from "@mui/material/Select";
 import {toast} from "sonner";
+import MobileDatePicker from "@/components/MobileDatePicker";
 
 const DOB = () => {
     const {
@@ -14,6 +15,7 @@ const DOB = () => {
         firstEvents,
         setFirstEvents,
         setStepValid,
+        stepValid,
 
     } = useSystemValues();
     const [Dates, setDates] = useState<string[]>([]);
@@ -68,34 +70,28 @@ const DOB = () => {
         setYears(_years);
     }, []);
 
+    const valid_year = userData.year && +userData.year >= 1923 && +userData.year <= 2005
     useEffect(() => {
-        if (userData.day) {
-            toast.dismiss(ToastError.BIRTH_DAY)
-        }
-        if (userData.month) {
-            toast.dismiss(ToastError.BIRTH_MONTH)
-        }
-        if (userData.year) {
-            toast.dismiss(ToastError.BIRTH_YEAR)
+        if (userData.day && userData.month && valid_year) {
+            toast.dismiss(ToastError.DOB)
         }
 
-        setStepValid(s => ({...s, [STEP.DOB]: !!(userData.day && userData.month && userData.year)}))
+        setStepValid(s => ({
+            ...s,
+            [STEP.DOB]: !!(userData.day && userData.month && valid_year)
+        }))
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [userData]);
     return (
 
-        <div className="form-group w-full sm:col-span-2" id={SectionIds.DOB}>
+        <div className=" form-group w-full sm:col-span-2" id={SectionIds.DOB}>
             <div
                 className={`w-full mb-2 ${
                     firstEvents.day || firstEvents.month || firstEvents.year
                         ? ""
-                        : userData.day && userData.month && userData.year
+                        : stepValid[STEP.DOB]
                             ? "success"
-                            : inputFocused.day ||
-                            inputFocused.month ||
-                            inputFocused.year
-                                ? ""
-                                : "error"
+                            : "error"
                 }`}
             >
                 <label
@@ -105,8 +101,10 @@ const DOB = () => {
                     Date of birth
                 </label>
             </div>
-
-            <div id="birthday" className="grid gap-5 sm:grid-cols-3">
+            <div className={"block sm:hidden w-full col-span-2"}>
+                <MobileDatePicker/>
+            </div>
+            <div id="birthday" className="hidden sm:grid gap-5 sm:grid-cols-3">
                 <div className="grid gap-5 grid-cols-2 sm:col-span-2">
                     <div
                         className={
@@ -220,7 +218,7 @@ const DOB = () => {
                     className={
                         firstEvents.year
                             ? ""
-                            : userData.year
+                            : valid_year
                                 ? "success"
                                 : inputFocused.year
                                     ? ""
@@ -233,7 +231,7 @@ const DOB = () => {
                                 id="year"
                                 name="year"
                                 className="bg-gray-50 border border-gray-300 text-gray-900 text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                                value={userData.year}
+                                value={+userData.year < 1923 || +userData.year > 2005 ? '' : userData.year}
                                 onChange={(e) => handleMUISelectChange(e)}
                                 onFocus={() =>
                                     setInputFocused((prev) => ({...prev, year: true}))

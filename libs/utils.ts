@@ -153,14 +153,8 @@ export const toast = (id: ToastError, customMessage?: string, customId?: string)
         case ToastError.LAST_NAME:
             message = "Please provide a valid last name"
             break;
-        case ToastError.BIRTH_DAY:
-            message = "Please provide your day of birth"
-            break;
-        case ToastError.BIRTH_MONTH:
-            message = "Please provide your month of birth"
-            break;
-        case ToastError.BIRTH_YEAR:
-            message = "Please provide your year of birth"
+        case ToastError.DOB:
+            message = "Please provide a valid date of birth"
             break;
         case ToastError.EMAIL:
             message = "Please enter a valid email address"

@@ -44,17 +44,13 @@ const HeroSection = () => {
         setStep,
         setReady,
         getNextStep,
-        editingSummary
+        editingSummary, stepValid
     } = useSystemValues();
 
 
     const isPageComplete =
-        userData &&
-        userData.firstName?.length > 1 &&
-        userData.lastName?.length > 1 &&
-        userData.day &&
-        userData.month &&
-        userData.year;
+        stepValid[STEP.NAME] &&
+        stepValid[STEP.DOB]
 
     const handleClick = async (e: MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
@@ -70,14 +66,9 @@ const HeroSection = () => {
 
         if (!isPageComplete) {
             scrollToTop();
-            if (!userData.year) {
-                customToast(ToastError.BIRTH_YEAR)
-            }
-            if (!userData.month) {
-                customToast(ToastError.BIRTH_MONTH)
-            }
-            if (!userData.day) {
-                customToast(ToastError.BIRTH_DAY)
+            const valid_year = userData.year && +userData.year >= 1923 && +userData.year <= 2005
+            if (!valid_year || !userData.month || !userData.day) {
+                customToast(ToastError.DOB)
             }
             if (!userData.lastName.length) {
                 customToast(ToastError.LAST_NAME)

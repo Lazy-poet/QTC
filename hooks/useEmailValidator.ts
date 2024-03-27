@@ -43,9 +43,6 @@ export const useEmailValidator = () => {
             })
                 .then((res) => res.json())
                 .then((data) => {
-                    if (data.Status.ErrorMessage) {
-                        console.log("Error message", data.Status.ErrorMessage);
-                    }
                     const isValid = data.Result === RESULT.VALID;
 
                     setLastResult({email, isValid});

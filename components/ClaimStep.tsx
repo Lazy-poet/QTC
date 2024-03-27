@@ -7,7 +7,7 @@ import NextButton from "./NextButton";
 import {nanoid} from "nanoid";
 import supabase from "utils/client";
 import {Earnings, EmploymentStatus} from "./steps/Income";
-import Utils, {toast as customToast, toast} from "@/libs/utils";
+import Utils, {toast} from "@/libs/utils";
 import {isValid} from "postcode";
 
 type Props = {
@@ -368,23 +368,6 @@ const ClaimStep = ({children, step}: Props) => {
                             details.phone.startsWith("07"))) {
                             toast(ToastError.TELEPHONE);
                         }
-                        if (brand === Brands.QTC && !basicInfoComplete) {
-                            if (!userData.year) {
-                                customToast(ToastError.BIRTH_YEAR)
-                            }
-                            if (!userData.month) {
-                                customToast(ToastError.BIRTH_MONTH)
-                            }
-                            if (!userData.day) {
-                                customToast(ToastError.BIRTH_DAY)
-                            }
-                            if (!userData.lastName.length) {
-                                customToast(ToastError.LAST_NAME)
-                            }
-                            if (!userData.firstName.length) {
-                                customToast(ToastError.FIRST_NAME)
-                            }
-                        }
                     }
                     if (!detailsChecked) {
                         toast(ToastError.DETAILS_CONFIRMATION);
@@ -409,15 +392,9 @@ const ClaimStep = ({children, step}: Props) => {
                 if (stepValid[STEP.DOB]) {
                     proceed = true;
                 } else {
-                    if (!userData.year) {
-                        toast(ToastError.BIRTH_YEAR)
-                    }
-
-                    if (!userData.month) {
-                        toast(ToastError.BIRTH_MONTH)
-                    }
-                    if (!userData.day) {
-                        toast(ToastError.BIRTH_DAY)
+                    const valid_year = userData.year && +userData.year >= 1923 && +userData.year <= 2005
+                    if (!valid_year || !userData.month || !userData.day) {
+                        toast(ToastError.DOB)
                     }
                 }
                 break;
