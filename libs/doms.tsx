@@ -1,4 +1,5 @@
 import {useSystemValues} from "@/contexts/ValueContext";
+import Box from '@mui/material/Box';
 
 export const TITLES = [
     (_?: string) => "Your income",
@@ -71,8 +72,8 @@ const ALL_DONE = () => {
                 You will receive further updates about your claim through the contact details you have shared with us.
                 All you have to do is sit back, relax, and wait until then.
             </p>
-            <div
-                className="flex items-start my-2.5 bg-gray-50 dark:bg-gray-600 rounded-xl p-5 w-fit mt-10 mb-8 md:mb-20">
+            <Box sx={{boxShadow: 1}}
+                 className="flex items-start my-2.5 bg-gray-50 dark:bg-gray-600 rounded-xl p-5 w-fit mt-10 mb-8 md:mb-20">
                 <div className="me-2">
 
                <span className="flex items-center gap-2 text-sm font-medium text-gray-900 dark:text-white pb-2 pr-2">
@@ -131,7 +132,7 @@ const ALL_DONE = () => {
                         </svg>
                     </a>
                 </div>
-            </div>
+            </Box>
         </>
     );
 };
