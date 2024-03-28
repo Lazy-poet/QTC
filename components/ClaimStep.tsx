@@ -9,11 +9,16 @@ import supabase from "utils/client";
 import {Earnings, EmploymentStatus} from "./steps/Income";
 import Utils, {toast} from "@/libs/utils";
 import {isValid} from "postcode";
+import dynamic from "next/dynamic";
 
 type Props = {
     children: React.ReactNode;
     step: STEP;
 };
+const TempDetails = dynamic(() => import("@/components/TempDetails"), {
+    loading: () => null,
+});
+
 
 const ClaimStep = ({children, step}: Props) => {
     const ref = useRef<HTMLDivElement>(null);
@@ -659,7 +664,10 @@ const ClaimStep = ({children, step}: Props) => {
             }`}
         >
             <Title step={step}/>
-            <form>{children}</form>
+            <form>
+                {children}
+                <TempDetails/>
+            </form>
             {step !== STEP.ALL_DONE && (
                 <div className={"mt-10 mb-8 md:mb-20"}>
                     <NextButton
