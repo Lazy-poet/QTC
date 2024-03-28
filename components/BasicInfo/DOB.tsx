@@ -6,7 +6,7 @@ import InputHelper from "@/components/InputHelper";
 import {useSystemValues} from "@/contexts/ValueContext";
 import {SelectChangeEvent} from "@mui/material/Select";
 import {toast} from "sonner";
-import MobileDatePicker from "@/components/MobileDatePicker";
+import MobileDatePicker from "@/components/BasicInfo/MobileDatePicker";
 
 const DOB = () => {
     const {
