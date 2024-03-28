@@ -59,14 +59,13 @@ input:not([type="checkbox"], [type="radio"]) {
 
 /*WORKAROUND FOR MUI DATEFIELD PLACEHOLDER*/
 .empty input.MuiInputBase-input {
-    -webkit-text-fill-color: rgba(7, 14, 28, .25) !important;
+    -webkit-text-fill-color: rgba(107, 114, 128, .25) !important;
     -webkit-box-shadow: 0 0 0 40px #f9fafb inset !important;
 
 }
 
 .dark .empty input.MuiInputBase-input {
     -webkit-text-fill-color: rgba(107, 114, 128, .75) !important;
-    -webkit-box-shadow: 0 0 0 40px #374151 inset !important;
 }
 
 input:not([type="checkbox"], [type="radio"])::placeholder {
