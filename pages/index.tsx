@@ -74,7 +74,9 @@ export default function Home(props: HomeProps) {
         fileURL,
         setBrand,
         setLendersData,
-        setRefunds
+        setRefunds,
+        setPayoutDone,
+        setDetailsChecked
     } = useSystemValues();
 
     const {ValidateEmail} = useEmailValidator();
@@ -187,6 +189,14 @@ export default function Home(props: HomeProps) {
                 const data = JSON.parse(refundsData) as REFUNDS;
                 setRefunds({...data});
             }
+            const payoutDone = localStorage.getItem('payout_done');
+            if (payoutDone) {
+                const data = JSON.parse(payoutDone) as Record<string, boolean>
+                setPayoutDone({...data});
+            }
+            const checked = localStorage.getItem('details_checked');
+            setDetailsChecked(checked === 'true')
+
         }
         if (router.query.c && !props.link_code) {
             void router.push("/");

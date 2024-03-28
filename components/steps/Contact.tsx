@@ -20,7 +20,6 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
         stepValid
     } = useSystemValues();
 
-
     useEffect(() => {
         if (!titleRef.current) return;
         if (step === STEP.CONTACT) {
@@ -50,7 +49,11 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
                 }
             </div>
             <div className="flex items-start " id={SectionIds.CONTACT_CONFIRM}
-                 onClick={() => setChecked(!checked)}>
+                 onClick={() => {
+                     setChecked(!checked)
+                     localStorage.setItem("details_checked", JSON.stringify(!checked))
+
+                 }}>
                 <input
                     id="radio-confirm-1"
                     type="checkbox"

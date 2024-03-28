@@ -76,6 +76,7 @@ const Refunds = () => {
                 }
             }
         }
+        localStorage.setItem("payout_done", JSON.stringify(payoutDone))
         //eslint-disable-next-line
     }, [refunds, payoutDone]);
     return (

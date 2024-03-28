@@ -267,6 +267,10 @@ const Summary = () => {
     } =
         useSystemValues();
 
+    const saveToLocalStorage = (data: Record<any, boolean>) => {
+        localStorage.setItem("summary_checkboxes", JSON.stringify(data))
+    }
+
     useEffect(() => {
         setSummaryConfirmed(allChecked);
         if (allChecked) {
@@ -283,6 +287,13 @@ const Summary = () => {
         //eslint-disable-next-line
     }, [lendersData]);
 
+    useEffect(() => {
+        const checkboxes = localStorage.getItem('summary_checkboxes');
+        if (checkboxes) {
+            const data = JSON.parse(checkboxes) as any
+            setCheckedboxes(data);
+        }
+    }, []);
     return (
         <div className="grid gap-5 mt-6 mb-5 ">
             <UserDetailsTable fields={USER_DETAILS(userData, brand!)}/>
@@ -295,7 +306,10 @@ const Summary = () => {
                 </>}
             <div className="flex flex-col gap-3 items-start mb-4 mt-1 text-sm">
                 <div className={"w-fit"}
-                     onClick={() => setCheckedboxes({...checkedboxes, consent1: !checkedboxes.consent1})}>
+                     onClick={() => {
+                         setCheckedboxes({...checkedboxes, consent1: !checkedboxes.consent1})
+                         saveToLocalStorage({...checkedboxes, consent1: !checkedboxes.consent1})
+                     }}>
                     <input
                         id="consent-radio-1"
                         type="checkbox"

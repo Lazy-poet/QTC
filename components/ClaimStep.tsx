@@ -227,6 +227,7 @@ const ClaimStep = ({children, step}: Props) => {
                     proceed = true;
                     localStorage.setItem("lenders_data", JSON.stringify(lendersData))
                     localStorage.setItem("refunds_data", JSON.stringify(refunds))
+                    localStorage.setItem("payout_done", JSON.stringify(payoutDone))
                 } else {
                     toast(ToastError.LENDER)
                 }
