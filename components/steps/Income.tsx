@@ -32,7 +32,7 @@ const Income = () => {
     }, [should_proceed]);
 
     return (
-        <div className="grid gap-[40px] mt-6 mb-5 sm:grid-cols-2">
+        <div className="grid gap-[40px] sm:grid-cols-2">
             <div className={`form-group sm:col-span-2 `} id={SectionIds.EMPLOYMENT_STATUS}>
                 <label
                     htmlFor="employer"

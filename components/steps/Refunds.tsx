@@ -80,7 +80,7 @@ const Refunds = () => {
         //eslint-disable-next-line
     }, [refunds, payoutDone]);
     return (
-        <div className="grid gap-5 mt-6 mb-5">
+        <div className="grid gap-5">
             {lendersData.selectedLenders.map((lender, index) => (
                 <div key={lender} className={"flex flex-col gap-5"}>{
                     refunds[lender]?.map((refund, index) => <RefundSection {...{

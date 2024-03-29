@@ -190,7 +190,7 @@ const HeroSection = () => {
                         <form
                             className="max-w-2xl grid grid-cols-1 gap-5  p-5 mx-auto bg-white rounded-lg border border-gray-200 shadow-sm dark:bg-gray-800 dark:border-gray-700 sm:grid-cols-2">
                             <BasicInfo/>
-                            <div className={"sm:col-span-2 mt-1"}>
+                            <div className={"sm:col-span-2 mt-5"}>
                                 <NextButton
                                     onClick={handleClick}
                                     timer={"It only takes a minute!"}

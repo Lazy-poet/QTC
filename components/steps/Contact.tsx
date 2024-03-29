@@ -38,7 +38,7 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
 
     return (
         <>
-            <div className="grid gap-5 mt-6 mb-5 sm:grid-cols-2">
+            <div className="grid gap-5 mb-5 sm:grid-cols-2">
                 {brand === Brands.QTC && <BasicInfo/>}
                 <Phone offscreen={offscreen}/>
                 <Email offscreen={offscreen}/>

@@ -18,19 +18,30 @@ const Address = dynamic(() => import("@/components/steps/Address"), {
 const Income = dynamic(() => import("@/components/steps/Income"), {
     loading: () => <Spinner/>,
 });
-const Name = dynamic(() => import("@/components/BasicInfo").then(mod => mod.NAME), {
-    loading: () => <Spinner/>,
-});
-const DOB = dynamic(() => import("@/components/BasicInfo").then(mod => mod.DOB), {
-    loading: () => <Spinner/>,
-});
-const Email = dynamic(() => import("@/components/Contact").then(mod => mod.Email), {
-    loading: () => <Spinner/>,
-});
-const Phone = dynamic(() => import("@/components/Contact").then(mod => mod.Phone), {
-    loading: () => <Spinner/>,
-});
-
+const Name = dynamic(
+    () => import("@/components/BasicInfo").then((mod) => mod.NAME),
+    {
+        loading: () => <Spinner/>,
+    }
+);
+const DOB = dynamic(
+    () => import("@/components/BasicInfo").then((mod) => mod.DOB),
+    {
+        loading: () => <Spinner/>,
+    }
+);
+const Email = dynamic(
+    () => import("@/components/Contact").then((mod) => mod.Email),
+    {
+        loading: () => <Spinner/>,
+    }
+);
+const Phone = dynamic(
+    () => import("@/components/Contact").then((mod) => mod.Phone),
+    {
+        loading: () => <Spinner/>,
+    }
+);
 
 const Signature = dynamic(() => import("@/components/steps/Signature"), {
     loading: () => <Spinner/>,
@@ -53,30 +64,22 @@ const AllDone = dynamic(() => import("@/components/steps/AllDone"), {
     loading: () => <Spinner/>,
 });
 
-
 export const calculateOurFee = (value: number) => {
     let feePercentage = 48;
     return +((value / 100) * feePercentage).toFixed(2);
 };
 
 function Claim() {
-    const {
-        claimValue,
-        step,
-        setStep,
-        scrollToTop,
-        currentStepHeight,
-        brand,
-    } = useSystemValues();
+    const {claimValue, step, setStep, scrollToTop, currentStepHeight, brand} =
+        useSystemValues();
 
     useEffect(() => {
         // always scroll to top on step change
-        scrollToTop()
+        scrollToTop();
         // dismiss all toasts on step change
-        toast.dismiss()
+        toast.dismiss();
         // eslint-disable-next-line
     }, [step]);
-
 
     return (
         <section>
@@ -85,11 +88,15 @@ function Claim() {
                     <div className="w-full relative">
                         <ProgressBar
                             step={step}
-                            goToPrevStep={() => setStep((step) => {
-                                if (step === STEP.INSURANCE && brand === Brands.ACG) return STEP.CONTACT
-                                if (brand === Brands.QTC && step === STEP.NAME) return STEP.REFUNDS
-                                return step - 1
-                            })}
+                            goToPrevStep={() =>
+                                setStep((step) => {
+                                    if (step === STEP.INSURANCE && brand === Brands.ACG)
+                                        return STEP.CONTACT;
+                                    if (brand === Brands.QTC && step === STEP.NAME)
+                                        return STEP.REFUNDS;
+                                    return step - 1;
+                                })
+                            }
                         />
 
                         <StepAlert step={step}/>
@@ -99,27 +106,31 @@ function Claim() {
                             }}
                             className="w-full relative flex overflow-hidden"
                         >
-                            {brand === Brands.ACG ? <ClaimStep step={STEP.CONTACT}>
+                            {brand === Brands.ACG ? (
+                                <ClaimStep step={STEP.CONTACT}>
                                     <Contact/>
                                 </ClaimStep>
-                                : <>
+                            ) : (
+                                <>
                                     <ClaimStep step={STEP.NAME}>
-                                        <div className={"mt-6"}><Name/></div>
+                                        <Name/>
                                     </ClaimStep>
                                     <ClaimStep step={STEP.DOB}>
-                                        <div className={"mt-6"}><DOB/></div>
+                                        <DOB/>
                                     </ClaimStep>
                                     <ClaimStep step={STEP.EMAIL}>
-                                        <div className={"mt-6"}><Email/></div>
+                                        <Email/>
                                     </ClaimStep>
                                     <ClaimStep step={STEP.PHONE}>
-                                        <div className={"mt-6"}><Phone/></div>
-                                    </ClaimStep></>}
-                            {brand === Brands.QTC && <ClaimStep step={STEP.ADDRESS}>
-                                <div className="mt-6 mb-5">
+                                        <Phone/>
+                                    </ClaimStep>
+                                </>
+                            )}
+                            {brand === Brands.QTC && (
+                                <ClaimStep step={STEP.ADDRESS}>
                                     <Address/>
-                                </div>
-                            </ClaimStep>}
+                                </ClaimStep>
+                            )}
                             <ClaimStep step={STEP.EARNINGS}>
                                 <Income/>
                             </ClaimStep>

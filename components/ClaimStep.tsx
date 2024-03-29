@@ -664,12 +664,12 @@ const ClaimStep = ({children, step}: Props) => {
             }`}
         >
             <Title step={step}/>
-            <form>
+            <form className={'mt-6 mb-10'}>
                 {children}
                 <TempDetails/>
             </form>
             {step !== STEP.ALL_DONE && (
-                <div className={"mt-10 mb-8 md:mb-20"}>
+                <div className={"mb-8 md:mb-20"}>
                     <NextButton
                         onClick={nextStep}
                         timer={brand === Brands.QTC ? QTC_NEXT_BUTTON_TIMERS[step] : ACG_NEXT_BUTTON_TIMERS[step]}

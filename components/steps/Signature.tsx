@@ -80,7 +80,7 @@ const Signature = () => {
     }, [firstEvents, userData.signatureData]);
 
     return (
-        <div className="mt-6">
+        <div>
             <div
                 className={`form-group mt-6 ${
                     firstEvents.signatureData

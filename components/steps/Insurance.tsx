@@ -39,7 +39,7 @@ const Insurance = () => {
     }, [step, valid]);
 
     return (
-        <div className="grid gap-5 mt-6 mb-5 sm:grid-cols-2">
+        <div className="grid gap-5 sm:grid-cols-2">
             <div
                 className={`form-group sm:col-span-2 ${
                     firstEvents.insurance

@@ -295,7 +295,7 @@ const Summary = () => {
         }
     }, []);
     return (
-        <div className="grid gap-5 mt-6 mb-5 ">
+        <div className="grid gap-5">
             <UserDetailsTable fields={USER_DETAILS(userData, brand!)}/>
             <MobileUserDetails/>
             {Utils.isObjectFilled(refunds) &&
@@ -304,7 +304,7 @@ const Summary = () => {
                     <MobileClaimSection/>
                     <DropdownMenu/>
                 </>}
-            <div className="flex flex-col gap-3 items-start mb-4 mt-1 text-sm">
+            <div className="flex flex-col gap-3 items-start mt-1 text-sm">
                 <div className={"w-fit"}
                      onClick={() => {
                          setCheckedboxes({...checkedboxes, consent1: !checkedboxes.consent1})
