@@ -178,7 +178,7 @@ const EarningsRadioInput: React.FC<{
                 id={id}
                 type="radio"
                 name="earnings"
-                className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 dark:ring-offset-gray-800 dark:bg-gray-700 dark:border-gray-600"
+                className={`w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 dark:ring-offset-gray-800 dark:bg-gray-700 dark:border-gray-600 ${earnings === value ? '' : 'radio-hover'}`}
                 checked={earnings === value}
                 onChange={(e) => {
                     if (!e.target.checked) return;
@@ -215,7 +215,7 @@ const EmploymentRadioInput: React.FC<{
                 id={id}
                 type="radio"
                 name="employment_status"
-                className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 dark:ring-offset-gray-800 dark:bg-gray-700 dark:border-gray-600"
+                className={`w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 dark:ring-offset-gray-800 dark:bg-gray-700 dark:border-gray-600 ${status === value ? '' : 'radio-hover'}`}
                 checked={status === value}
                 onChange={(e) => {
                     if (!e.target.checked) return;

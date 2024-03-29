@@ -526,6 +526,12 @@ select:focus + .form-icon {
     justify-content: center;
 }
 
+.radio-wrapper .radio-hover:hover {
+    border: 5px solid #1c64f2 !important;
+    background: #fff !important;
+
+}
+
 .dark .radio-wrapper.error input {
     background: #fff !important;
 }
