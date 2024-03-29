@@ -215,20 +215,20 @@ const USER_DETAILS = (details: UserData, brand: Brands) => {
     const initial_obj = {
         "Full name": {
             value: `${firstName} ${lastName}`,
-            step: brand === Brands.QTC ? STEP.CONTACT : STEP.INIT
+            step: brand === Brands.QTC ? STEP.NAME : STEP.INIT
         },
         "Date of birth": {
-            step: brand === Brands.QTC ? STEP.CONTACT : STEP.INIT, value: `${day}/${month}/${year}`
+            step: brand === Brands.QTC ? STEP.DOB : STEP.INIT, value: `${day}/${month}/${year}`
         },
         "NI number": {step: STEP.INSURANCE, value: insurance},
 
         Phone: {
             value: phone,
-            step: STEP.CONTACT
+            step: brand === Brands.QTC ? STEP.PHONE : STEP.CONTACT
         },
         Email: {
             value: email,
-            step: STEP.CONTACT
+            step: brand === Brands.QTC ? STEP.EMAIL : STEP.CONTACT
         },
         Address: {
             value: `${address.split(', ')[0]}, ${postCode}`,
