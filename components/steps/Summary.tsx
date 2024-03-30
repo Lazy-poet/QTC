@@ -459,7 +459,7 @@ const MobileClaimSection = () => {
                             <div
                                 className={`absolute top-2 right-4`}>
 
-                                <Meatballs id={field.Lender}/>
+                                <Meatballs id={`${field.Lender}-${field.Year}`}/>
                             </div>
                         </div>
 
