@@ -54,7 +54,7 @@ const Dropdown = () => {
                                onClick={(e) => {
                                    e.preventDefault();
                                    const [lender, year] = tableMenuPosition.id.split('-');
-                                   refunds[lender] = refunds[lender].filter(({year: payout_year}) => payout_year.toString() !== year.toString())
+                                   refunds[lender] = refunds[lender].filter(({year: payout_year}) => payout_year?.toString() !== year?.toString())
                                    if (refunds[lender].length === 0) {
                                        setLendersData({
                                            ...lendersData,

@@ -234,8 +234,8 @@ const RefundSection = ({refund, lender, index, setShowModal}: {
                     htmlFor={`${lender}-${index}-refund-year`}
                     className="mb-2.5 font-bold text-gray-900 dark:text-white block"
                 >
-                    <div className={"flex justify-between items-end"}>
-                        <span className={"text-lg leading-tight"}>Select year</span>
+                    <div className={"flex justify-between items-end text-lg"}>
+                        <span className={"leading-tight"}>Select year</span>
                         <span
                             className={
                                 " w-fit gap-2 flex items-center justify-between bg-blue-100 text-blue-800 font-medium  px-3 py-1.5 rounded-full dark:bg-blue-900 dark:text-blue-300"
@@ -267,7 +267,7 @@ const RefundSection = ({refund, lender, index, setShowModal}: {
                     <Select
                         id={`${lender}-${index}-refund-year`}
                         name={`${lender}-${index}-refund-year`}
-                        className="p-1 bg-gray-50 border border-gray-300 text-gray-900 text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                        className="bg-gray-50 border border-gray-300 text-gray-900 text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                         value={refund?.year || ""}
                         onChange={(e) => handleChange("year", lender, e.target.value)}
                         displayEmpty
