@@ -288,7 +288,7 @@ select:focus + .form-icon {
     color: #0E9F6E
 }
 
-/* MUI Select */
+/* MUI Select Menu List */
 .MuiPopover-root .MuiMenu-list .MuiMenuItem-root {
     white-space: nowrap;
     overflow: hidden;
@@ -296,6 +296,18 @@ select:focus + .form-icon {
     display: block;
     max-height: 48px;
     line-height: 38px;
+
+}
+
+.dark .MuiPopover-root .MuiMenu-list {
+    background: #374151;
+    color: #fff;
+
+}
+
+.dark .MuiPopover-root .MuiMenu-list .MuiMenuItem-root.Mui-selected {
+    background-color: #CECECE;
+    color: #101010
 
 }
 
