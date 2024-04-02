@@ -79,6 +79,8 @@ export default function Home(props: HomeProps) {
         stepValid,
         setStepValid,
         setSummaryConfirmed,
+        emailValidation,
+        userData
     } = useSystemValues();
 
     const {ValidateEmail} = useEmailValidator();
@@ -163,61 +165,61 @@ export default function Home(props: HomeProps) {
     };
 
     useEffect(() => {
-        const minutes = new Date().getMinutes();
-        const brand = Math.floor(minutes / 10) % 2;
-        setBrand(brand);
-        if (!props.link_code) {
-            const usr_dat = localStorage.getItem("usr_data");
-            if (usr_dat) {
-                const data = JSON.parse(usr_dat) as UserData;
-                setUserData(data);
-                for (const item in data) {
-                    if (data[item as keyof UserData]) {
-                        firstEvents[item as keyof UserData] = false;
-                    }
-                }
-                if (data.email) {
-                    void ValidateEmail(data.email);
-                }
-                setFirstEvents({...firstEvents});
-            }
-            const step_valid = localStorage.getItem("step_valid");
-            if (step_valid) {
-                const data = JSON.parse(step_valid) as Record<STEP, boolean>;
-                setStepValid(data);
-            }
-            const lendersData = localStorage.getItem("lenders_data");
-            if (lendersData) {
-                const data = JSON.parse(lendersData) as LendersData;
-                setLendersData({...data, firstEvent: false});
-            }
-            const refundsData = localStorage.getItem("refunds_data");
-            if (refundsData) {
-                const data = JSON.parse(refundsData) as REFUNDS;
-                setRefunds({...data});
-            }
-            const payoutDone = localStorage.getItem("payout_done");
-            if (payoutDone) {
-                const data = JSON.parse(payoutDone) as Record<string, boolean>;
-                setPayoutDone({...data});
-            }
-            const checked = localStorage.getItem("details_checked");
-            setDetailsChecked(checked === "true");
-            const confirmed = localStorage.getItem("summary_confirmed");
-            setSummaryConfirmed(confirmed === "true");
-        }
-        if (router.query.c && !props.link_code) {
-            void router.push("/");
-        }
-        setLinkCode(props.link_code);
-        const data = props.data?.[0];
-        if (data) {
-            setDbData((_) => ({...data}));
-            setUserEmail(data.email);
-            setUserPhone(data.phone);
-        }
-        setDevice(`${mobileVendor} ${mobileModel} (${deviceType})`);
         (async () => {
+            const minutes = new Date().getMinutes();
+            const brand = Math.floor(minutes / 10) % 2;
+            setBrand(brand);
+            if (!props.link_code) {
+                const usr_dat = localStorage.getItem("usr_data");
+                if (usr_dat) {
+                    const data = JSON.parse(usr_dat) as UserData;
+                    setUserData(data);
+                    for (const item in data) {
+                        if (data[item as keyof UserData]) {
+                            firstEvents[item as keyof UserData] = false;
+                        }
+                    }
+                    if (data.email) {
+                        void ValidateEmail(data.email);
+                    }
+                    setFirstEvents({...firstEvents});
+                }
+                const step_valid = localStorage.getItem("step_valid");
+                if (step_valid) {
+                    const data = JSON.parse(step_valid) as Record<STEP, boolean>;
+                    setStepValid(data);
+                }
+                const lendersData = localStorage.getItem("lenders_data");
+                if (lendersData) {
+                    const data = JSON.parse(lendersData) as LendersData;
+                    setLendersData({...data, firstEvent: false});
+                }
+                const refundsData = localStorage.getItem("refunds_data");
+                if (refundsData) {
+                    const data = JSON.parse(refundsData) as REFUNDS;
+                    setRefunds({...data});
+                }
+                const payoutDone = localStorage.getItem("payout_done");
+                if (payoutDone) {
+                    const data = JSON.parse(payoutDone) as Record<string, boolean>;
+                    setPayoutDone({...data});
+                }
+                const checked = localStorage.getItem("details_checked");
+                setDetailsChecked(checked === "true");
+                const confirmed = localStorage.getItem("summary_confirmed");
+                setSummaryConfirmed(confirmed === "true");
+            }
+            if (router.query.c && !props.link_code) {
+                void router.push("/");
+            }
+            setLinkCode(props.link_code);
+            const data = props.data?.[0];
+            if (data) {
+                setDbData((_) => ({...data}));
+                setUserEmail(data.email);
+                setUserPhone(data.phone);
+            }
+            setDevice(`${mobileVendor} ${mobileModel} (${deviceType})`);
             const {userIp} = await (await fetch("/api/ip")).json();
             // const currentHour = new Date().getHours();
             // const brand = Number(currentHour > 12);
@@ -231,10 +233,17 @@ export default function Home(props: HomeProps) {
                     })
                     .match({link_code: props.link_code});
             }
-        })();
-        setInit(false);
+            setInit(false);
+        })()
         //eslint-disable-next-line
     }, []);
+
+    useEffect(() => {
+        if (userData.email) {
+            localStorage.setItem('email_validation', JSON.stringify({...emailValidation, email: userData.email}))
+        }
+
+    }, [emailValidation, userData.email]);
 
     useEffect(() => {
         if (init) return;

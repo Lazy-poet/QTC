@@ -12,7 +12,7 @@ enum RESULT {
 }
 
 export const useEmailValidator = () => {
-    const {setEmailValidation} = useSystemValues();
+    const {setEmailValidation, emailValidation} = useSystemValues();
     const [lastResult, setLastResult] = useState<{
         email: string;
         isValid: boolean;
@@ -20,13 +20,22 @@ export const useEmailValidator = () => {
 
     const ValidateEmail = async (email: string): Promise<boolean> => {
         return await new Promise((resolve) => {
+            const storage_data = localStorage.getItem('email_validation');
+            if (storage_data) {
+                const data = JSON.parse(storage_data) as typeof emailValidation & { email: string };
+                if (data.email === email) {
+                    setEmailValidation(prevState => ({...prevState, isValid: data.isValid}))
+                    setLastResult({email, isValid: data.isValid})
+                    resolve(data.isValid)
+                }
+            }
             setEmailValidation((prev) => ({...prev, loading: true}));
 
             if (lastResult?.email === email) {
                 setEmailValidation((prev) => ({...prev, loading: false}));
                 return resolve(lastResult.isValid);
-
             }
+
             if (!validateEmail(email)) {
                 setEmailValidation(prev => ({...prev, loading: false, isValid: false}));
                 setLastResult({email, isValid: false});
