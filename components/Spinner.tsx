@@ -1,6 +1,5 @@
 import React from "react";
 import {useSystemValues} from "@/contexts/ValueContext";
-import {STEP} from "@/libs/constants";
 import LinearBuffer from "@/components/LinearBuffer";
 
 const Spinner = ({
@@ -13,7 +12,7 @@ const Spinner = ({
     large?: boolean;
     timer?: number;
 }) => {
-    const {step} = useSystemValues();
+    const {submittingClaims} = useSystemValues();
     return (
         <div
             role="status"
@@ -26,7 +25,7 @@ const Spinner = ({
                 />
             )}
             <span className="sr-only">Loading...</span>
-            {step === STEP.SIGNATURE ? (
+            {submittingClaims ? (
                 <div className="">
                     <div className="w-full min-w-[400px]">
                         <LinearBuffer timer={timer!}/>

@@ -165,6 +165,7 @@ const Lenders = () => {
                         ...base,
                         color: theme === THEME.LIGHT ? "#1E429F" : "#fff",
                         fontSize: '18px',
+                        fontWeight: 500
                     }),
                     placeholder: (base) => ({
                         ...base,

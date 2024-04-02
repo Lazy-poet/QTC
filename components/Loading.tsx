@@ -9,11 +9,12 @@ const Loading = () => {
     useEffect(() => {
         Utils.disableScroll();
 
-        return Utils.enableScroll
+        return Utils.enableScroll;
     }, []);
     const {
         userData: {firstName},
         step,
+        submittingClaims,
     } = useSystemValues();
     return (
         <div
@@ -30,7 +31,7 @@ const Loading = () => {
                     timer: 3000,
                     helper: `Checking your Information, <span style="font-weight: bold">${firstName}</span>`,
                 })}
-                {...(step === STEP.SIGNATURE && {
+                {...(submittingClaims && {
                     timer: 5000,
                 })}
             />

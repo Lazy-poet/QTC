@@ -7,7 +7,7 @@ import dayjs from "dayjs";
 
 const MobileDatePicker = () => {
     const {theme} = useThemeContext()
-    const {setFirstEvents, firstEvents, userData, setUserData, setStepValid} = useSystemValues()
+    const {stepValid, setFirstEvents, firstEvents, userData, setUserData, setStepValid} = useSystemValues()
     const [hasError, setHasError] = useState(false)
     const [isEmpty, setIsEmpty] = useState(true)
     const {day, month, year} = userData;
@@ -26,6 +26,7 @@ const MobileDatePicker = () => {
         obj.year = year ? year.toString() : ''
         setUserData({...userData, ...obj})
         localStorage.setItem("usr_data", JSON.stringify({...userData, ...obj}));
+        localStorage.setItem('step_valid', JSON.stringify(stepValid))
 
         if (context.validationError) {
             setHasError(true)

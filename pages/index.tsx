@@ -61,7 +61,6 @@ export default function Home(props: HomeProps) {
         setUserEmail,
         setUserPhone,
         showLoadingPage,
-        userData,
         setUserData,
         setFirstEvents,
         firstEvents,
@@ -76,7 +75,10 @@ export default function Home(props: HomeProps) {
         setLendersData,
         setRefunds,
         setPayoutDone,
-        setDetailsChecked
+        setDetailsChecked,
+        stepValid,
+        setStepValid,
+        setSummaryConfirmed,
     } = useSystemValues();
 
     const {ValidateEmail} = useEmailValidator();
@@ -103,12 +105,12 @@ export default function Home(props: HomeProps) {
         }
 
         if (data[0].refunds_breakdown) {
-            const selectedLenders = Object.keys(data[0].refunds_breakdown)
+            const selectedLenders = Object.keys(data[0].refunds_breakdown);
             setLendersData({
                 firstEvent: false,
                 selectedLenders,
             });
-            setRefunds(data[0].refunds_breakdown)
+            setRefunds(data[0].refunds_breakdown);
         }
         /* update the form data with existing user data */
 
@@ -179,24 +181,30 @@ export default function Home(props: HomeProps) {
                 }
                 setFirstEvents({...firstEvents});
             }
-            const lendersData = localStorage.getItem("lenders_data")
+            const step_valid = localStorage.getItem("step_valid");
+            if (step_valid) {
+                const data = JSON.parse(step_valid) as Record<STEP, boolean>;
+                setStepValid(data);
+            }
+            const lendersData = localStorage.getItem("lenders_data");
             if (lendersData) {
                 const data = JSON.parse(lendersData) as LendersData;
                 setLendersData({...data, firstEvent: false});
             }
-            const refundsData = localStorage.getItem("refunds_data")
+            const refundsData = localStorage.getItem("refunds_data");
             if (refundsData) {
                 const data = JSON.parse(refundsData) as REFUNDS;
                 setRefunds({...data});
             }
-            const payoutDone = localStorage.getItem('payout_done');
+            const payoutDone = localStorage.getItem("payout_done");
             if (payoutDone) {
-                const data = JSON.parse(payoutDone) as Record<string, boolean>
+                const data = JSON.parse(payoutDone) as Record<string, boolean>;
                 setPayoutDone({...data});
             }
-            const checked = localStorage.getItem('details_checked');
-            setDetailsChecked(checked === 'true')
-
+            const checked = localStorage.getItem("details_checked");
+            setDetailsChecked(checked === "true");
+            const confirmed = localStorage.getItem("summary_confirmed");
+            setSummaryConfirmed(confirmed === "true");
         }
         if (router.query.c && !props.link_code) {
             void router.push("/");
@@ -229,21 +237,21 @@ export default function Home(props: HomeProps) {
     }, []);
 
     useEffect(() => {
-        if (init || !router.query.c) return;
-        if (
-            userData &&
-            userData.firstName?.length > 1 &&
-            userData.lastName?.length > 1 &&
-            userData.day &&
-            userData.month &&
-            userData.year
-        ) {
+        if (init) return;
+        setTimeout(() => {
             const nextStep = getNextStep();
             setStep(nextStep);
-            setInit(true);
-        }
+            setInit(false);
+        }, 0);
         //eslint-disable-next-line
-    }, [init, userData]);
+    }, [init]);
+
+    useEffect(() => {
+        if (!Object.keys(stepValid).length) {
+            return;
+        }
+        localStorage.setItem("step_valid", JSON.stringify(stepValid));
+    }, [stepValid]);
 
     return (
         <Layout>
@@ -254,27 +262,7 @@ export default function Home(props: HomeProps) {
             ) : (
                 <>
                     <HeroSection/>
-                    {/* <ReviewSection /> */}
-                    {/* <Testimonials /> */}
                     <Faq/>
-                    {/* <section className="bg-white dark:bg-gray-900">
-            <div className="py-8 px-4 mx-auto max-w-screen-xl sm:py-16 lg:px-6">
-              <div className="mx-auto max-w-screen-md text-center">
-                <h2 className="mb-4 text-4xl tracking-tight font-extrabold leading-tight text-gray-900 dark:text-white">
-                  Claim back what&apos;s rightfully yours
-                </h2>
-                <p className="mb-6 font-light text-gray-500 dark:text-gray-400 md:text-lg">
-                  Join thousands of other successful claimants today
-                </p>
-                <button
-                  onClick={scrollToTop}
-                  className=" px-6 py-3.5 text-base font-medium text-white bg-[#00A400] hover:bg-[#00A100] focus:ring-4 focus:ring-green-300 rounded-lg dark:bg-[#00A400] dark:hover:bg-[#00A100] dark:focus:ring-green-800 rounded-lg mr-2 mb-2 focus:outline-none"
-                >
-                  Start now
-                </button>
-              </div>
-            </div>
-          </section> */}
                 </>
             )}
             <Toaster richColors position="top-right" visibleToasts={5}/>

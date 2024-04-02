@@ -11,11 +11,10 @@ import MobileDatePicker from "@/components/BasicInfo/MobileDatePicker";
 const DOB = () => {
     const {
         userData,
-        setUserData,
         firstEvents,
-        setFirstEvents,
         setStepValid,
         stepValid,
+        handleFormChange
 
     } = useSystemValues();
     const [Dates, setDates] = useState<string[]>([]);
@@ -41,18 +40,6 @@ const DOB = () => {
         month: false,
         year: false,
     });
-    const handleFormChange = (key: string, value: string) => {
-        const data = {
-            ...userData,
-            [key]: value,
-        };
-        setUserData(data);
-        setFirstEvents({
-            ...firstEvents,
-            [key]: false,
-        });
-        localStorage.setItem("usr_data", JSON.stringify(data));
-    };
     const handleMUISelectChange = (e: SelectChangeEvent) => {
         const value = e.target.value;
         handleFormChange(e.target.name, value);

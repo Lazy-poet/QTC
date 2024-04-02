@@ -19,7 +19,6 @@ const TempDetails = dynamic(() => import("@/components/TempDetails"), {
     loading: () => null,
 });
 
-
 const ClaimStep = ({children, step}: Props) => {
     const ref = useRef<HTMLDivElement>(null);
     const {
@@ -64,7 +63,8 @@ const ClaimStep = ({children, step}: Props) => {
         setEditingSummary,
         scrollToIncompleteSection,
         payoutDone,
-        setEmailValidation
+        setEmailValidation,
+        setSubmittingClaims,
     } = useSystemValues();
 
     const [recalibrate, setRecalibrate] = useState(false);
@@ -97,7 +97,7 @@ const ClaimStep = ({children, step}: Props) => {
         }
 
         if (currStep === STEP.SUMMARY) {
-            setEditingSummary(false)
+            setEditingSummary(false);
         }
         // eslint-disable-next-line
     }, [currStep]);
@@ -108,8 +108,8 @@ const ClaimStep = ({children, step}: Props) => {
         }
         if (step === currStep) {
             if (recalibrate) {
-                const {height} = ref.current.getBoundingClientRect();
                 setTimeout(() => {
+                    const {height} = ref.current!.getBoundingClientRect();
                     setCurrentStepHeight(height);
                     setRecalibrate(false);
                 }, 500); // timeout has to be same duration as slide animation
@@ -126,8 +126,7 @@ const ClaimStep = ({children, step}: Props) => {
 
     const address_toast = () => {
         if (useManualAddr) {
-            const {addressLine1, townOrCity} =
-                manualAddr;
+            const {addressLine1, townOrCity} = manualAddr;
             if (!townOrCity) {
                 toast(ToastError.TOWN);
             }
@@ -135,29 +134,33 @@ const ClaimStep = ({children, step}: Props) => {
                 toast(ToastError.ADDRESS_LINE_1);
             }
         } else {
-            if (userData.postCode &&
-                addressList?.length > 0 && !selectedAddress) {
+            if (userData.postCode && addressList?.length > 0 && !selectedAddress) {
                 toast(ToastError.SELECTED_ADDRESS);
             }
-            if (userData.postCode &&
-                addressList?.length === 0 && !selectedAddress) {
+            if (userData.postCode && addressList?.length === 0 && !selectedAddress) {
                 toast(ToastError.ADDRESS_PULSE);
             }
         }
-        if (!isValid(userData.postCode) || (useManualAddr && !isValid(manualAddr.postCode))) {
+        if (
+            !isValid(userData.postCode) ||
+            (useManualAddr && !isValid(manualAddr.postCode))
+        ) {
             toast(ToastError.POSTCODE);
         }
-    }
+    };
     //SIMULATE CLICKING THE NEXT BUTTON WHEN MAIL VALIDATION IS DONE
     useEffect(() => {
-        if ((currStep !== STEP.CONTACT && currStep !== STEP.EMAIL) || !emailValidation.proceed) return;
+        if (
+            (currStep !== STEP.CONTACT && currStep !== STEP.EMAIL) ||
+            !emailValidation.proceed
+        )
+            return;
         if (!emailValidation.loading && emailValidation.proceed) {
             setTimeout(() => {
-                void nextStep()
-
-            }, 10)
-            setStepLoading(false)
-            setEmailValidation(v => ({...v, proceed: false}))
+                void nextStep();
+            }, 0);
+            setStepLoading(false);
+            setEmailValidation((v) => ({...v, proceed: false}));
         }
     }, [emailValidation.loading, emailValidation.proceed]);
 
@@ -169,22 +172,38 @@ const ClaimStep = ({children, step}: Props) => {
         let refund_toast = () => {
             for (const lender of [...lendersData.selectedLenders].reverse()) {
                 if (!payoutDone[lender]) {
-                    toast(ToastError.CUSTOM, `Please confirm you do not have another payout for "${lender}"`, `${lender}-payout-done-toast`)
+                    toast(
+                        ToastError.CUSTOM,
+                        `Please confirm you do not have another payout for "${lender}"`,
+                        `${lender}-payout-done-toast`
+                    );
                 }
                 for (let index = refunds[lender].length - 1; index >= 0; index--) {
-                    const refund = refunds[lender][index]
+                    const refund = refunds[lender][index];
                     if (!(+refund?.tax_deduction.replace(/,/g, "") > 0)) {
-                        toast(ToastError.CUSTOM, `Please enter the ${INDEXES[index]} tax deduction amount for "${lender}"`, `${lender}-${index}-refund-tax-toast`)
+                        toast(
+                            ToastError.CUSTOM,
+                            `Please enter the ${INDEXES[index]} tax deduction amount for "${lender}"`,
+                            `${lender}-${index}-refund-tax-toast`
+                        );
                     }
                     if (!(+refund?.amount.replace(/,/g, "") > 0)) {
-                        toast(ToastError.CUSTOM, `Please enter the ${INDEXES[index]} total PPI amount you received from "${lender}"`, `${lender}-${index}-refund-amount-toast`)
+                        toast(
+                            ToastError.CUSTOM,
+                            `Please enter the ${INDEXES[index]} total PPI amount you received from "${lender}"`,
+                            `${lender}-${index}-refund-amount-toast`
+                        );
                     }
                     if (!refund?.year) {
-                        toast(ToastError.CUSTOM, `Please select the year you received a ${INDEXES[index]} refund from "${lender}"`, `${lender}-${index}-refund-year-toast`)
+                        toast(
+                            ToastError.CUSTOM,
+                            `Please select the year you received a ${INDEXES[index]} refund from "${lender}"`,
+                            `${lender}-${index}-refund-year-toast`
+                        );
                     }
                 }
             }
-        }
+        };
         switch (currStep) {
             case STEP.EARNINGS:
                 setFirstEvents({
@@ -228,13 +247,15 @@ const ClaimStep = ({children, step}: Props) => {
                     proceed = true;
                 } else {
                     if (!userData.employment_status) {
-                        toast(ToastError.EmploymentStatus)
+                        toast(ToastError.EmploymentStatus);
                     }
-                    if (!userData.earnings.length && userData.employment_status &&
-                        userData.employment_status !== EmploymentStatus.UNEMPLOYED) {
-                        toast(ToastError.Income)
+                    if (
+                        !userData.earnings.length &&
+                        userData.employment_status &&
+                        userData.employment_status !== EmploymentStatus.UNEMPLOYED
+                    ) {
+                        toast(ToastError.Income);
                     }
-
                 }
                 break;
             case STEP.LENDERS:
@@ -244,31 +265,32 @@ const ClaimStep = ({children, step}: Props) => {
                 });
                 if (stepValid[STEP.LENDERS]) {
                     proceed = true;
-                    localStorage.setItem("lenders_data", JSON.stringify(lendersData))
-                    localStorage.setItem("refunds_data", JSON.stringify(refunds))
-                    localStorage.setItem("payout_done", JSON.stringify(payoutDone))
+                    localStorage.setItem("lenders_data", JSON.stringify(lendersData));
+                    localStorage.setItem("refunds_data", JSON.stringify(refunds));
+                    localStorage.setItem("payout_done", JSON.stringify(payoutDone));
                 } else {
-                    toast(ToastError.LENDER)
+                    toast(ToastError.LENDER);
                 }
                 break;
             case STEP.REFUNDS:
-                setFirstEvents({...firstEvents, refunds: false})
+                setFirstEvents({...firstEvents, refunds: false});
                 for (const lender in refunds) {
-                    refunds[lender] = refunds[lender].map(refund => ({
-                        ...refund, firstEvent: {
+                    refunds[lender] = refunds[lender].map((refund) => ({
+                        ...refund,
+                        firstEvent: {
                             year: false,
                             amount: false,
                             tax_deduction: false,
-                        }
-                    }))
+                        },
+                    }));
                 }
 
                 setRefunds({...refunds});
 
                 if (stepValid[STEP.REFUNDS]) {
-                    localStorage.setItem("refunds_data", JSON.stringify(refunds))
+                    localStorage.setItem("refunds_data", JSON.stringify(refunds));
                     if (editingSummary) {
-                        proceed = true
+                        proceed = true;
                     } else {
                         setShowLoadingPage(true);
                         setTimeout(() => {
@@ -277,7 +299,7 @@ const ClaimStep = ({children, step}: Props) => {
                         }, 3000);
                     }
                 } else {
-                    refund_toast()
+                    refund_toast();
                 }
                 break;
             case STEP.CONTACT:
@@ -286,9 +308,11 @@ const ClaimStep = ({children, step}: Props) => {
                     phone: false,
                     email: false,
                     ...(brand === Brands.ACG && {postCode: false}),
-                    ...(brand === Brands.QTC ? {} : useManualAddr
-                        ? {addressLine1: false, townOrCity: false}
-                        : {address: addressList.length === 0}),
+                    ...(brand === Brands.QTC
+                        ? {}
+                        : useManualAddr
+                            ? {addressLine1: false, townOrCity: false}
+                            : {address: addressList.length === 0}),
                     details: false,
                     ...(brand === Brands.QTC && {
                         firstName: false,
@@ -296,7 +320,7 @@ const ClaimStep = ({children, step}: Props) => {
                         day: false,
                         month: false,
                         year: false,
-                    })
+                    }),
                 });
                 const basicInfoComplete =
                     userData &&
@@ -323,14 +347,21 @@ const ClaimStep = ({children, step}: Props) => {
                     }
                 }
                 if (emailValidation.loading) {
-                    setEmailValidation(v => ({...v, proceed: true}))
+                    setEmailValidation((v) => ({...v, proceed: true}));
                     return;
                 }
-                const emailValid = userData.email &&
+                const emailValid =
+                    userData.email &&
                     Utils.validateEmail(userData.email) &&
-                    !!emailValidation.isValid
+                    !!emailValidation.isValid;
 
-                if (stepValid[STEP.CONTACT] && emailValid && detailsChecked && ((brand !== Brands.QTC && stepValid[STEP.ADDRESS]) || (brand === Brands.QTC && basicInfoComplete))) {
+                if (
+                    stepValid[STEP.PHONE] &&
+                    emailValid &&
+                    detailsChecked &&
+                    ((brand !== Brands.QTC && stepValid[STEP.ADDRESS]) ||
+                        (brand === Brands.QTC && basicInfoComplete))
+                ) {
                     const formattedDetails = Utils.formatUserDetails(details);
                     if (Utils.hasObjectValueChanged(formattedDetails, dbData)) {
                         // if email has changed, copy current data to new row, otherwise only update changed fields
@@ -386,67 +417,77 @@ const ClaimStep = ({children, step}: Props) => {
                 } else {
                     const field_toasts = () => {
                         if (brand === Brands.ACG) {
-                            address_toast()
+                            address_toast();
                         }
-                        if (!(Utils.validateEmail(details.email) &&
-                            !!emailValidation.isValid)) {
+                        if (
+                            !(Utils.validateEmail(details.email) && !!emailValidation.isValid)
+                        ) {
                             toast(ToastError.EMAIL);
                         }
-                        if (!(details.phone.length === 11 &&
-                            details.phone.startsWith("07"))) {
+                        if (
+                            !(details.phone.length === 11 && details.phone.startsWith("07"))
+                        ) {
                             toast(ToastError.TELEPHONE);
                         }
-                    }
+                    };
                     if (!detailsChecked) {
                         toast(ToastError.DETAILS_CONFIRMATION);
-                        field_toasts()
+                        field_toasts();
                     } else {
-                        field_toasts()
+                        field_toasts();
                     }
-
                 }
                 break;
             case STEP.NAME:
                 setFirstEvents({...firstEvents, firstName: false, lastName: false});
                 if (stepValid[STEP.NAME]) {
-                    proceed = true
+                    proceed = true;
                 } else {
-                    if (userData?.firstName.length < 2) toast(ToastError.FIRST_NAME)
-                    if (userData?.lastName.length < 2) toast(ToastError.LAST_NAME)
+                    if (userData?.firstName.length < 2) toast(ToastError.FIRST_NAME);
+                    if (userData?.lastName.length < 2) toast(ToastError.LAST_NAME);
                 }
                 break;
             case STEP.DOB:
-                setFirstEvents({...firstEvents, day: false, year: false, month: false});
+                setFirstEvents({
+                    ...firstEvents,
+                    day: false,
+                    year: false,
+                    month: false,
+                });
                 if (stepValid[STEP.DOB]) {
                     proceed = true;
                 } else {
-                    const valid_year = userData.year && +userData.year >= 1923 && +userData.year <= 2005
+                    const valid_year =
+                        userData.year && +userData.year >= 1923 && +userData.year <= 2005;
                     if (!valid_year || !userData.month || !userData.day) {
-                        toast(ToastError.DOB)
+                        toast(ToastError.DOB);
                     }
                 }
                 break;
             case STEP.EMAIL:
                 setFirstEvents({...firstEvents, email: false});
                 if (emailValidation.loading) {
-                    setEmailValidation(v => ({...v, proceed: true}));
-                    return
+                    setEmailValidation((v) => ({...v, proceed: true}));
+                    return;
                 }
-                if (userData.email &&
+                if (
+                    userData.email &&
                     Utils.validateEmail(userData.email) &&
-                    !!emailValidation.isValid) {
+                    !!emailValidation.isValid
+                ) {
                     if (!emailValidation.loading) {
-                        proceed = true
+                        proceed = true;
                     }
                 } else {
-                    toast(ToastError.EMAIL)
+                    toast(ToastError.EMAIL);
                 }
                 break;
             case STEP.PHONE:
                 setFirstEvents({...firstEvents, phone: false});
                 if (stepValid[STEP.PHONE]) {
                     const formattedDetails = Utils.formatUserDetails(userData);
-                    const {firstName, lastName, phone, email, birthdate_str} = formattedDetails
+                    const {firstName, lastName, phone, email, birthdate_str} =
+                        formattedDetails;
                     const link_code = linkCode || nanoid(9);
                     const {data, error} = await supabase
                         .from(TABLE_NAME)
@@ -456,12 +497,14 @@ const ClaimStep = ({children, step}: Props) => {
                                 link_code,
                                 link: `https://quicktaxclaims.co.uk?c=${link_code}`,
                                 email,
-                                phone, firstName, lastName,
+                                phone,
+                                firstName,
+                                lastName,
                                 user_ip: userIp,
                                 domain: "https://quicktaxclaims.co.uk",
                                 device,
                                 brand: Brands[brand!],
-                                birthdate_str
+                                birthdate_str,
                             },
                             {
                                 ignoreDuplicates: false,
@@ -481,9 +524,9 @@ const ClaimStep = ({children, step}: Props) => {
                     if (error) {
                         catchError(error);
                     }
-                    proceed = true
+                    proceed = true;
                 } else {
-                    toast(ToastError.TELEPHONE)
+                    toast(ToastError.TELEPHONE);
                 }
                 break;
             case STEP.ADDRESS:
@@ -494,16 +537,20 @@ const ClaimStep = ({children, step}: Props) => {
                         ? {addressLine1: false, townOrCity: false}
                         : {address: addressList.length === 0}),
                 });
-                let {address, postCode} = userData
+                let {address, postCode} = userData;
                 if (useManualAddr) {
-                    const {addressLine1, addressLine2, townOrCity, postCode: pc} =
-                        manualAddr;
+                    const {
+                        addressLine1,
+                        addressLine2,
+                        townOrCity,
+                        postCode: pc,
+                    } = manualAddr;
                     if (!addressLine1 || !townOrCity) {
                         address = ""; //prevent proceeding
                     } else {
                         address = `${addressLine1}, ${
                             addressLine2 ? addressLine2 + ", " : ""
-                        }${townOrCity}`
+                        }${townOrCity}`;
                         postCode = pc;
                         setSelectedAddress(address);
                         setUserData((prev) => ({...prev, address, postCode: pc}));
@@ -514,8 +561,9 @@ const ClaimStep = ({children, step}: Props) => {
                         const {data, error} = await supabase
                             .from(TABLE_NAME)
                             .update({
-                                address, postCode, brand:
-                                    Brands[brand!]
+                                address,
+                                postCode,
+                                brand: Brands[brand!],
                             })
                             .match({email: userEmail})
                             .select();
@@ -530,7 +578,7 @@ const ClaimStep = ({children, step}: Props) => {
                     }
                     proceed = true;
                 } else {
-                    address_toast()
+                    address_toast();
                 }
                 break;
             case STEP.INSURANCE:
@@ -559,7 +607,7 @@ const ClaimStep = ({children, step}: Props) => {
                 break;
             case STEP.SUMMARY: {
                 setFirstEvents((prev) => ({...prev, summary: false}));
-                if (summaryConfirmed && stepValid[STEP.SUMMARY]) {
+                if (summaryConfirmed) {
                     const refund_data = {} as {
                         [year: string]: {
                             amount: string;
@@ -596,7 +644,12 @@ const ClaimStep = ({children, step}: Props) => {
                             }
                         }
                     }
-                    if (Utils.hasObjectValueChanged(refund_data, dbData.refunds_summary || {})) {
+                    if (
+                        Utils.hasObjectValueChanged(
+                            refund_data,
+                            dbData.refunds_summary || {}
+                        )
+                    ) {
                         const {data, error} = await supabase
                             .from(TABLE_NAME)
                             .update({
@@ -617,7 +670,7 @@ const ClaimStep = ({children, step}: Props) => {
                     }
                 } else {
                     if (!summaryConfirmed) {
-                        toast(ToastError.SUMMARY_TERMS)
+                        toast(ToastError.SUMMARY_TERMS);
                     }
                     refund_toast();
                 }
@@ -657,8 +710,10 @@ const ClaimStep = ({children, step}: Props) => {
                         catchError(error);
                     }
                     setShowLoadingPage(true);
+                    setSubmittingClaims(true);
                     setTimeout(() => {
                         setShowLoadingPage(false);
+                        setSubmittingClaims(false);
                         setStep(getNextStep());
                     }, 5000);
                 } else {
@@ -673,9 +728,14 @@ const ClaimStep = ({children, step}: Props) => {
         }
         document.getElementById("btnNext")?.blur();
         if (proceed) {
-            setStep(editingSummary ? step === STEP.LENDERS && !stepValid[STEP.REFUNDS] ? STEP.REFUNDS : STEP.SUMMARY : getNextStep());
+            const nextStep = editingSummary
+                ? step === STEP.LENDERS && !stepValid[STEP.REFUNDS]
+                    ? STEP.REFUNDS
+                    : STEP.SUMMARY
+                : getNextStep();
+            setStep(nextStep);
         } else {
-            scrollToIncompleteSection()
+            scrollToIncompleteSection();
         }
         if (!emailValidation.loading) {
             setStepLoading(false);
@@ -696,7 +756,7 @@ const ClaimStep = ({children, step}: Props) => {
             }`}
         >
             <Title step={step}/>
-            <form className={'mt-6 mb-10'}>
+            <form className={"mt-6 mb-10"}>
                 {children}
                 <TempDetails/>
             </form>
@@ -704,7 +764,11 @@ const ClaimStep = ({children, step}: Props) => {
                 <div className={"mb-8 md:mb-20"}>
                     <NextButton
                         onClick={nextStep}
-                        timer={brand === Brands.QTC ? QTC_NEXT_BUTTON_TIMERS[step] : ACG_NEXT_BUTTON_TIMERS[step]}
+                        timer={
+                            brand === Brands.QTC
+                                ? QTC_NEXT_BUTTON_TIMERS[step]
+                                : ACG_NEXT_BUTTON_TIMERS[step]
+                        }
                         label={NEXT_BUTTON_TEXTS[step]}
                         helper={NEXT_BUTTON_HELPERS(step, openPdf)}
                     />

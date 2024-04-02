@@ -12,7 +12,6 @@ import React, {
     useState,
 } from "react";
 import Utils from "../libs/utils";
-import {isValid} from "postcode";
 
 import supabase from "utils/client";
 
@@ -47,7 +46,7 @@ export type FirstEvents = {
     refunds: boolean;
     signatureTermsChecked: boolean;
     summary: boolean;
-    details: boolean
+    details: boolean;
 };
 
 export type REFUNDS = Record<
@@ -91,10 +90,12 @@ const useValue = () => {
     const [useAutoComplete, setUseAutoComplete] = useState(false);
     const [showBanner, setShowBanner] = React.useState(true);
     const [currentStepHeight, setCurrentStepHeight] = useState(0);
-    const [emailValidation, setEmailValidation] = useState<Record<'loading' | 'isValid' | 'proceed', boolean>>({
+    const [emailValidation, setEmailValidation] = useState<
+        Record<"loading" | "isValid" | "proceed", boolean>
+    >({
         loading: false,
         isValid: false,
-        proceed: false
+        proceed: false,
     });
     const [summaryConfirmed, setSummaryConfirmed] = useState(false);
     const [stepLoading, setStepLoading] = useState(false);
@@ -105,7 +106,10 @@ const useValue = () => {
         firstEvent: true,
     });
     const [tableMenuPosition, setTableMenuPosition] = useState({
-        x: 0, y: 0, show: false, id: ''
+        x: 0,
+        y: 0,
+        show: false,
+        id: "",
     });
     const [userData, setUserData] = useState({
         firstName: "",
@@ -145,7 +149,7 @@ const useValue = () => {
         otherLender: true,
         summary: true,
         details: true,
-        refunds: true
+        refunds: true,
     });
     const [manualAddr, setManualAddr] = useState({
         addressLine1: "",
@@ -153,8 +157,8 @@ const useValue = () => {
         townOrCity: "",
         postCode: "",
     } as ManualAddr);
-    const [detailsChecked, setDetailsChecked] = useState(false)
-    const [stepValid, setStepValid] = useState({} as Record<STEP, boolean>)
+    const [detailsChecked, setDetailsChecked] = useState(false);
+    const [stepValid, setStepValid] = useState({} as Record<STEP, boolean>);
     const [useManualAddr, setUseManualAddr] = useState(false);
     const [taxYears, setTaxYears] = useState<any>({
         firstEvents: {
@@ -165,11 +169,17 @@ const useValue = () => {
         },
         tax_years: {},
     });
-    const [editingSummary, setEditingSummary] = useState(false)
-    const [payoutDone, setPayoutDone] = useState<Record<string, boolean>>(lendersData.selectedLenders.reduce((obj, key) => ({
-        ...obj,
-        [key]: false
-    }), {}))
+    const [editingSummary, setEditingSummary] = useState(false);
+    const [payoutDone, setPayoutDone] = useState<Record<string, boolean>>(
+        lendersData.selectedLenders.reduce(
+            (obj, key) => ({
+                ...obj,
+                [key]: false,
+            }),
+            {}
+        )
+    );
+    const [submittingClaims, setSubmittingClaims] = useState(false);
     const TABLE_NAME = useAutoComplete
         ? "AutoComplete"
         : userData.employment_status === EmploymentStatus.SELF_EMPLOYED
@@ -240,51 +250,59 @@ const useValue = () => {
         switch (step) {
             case STEP.EARNINGS:
                 if (!userData.employment_status) {
-                    scrollToTop()
+                    scrollToTop();
                 } else if (!userData.earnings) {
-                    scrollToTop(getElementTop(SectionIds.EARNINGS))
+                    scrollToTop(getElementTop(SectionIds.EARNINGS));
                 }
                 break;
             case STEP.REFUNDS:
                 parentLoop: for (const i in [...lendersData.selectedLenders]) {
-                    const lender = lendersData.selectedLenders[i]
+                    const lender = lendersData.selectedLenders[i];
                     for (let j = 0; j < refunds[lender].length; j++) {
-                        if (!(refunds[lender][j]?.amount &&
-                            Number(refunds[lender][j].amount.replace(/,/g, "")) > 0 &&
-                            Number(refunds[lender][j].tax_deduction.replace(/,/g, "")) > 0 &&
-                            refunds[lender][j]?.year)) {
-                            scrollToTop(getElementTop(lender + '-' + j + '-' + SectionIds.REFUNDS))
+                        if (
+                            !(
+                                refunds[lender][j]?.amount &&
+                                Number(refunds[lender][j].amount.replace(/,/g, "")) > 0 &&
+                                Number(refunds[lender][j].tax_deduction.replace(/,/g, "")) >
+                                0 &&
+                                refunds[lender][j]?.year
+                            )
+                        ) {
+                            scrollToTop(
+                                getElementTop(lender + "-" + j + "-" + SectionIds.REFUNDS)
+                            );
                             break parentLoop;
                         }
                         if (j === refunds[lender].length - 1 && !payoutDone[lender]) {
-                            scrollToTop(getElementTop(lender + '-' + j + '-' + SectionIds.REFUNDS))
+                            scrollToTop(
+                                getElementTop(lender + "-" + j + "-" + SectionIds.REFUNDS)
+                            );
                             break parentLoop;
                         }
                     }
-
                 }
                 break;
             case STEP.CONTACT:
-                const {firstName, lastName, email, phone, address, day, month, year} = userData;
+                const {firstName, lastName, email, phone, address, day, month, year} =
+                    userData;
                 if (!firstName || !lastName) {
-                    if (brand === Brands.QTC) scrollToTop(getElementTop(SectionIds.NAME))
+                    if (brand === Brands.QTC) scrollToTop(getElementTop(SectionIds.NAME));
                 } else if (!day || !year || !month) {
-                    scrollToTop(getElementTop(SectionIds.DOB))
+                    scrollToTop(getElementTop(SectionIds.DOB));
                 } else if (!phone) {
-                    scrollToTop(getElementTop(SectionIds.PHONE))
+                    scrollToTop(getElementTop(SectionIds.PHONE));
                 } else if (!email) {
-                    scrollToTop(getElementTop(SectionIds.EMAIL))
+                    scrollToTop(getElementTop(SectionIds.EMAIL));
                 } else if (!address || !detailsChecked) {
-                    scrollToTop(getElementTop(SectionIds.CONTACT_CONFIRM))
+                    scrollToTop(getElementTop(SectionIds.CONTACT_CONFIRM));
                 }
                 break;
             case STEP.SUMMARY:
                 break;
             default:
-                scrollToTop()
-
+                scrollToTop();
         }
-    }
+    };
     const cleanupTable = async (email: string) => {
         await supabase.from(TABLE_NAME).delete().match({email});
     };
@@ -375,72 +393,73 @@ const useValue = () => {
             });
         }
         localStorage.setItem("usr_data", JSON.stringify(data));
+        localStorage.setItem("step_valid", JSON.stringify(stepValid));
     };
 
     const checkStepCompleteness = (step: STEP) => {
         switch (step) {
-            case STEP.EARNINGS:
+            case STEP.INIT:
                 return (
-                    stepValid[STEP.EARNINGS]
+                    brand === Brands.QTC || (stepValid[STEP.NAME] && stepValid[STEP.DOB])
                 );
+            case STEP.EARNINGS:
+                return stepValid[STEP.EARNINGS];
             case STEP.LENDERS:
-                return stepValid[STEP.LENDERS]
+                return stepValid[STEP.LENDERS];
             case STEP.REFUNDS:
-                return stepValid[STEP.REFUNDS]
+                return stepValid[STEP.REFUNDS];
             case STEP.CONTACT:
                 return (
-                    Utils.isObjectFilled(dbData, [
-                        "phone",
-                        "email",
-                        "postCode",
-                        "address",
-                    ]) &&
-                    Utils.validateEmail(dbData.email) &&
+                    stepValid[STEP.PHONE] &&
                     emailValidation.isValid &&
-                    isValid(dbData.postCode) &&
-                    dbData.phone.length === 11 &&
-                    dbData.phone.startsWith("07") && stepValid[STEP.CONTACT]
-                    && detailsChecked
+                    stepValid[STEP.ADDRESS] &&
+                    detailsChecked
                 );
             case STEP.NAME:
-                return userData &&
+                return (
+                    userData &&
                     userData.firstName?.length > 1 &&
                     userData.lastName?.length > 1
+                );
             case STEP.EMAIL:
-                return Utils.validateEmail(userData.email) &&
-                    emailValidation.isValid
+                return Utils.validateEmail(userData.email) && emailValidation.isValid;
             case STEP.PHONE:
-                return userData.phone?.length === 11 &&
-                    userData.phone?.startsWith("07")
+                return (
+                    userData.phone?.length === 11 && userData.phone?.startsWith("07")
+                );
             case STEP.DOB:
-                return !!(userData.day && userData.month && userData.year)
-            case STEP.SIGNATURE:
-                return (
-                    stepValid[STEP.SIGNATURE]
-                );
+                return !!(userData.day && userData.month && userData.year);
             case STEP.INSURANCE:
-                return (
-                    dbData.insurance && stepValid[STEP.INSURANCE]
-                );
+                return stepValid[STEP.INSURANCE];
+            case STEP.SUMMARY:
+                return summaryConfirmed;
             default:
                 return false;
         }
     };
     const getNextStep = () => {
-        let i = step + 1;
+        let i = step;
         while (i < Object.keys(STEP).length * 0.5) {
-            if ((brand === Brands.QTC && i === STEP.CONTACT) || (brand === Brands.ACG && (i >= STEP.NAME && i <= STEP.ADDRESS))) {
-                i++
-                continue
+            if (
+                (brand === Brands.QTC && i === STEP.CONTACT) ||
+                (brand === Brands.ACG && i >= STEP.NAME && i <= STEP.ADDRESS)
+            ) {
+                i++;
+                continue;
             }
-            if (!checkStepCompleteness(i)) break;
+            if (!checkStepCompleteness(i)) {
+                break;
+            }
             i++;
         }
         return i;
     };
 
     const scrollToTop = (top?: number) => {
-        setTimeout(() => window.scrollTo({top: top ?? 0, behavior: "smooth"}), 100);
+        setTimeout(
+            () => window.scrollTo({top: top ?? 0, behavior: "smooth"}),
+            100
+        );
     };
     return {
         scrollToIncompleteSection,
@@ -526,7 +545,9 @@ const useValue = () => {
         tableMenuPosition,
         setTableMenuPosition,
         payoutDone,
-        setPayoutDone
+        setPayoutDone,
+        submittingClaims,
+        setSubmittingClaims,
     };
 };
 
@@ -601,7 +622,7 @@ interface Value {
     setStepLoading: Dispatch<SetStateAction<boolean>>;
     currentStepHeight: number;
     setCurrentStepHeight: Dispatch<SetStateAction<number>>;
-    emailValidation: Record<'loading' | 'isValid' | 'proceed', any>;
+    emailValidation: Record<"loading" | "isValid" | "proceed", any>;
     setEmailValidation: Dispatch<SetStateAction<Record<string, any>>>;
     refunds: REFUNDS;
     setRefunds: Dispatch<SetStateAction<REFUNDS>>;
@@ -613,14 +634,18 @@ interface Value {
     brand: Brands | null;
     setDetailsChecked: Dispatch<SetStateAction<boolean>>;
     detailsChecked: boolean;
-    stepValid: Record<STEP, boolean>,
-    setStepValid: Dispatch<SetStateAction<Record<STEP, boolean>>>
-    editingSummary: boolean,
-    setEditingSummary: Dispatch<SetStateAction<boolean>>,
-    tableMenuPosition: { x: number, y: number, show: boolean, id: string }
-    setTableMenuPosition: Dispatch<SetStateAction<{ x: number, y: number, show: boolean, id: string }>>,
-    payoutDone: Record<string, boolean>,
-    setPayoutDone: Dispatch<SetStateAction<Record<string, boolean>>>
+    stepValid: Record<STEP, boolean>;
+    setStepValid: Dispatch<SetStateAction<Record<STEP, boolean>>>;
+    editingSummary: boolean;
+    setEditingSummary: Dispatch<SetStateAction<boolean>>;
+    tableMenuPosition: { x: number; y: number; show: boolean; id: string };
+    setTableMenuPosition: Dispatch<
+        SetStateAction<{ x: number; y: number; show: boolean; id: string }>
+    >;
+    payoutDone: Record<string, boolean>;
+    setPayoutDone: Dispatch<SetStateAction<Record<string, boolean>>>;
+    submittingClaims: boolean;
+    setSubmittingClaims: Dispatch<SetStateAction<boolean>>;
 }
 
 export const ValueContext = createContext({} as Value);

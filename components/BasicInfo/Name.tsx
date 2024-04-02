@@ -12,27 +12,14 @@ type Props = {
 const Name = ({hero}: Props) => {
     const {
         userData,
-        setUserData,
         firstEvents,
-        setFirstEvents,
-        setStepValid
+        setStepValid,
+        handleFormChange
     } = useSystemValues();
     const [inputFocused, setInputFocused] = useState({
         firstName: false,
         lastName: false,
     });
-    const handleFormChange = (key: string, value: string) => {
-        const data = {
-            ...userData,
-            [key]: value,
-        };
-        setUserData(data);
-        setFirstEvents({
-            ...firstEvents,
-            [key]: false,
-        });
-        localStorage.setItem("usr_data", JSON.stringify(data));
-    };
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         let {name, value} = e.target;
         switch (name) {
