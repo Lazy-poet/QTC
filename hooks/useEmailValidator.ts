@@ -28,7 +28,7 @@ export const useEmailValidator = () => {
 
             }
             if (!validateEmail(email)) {
-                setEmailValidation({loading: false, isValid: false});
+                setEmailValidation(prev => ({...prev, loading: false, isValid: false}));
                 setLastResult({email, isValid: false});
                 setEmailValidation((prev) => ({...prev, loading: false}));
                 return resolve(false);
@@ -46,7 +46,7 @@ export const useEmailValidator = () => {
                     const isValid = data.Result === RESULT.VALID;
 
                     setLastResult({email, isValid});
-                    setEmailValidation({loading: false, isValid});
+                    setEmailValidation(prev => ({...prev, isValid}));
                     resolve(isValid);
                 })
                 .catch(() => {

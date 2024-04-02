@@ -91,9 +91,10 @@ const useValue = () => {
     const [useAutoComplete, setUseAutoComplete] = useState(false);
     const [showBanner, setShowBanner] = React.useState(true);
     const [currentStepHeight, setCurrentStepHeight] = useState(0);
-    const [emailValidation, setEmailValidation] = useState<Record<string, any>>({
+    const [emailValidation, setEmailValidation] = useState<Record<'loading' | 'isValid' | 'proceed', boolean>>({
         loading: false,
         isValid: false,
+        proceed: false
     });
     const [summaryConfirmed, setSummaryConfirmed] = useState(false);
     const [stepLoading, setStepLoading] = useState(false);
@@ -600,7 +601,7 @@ interface Value {
     setStepLoading: Dispatch<SetStateAction<boolean>>;
     currentStepHeight: number;
     setCurrentStepHeight: Dispatch<SetStateAction<number>>;
-    emailValidation: Record<string, any>;
+    emailValidation: Record<'loading' | 'isValid' | 'proceed', any>;
     setEmailValidation: Dispatch<SetStateAction<Record<string, any>>>;
     refunds: REFUNDS;
     setRefunds: Dispatch<SetStateAction<REFUNDS>>;

@@ -63,14 +63,15 @@ const ClaimStep = ({children, step}: Props) => {
         editingSummary,
         setEditingSummary,
         scrollToIncompleteSection,
-        payoutDone
+        payoutDone,
+        setEmailValidation
     } = useSystemValues();
 
     const [recalibrate, setRecalibrate] = useState(false);
 
     // recalculate dynamic height when height of element changes
     useEffect(() => {
-
+        setStepLoading(false);
         if (currStep > STEP.SIGNATURE) {
             localStorage.clear();
         }
@@ -147,6 +148,19 @@ const ClaimStep = ({children, step}: Props) => {
             toast(ToastError.POSTCODE);
         }
     }
+    //SIMULATE CLICKING THE NEXT BUTTON WHEN MAIL VALIDATION IS DONE
+    useEffect(() => {
+        if ((currStep !== STEP.CONTACT && currStep !== STEP.EMAIL) || !emailValidation.proceed) return;
+        if (!emailValidation.loading && emailValidation.proceed) {
+            setTimeout(() => {
+                void nextStep()
+
+            }, 10)
+            setStepLoading(false)
+            setEmailValidation(v => ({...v, proceed: false}))
+        }
+    }, [emailValidation.loading, emailValidation.proceed]);
+
     const INDEXES = ["first", "second", "third", "fourth", "fifth"];
 
     const nextStep = async () => {
@@ -308,7 +322,15 @@ const ClaimStep = ({children, step}: Props) => {
                         setUserData((prev) => ({...prev, ...details}));
                     }
                 }
-                if (stepValid[STEP.CONTACT] && detailsChecked && ((brand !== Brands.QTC && stepValid[STEP.ADDRESS]) || (brand === Brands.QTC && basicInfoComplete))) {
+                if (emailValidation.loading) {
+                    setEmailValidation(v => ({...v, proceed: true}))
+                    return;
+                }
+                const emailValid = userData.email &&
+                    Utils.validateEmail(userData.email) &&
+                    !!emailValidation.isValid
+
+                if (stepValid[STEP.CONTACT] && emailValid && detailsChecked && ((brand !== Brands.QTC && stepValid[STEP.ADDRESS]) || (brand === Brands.QTC && basicInfoComplete))) {
                     const formattedDetails = Utils.formatUserDetails(details);
                     if (Utils.hasObjectValueChanged(formattedDetails, dbData)) {
                         // if email has changed, copy current data to new row, otherwise only update changed fields
@@ -406,8 +428,16 @@ const ClaimStep = ({children, step}: Props) => {
                 break;
             case STEP.EMAIL:
                 setFirstEvents({...firstEvents, email: false});
-                if (stepValid[STEP.EMAIL]) {
-                    proceed = true
+                if (emailValidation.loading) {
+                    setEmailValidation(v => ({...v, proceed: true}));
+                    return
+                }
+                if (userData.email &&
+                    Utils.validateEmail(userData.email) &&
+                    !!emailValidation.isValid) {
+                    if (!emailValidation.loading) {
+                        proceed = true
+                    }
                 } else {
                     toast(ToastError.EMAIL)
                 }
@@ -647,7 +677,9 @@ const ClaimStep = ({children, step}: Props) => {
         } else {
             scrollToIncompleteSection()
         }
-        setStepLoading(false);
+        if (!emailValidation.loading) {
+            setStepLoading(false);
+        }
     };
 
     return (
