@@ -52,6 +52,8 @@ const Address = ({offscreen = false}: { offscreen?: boolean }) => {
         setUserData((prev) => ({...prev, postCode: "", address: ""}));
         setShowPulse(false);
         currentAddressListPostCode!.current = "";
+        localStorage.setItem("usr_data", JSON.stringify({...data, postCode: '', address: ''}));
+
     };
 
     const clearAddresses = () => {

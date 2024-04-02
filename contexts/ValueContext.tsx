@@ -415,6 +415,8 @@ const useValue = () => {
                     stepValid[STEP.ADDRESS] &&
                     detailsChecked
                 );
+            case STEP.ADDRESS:
+                return stepValid[STEP.ADDRESS]
             case STEP.NAME:
                 return (
                     userData &&
