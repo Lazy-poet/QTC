@@ -3,7 +3,6 @@ import {DBData, STEP} from "@/libs/constants";
 import supabase from "utils/client";
 import {LendersData, REFUNDS, UserData, useSystemValues} from "@/contexts/ValueContext";
 import {GetServerSidePropsContext} from "next";
-import Spinner from "@/components/Spinner";
 import dynamic from "next/dynamic";
 import {useRouter} from "next/router";
 import Layout from "@/components/Layout";
@@ -13,6 +12,7 @@ import utils from "@/libs/utils";
 import {isMobile, isTablet, mobileModel, mobileVendor,} from "react-device-detect";
 import {useEmailValidator} from "@/hooks/useEmailValidator";
 import {Toaster} from "sonner";
+import Spinner from "@/components/BackdropSpinner";
 
 const deviceType = isMobile ? "mobile" : isTablet ? "tablet" : "desktop";
 const Claim = dynamic(() => import("@/components/Claim"), {
@@ -34,7 +34,7 @@ const Faq = dynamic(() => import("@/components/Faq"), {
 const Loading = dynamic(() => import("@/components/Loading"), {
     loading: () => (
         <div
-            className="w-screen h-screen bg-white dark:bg-gray-800 flex items-center justify-center text-gray-600 dark:text-white ">
+            className="w-screen h-screen bg-white dark:bg-gray-800 flex items-center justify-center text-gray-600 dark:text-white  ">
             <Spinner/>
         </div>
     ),
@@ -54,6 +54,7 @@ type HomeProps = {
     data: DBData[];
 };
 export default function Home(props: HomeProps) {
+    const [init, setInit] = useState(true)
     const {
         setLinkCode,
         setDbData,
@@ -80,11 +81,12 @@ export default function Home(props: HomeProps) {
         setStepValid,
         setSummaryConfirmed,
         emailValidation,
-        userData
+        userData,
+        showBackdrop,
+        setShowBackdrop
     } = useSystemValues();
 
     const {ValidateEmail} = useEmailValidator();
-    const [init, setInit] = useState(true);
 
     const router = useRouter();
     const getPrevData = async (data: Array<DBData>) => {
@@ -233,7 +235,7 @@ export default function Home(props: HomeProps) {
                     })
                     .match({link_code: props.link_code});
             }
-            setInit(false);
+            setInit(false)
         })()
         //eslint-disable-next-line
     }, []);
@@ -246,12 +248,19 @@ export default function Home(props: HomeProps) {
     }, [emailValidation, userData.email]);
 
     useEffect(() => {
-        if (init) return;
+        if (init) {
+            utils.disableScroll()
+            return
+        }
         setTimeout(() => {
             const nextStep = getNextStep();
             setStep(nextStep);
-            setInit(false);
+            setTimeout(() => {
+                setShowBackdrop(false)
+                utils.enableScroll()
+            }, nextStep === STEP.INIT ? 0 : 2000)
         }, 0);
+
         //eslint-disable-next-line
     }, [init]);
 
@@ -266,14 +275,20 @@ export default function Home(props: HomeProps) {
         <Layout>
             {fileURL && <PdfViewer/>}
             {showLoadingPage && <Loading/>}
-            {step > STEP.INIT ? (
-                <Claim/>
-            ) : (
-                <>
-                    <HeroSection/>
-                    <Faq/>
-                </>
-            )}
+            <div>
+                {
+                    <Spinner open={showBackdrop} onClose={() => {
+                    }}/>
+                }
+                {step > STEP.INIT ? (
+                    <Claim/>
+                ) : (
+                    <>
+                        <HeroSection/>
+                        <Faq/>
+                    </>
+                )}
+            </div>
             <Toaster richColors position="top-right" visibleToasts={5}/>
         </Layout>
         // </Worker>

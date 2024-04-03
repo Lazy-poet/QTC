@@ -1,6 +1,7 @@
 import React, {useEffect} from "react";
 import ReactPortal from "./Portal";
 import Utils from "@/libs/utils";
+import {useSystemValues} from "@/contexts/ValueContext";
 
 type Props = {
     show: boolean;
@@ -8,7 +9,9 @@ type Props = {
 };
 
 const TaxDeductionModal = (props: Props) => {
+    const {showBackdrop} = useSystemValues()
     useEffect(() => {
+        if (showBackdrop) return
         props.show ? Utils.disableScroll() : Utils.enableScroll();
     }, [props.show]);
     return (

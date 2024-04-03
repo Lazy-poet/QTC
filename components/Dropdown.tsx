@@ -13,7 +13,8 @@ const Dropdown = () => {
         setEditingSummary,
         setStep,
         tableMenuPosition,
-        setTableMenuPosition
+        setTableMenuPosition,
+        showBackdrop
     } = useSystemValues()
     const clear = () => {
         setTableMenuPosition(prev => ({...prev, show: false, id: ''}));
@@ -21,6 +22,7 @@ const Dropdown = () => {
 
     }
     useEffect(() => {
+        if (showBackdrop) return
         if (tableMenuPosition.show) {
             Utils.disableScroll()
         } else {

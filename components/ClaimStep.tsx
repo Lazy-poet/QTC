@@ -109,8 +109,8 @@ const ClaimStep = ({children, step}: Props) => {
         if (step === currStep) {
             if (recalibrate) {
                 setTimeout(() => {
-                    const {height} = ref.current!.getBoundingClientRect();
-                    setCurrentStepHeight(height);
+                    const el = ref.current?.getBoundingClientRect();
+                    if (el?.height) setCurrentStepHeight(el.height);
                     setRecalibrate(false);
                 }, 500); // timeout has to be same duration as slide animation
             }
@@ -714,7 +714,7 @@ const ClaimStep = ({children, step}: Props) => {
                     setTimeout(() => {
                         setShowLoadingPage(false);
                         setSubmittingClaims(false);
-                        setStep(getNextStep());
+                        setStep(STEP.ALL_DONE);
                     }, 5000);
                 } else {
                     toast(ToastError.SIGNATURE);

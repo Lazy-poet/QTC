@@ -7,7 +7,7 @@ import {nanoid} from "nanoid";
 import NextButton from "@/components/NextButton";
 import BasicInfo from "@/components/BasicInfo/BasicInfo";
 import dynamic from "next/dynamic";
-import Spinner from "@/components/Spinner";
+import Spinner from "@/components/BackdropSpinner";
 
 const QtcHero = dynamic(() => import("@/components/QtcHero"), {
     loading: () => <Spinner/>,

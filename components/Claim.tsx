@@ -5,7 +5,7 @@ import SidePanel from "@/components/SidePanel";
 import StepAlert from "@/components/StepAlert";
 import {useSystemValues} from "@/contexts/ValueContext";
 import dynamic from "next/dynamic";
-import Spinner from "./Spinner";
+import Spinner from "./BackdropSpinner";
 import ClaimStep from "./ClaimStep";
 import {toast} from "sonner";
 

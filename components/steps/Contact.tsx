@@ -52,7 +52,9 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
                  onClick={() => {
                      setChecked(!checked)
                      localStorage.setItem("details_checked", JSON.stringify(!checked))
-
+                     if (!checked) {
+                         toast.dismiss(ToastError.DETAILS_CONFIRMATION)
+                     }
                  }}>
                 <input
                     id="radio-confirm-1"
@@ -65,9 +67,7 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
                             : "border-gray-300 dark:border-gray-600"
                     } w-4 h-4 text-blue-600 bg-gray-100 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 cursor-pointer`}
                     onChange={(e) => {
-                        if (e.target.checked) {
-                            toast.dismiss(ToastError.DETAILS_CONFIRMATION)
-                        }
+
                         setChecked(e.target.checked)
                     }
                     }

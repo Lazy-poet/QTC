@@ -179,6 +179,7 @@ const useValue = () => {
             {}
         )
     );
+    const [showBackdrop, setShowBackdrop] = useState(true);
     const [submittingClaims, setSubmittingClaims] = useState(false);
     const TABLE_NAME = useAutoComplete
         ? "AutoComplete"
@@ -550,6 +551,8 @@ const useValue = () => {
         setPayoutDone,
         submittingClaims,
         setSubmittingClaims,
+        showBackdrop,
+        setShowBackdrop
     };
 };
 
@@ -646,6 +649,8 @@ interface Value {
     >;
     payoutDone: Record<string, boolean>;
     setPayoutDone: Dispatch<SetStateAction<Record<string, boolean>>>;
+    showBackdrop: boolean;
+    setShowBackdrop: Dispatch<SetStateAction<boolean>>;
     submittingClaims: boolean;
     setSubmittingClaims: Dispatch<SetStateAction<boolean>>;
 }

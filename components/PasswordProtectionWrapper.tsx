@@ -4,15 +4,23 @@ import TextInput from "@/components/TextInput";
 
 const PasswordProtectionWrapper = ({children}: { children: ReactNode }) => {
     const [authenticated, setAuthenticated] = useState(false)
+    const [loading, setLoading] = useState(false)
+
     const enabled = true;
-    return <>{authenticated || !enabled ? children :
-        <PasswordForm setAuthenticated={setAuthenticated}/>}</>
+    return <>
+        {((authenticated || !enabled)) && <div className={`${loading ? 'hidden' : 'block'}`}>{children}</div>}
+        {((!authenticated && enabled) || loading) &&
+            <PasswordForm setAuthenticated={setAuthenticated} loading={loading} setLoading={setLoading}/>}
+    </>
 }
 
-const PasswordForm: FC<{ setAuthenticated: Dispatch<SetStateAction<boolean>> }> = ({setAuthenticated}) => {
+const PasswordForm: FC<{
+    setAuthenticated: Dispatch<SetStateAction<boolean>>,
+    loading: boolean,
+    setLoading: Dispatch<SetStateAction<boolean>>
+}> = ({setAuthenticated, loading, setLoading}) => {
     const pass = 'password#123'
     const [input, setInput] = useState('')
-    const [loading, setLoading] = useState(false)
     const [error, setError] = useState(false)
     return <section className="bg-gray-50 dark:bg-gray-900 w-screen h-screen flex items-center">
         <div
@@ -42,8 +50,8 @@ const PasswordForm: FC<{ setAuthenticated: Dispatch<SetStateAction<boolean>> }> 
                                     setError(error)
                                     if (input !== pass) return
                                     setLoading(true)
+                                    setTimeout(() => setAuthenticated(!error), 1000)
                                     setTimeout(() => {
-                                        setAuthenticated(!error)
                                         setLoading(false)
                                     }, 3000)
                                 }}

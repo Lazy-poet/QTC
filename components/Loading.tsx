@@ -4,24 +4,29 @@ import {STEP} from "@/libs/constants";
 import Logo from "./Logo";
 import {useEffect} from "react";
 import Utils from "@/libs/utils";
+import {THEME, useThemeContext} from "@/contexts/ThemeContext";
 
 const Loading = () => {
-    useEffect(() => {
-        Utils.disableScroll();
-
-        return Utils.enableScroll;
-    }, []);
     const {
         userData: {firstName},
         step,
         submittingClaims,
+        showBackdrop
     } = useSystemValues();
+    useEffect(() => {
+        if (showBackdrop) return
+        Utils.disableScroll();
+
+        return Utils.enableScroll;
+    }, []);
+
+    const {theme} = useThemeContext()
     return (
         <div
-            className="fixed w-screen h-screen top-0 left-0 z-50 bg-[#f7f7f7] flex flex-col gap-2 items-center justify-center p-5 darks:bg-gray-700">
+            className="fixed w-screen h-screen top-0 left-0 z-50 bg-[#f7f7f7] flex flex-col gap-2 items-center justify-center p-5 dark:bg-gray-700">
             {(step === STEP.REFUNDS || step === STEP.SIGNATURE) && (
                 <div className=" text-sm">
-                    <Logo dark/>
+                    <Logo dark={theme === THEME.LIGHT} preventDefault/>
                 </div>
             )}
             <Spinner
