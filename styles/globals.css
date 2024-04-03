@@ -299,13 +299,30 @@ select:focus + .form-icon {
 
 }
 
-.dark .MuiPopover-root .MuiMenu-list {
-    background: #374151;
-    color: #fff;
+.MuiPopover-root .MuiMenu-list {
+    background: #F9FAFB;
+    padding: 8px 12px
 
 }
 
-.dark .MuiPopover-root .MuiMenu-list .MuiMenuItem-root.Mui-selected {
+.dark .MuiPopover-root .MuiMenu-list {
+    background: #374151;
+    color: #fff;
+    padding: 8px 12px
+
+}
+
+.MuiPopover-root .MuiMenu-list .MuiMenuItem-root {
+    padding-left: 2px;
+    background: transparent;
+    color: #111827
+}
+
+.dark .MuiPopover-root .MuiMenu-list .MuiMenuItem-root {
+    color: #fff
+}
+
+.MuiPopover-root .MuiMenu-list .MuiMenuItem-root.Mui-selected {
     background-color: #CECECE;
     color: #101010
 

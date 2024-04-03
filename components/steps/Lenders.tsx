@@ -135,6 +135,16 @@ const Lenders = () => {
                     menu: (base) => ({
                         ...base,
                         fontSize: '18px',
+                        padding: '8px 12px',
+                        background: theme === THEME.DARK ? '#374151' : "#F9FAFB",
+
+
+                    }),
+                    option: (base, {isFocused}) => ({
+                        ...base,
+                        background: isFocused ? '#CECECE' : 'transparent',
+                        color: isFocused ? '#101010' : theme === THEME.DARK ? '#FFFFFF' : "#111827",
+                        paddingLeft: '2px',
 
                     }),
                     multiValue: (base) => ({
