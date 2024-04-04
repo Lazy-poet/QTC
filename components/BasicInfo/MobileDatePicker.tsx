@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {DateField} from '@mui/x-date-pickers/DateField';
 import {THEME, useThemeContext} from "@/contexts/ThemeContext";
 import {useSystemValues} from "@/contexts/ValueContext";
@@ -44,7 +44,28 @@ const MobileDatePicker = () => {
         setHasError(error);
         setStepValid(p => ({...p, [STEP.DOB]: !error}));
     }, [userData]);
+    const inputRef = useRef<HTMLInputElement>(null)
 
+    // WORKAROUND TO ENFORCE NUMERIC INPUT IN ALL FIELDS
+    useEffect(() => {
+        if (!inputRef.current) return
+        const observer = new MutationObserver(mutations => {
+            mutations.forEach(mutation => {
+                if (mutation.type === 'attributes' && mutation.attributeName === 'inputmode') {
+                    const inputmode = inputRef.current?.getAttribute?.('inputmode');
+                    if (inputmode !== 'numeric' && inputRef.current) {
+                        inputRef.current.inputMode = 'numeric'
+                    }
+                }
+            });
+        });
+        observer.observe(inputRef.current, {
+            attributes: true,
+        });
+        return () => {
+            observer.disconnect();
+        };
+    }, []);
     return (
         <div
             className={
@@ -61,6 +82,7 @@ const MobileDatePicker = () => {
                     format="DD MMMM, YYYY"
                     onChange={handleMobileDOBChange}
                     className={`icon-input ${isEmpty ? 'empty' : ''}`}
+                    inputRef={inputRef}
                     inputProps={{
                         onBlur: (e) => {
                             const empty = e.target.value === 'DD MMMM, YYYY'
