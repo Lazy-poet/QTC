@@ -449,11 +449,11 @@ const Address = ({offscreen = false}: { offscreen?: boolean }) => {
                   </svg>
                 </span>
                                 {selectedAddress.split(",").map((address, i) => (
-                                    <p key={i} className="sm:text-lg leading-relaxed ">
+                                    <p key={i} className="text-lg leading-relaxed ">
                                         {address}
                                     </p>
                                 ))}
-                                <p className="sm:text-lg leading-relaxed ">{data.postCode}</p>
+                                <p className="text-lg leading-relaxed ">{data.postCode}</p>
                             </blockquote>
                         </div>
                     )}
