@@ -126,7 +126,7 @@ const Lenders = () => {
                     }),
                     input: (base) => ({
                         ...base,
-                        height: '50px',
+                        height: '42px',
                         fontSize: '18px',
                         outline: "none",
                         border: "none"

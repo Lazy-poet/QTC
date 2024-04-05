@@ -48,7 +48,19 @@ export default function LinearBuffer({timer}: { timer: number }) {
 
     return (
         <div className={'w-full text-[#00A400]'}>
-            <LinearProgress variant="buffer" value={progress} valueBuffer={buffer} color={'inherit'}/>
+            <LinearProgress variant="buffer" value={progress} valueBuffer={buffer} color={'inherit'}
+                            sx={{
+                                height: '8px',
+                                borderRadius: '4px',
+                                '& .MuiLinearProgress-bar1Buffer': {
+                                    height: '8px',
+                                    borderRadius: '4px',
+                                },
+                                '& .MuiLinearProgress-dashed': {
+                                    top: '50%',
+                                    transform: 'translateY(-25%)'
+                                }
+                            }}/>
         </div>
     );
 }
