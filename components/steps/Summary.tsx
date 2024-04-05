@@ -3,7 +3,7 @@ import {useEffect, useState} from "react";
 import Utils from "@/libs/utils";
 import EditableCurrencyField from "@/components/EditableCurrencyField";
 import {FormControl, MenuItem, Select} from "@mui/material";
-import {Brands, STEP, ToastError} from "@/libs/constants";
+import {Brands, SectionIds, STEP, ToastError} from "@/libs/constants";
 import {toast} from "sonner";
 import DropdownMenu, {Meatballs} from "@/components/Dropdown";
 
@@ -313,7 +313,7 @@ const Summary = () => {
                     <DropdownMenu/>
                 </>
             )}
-            <div className="flex flex-col gap-3 items-start mt-1 text-sm">
+            <div className="flex flex-col gap-3 items-start mt-1 text-sm" id={SectionIds.SUMMARY_CONFIRM}>
                 <div
                     className={"w-fit"}
                     onClick={() => {

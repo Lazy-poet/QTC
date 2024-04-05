@@ -294,11 +294,16 @@ const useValue = () => {
                     scrollToTop(getElementTop(SectionIds.PHONE));
                 } else if (!email) {
                     scrollToTop(getElementTop(SectionIds.EMAIL));
-                } else if (!address || !detailsChecked) {
+                } else if (!address) {
+                    scrollToTop(getElementTop(SectionIds.ADDRESS));
+                } else if (!detailsChecked) {
                     scrollToTop(getElementTop(SectionIds.CONTACT_CONFIRM));
                 }
                 break;
             case STEP.SUMMARY:
+                if (!summaryConfirmed) {
+                    scrollToTop(getElementTop(SectionIds.SUMMARY_CONFIRM));
+                }
                 break;
             default:
                 scrollToTop();

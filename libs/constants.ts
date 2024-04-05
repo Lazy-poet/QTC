@@ -55,7 +55,9 @@ export enum SectionIds {
     PHONE = "phone-section",
     EMAIL = "email-section",
     REFUNDS = "refunds-section",
+    ADDRESS = "address-section",
     CONTACT_CONFIRM = "contact-confirm-section",
+    SUMMARY_CONFIRM = "summary-confirm-section",
 }
 
 export type DBData = {

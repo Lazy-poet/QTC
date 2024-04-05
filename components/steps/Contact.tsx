@@ -43,7 +43,7 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
                 <Phone offscreen={offscreen}/>
                 <Email offscreen={offscreen}/>
 
-                {brand === Brands.ACG && <div className="sm:col-span-2">
+                {brand === Brands.ACG && <div className="sm:col-span-2" id={SectionIds.ADDRESS}>
                     <Address/>
                 </div>
                 }

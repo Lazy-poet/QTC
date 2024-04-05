@@ -30,8 +30,7 @@ const TextInput: FC<InputProps> = (props) => {
                     required
                     maxLength={64}
                 />
-                <span className="form-icon"></span>
-                {props.loading && <span className="form-icon loading"></span>}
+                {props.loading ? <span className="form-icon loading"></span> : <span className="form-icon"></span>}
             </div>
         </>
     );
