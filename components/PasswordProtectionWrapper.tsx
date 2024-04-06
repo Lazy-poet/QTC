@@ -4,24 +4,19 @@ import TextInput from "@/components/TextInput";
 
 const PasswordProtectionWrapper = ({children}: { children: ReactNode }) => {
     const [authenticated, setAuthenticated] = useState(false)
-    const [loading, setLoading] = useState(false)
 
     const enabled = true;
-    return <>
-        {((authenticated || !enabled)) && <div className={`${loading ? 'hidden' : 'block'}`}>{children}</div>}
-        {((!authenticated && enabled) || loading) &&
-            <PasswordForm setAuthenticated={setAuthenticated} loading={loading} setLoading={setLoading}/>}
-    </>
+    return <>{authenticated || !enabled ? children :
+        <PasswordForm setAuthenticated={setAuthenticated}/>}</>
 }
 
 const PasswordForm: FC<{
     setAuthenticated: Dispatch<SetStateAction<boolean>>,
-    loading: boolean,
-    setLoading: Dispatch<SetStateAction<boolean>>
-}> = ({setAuthenticated, loading, setLoading}) => {
+}> = ({setAuthenticated}) => {
     const pass = 'password#123'
     const [input, setInput] = useState('')
     const [error, setError] = useState(false)
+    const [loading, setLoading] = useState(false);
     return <section className="bg-gray-50 dark:bg-gray-900 w-screen h-screen flex items-center">
         <div
             className="w-full max-w-md flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0">
@@ -50,10 +45,10 @@ const PasswordForm: FC<{
                                     setError(error)
                                     if (input !== pass) return
                                     setLoading(true)
-                                    setTimeout(() => setAuthenticated(!error), 1000)
                                     setTimeout(() => {
+                                        setAuthenticated(!error)
                                         setLoading(false)
-                                    }, 3000)
+                                    }, 1000)
                                 }}
                                 className="inline-flex justify-center items-center p-5 w-full focus:outline-none text-white ring-4 ring-[#00A400] bg-[#00A400] hover:bg-[#00A100] focus:ring-4 focus:ring-green-300 font-medium rounded-lg dark:bg-[#00A400] dark:hover:bg-[#00A100] dark:focus:ring-green-800">{loading ?
                             <svg
