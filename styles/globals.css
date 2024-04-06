@@ -534,27 +534,33 @@ select:focus + .form-icon {
 }
 
 .radio-wrapper.error input {
-    border: 5px solid #f05252 !important;
+    border: 1px solid #f05252 !important;
     background: transparent !important;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
+.dark .radio-wrapper.error input {
+    background: transparent !important;
+}
+
 .radio-wrapper:has(.radio-hover):hover {
     border: 1px solid #1c64f2 !important;
+    background: #F3F4F6 !important;
 
+}
+
+.dark .radio-wrapper:has(.radio-hover):hover {
+    background: #1F2937 !important;
 }
 
 .radio-wrapper .radio-hover:hover {
-    border: 5px solid #1c64f2 !important;
-    background: #fff !important;
+    border: 1px solid #1c64f2 !important;
+    background: transparent !important;
 
 }
 
-.dark .radio-wrapper.error input {
-    background: #fff !important;
-}
 
 /* .radio-wrapper input, */
 .radio-wrapper input:focus {
