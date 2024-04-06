@@ -3,12 +3,13 @@ import NextButton from "@/components/NextButton";
 import Image from "next/image";
 import HeroImg from "../public/images/hero.png";
 import {useSystemValues} from "@/contexts/ValueContext";
+import {STEP} from "@/libs/constants";
 
 const QtcHero = () => {
-    const {brand, setStep, setReady, getNextStep} = useSystemValues()
+    const {brand, setStep, setReady} = useSystemValues()
     const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
-        setStep(getNextStep());
+        setStep(STEP.EARNINGS);
         setReady(true);
     }
 

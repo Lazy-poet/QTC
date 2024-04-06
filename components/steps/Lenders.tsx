@@ -149,8 +149,8 @@ const Lenders = () => {
                     }),
                     multiValue: (base) => ({
                         ...base,
-                        background: theme === THEME.LIGHT ? "#E1EFFE" : "#1F2937",
-                        color: theme === THEME.LIGHT ? "#1E429F" : "#fff",
+                        background: theme === THEME.LIGHT ? "#E1EFFE" : "#233876",
+                        color: theme === THEME.LIGHT ? "#1E429F" : "#A4CAFE",
                         padding: "6px 12px",
                         borderRadius: "20px",
                         '> div:first-child': {
@@ -160,7 +160,7 @@ const Lenders = () => {
                     }),
                     multiValueRemove: (base) => ({
                         ...base,
-                        background: theme === THEME.LIGHT ? "#A4CAFE" : "#374151",
+                        background: theme === THEME.LIGHT ? "#A4CAFE" : "#1F2937",
                         height: '20px',
                         width: '20px',
                         borderRadius: '50%',
@@ -173,7 +173,7 @@ const Lenders = () => {
 
                     multiValueLabel: (base) => ({
                         ...base,
-                        color: theme === THEME.LIGHT ? "#1E429F" : "#fff",
+                        color: theme === THEME.LIGHT ? "#1E429F" : "#A4CAFE",
                         fontSize: '18px',
                         fontWeight: 500
                     }),

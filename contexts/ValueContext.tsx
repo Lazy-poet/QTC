@@ -406,7 +406,7 @@ const useValue = () => {
         switch (step) {
             case STEP.INIT:
                 return (
-                    brand === Brands.QTC || (stepValid[STEP.NAME] && stepValid[STEP.DOB])
+                    brand === Brands.QTC ? !!localStorage.getItem('usr_data') : (stepValid[STEP.NAME] && stepValid[STEP.DOB])
                 );
             case STEP.EARNINGS:
                 return stepValid[STEP.EARNINGS];
