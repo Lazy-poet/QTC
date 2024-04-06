@@ -50,7 +50,7 @@ const Email = ({offscreen}: { offscreen?: boolean }) => {
     return (
         <div
             className={`form-group sm:col-span-2 ${
-                firstEvents.email || inputFocused.email
+                firstEvents.email || inputFocused.email || emailValidation.loading
                     ? ""
                     : data.email && emailValidation.isValid
                         ? "success"
@@ -63,7 +63,7 @@ const Email = ({offscreen}: { offscreen?: boolean }) => {
                     <svg
                         aria-hidden="true"
                         className={`w-5 h-5 text-gray-500 dark:text-gray-400 ${
-                            !(
+                            !emailValidation.loading && !(
                                 firstEvents.email ||
                                 emailValidation.isValid ||
                                 inputFocused.email
