@@ -326,16 +326,16 @@ const Summary = () => {
                         type="checkbox"
                         value=""
                         checked={summaryConfirmed}
-                        className={`w-4 h-4 text-blue-600 bg-gray-100 ${
+                        className={`${
                             !firstEvents.summary && !summaryConfirmed
-                                ? "border-red-600 "
-                                : "border-gray-300 dark:border-gray-600"
-                        } w-4 h-4 text-blue-600 bg-gray-100 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 cursor-pointer`}
+                                ? "error"
+                                : "border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-600"
+                        } border-gray-300 dark:border-gray-600 w-4 h-4 text-blue-600 bg-gray-100 rounded dark:ring-offset-gray-800 dark:bg-gray-700 cursor-pointer`}
                         onChange={(e) => setSummaryConfirmed(e.target.checked)}
                     />
                     <label
                         htmlFor="consent-radio-1"
-                        className="ml-2 -mt-1 font-medium text-sm text-gray-500 dark:text-gray-300"
+                        className={`ml-2 text-sm font-medium  ${!firstEvents.summary && !summaryConfirmed ? 'text-red-600 dark:text-red-500' : 'text-gray-500 dark:text-gray-300'}`}
                         onClick={(e) => e.preventDefault()}
                     >
                         I confirm that the information voluntarily provided by me to Quick
