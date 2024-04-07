@@ -248,6 +248,9 @@ export default function Home(props: HomeProps) {
     }, [emailValidation, userData.email]);
 
     useEffect(() => {
+        if (!localStorage.getItem('usr_data')) {
+            setShowBackdrop(false)
+        }
         if (init) {
             utils.disableScroll()
             return
