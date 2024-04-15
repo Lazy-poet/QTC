@@ -1,7 +1,21 @@
 const execSync = require("child_process").execSync;
 
 const lastCommitCommand = "git rev-parse HEAD";
+const withBundleAnalyzer = require('@next/bundle-analyzer')({
+    enabled: process.env.ANALYZE === 'true',
+})
 
+const cspHeader = `
+    default-src 'self';
+    script-src 'self' 'unsafe-eval' 'unsafe-inline';
+    style-src 'self' 'unsafe-inline';
+    img-src 'self' blob: data:;
+    font-src 'self';
+    object-src 'none';
+    base-uri 'self';
+    form-action 'self';
+    frame-ancestors 'none';
+    upgrade-insecure-requests;`
 
 const nextConfig = {
     reactStrictMode: true,
@@ -86,6 +100,19 @@ const nextConfig = {
     async generateBuildId() {
         return execSync(lastCommitCommand).toString().trim();
     },
+    async headers() {
+        return [
+            {
+                source: '/(.*)',
+                headers: [
+                    {
+                        key: 'Content-Security-Policy',
+                        value: cspHeader.replace(/\n/g, ''),
+                    },
+                ],
+            },
+        ]
+    },
 };
 
-module.exports = nextConfig;
+module.exports = withBundleAnalyzer(nextConfig);
