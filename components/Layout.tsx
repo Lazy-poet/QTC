@@ -6,7 +6,13 @@ import dynamic from "next/dynamic";
 import MarketingBanner from "./MarketingBanner";
 import {useSystemValues} from "@/contexts/ValueContext";
 import {STEP} from "@/libs/constants";
+import {Inter} from 'next/font/google'
 
+const inter = Inter({
+    subsets: ['latin'],
+    display: 'swap',
+    variable: '--font-inter',
+})
 const Header = dynamic(() => import("@/components/Header"), {
     ssr: false,
 });
@@ -37,7 +43,7 @@ const Layout = ({children, ...customMeta}: LayoutProps) => {
     };
     const {step} = useSystemValues();
     return (
-        <div className="flex flex-col justify-start min-h-screen ">
+        <div className={`${inter.variable} font-sans flex flex-col justify-start min-h-screen `}>
             <Head>
                 <link rel="icon" href="/images/favicon120.png" key="favicon"/>
                 <link rel="canonical" href={`${url}${asPath}`} key="canonical"/>

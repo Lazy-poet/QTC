@@ -36,6 +36,9 @@ module.exports = {
                     900: "#1e3a8a",
                 },
             },
+            fontFamily: {
+                sans: ['var(--font-inter)'],
+            }
         },
         fontFamily: {
             body: [
