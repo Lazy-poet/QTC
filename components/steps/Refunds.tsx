@@ -2,7 +2,7 @@ import {ChangeEvent, useEffect, useState} from "react";
 import CustomCurrencyField from "../CustomCurrencyField";
 import {FormControl, MenuItem, Select} from "@mui/material";
 import {REFUNDS, useSystemValues} from "@/contexts/ValueContext";
-import InputHelper from "../InputHelper";
+import InputHelper from "../Form/InputHelper";
 import TaxDeductionModal from "../TaxDeductionModal";
 import {SectionIds, STEP} from "@/libs/constants";
 import {toast} from "sonner";

@@ -1,7 +1,7 @@
 import React, {ChangeEvent, useEffect, useState} from "react";
 import {SectionIds, STEP, ToastError} from "@/libs/constants";
-import TextInput from "@/components/TextInput";
-import InputHelper from "@/components/InputHelper";
+import TextInput from "@/components/Form/TextInput";
+import InputHelper from "@/components/Form/InputHelper";
 import {useSystemValues} from "@/contexts/ValueContext";
 import {useEmailValidator} from "@/hooks/useEmailValidator";
 import Utils from "@/libs/utils";
@@ -30,12 +30,9 @@ const Email = ({offscreen}: { offscreen?: boolean }) => {
         !!emailValidation.isValid;
 
     useEffect(() => {
-        if (Utils.validateEmail(details.email) && !!emailValidation.isValid) {
+        if (valid) {
             toast.dismiss(ToastError.EMAIL);
         }
-    }, [details, emailValidation]);
-
-    useEffect(() => {
         setStepValid((prev) => ({...prev, [STEP.EMAIL]: valid}));
         //eslint-disable-next-line
     }, [valid]);

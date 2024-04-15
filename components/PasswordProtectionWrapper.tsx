@@ -1,6 +1,6 @@
 import {ReactNode, useState, Dispatch, SetStateAction, FC} from "react";
-import TextInput from "@/components/TextInput";
-
+import TextInput from "@/components/Form/TextInput";
+import {font} from "@/contexts/ValueContext";
 
 const PasswordProtectionWrapper = ({children}: { children: ReactNode }) => {
     const [authenticated, setAuthenticated] = useState(false)
@@ -17,7 +17,8 @@ const PasswordForm: FC<{
     const [input, setInput] = useState('')
     const [error, setError] = useState(false)
     const [loading, setLoading] = useState(false);
-    return <section className="bg-gray-50 dark:bg-gray-900 w-screen h-screen flex items-center">
+    return <section
+        className={`${font.variable} font-sans bg-gray-50 dark:bg-gray-900 w-screen h-screen flex items-center`}>
         <div
             className="w-full max-w-md flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0">
             <div

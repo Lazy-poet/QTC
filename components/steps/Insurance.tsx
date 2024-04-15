@@ -1,9 +1,9 @@
 import {useSystemValues} from "@/contexts/ValueContext";
-import InputHelper from "../InputHelper";
+import InputHelper from "../Form/InputHelper";
 import {ChangeEvent, useEffect, useState} from "react";
 import {toast} from "sonner";
 import {STEP, ToastError} from "@/libs/constants";
-import TextInput from "@/components/TextInput";
+import TextInput from "@/components/Form/TextInput";
 
 const isNino = require("is-national-insurance-number");
 

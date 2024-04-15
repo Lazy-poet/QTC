@@ -12,6 +12,7 @@ import React, {
     useState,
 } from "react";
 import Utils from "../libs/utils";
+import {Inter} from 'next/font/google'
 
 import supabase from "utils/client";
 
@@ -64,6 +65,12 @@ export type LendersData = {
     selectedLenders: string[];
     firstEvent: boolean;
 };
+
+export const font = Inter({
+    subsets: ['latin'],
+    display: 'swap',
+    variable: '--font-inter',
+})
 const useValue = () => {
     const router = useRouter();
 

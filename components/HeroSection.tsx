@@ -4,7 +4,7 @@ import Utils, {toast as customToast} from "@/libs/utils";
 import supabase from "utils/client";
 import {Brands, STEP, ToastError} from "@/libs/constants";
 import {nanoid} from "nanoid";
-import NextButton from "@/components/NextButton";
+import NextButton from "@/components/Form/NextButton";
 import BasicInfo from "@/components/BasicInfo/BasicInfo";
 import dynamic from "next/dynamic";
 import Spinner from "@/components/BackdropSpinner";

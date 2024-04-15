@@ -1,7 +1,7 @@
 import React, {ChangeEvent, useEffect, useState} from 'react'
 import {SectionIds, STEP, ToastError} from "@/libs/constants";
-import TextInput from "@/components/TextInput";
-import InputHelper from "@/components/InputHelper";
+import TextInput from "@/components/Form/TextInput";
+import InputHelper from "@/components/Form/InputHelper";
 import {useSystemValues} from "@/contexts/ValueContext";
 import {toast} from "sonner";
 
@@ -25,8 +25,7 @@ const Phone = ({offscreen}: Props) => {
         details.phone.startsWith("07")
 
     useEffect(() => {
-        if (details.phone.length === 11 &&
-            details.phone.startsWith("07")) {
+        if (isPhoneValid) {
             toast.dismiss(ToastError.TELEPHONE);
         }
         setStepValid(prev => ({

@@ -2,7 +2,7 @@ import {useEffect, useRef} from "react";
 import SignatureCanvas from "react-signature-canvas";
 import {THEME, useThemeContext} from "@/contexts/ThemeContext";
 import {useSystemValues} from "@/contexts/ValueContext";
-import InputHelper from "../InputHelper";
+import InputHelper from "../Form/InputHelper";
 import {toast} from "sonner";
 import {STEP, ToastError} from "@/libs/constants";
 

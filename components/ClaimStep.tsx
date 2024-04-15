@@ -3,7 +3,7 @@ import Title from "./Title";
 import {useSystemValues} from "@/contexts/ValueContext";
 import {Brands, STEP, ToastError} from "@/libs/constants";
 import {ACG_NEXT_BUTTON_TIMERS, NEXT_BUTTON_HELPERS, NEXT_BUTTON_TEXTS, QTC_NEXT_BUTTON_TIMERS,} from "@/libs/doms";
-import NextButton from "./NextButton";
+import NextButton from "./Form/NextButton";
 import {nanoid} from "nanoid";
 import supabase from "utils/client";
 import {Earnings, EmploymentStatus} from "./steps/Income";

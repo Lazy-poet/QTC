@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react'
 import {SectionIds, STEP, ToastError} from "@/libs/constants";
-import TextInput from "@/components/TextInput";
-import InputHelper from "@/components/InputHelper";
+import TextInput from "@/components/Form/TextInput";
+import InputHelper from "@/components/Form/InputHelper";
 import {useSystemValues} from "@/contexts/ValueContext";
 import {toast} from "sonner";
 

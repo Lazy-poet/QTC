@@ -1,6 +1,6 @@
 import React, {useEffect, useRef} from "react";
 import AutoNumeric from "autonumeric";
-import InputHelper from "./InputHelper";
+import InputHelper from "./Form/InputHelper";
 
 type Props = {
     [key: string]: any;
