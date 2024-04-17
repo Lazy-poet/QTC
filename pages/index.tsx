@@ -292,7 +292,11 @@ export default function Home(props: HomeProps) {
                     </>
                 )}
             </div>
-            <Toaster richColors position="top-right" visibleToasts={5}/>
+            <Toaster richColors position="top-right" visibleToasts={5} toastOptions={{
+                classNames: {
+                    title: 'font-sans text-sm',
+                },
+            }}/>
         </Layout>
         // </Worker>
     );
