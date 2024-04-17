@@ -6,7 +6,13 @@ import dynamic from "next/dynamic";
 import MarketingBanner from "./MarketingBanner";
 import {useSystemValues, font} from "@/contexts/ValueContext";
 import {STEP} from "@/libs/constants";
+import {createTheme, ThemeProvider} from "@mui/material";
 
+const theme = createTheme({
+    typography: {
+        fontFamily: font.style.fontFamily,
+    }
+})
 const Header = dynamic(() => import("@/components/Header"), {
     ssr: false,
 });
@@ -98,21 +104,23 @@ const Layout = ({children, ...customMeta}: LayoutProps) => {
                 )}
                 <title key="title">{meta.title}</title>
             </Head>
+            <ThemeProvider theme={theme}>
 
-            {step === STEP.INIT && (
-                <>
-                    {/* <Banner /> */}
-                    <Header/>
-                </>
-            )}
-            <div
-                className="flex flex-col flex-grow justify-between min-h-[100%] bg-gradient-to-b from-gray-50 to-transparent dark:from-gray-900 dark:to-gray-900">
-                <main className="relative w-screen max-w-screen  overflow-x-hidden">
-                    <MarketingBanner/>
-                    {children}
-                </main>
-                <Footer/>
-            </div>
+                {step === STEP.INIT && (
+                    <>
+                        {/* <Banner /> */}
+                        <Header/>
+                    </>
+                )}
+                <div
+                    className="flex flex-col flex-grow justify-between min-h-[100%] bg-gradient-to-b from-gray-50 to-transparent dark:from-gray-900 dark:to-gray-900">
+                    <main className="relative w-screen max-w-screen  overflow-x-hidden">
+                        <MarketingBanner/>
+                        {children}
+                    </main>
+                    <Footer/>
+                </div>
+            </ThemeProvider>
         </div>
     );
 };
