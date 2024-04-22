@@ -1,0 +1,13 @@
+{
+  "extends": "@repo/config/tsconfig/base",
+  "include": [
+    ".",
+    "../configs/eslint",
+    ".eslintrc.js"
+  ],
+  "exclude": [
+    "dist",
+    "build",
+    "node_modules"
+  ]
+}
