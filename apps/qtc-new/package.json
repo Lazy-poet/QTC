@@ -9,6 +9,11 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@qtc-repo/eslint-config-custom": "*",
+    "@qtc-repo/tailwind-config": "*",
+    "@qtc-repo/tsconfig": "*",
+    "@qtc-repo/ui": "*",
+    "@qtc-repo/assets": "*",
     "@bugsnag/js": "^7.20.2",
     "@bugsnag/plugin-react": "^7.19.0",
     "@emotion/react": "^11.11.4",
@@ -47,20 +52,16 @@
     "sharp": "^0.31.3",
     "sonner": "^1.3.1",
     "turbo": "^1.13.2",
-    "typescript": "4.9.4",
-    "webpack-bugsnag-plugins": "^1.8.0",
-    "@qtc-repo/tailwind-config": "*",
-    "@qtc-repo/ui": "*",
-    "@qtc-repo/eslint-config-custom": "*",
-    "@qtc-repo/tsconfig": "*"
+    "typescript": "5.4.5",
+    "webpack-bugsnag-plugins": "^1.8.0"
   },
   "devDependencies": {
     "@next/bundle-analyzer": "^14.1.4",
     "@types/ip": "^1.1.0",
     "@types/react-signature-canvas": "^1.0.2",
-    "autoprefixer": "^10.4.13",
     "daisyui": "^3.9.4",
-    "postcss": "^8.4.20",
-    "tailwindcss": "^3.2.4"
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.14",
+    "tailwindcss": "^3.4.3"
   }
 }

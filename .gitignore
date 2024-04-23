@@ -43,3 +43,4 @@ dist/
 
 #intelliJ
 .idea/
+*.iml

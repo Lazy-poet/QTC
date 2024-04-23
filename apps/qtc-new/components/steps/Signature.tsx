@@ -24,7 +24,7 @@ const Signature = () => {
 
     const clear = () => {
         if (!userData.signatureData) return;
-        // @ts-ignore
+        // @ts-expect-error
         canvasRef.current.clear();
         handleFormChange("signatureData", "");
     };

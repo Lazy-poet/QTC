@@ -1,5 +1,5 @@
 import Image from "next/image";
-import SslImg from "assets/images/ssl-secure.svg";
+import SslImg from "@qtc-repo/assets/images/ssl-secure.svg";
 import InputHelper from "./InputHelper";
 
 const SslSecure = () => {

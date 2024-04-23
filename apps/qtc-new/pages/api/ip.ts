@@ -1,5 +1,3 @@
-import { start } from "@/libs/bugsnag";
-import Bugsnag from "@bugsnag/js";
 import ip from "ip";
 import type { NextApiRequest, NextApiResponse } from "next";
 

@@ -1,3 +1,3 @@
 module.exports = {
-  extends: ["@repo/eslint-config-custom/react"],
+  extends: ["@qtc-repo/eslint-config-custom/react"],
 };

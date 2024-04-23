@@ -1,67 +1,67 @@
-import {useEffect} from "react";
+import { useEffect } from "react";
 import ProgressBar from "@/components/ProgressBar";
-import {Brands, STEP} from "@/libs/constants";
+import { Brands, STEP } from "@/libs/constants";
 import SidePanel from "@/components/SidePanel";
 import StepAlert from "@/components/StepAlert";
-import {useSystemValues} from "@/contexts/ValueContext";
+import { useSystemValues } from "@/contexts/ValueContext";
 import dynamic from "next/dynamic";
 import Spinner from "./BackdropSpinner";
 import ClaimStep from "./ClaimStep";
-import {toast} from "sonner";
+import { toast } from "sonner";
 
 const Contact = dynamic(() => import("@/components/steps/Contact"), {
-    loading: () => <Spinner/>,
+    loading: () => <Spinner />,
 });
 const Address = dynamic(() => import("@/components/steps/Address"), {
-    loading: () => <Spinner/>,
+    loading: () => <Spinner />,
 });
 const Income = dynamic(() => import("@/components/steps/Income"), {
-    loading: () => <Spinner/>,
+    loading: () => <Spinner />,
 });
 const Name = dynamic(
     () => import("@/components/BasicInfo").then((mod) => mod.NAME),
     {
-        loading: () => <Spinner/>,
+        loading: () => <Spinner />,
     }
 );
 const DOB = dynamic(
     () => import("@/components/BasicInfo").then((mod) => mod.DOB),
     {
-        loading: () => <Spinner/>,
+        loading: () => <Spinner />,
     }
 );
 const Email = dynamic(
     () => import("@/components/Contact").then((mod) => mod.Email),
     {
-        loading: () => <Spinner/>,
+        loading: () => <Spinner />,
     }
 );
 const Phone = dynamic(
     () => import("@/components/Contact").then((mod) => mod.Phone),
     {
-        loading: () => <Spinner/>,
+        loading: () => <Spinner />,
     }
 );
 
 const Signature = dynamic(() => import("@/components/steps/Signature"), {
-    loading: () => <Spinner/>,
+    loading: () => <Spinner />,
 });
 
 const Insurance = dynamic(() => import("@/components/steps/Insurance"), {
-    loading: () => <Spinner/>,
+    loading: () => <Spinner />,
 });
 
 const Lenders = dynamic(() => import("@/components/steps/Lenders"), {
-    loading: () => <Spinner/>,
+    loading: () => <Spinner />,
 });
 const Refunds = dynamic(() => import("@/components/steps/Refunds"), {
-    loading: () => <Spinner/>,
+    loading: () => <Spinner />,
 });
 const Summary = dynamic(() => import("@/components/steps/Summary"), {
-    loading: () => <Spinner/>,
+    loading: () => <Spinner />,
 });
 const AllDone = dynamic(() => import("@/components/steps/AllDone"), {
-    loading: () => <Spinner/>,
+    loading: () => <Spinner />,
 });
 
 export const calculateOurFee = (value: number) => {
@@ -70,7 +70,7 @@ export const calculateOurFee = (value: number) => {
 };
 
 function Claim() {
-    const {claimValue, step, setStep, scrollToTop, currentStepHeight, brand} =
+    const { claimValue, step, setStep, scrollToTop, currentStepHeight, brand } =
         useSystemValues();
 
     useEffect(() => {
@@ -99,7 +99,6 @@ function Claim() {
                             }
                         />
 
-                        <StepAlert step={step}/>
                         <div
                             style={{
                                 height: currentStepHeight,
@@ -108,58 +107,58 @@ function Claim() {
                         >
                             {brand === Brands.ACG ? (
                                 <ClaimStep step={STEP.CONTACT}>
-                                    <Contact/>
+                                    <Contact />
                                 </ClaimStep>
                             ) : (
                                 <>
                                     <ClaimStep step={STEP.NAME}>
-                                        <Name/>
+                                        <Name />
                                     </ClaimStep>
                                     <ClaimStep step={STEP.DOB}>
-                                        <DOB/>
+                                        <DOB />
                                     </ClaimStep>
                                     <ClaimStep step={STEP.EMAIL}>
-                                        <Email/>
+                                        <Email />
                                     </ClaimStep>
                                     <ClaimStep step={STEP.PHONE}>
-                                        <Phone/>
+                                        <Phone />
                                     </ClaimStep>
                                 </>
                             )}
                             {brand === Brands.QTC && (
                                 <ClaimStep step={STEP.ADDRESS}>
-                                    <Address/>
+                                    <Address />
                                 </ClaimStep>
                             )}
                             <ClaimStep step={STEP.EARNINGS}>
-                                <Income/>
+                                <Income />
                             </ClaimStep>
                             <ClaimStep step={STEP.SIGNATURE}>
-                                <Signature/>
+                                <Signature />
                             </ClaimStep>
                             <ClaimStep step={STEP.INSURANCE}>
-                                <Insurance/>
+                                <Insurance />
                             </ClaimStep>
                             <ClaimStep step={STEP.REFUNDS}>
-                                <Refunds/>
+                                <Refunds />
                             </ClaimStep>
                             <ClaimStep step={STEP.LENDERS}>
-                                <Lenders/>
+                                <Lenders />
                             </ClaimStep>
                             <ClaimStep step={STEP.SUMMARY}>
-                                <Summary/>
+                                <Summary />
                             </ClaimStep>
 
                             <ClaimStep step={STEP.ALL_DONE}>
-                                <AllDone/>
+                                <AllDone />
                             </ClaimStep>
                         </div>
                     </div>
                 </div>
-                <div className="hidden w-full max-w-md p-12 lg:h-auto lg:block"/>
+                <div className="hidden w-full max-w-md p-12 lg:h-auto lg:block" />
 
                 <div className="z-10">
-                    <SidePanel amount={claimValue} step={step}/>
+                    <SidePanel amount={claimValue} step={step} />
                 </div>
             </div>
         </section>

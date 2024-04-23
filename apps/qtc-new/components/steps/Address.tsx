@@ -1,16 +1,16 @@
-import {useEffect, useState, useRef, ChangeEvent, FocusEvent} from "react";
-import {FormControl, MenuItem, Select} from "@mui/material";
-import {SelectChangeEvent} from "@mui/material/Select";
+import { useEffect, useState, useRef, ChangeEvent, FocusEvent } from "react";
+import { FormControl, MenuItem, Select } from "@mui/material";
+import { SelectChangeEvent } from "@mui/material/Select";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import {useSystemValues} from "@/contexts/ValueContext";
-import {isValid, parse} from "postcode";
+import { useSystemValues } from "@/contexts/ValueContext";
+import { isValid, parse } from "postcode";
 import InputHelper from "../Form/InputHelper";
-import {toast} from "sonner";
-import {STEP, ToastError} from "@/libs/constants";
+import { toast } from "sonner";
+import { STEP, ToastError } from "@/libs/constants";
 import Utils from "@/libs/utils";
 import TextInput from "../Form/TextInput";
 
-const Address = ({offscreen = false}: { offscreen?: boolean }) => {
+const Address = ({ offscreen = false }: { offscreen?: boolean }) => {
     const {
         showPulse,
         setShowPulse,
@@ -49,10 +49,10 @@ const Address = ({offscreen = false}: { offscreen?: boolean }) => {
             townOrCity: "",
             postCode: "",
         });
-        setUserData((prev) => ({...prev, postCode: "", address: ""}));
+        setUserData((prev) => ({ ...prev, postCode: "", address: "" }));
         setShowPulse(false);
         currentAddressListPostCode!.current = "";
-        localStorage.setItem("usr_data", JSON.stringify({...data, postCode: '', address: ''}));
+        localStorage.setItem("usr_data", JSON.stringify({ ...data, postCode: '', address: '' }));
 
     };
 
@@ -60,9 +60,9 @@ const Address = ({offscreen = false}: { offscreen?: boolean }) => {
         manualAddrCleanup();
         setSelectedAddress("");
         setAddressList([]);
-        setFirstEvents((prev) => ({...prev, address: true, postCode: true}));
+        setFirstEvents((prev) => ({ ...prev, address: true, postCode: true }));
         currentAddressListPostCode.current = "";
-        setUserData({...data, postCode: "", address: ""});
+        setUserData({ ...data, postCode: "", address: "" });
     };
     // keep track of postcode whose address is currently being shown so we don't refetch unneccessarily
     const currentAddressListPostCode = useRef<string>(
@@ -71,12 +71,12 @@ const Address = ({offscreen = false}: { offscreen?: boolean }) => {
 
     const step_valid = !!selectedAddress || (useManualAddr ? Utils.isObjectFilled(manualAddr, ["postCode", 'addressLine1', 'townOrCity']) : !!data.postCode && isValid(data.postCode) && !!data.address)
     useEffect(() => {
-        setStepValid(prev => ({...prev, [STEP.ADDRESS]: step_valid}))
+        setStepValid(prev => ({ ...prev, [STEP.ADDRESS]: step_valid }))
         // eslint-disable-next-line
     }, [step_valid]);
     useEffect(() => {
         if (useManualAddr) {
-            const {addressLine1, townOrCity,} =
+            const { addressLine1, townOrCity, } =
                 manualAddr;
             if (isValid(data.postCode)) {
                 toast.dismiss(ToastError.POSTCODE);
@@ -113,19 +113,17 @@ const Address = ({offscreen = false}: { offscreen?: boolean }) => {
     }, [data.postCode]);
     // handles  setting the values of autocompleted inputs from homescreen
     useEffect(() => {
-        const {addressLine1, addressLine2, townOrCity, postCode} = manualAddr;
+        const { addressLine1, addressLine2, townOrCity, postCode } = manualAddr;
         if (postCode) {
-            setUserData((prev) => ({...prev, postCode}));
+            setUserData((prev) => ({ ...prev, postCode }));
         }
         if (!addressLine1 || !townOrCity) {
             return;
-        } else {
-            const address = `${addressLine1}, ${
-                addressLine2 ? addressLine2 + ", " : ""
-            }${townOrCity}`;
-            setSelectedAddress(address);
-            setUserData((prev) => ({...prev, address}));
         }
+        const address = `${addressLine1}, ${addressLine2 ? addressLine2 + ", " : ""
+            }${townOrCity}`;
+        setSelectedAddress(address);
+        setUserData((prev) => ({ ...prev, address }));
         //eslint-disable-next-line
     }, []);
 
@@ -162,7 +160,7 @@ const Address = ({offscreen = false}: { offscreen?: boolean }) => {
     );
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        let {name, value} = e.target;
+        let { name, value } = e.target;
         switch (name) {
             case "postCode":
                 value = value.substr(0, 8).replace(".", "");
@@ -193,7 +191,7 @@ const Address = ({offscreen = false}: { offscreen?: boolean }) => {
     useEffect(() => {
         if (!data.postCode) {
             setAddressList([]);
-            setFirstEvents((prev) => ({...prev, address: true}));
+            setFirstEvents((prev) => ({ ...prev, address: true }));
             setShowPulse(false);
         }
         //eslint-disable-next-line
@@ -225,7 +223,7 @@ const Address = ({offscreen = false}: { offscreen?: boolean }) => {
         }
         const endpoint = `https://api.ideal-postcodes.co.uk/v1/autocomplete/addresses?api_key=ak_ku4e95aqGky1uIIQZMefHVykARiTn&q=${e}`;
         setFetchingAddresses(true);
-        fetch(endpoint, {method: "GET", redirect: "follow"})
+        fetch(endpoint, { method: "GET", redirect: "follow" })
             .then((response) => response.json())
             .then((res) => {
                 if (res.result && res.result.hits) {
@@ -257,15 +255,14 @@ const Address = ({offscreen = false}: { offscreen?: boolean }) => {
                     {" "}
                     {!selectedAddress && !useManualAddr && (
                         <div
-                            className={`form-group sm:col-span-2 ${
-                                firstEvents.postCode && !data.postCode
+                            className={`form-group sm:col-span-2 ${firstEvents.postCode && !data.postCode
                                     ? ""
                                     : data.postCode && isValid(data.postCode)
                                         ? "success"
                                         : postCodeFocus
                                             ? ""
                                             : "error"
-                            }`}
+                                }`}
                         >
                             <label
                                 htmlFor="postCode"
@@ -308,9 +305,8 @@ const Address = ({offscreen = false}: { offscreen?: boolean }) => {
                                 />
                                 <button
                                     type="button"
-                                    className={`${
-                                        showPulse ? "search-pulse" : ""
-                                    } inline-flex items-center gap-2 absolute right-2.5 bottom-2.5 text-white bg-slate-900 hover:bg-slate-950 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-slate-900 dark:hover:bg-slate-950 dark:focus:ring-blue-800`}
+                                    className={`${showPulse ? "search-pulse" : ""
+                                        } inline-flex items-center gap-2 absolute right-2.5 bottom-2.5 text-white bg-slate-900 hover:bg-slate-950 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-slate-900 dark:hover:bg-slate-950 dark:focus:ring-blue-800`}
                                     onClick={() => {
                                         searchAddressByPostcode(data.postCode);
                                         if (showPulse) {
@@ -353,7 +349,7 @@ const Address = ({offscreen = false}: { offscreen?: boolean }) => {
                                     onClick={(e) => {
                                         e.preventDefault();
                                         setUseManualAddr(true);
-                                        setFirstEvents((prev) => ({...prev, postCode: true}));
+                                        setFirstEvents((prev) => ({ ...prev, postCode: true }));
                                     }}
                                 >
                                     enter your address manually instead
@@ -362,18 +358,17 @@ const Address = ({offscreen = false}: { offscreen?: boolean }) => {
                         </div>
                     )}
                     {!useManualAddr &&
-                    !selectedAddress &&
-                    data.postCode &&
-                    addressList?.length > 0 ? (
+                        !selectedAddress &&
+                        data.postCode &&
+                        addressList?.length > 0 ? (
                         <>
                             <div
-                                className={`form-group max-w-full sm:col-span-2 ${
-                                    firstEvents.address
+                                className={`form-group max-w-full sm:col-span-2 ${firstEvents.address
                                         ? ""
                                         : isAddressValid
                                             ? "success"
                                             : "error"
-                                }`}
+                                    }`}
                             >
                                 <label
                                     htmlFor="address"
@@ -393,9 +388,8 @@ const Address = ({offscreen = false}: { offscreen?: boolean }) => {
                                             IconComponent={ExpandMoreIcon}
                                         >
                                             <MenuItem value="" disabled>
-                                                {`${addressList.length} address${
-                                                    addressList.length > 1 ? "es" : ""
-                                                } found`}
+                                                {`${addressList.length} address${addressList.length > 1 ? "es" : ""
+                                                    } found`}
                                             </MenuItem>
                                             {addressList.map((item: any, index: number) => (
                                                 <MenuItem
@@ -431,23 +425,23 @@ const Address = ({offscreen = false}: { offscreen?: boolean }) => {
                             </label>
                             <blockquote
                                 className="block text-gray-700 dark:text-gray-400 relative p-6 bg-white border border-gray-200 rounded-lg shadow hover:bg-gray-100 dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700">
-                <span
-                    onClick={clearAddresses}
-                    className="absolute right-2.5 top-2.5 cursor-pointer inline-flex items-center justify-center w-10 h-10 text-sm font-semibold text-blue-800 bg-blue-100 rounded-full dark:bg-gray-900  dark:text-blue-400 hover:opacity-90"
-                >
-                  <svg
-                      className="w-5 h-5"
-                      aria-hidden="true"
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="currentColor"
-                      viewBox="0 0 20 18"
-                  >
-                    <path
-                        d="M12.687 14.408a3.01 3.01 0 0 1-1.533.821l-3.566.713a3 3 0 0 1-3.53-3.53l.713-3.566a3.01 3.01 0 0 1 .821-1.533L10.905 2H2.167A2.169 2.169 0 0 0 0 4.167v11.666A2.169 2.169 0 0 0 2.167 18h11.666A2.169 2.169 0 0 0 16 15.833V11.1l-3.313 3.308Zm5.53-9.065.546-.546a2.518 2.518 0 0 0 0-3.56 2.576 2.576 0 0 0-3.559 0l-.547.547 3.56 3.56Z"/>
-                    <path
-                        d="M13.243 3.2 7.359 9.081a.5.5 0 0 0-.136.256L6.51 12.9a.5.5 0 0 0 .59.59l3.566-.713a.5.5 0 0 0 .255-.136L16.8 6.757 13.243 3.2Z"/>
-                  </svg>
-                </span>
+                                <span
+                                    onClick={clearAddresses}
+                                    className="absolute right-2.5 top-2.5 cursor-pointer inline-flex items-center justify-center w-10 h-10 text-sm font-semibold text-blue-800 bg-blue-100 rounded-full dark:bg-gray-900  dark:text-blue-400 hover:opacity-90"
+                                >
+                                    <svg
+                                        className="w-5 h-5"
+                                        aria-hidden="true"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        fill="currentColor"
+                                        viewBox="0 0 20 18"
+                                    >
+                                        <path
+                                            d="M12.687 14.408a3.01 3.01 0 0 1-1.533.821l-3.566.713a3 3 0 0 1-3.53-3.53l.713-3.566a3.01 3.01 0 0 1 .821-1.533L10.905 2H2.167A2.169 2.169 0 0 0 0 4.167v11.666A2.169 2.169 0 0 0 2.167 18h11.666A2.169 2.169 0 0 0 16 15.833V11.1l-3.313 3.308Zm5.53-9.065.546-.546a2.518 2.518 0 0 0 0-3.56 2.576 2.576 0 0 0-3.559 0l-.547.547 3.56 3.56Z" />
+                                        <path
+                                            d="M13.243 3.2 7.359 9.081a.5.5 0 0 0-.136.256L6.51 12.9a.5.5 0 0 0 .59.59l3.566-.713a.5.5 0 0 0 .255-.136L16.8 6.757 13.243 3.2Z" />
+                                    </svg>
+                                </span>
                                 {selectedAddress.split(",").map((address, i) => (
                                     <p key={i} className="text-lg leading-relaxed ">
                                         {address}
@@ -458,13 +452,13 @@ const Address = ({offscreen = false}: { offscreen?: boolean }) => {
                         </div>
                     )}
                     <div className={"sm:col-span-2 grid gap-5 sm:grid-cols-2"}
-                         style={{
-                             ...(!(useManualAddr && !selectedAddress) && {
-                                 maxHeight: 0,
-                                 overflow: 'hidden',
-                                 position: 'absolute'
-                             })
-                         }}>
+                        style={{
+                            ...(!(useManualAddr && !selectedAddress) && {
+                                maxHeight: 0,
+                                overflow: 'hidden',
+                                position: 'absolute'
+                            })
+                        }}>
                         <ManualAddress
                             offscreen={offscreen}
                             cleanup={manualAddrCleanup}
@@ -477,9 +471,9 @@ const Address = ({offscreen = false}: { offscreen?: boolean }) => {
 };
 
 const ManualAddress = ({
-                           cleanup,
-                           offscreen,
-                       }: {
+    cleanup,
+    offscreen,
+}: {
     cleanup: () => void;
     offscreen: boolean;
 }) => {
@@ -505,18 +499,17 @@ const ManualAddress = ({
 
     useEffect(() => {
         if (useManualAddr && !selectedAddress) return;
-        const {addressLine1, addressLine2, townOrCity, postCode} = manualAddr;
+        const { addressLine1, addressLine2, townOrCity, postCode } = manualAddr;
         if (postCode && isValid(postCode) && addressLine1 && townOrCity) {
-            let address = `${addressLine1}, ${
-                addressLine2 ? addressLine2 + ", " : ""
-            }${townOrCity}`
+            let address = `${addressLine1}, ${addressLine2 ? addressLine2 + ", " : ""
+                }${townOrCity}`
             setSelectedAddress(address);
-            setUserData((prev) => ({...prev, address, postCode}))
+            setUserData((prev) => ({ ...prev, address, postCode }))
         }
         // eslint-disable-next-line
     }, [manualAddr]);
     const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
-        let {name: key, value} = e.target;
+        let { name: key, value } = e.target;
         if (key === "postCode") {
             value = value.substr(0, 8).replace(".", "");
             if (isValid(value.trim())) {
@@ -539,24 +532,23 @@ const ManualAddress = ({
     };
 
     const handleInputFocus = (e: FocusEvent<HTMLInputElement>) => {
-        const {name} = e.target;
-        setInputFocused((prev) => ({...prev, [name]: true}));
+        const { name } = e.target;
+        setInputFocused((prev) => ({ ...prev, [name]: true }));
     };
     const handleInputBlur = (e: FocusEvent<HTMLInputElement>) => {
-        const {name} = e.target;
-        setInputFocused((prev) => ({...prev, [name]: false}));
+        const { name } = e.target;
+        setInputFocused((prev) => ({ ...prev, [name]: false }));
     };
     const idPrefix = offscreen ? 'offscreen-' : ''
     return (
         <>
             <div
-                className={`form-group sm:col-span-2 ${
-                    firstEvents.addressLine1 || inputFocused.addressLine1
+                className={`form-group sm:col-span-2 ${firstEvents.addressLine1 || inputFocused.addressLine1
                         ? ""
                         : manualAddr.addressLine1
                             ? "success"
                             : "error"
-                }`}
+                    }`}
             >
                 <TextInput
                     label={"Address line 1"}
@@ -573,58 +565,55 @@ const ManualAddress = ({
                 />
             </div>
             <div
-                className={`form-group sm:col-span-2 ${
-                    firstEvents.addressLine2 || inputFocused.addressLine2
+                className={`form-group sm:col-span-2 ${firstEvents.addressLine2 || inputFocused.addressLine2
                         ? ""
                         : manualAddr.addressLine2
                             ? "success"
                             : ""
-                }`}
+                    }`}
             >
                 <TextInput label={"Address line 2"}
-                           id={`${idPrefix}addressLine2`}
-                           name={`addressLine2`}
-                           autoComplete="address-line2"
-                           value={manualAddr.addressLine2 || ''}
-                           onChange={(e) => handleInputChange(e)}
-                           onFocus={handleInputFocus}
-                           onBlur={handleInputBlur}/>
+                    id={`${idPrefix}addressLine2`}
+                    name={`addressLine2`}
+                    autoComplete="address-line2"
+                    value={manualAddr.addressLine2 || ''}
+                    onChange={(e) => handleInputChange(e)}
+                    onFocus={handleInputFocus}
+                    onBlur={handleInputBlur} />
             </div>
             <div
-                className={`form-group sm:col-span-2 ${
-                    firstEvents.townOrCity || inputFocused.townOrCity
+                className={`form-group sm:col-span-2 ${firstEvents.townOrCity || inputFocused.townOrCity
                         ? ""
                         : manualAddr.townOrCity
                             ? "success"
                             : "error"
-                }`}
+                    }`}
             >
                 <TextInput label={"Town or city"}
-                           id={`${idPrefix}townOrCity`}
-                           name={`townOrCity`}
-                           autoComplete="address-level2"
-                           value={manualAddr.townOrCity}
-                           onChange={(e) => handleInputChange(e)}
-                           onFocus={handleInputFocus}
-                           onBlur={handleInputBlur}/>
+                    id={`${idPrefix}townOrCity`}
+                    name={`townOrCity`}
+                    autoComplete="address-level2"
+                    value={manualAddr.townOrCity}
+                    onChange={(e) => handleInputChange(e)}
+                    onFocus={handleInputFocus}
+                    onBlur={handleInputBlur} />
             </div>
             <div
-                className={`form-group sm:col-span-2 ${
-                    firstEvents.postCode || inputFocused.postCode
+                className={`form-group sm:col-span-2 ${firstEvents.postCode || inputFocused.postCode
                         ? ""
                         : manualAddr.postCode && isValid(manualAddr.postCode)
                             ? "success"
                             : "error"
-                }`}
+                    }`}
             >
                 <TextInput label={"Postcode"} id={`${idPrefix}postCode`}
-                           name={`postCode`}
-                           autoComplete="postal-code"
-                           placeholder="e.g. CH5 3UZ"
-                           value={manualAddr.postCode}
-                           onChange={(e) => handleInputChange(e)}
-                           onFocus={handleInputFocus}
-                           onBlur={handleInputBlur}/>
+                    name={`postCode`}
+                    autoComplete="postal-code"
+                    placeholder="e.g. CH5 3UZ"
+                    value={manualAddr.postCode}
+                    onChange={(e) => handleInputChange(e)}
+                    onFocus={handleInputFocus}
+                    onBlur={handleInputBlur} />
             </div>
             <a
                 onClick={(e) => {

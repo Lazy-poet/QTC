@@ -1,7 +1,7 @@
 import { STEP } from "@/libs/constants";
 import CustomAlertBanner from "./CustomAlert";
 
-const StepAlert = ({ step }: { step: STEP }) => {
+const StepAlert = () => {
   return (
     <>
       {/* {step === STEP.REFUNDS && (

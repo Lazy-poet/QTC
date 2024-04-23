@@ -1,13 +1,12 @@
-import {useEffect} from "react";
-import {useSystemValues} from "@/contexts/ValueContext";
-import {Brands, STEP, ToastError} from "@/libs/constants";
-import {toast} from "sonner";
+import { useEffect } from "react";
+import { useSystemValues } from "@/contexts/ValueContext";
+import { Brands, STEP, ToastError, SectionIds } from "@/libs/constants";
+import { toast } from "sonner";
 import BasicInfo from "@/components/BasicInfo/BasicInfo";
 import Address from "./Address";
-import {SectionIds} from "@/libs/constants";
-import {Email, Phone} from "@/components/Contact";
+import { Email, Phone } from "@/components/Contact";
 
-const Details = ({offscreen}: { offscreen?: boolean }) => {
+const Details = ({ offscreen }: { offscreen?: boolean }) => {
     const {
         firstEvents,
         titleRef,
@@ -32,40 +31,39 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
     const valid = stepValid[STEP.PHONE] && stepValid[STEP.EMAIL];
 
     useEffect(() => {
-        setStepValid(prev => ({...prev, [STEP.CONTACT]: valid}))
+        setStepValid(prev => ({ ...prev, [STEP.CONTACT]: valid }))
         //eslint-disable-next-line
     }, [valid]);
 
     return (
         <>
             <div className="grid gap-5 mb-5 sm:grid-cols-2">
-                {brand === Brands.QTC && <BasicInfo/>}
-                <Phone offscreen={offscreen}/>
-                <Email offscreen={offscreen}/>
+                {brand === Brands.QTC && <BasicInfo />}
+                <Phone offscreen={offscreen} />
+                <Email offscreen={offscreen} />
 
                 {brand === Brands.ACG && <div className="sm:col-span-2" id={SectionIds.ADDRESS}>
-                    <Address/>
+                    <Address />
                 </div>
                 }
             </div>
             <div className="flex items-start " id={SectionIds.CONTACT_CONFIRM}
-                 onClick={() => {
-                     setChecked(!checked)
-                     localStorage.setItem("details_checked", JSON.stringify(!checked))
-                     if (!checked) {
-                         toast.dismiss(ToastError.DETAILS_CONFIRMATION)
-                     }
-                 }}>
+                onClick={() => {
+                    setChecked(!checked)
+                    localStorage.setItem("details_checked", JSON.stringify(!checked))
+                    if (!checked) {
+                        toast.dismiss(ToastError.DETAILS_CONFIRMATION)
+                    }
+                }}>
                 <input
                     id="radio-confirm-1"
                     type="checkbox"
                     value=""
                     checked={checked}
-                    className={`${
-                        !firstEvents.details && !checked
+                    className={`${!firstEvents.details && !checked
                             ? "error"
                             : "border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-600"
-                    } w-4 h-4 text-blue-600 bg-gray-100 rounded dark:ring-offset-gray-800 dark:bg-gray-700 cursor-pointer`}
+                        } w-4 h-4 text-blue-600 bg-gray-100 rounded dark:ring-offset-gray-800 dark:bg-gray-700 cursor-pointer`}
                     onChange={(e) => {
 
                         setChecked(e.target.checked)
@@ -93,7 +91,7 @@ const Details = ({offscreen}: { offscreen?: boolean }) => {
                 </label>
             </div>
             <div className="max-h-0 absolute overflow-hidden">
-                <Address offscreen/>
+                <Address offscreen />
             </div>
         </>
     );

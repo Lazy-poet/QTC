@@ -1,4 +1,4 @@
-const baseConfig = require("@repo/config/tailwind/base");
+const baseConfig = require("@qtc-repo/tailwind-config/base");
 
 module.exports = {
   ...baseConfig,

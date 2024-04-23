@@ -1,4 +1,6 @@
 import "@qtc-repo/ui/globals.css";
+import "../styles/index.css";
+
 import type { AppProps } from "next/app";
 import { ValueProvider } from "@/contexts/ValueContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";

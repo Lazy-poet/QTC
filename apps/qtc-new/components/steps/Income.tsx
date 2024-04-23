@@ -1,9 +1,8 @@
 import {useSystemValues} from "@/contexts/ValueContext";
 import InputHelper from "../Form/InputHelper";
 import {useEffect, useRef} from "react";
-import {STEP, ToastError} from "@/libs/constants";
+import {STEP, ToastError,SectionIds} from "@/libs/constants";
 import {toast} from "sonner";
-import {SectionIds} from "@/libs/constants";
 
 export enum Earnings {
     LessThan12570 = "Less than £12,570",

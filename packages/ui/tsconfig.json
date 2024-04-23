@@ -1,13 +1,11 @@
 {
-  "extends": "@repo/config/tsconfig/base",
+  "extends": "@qtc-repo/tsconfig/base",
+  "compilerOptions": {
+    "baseUrl": "."
+  },
   "include": [
     ".",
     "../configs/eslint",
     ".eslintrc.js"
-  ],
-  "exclude": [
-    "dist",
-    "build",
-    "node_modules"
   ]
 }

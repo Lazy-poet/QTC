@@ -100,7 +100,7 @@ export default function Home(props: HomeProps) {
                 : data[0].birthdate_str.includes("-")
                     ? "-"
                     : " ";
-            const [day, month, year] = data?.[0].birthdate_str.split(separator);
+            const [day, month, year] = data[0].birthdate_str.split(separator);
             dob = {day, month, year};
         }
         let signatureData = "";
@@ -123,7 +123,7 @@ export default function Home(props: HomeProps) {
             lastName: data?.[0].lastName ? data?.[0].lastName : "",
             email: data?.[0].email ? data?.[0].email : "",
             postCode: data?.[0].postCode
-                ? (parse(data?.[0].postCode).postcode as string)
+                ? (parse(data[0].postCode).postcode as string)
                 : "",
             address: data?.[0].address ? data?.[0].address : "",
             day: dob.day,

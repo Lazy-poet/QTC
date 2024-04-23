@@ -14,8 +14,8 @@
   "author": "",
   "license": "ISC",
   "workspaces": [
-    "apps/*",
-    "packages/**/*"
+    "apps/**",
+    "packages/**"
   ],
   "devDependencies": {
     "eslint": "^8.57.0",

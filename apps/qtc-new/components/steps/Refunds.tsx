@@ -219,8 +219,7 @@ const RefundSection = ({refund, lender, index, setShowModal}: {
     const selectedYears = Object.keys(refunds).map(key => refunds[key].map((refund, index) => (
         {lender: key, year: refund.year, index}
     ))).flat();
-    return <>
-        <div key={lender} id={`${lender}-${index}-${SectionIds.REFUNDS}`}>
+    return <div key={lender} id={`${lender}-${index}-${SectionIds.REFUNDS}`}>
             <div
                 className={`mb-5 ${
                     refund?.firstEvent?.year
@@ -439,6 +438,5 @@ const RefundSection = ({refund, lender, index, setShowModal}: {
             </div>
         </div>
 
-    </>
 }
 export default Refunds;

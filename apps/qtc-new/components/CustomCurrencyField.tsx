@@ -1,4 +1,4 @@
-import React, {useEffect, useRef} from "react";
+import { useEffect, useRef } from "react";
 import AutoNumeric from "autonumeric";
 import InputHelper from "./Form/InputHelper";
 
@@ -75,17 +75,17 @@ const CurrencyTextField = (props: Props) => {
                         className="absolute z-10 inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-xl text-gray-400 dark:text-gray-400
            w-5"
                     >
-            <span
-                className="
+                        <span
+                            className="
               px-2
           text-lg text-gray-400
            bg-transparent dark:text-gray-400 dark:border-gray-600
           "
-            >
-              £
-            </span>
+                        >
+                            £
+                        </span>
                     </div>
-                    <div className="icon-input w-full md-w-full md:max-w-60">
+                    <div className="icon-input w-full">
                         <input
                             type="tel"
                             name="currency"

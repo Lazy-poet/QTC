@@ -48,7 +48,7 @@ const SignatureCanvas = ({
 
     contextRef.current = context;
 
-    if (signatureData && Object.keys(signatureData).length != 0) {
+    if (signatureData && Object.keys(signatureData).length !== 0) {
       const ctx = canvas.getContext("2d");
       const img = new Image();
       img.src = signatureData;

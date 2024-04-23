@@ -1,9 +1,0 @@
-{
-  "extends": "@qtc-repo/tsconfig/base",
-  "compilerOptions": {
-    "baseUrl": ".",
-      "plugins": [{ "name": "next" }]
-  },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"],
-  "exclude": ["node_modules"]
-}

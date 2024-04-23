@@ -1,17 +1,16 @@
-import {REFUNDS, UserData, useSystemValues} from "@/contexts/ValueContext";
-import {useEffect, useState} from "react";
+import { REFUNDS, UserData, useSystemValues } from "@/contexts/ValueContext";
+import { useEffect, useState } from "react";
 import Utils from "@/libs/utils";
-import EditableCurrencyField from "@/components/EditableCurrencyField";
-import {FormControl, MenuItem, Select} from "@mui/material";
-import {Brands, SectionIds, STEP, ToastError} from "@/libs/constants";
-import {toast} from "sonner";
-import DropdownMenu, {Meatballs} from "@/components/Dropdown";
+import { FormControl, MenuItem, Select } from "@mui/material";
+import { Brands, SectionIds, STEP, ToastError } from "@/libs/constants";
+import { toast } from "sonner";
+import DropdownMenu, { Meatballs } from "@/components/Dropdown";
 
 type Props = {
     fields: { key: string; value: string; step: STEP }[];
 };
-const UserDetailsTable = ({fields}: Props) => {
-    const {setStep, setEditingSummary} = useSystemValues();
+const UserDetailsTable = ({ fields }: Props) => {
+    const { setStep, setEditingSummary } = useSystemValues();
     return (
         <div className={"hidden table:table-header-group"}>
             <h3 className="font-semibold text-gray-900 text-lg dark:text-white mb-2">
@@ -20,34 +19,34 @@ const UserDetailsTable = ({fields}: Props) => {
             <div className="relative">
                 <table className="w-full whitespace-nowrap text-left text-gray-500 dark:text-gray-400">
                     <tbody>
-                    {fields.map((field) => {
-                        return (
-                            <tr
-                                key={`${field.key}`}
-                                className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 grid grid-cols-[150px_1fr_auto]"
-                            >
-                                <th
-                                    scope="row"
-                                    className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
+                        {fields.map((field) => {
+                            return (
+                                <tr
+                                    key={`${field.key}`}
+                                    className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 grid grid-cols-[150px_1fr_auto]"
                                 >
-                                    {field.key}
-                                </th>
-                                <td className="px-6 py-4 truncate">{field.value}</td>
-                                <td className="px-6 py-4 text-center">
-                                    <a
-                                        onClick={(e) => {
-                                            e.preventDefault();
-                                            setEditingSummary(true);
-                                            setStep(field.step);
-                                        }}
-                                        className="cursor-pointer font-medium text-blue-600 dark:text-blue-500 hover:underline text-center block text-base"
+                                    <th
+                                        scope="row"
+                                        className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
                                     >
-                                        Edit
-                                    </a>
-                                </td>
-                            </tr>
-                        );
-                    })}
+                                        {field.key}
+                                    </th>
+                                    <td className="px-6 py-4 truncate">{field.value}</td>
+                                    <td className="px-6 py-4 text-center">
+                                        <a
+                                            onClick={(e) => {
+                                                e.preventDefault();
+                                                setEditingSummary(true);
+                                                setStep(field.step);
+                                            }}
+                                            className="cursor-pointer font-medium text-blue-600 dark:text-blue-500 hover:underline text-center block text-base"
+                                        >
+                                            Edit
+                                        </a>
+                                    </td>
+                                </tr>
+                            );
+                        })}
                     </tbody>
                 </table>
             </div>
@@ -55,7 +54,7 @@ const UserDetailsTable = ({fields}: Props) => {
     );
 };
 
-const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
+const ClaimTable = ({ refunds }: { refunds: REFUNDS }) => {
     // const focusCol = (id: string) => {
     //     const el = document.getElementById(`row-${id}`);
     //     if (el) {
@@ -68,8 +67,8 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
     const [editableLender, _] = useState<string | null>(null);
 
     const arr = Object.keys(refunds).reduce((result, key) => {
-        for (const {amount, year, tax_deduction} of refunds[key]) {
-            result.push({bank: key, amount, year, tax_deduction});
+        for (const { amount, year, tax_deduction } of refunds[key]) {
+            result.push({ bank: key, amount, year, tax_deduction });
         }
         return result;
     }, [] as Record<string, any>[]);
@@ -82,69 +81,37 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
                 <table className="w-full whitespace-nowrap text-left rtl:text-right text-gray-500 dark:text-gray-400 ">
                     <thead
                         className="w-full text-xs text-gray-700 bg-gray-50 dark:bg-gray-700 dark:text-gray-400 text-center ">
-                    <tr>
-                        <th scope="col" className="px-6 py-3 ">
-                            Lender
-                        </th>
-                        <th scope="col" className="px-6 py-3">
-                            Year
-                        </th>
-                        <th scope="col" className="px-6 py-3">
-                            Payout
-                        </th>
-                        <th scope="col" className="px-6 py-3">
-                            Tax
-                        </th>
-                        <th scope="col" className="px-6 py-3"></th>
-                    </tr>
+                        <tr>
+                            <th scope="col" className="px-6 py-3 ">
+                                Lender
+                            </th>
+                            <th scope="col" className="px-6 py-3">
+                                Year
+                            </th>
+                            <th scope="col" className="px-6 py-3">
+                                Payout
+                            </th>
+                            <th scope="col" className="px-6 py-3">
+                                Tax
+                            </th>
+                            <th scope="col" className="px-6 py-3"></th>
+                        </tr>
                     </thead>
                     <tbody>
-                    {arr.map((refund, index) => {
-                        const editable = editableLender === refund.bank;
-                        return (
-                            <tr
-                                className={`border-b dark:border-gray-700 bg-white dark:bg-gray-800 text-center`}
-                                key={`${refund.bank}-${index}`}
-                                id={`row-${refund.bank}`}
-                            >
-                                <th
-                                    scope="row"
-                                    className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
+                        {arr.map((refund, index) => {
+                            return (
+                                <tr
+                                    className={`border-b dark:border-gray-700 bg-white dark:bg-gray-800 text-center`}
+                                    key={`${refund.bank}-${index}`}
+                                    id={`row-${refund.bank}`}
                                 >
-                                    {refund.bank}
-                                </th>
-                                <td className="px-6 py-4 text-center">
-                                    {editable ? (
-                                        <FormControl className="w-full mui-select editable">
-                                            <Select
-                                                className="py-[5px] px-[2px] bg-gray-50 border border-gray-300 text-gray-900 text-base rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                                                value={refund.year || ""}
-                                                displayEmpty
-                                            >
-                                                <MenuItem
-                                                    sx={{fontSize: "16px"}}
-                                                    value=""
-                                                    disabled
-                                                    selected
-                                                >
-                                                    Select Year
-                                                </MenuItem>
-                                                <MenuItem sx={{fontSize: "16px"}} value="2019">
-                                                    2019
-                                                </MenuItem>
-                                                <MenuItem sx={{fontSize: "16px"}} value="2020">
-                                                    2020
-                                                </MenuItem>
-                                                <MenuItem sx={{fontSize: "16px"}} value="2021">
-                                                    2021
-                                                </MenuItem>
-                                                <MenuItem sx={{fontSize: "16px"}} value="2022">
-                                                    2022
-                                                </MenuItem>
-                                            </Select>
-                                            <span className="form-icon"></span>
-                                        </FormControl>
-                                    ) : (
+                                    <th
+                                        scope="row"
+                                        className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
+                                    >
+                                        {refund.bank}
+                                    </th>
+                                    <td className="px-6 py-4 text-center">
                                         <span
                                             className="mx-auto rounded-lg focus:ring-primary-600 focus:border-primary-600 block text-base"
                                             style={{
@@ -153,24 +120,10 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
                                                 // padding: 5,
                                             }}
                                         >
-                        {refund.year}
-                      </span>
-                                    )}
-                                </td>
-                                <td className="px-6 py-4 text-center ">
-                                    {editable ? (
-                                        <EditableCurrencyField
-                                            className={"hidden"}
-                                            id={`editabble-${refund.bank}-amt`}
-                                            value={refund.amount + "" || ""}
-                                            label=""
-                                            errorClass={
-                                                Number(refund.amount.replace(/,/g, "")) > 0
-                                                    ? ""
-                                                    : "error"
-                                            }
-                                        />
-                                    ) : (
+                                            {refund.year}
+                                        </span>
+                                    </td>
+                                    <td className="px-6 py-4 text-center ">
                                         <span
                                             className="mx-auto rounded-lg focus:ring-primary-600 focus:border-primary-600 block text-base"
                                             style={{
@@ -179,23 +132,10 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
                                                 // padding: 5,
                                             }}
                                         >
-                        {refund.amount}
-                      </span>
-                                    )}
-                                </td>
-                                <td className="px-6 py-4 text-center">
-                                    {editable ? (
-                                        <EditableCurrencyField
-                                            id={`editabble-${refund.bank}-taxd`}
-                                            value={refund?.tax_deduction + "" || ""}
-                                            label=""
-                                            errorClass={
-                                                Number(refund.tax_deduction.replace(/,/g, "")) > 0
-                                                    ? ""
-                                                    : "error"
-                                            }
-                                        />
-                                    ) : (
+                                            {refund.amount}
+                                        </span>
+                                    </td>
+                                    <td className="px-6 py-4 text-center">
                                         <span
                                             className={` mx-auto  rounded-lg focus:ring-primary-600 focus:border-primary-600 block text-base`}
                                             style={{
@@ -204,18 +144,17 @@ const ClaimTable = ({refunds}: { refunds: REFUNDS }) => {
                                                 // padding: 5,
                                             }}
                                         >
-                        {refund.tax_deduction}
-                      </span>
-                                    )}
-                                </td>
+                                            {refund.tax_deduction}
+                                        </span>
+                                    </td>
 
-                                <td className="px-6 py-4 text-center">
-                                    {/*id is passed like this so we can extract both lender and year when we need them*/}
-                                    <Meatballs id={`${refund.bank}-${refund.year}`}/>
-                                </td>
-                            </tr>
-                        );
-                    })}
+                                    <td className="px-6 py-4 text-center">
+                                        {/*id is passed like this so we can extract both lender and year when we need them*/}
+                                        <Meatballs id={`${refund.bank}-${refund.year}`} />
+                                    </td>
+                                </tr>
+                            );
+                        })}
                     </tbody>
                 </table>
             </div>
@@ -245,7 +184,7 @@ const USER_DETAILS = (details: UserData, brand: Brands) => {
             step: brand === Brands.QTC ? STEP.DOB : STEP.INIT,
             value: `${day}/${month}/${year}`,
         },
-        "NI number": {step: STEP.INSURANCE, value: insurance},
+        "NI number": { step: STEP.INSURANCE, value: insurance },
 
         Phone: {
             value: phone,
@@ -304,13 +243,13 @@ const Summary = () => {
 
     return (
         <div className="grid gap-5">
-            <UserDetailsTable fields={USER_DETAILS(userData, brand!)}/>
-            <MobileUserDetails/>
+            <UserDetailsTable fields={USER_DETAILS(userData, brand!)} />
+            <MobileUserDetails />
             {Utils.isObjectFilled(refunds) && (
                 <>
-                    <ClaimTable refunds={refunds}/>
-                    <MobileClaimSection/>
-                    <DropdownMenu/>
+                    <ClaimTable refunds={refunds} />
+                    <MobileClaimSection />
+                    <DropdownMenu />
                 </>
             )}
             <div className="flex flex-col gap-3 items-start mt-1 text-sm" id={SectionIds.SUMMARY_CONFIRM}>
@@ -326,11 +265,10 @@ const Summary = () => {
                         type="checkbox"
                         value=""
                         checked={summaryConfirmed}
-                        className={`${
-                            !firstEvents.summary && !summaryConfirmed
+                        className={`${!firstEvents.summary && !summaryConfirmed
                                 ? "error"
                                 : "border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-600"
-                        } border-gray-300 dark:border-gray-600 w-4 h-4 text-blue-600 bg-gray-100 rounded dark:ring-offset-gray-800 dark:bg-gray-700 cursor-pointer`}
+                            } border-gray-300 dark:border-gray-600 w-4 h-4 text-blue-600 bg-gray-100 rounded dark:ring-offset-gray-800 dark:bg-gray-700 cursor-pointer`}
                         onChange={(e) => setSummaryConfirmed(e.target.checked)}
                     />
                     <label
@@ -380,10 +318,10 @@ const Summary = () => {
 };
 
 const MobileClaimSection = () => {
-    const {refunds} = useSystemValues();
+    const { refunds } = useSystemValues();
     const fields = (Object.keys(refunds) as (keyof REFUNDS)[]).reduce(
         (acc, lender) => {
-            for (const {amount, year, tax_deduction} of refunds[lender]) {
+            for (const { amount, year, tax_deduction } of refunds[lender]) {
                 acc.push({
                     Lender: lender,
                     Year: year,
@@ -406,9 +344,8 @@ const MobileClaimSection = () => {
                     {fields.map((field, index) => {
                         return (
                             <div
-                                className={`relative py-4 ${
-                                    index === fields.length - 1 ? "" : " border-b "
-                                } dark:border-gray-700`}
+                                className={`relative py-4 ${index === fields.length - 1 ? "" : " border-b "
+                                    } dark:border-gray-700`}
                                 key={field.Lender + field.Year + index}
                             >
                                 <div className={" mb-4 sm:mb-5 px-6 "}>
@@ -444,7 +381,7 @@ const MobileClaimSection = () => {
                                     </dd>
                                 </div>
                                 <div className={`absolute top-2 right-4`}>
-                                    <Meatballs id={`${field.Lender}-${field.Year}`}/>
+                                    <Meatballs id={`${field.Lender}-${field.Year}`} />
                                 </div>
                             </div>
                         );
@@ -455,7 +392,7 @@ const MobileClaimSection = () => {
     );
 };
 const MobileUserDetails = () => {
-    const {userData, brand, setEditingSummary, setStep} = useSystemValues();
+    const { userData, brand, setEditingSummary, setStep } = useSystemValues();
     const fields = USER_DETAILS(userData, brand!);
     return (
         <div className={"table:hidden"}>
@@ -467,9 +404,8 @@ const MobileUserDetails = () => {
                     {fields.map((field, index) => {
                         return (
                             <div
-                                className={`relative py-4 ${
-                                    index === fields.length - 1 ? "" : " border-b "
-                                } dark:border-gray-700`}
+                                className={`relative py-4 ${index === fields.length - 1 ? "" : " border-b "
+                                    } dark:border-gray-700`}
                                 key={field.key}
                             >
                                 <div className={"px-6 "}>

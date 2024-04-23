@@ -1,5 +1,5 @@
 import {THEME, useThemeContext} from "@/contexts/ThemeContext";
-import Flag from "assets/images/union-flag.svg";
+import Flag from "@qtc-repo/assets/images/union-flag.svg";
 import Logo from "./Logo";
 import Image from "next/image";
 import Trustpilot from "./Trustpilot";

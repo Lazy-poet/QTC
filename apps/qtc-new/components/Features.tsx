@@ -1,8 +1,9 @@
 import Image from "next/image";
-import Feature1 from "assets/images/feature-1.png";
-import Feature2 from "assets/images/feature-2.png";
-import Feature3 from "assets/images/feature-3.png";
-import Feature4 from "assets/images/feature-4.png";
+import Feature1 from "@qtc-repo/assets/images/feature-1.png";
+import Feature2 from "@qtc-repo/assets/images/feature-2.png";
+import Feature3 from "@qtc-repo/assets/images/feature-3.png";
+import Feature4 from "@qtc-repo/assets/images/feature-4.png";
+
 
 const Features = () => {
   return (
