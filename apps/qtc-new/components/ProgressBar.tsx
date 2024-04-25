@@ -1,6 +1,6 @@
-import {Brands, STEP} from "@/libs/constants";
+import {Brands, STEP} from "@qtc-repo/common/constants";
 import {useSystemValues} from "@/contexts/ValueContext";
-import {ACG_PERCENTS, QTC_PERCENTS} from "@/libs/doms";
+import {ACG_PERCENTS, QTC_PERCENTS} from "@qtc-repo/common/doms";
 
 type Props = {
     step: STEP;

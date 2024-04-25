@@ -1,7 +1,7 @@
 import {ToastError} from "./constants";
 
 import {toast as SonnerToast} from "sonner";
-import {REFUNDS} from "@/contexts/ValueContext";
+import {REFUNDS} from "@/contexts/SharedContext";
 
 export const validateEmail = (e: string) => {
     return /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,3}$/i.test(e);

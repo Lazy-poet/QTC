@@ -3,7 +3,7 @@ import "../styles/index.css";
 
 import type { AppProps } from "next/app";
 import { ValueProvider } from "@/contexts/ValueContext";
-import { ThemeProvider } from "@/contexts/ThemeContext";
+import { ThemeProvider } from "@qtc-repo/common/contexts/ThemeContext";
 import React, { useEffect } from "react";
 import getConfig from "next/config";
 import PasswordProtectionWrapper from "@/components/PasswordProtectionWrapper";

@@ -1,8 +1,8 @@
 import { MouseEvent, useEffect } from 'react';
 import Portal from "@/components/Portal";
 import { useSystemValues } from "@/contexts/ValueContext";
-import { STEP } from "@/libs/constants";
-import Utils from "@/libs/utils";
+import { STEP } from "@qtc-repo/common/constants";
+import Utils from "@qtc-repo/common/utils";
 
 const Dropdown = () => {
     const {

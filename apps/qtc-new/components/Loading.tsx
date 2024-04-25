@@ -1,10 +1,10 @@
 import {useSystemValues} from "@/contexts/ValueContext";
 import Spinner from "./Spinner";
-import {STEP} from "@/libs/constants";
+import {STEP} from "@qtc-repo/common/constants";
 import Logo from "./Logo";
 import {useEffect} from "react";
-import Utils from "@/libs/utils";
-import {THEME, useThemeContext} from "@/contexts/ThemeContext";
+import Utils from "@qtc-repo/common/utils";
+import {THEME, useThemeContext} from "@qtc-repo/common/contexts/ThemeContext";
 
 const Loading = () => {
     const {

@@ -1,8 +1,8 @@
 import Confetti from "react-confetti";
 import {useEffect, useState} from "react";
 import {useSystemValues} from "@/contexts/ValueContext";
-import {STEP} from "@/libs/constants";
 import {useInterval} from "@/hooks/useInterval";
+import { STEP } from "@qtc-repo/common/constants";
 
 const AllDone = () => {
     const {step} = useSystemValues()

@@ -1,4 +1,4 @@
-import { ERRORS } from "@/libs/doms";
+import { ERRORS } from "@qtc-repo/common/doms";
 
 const ErrorContent = () => {
   return (

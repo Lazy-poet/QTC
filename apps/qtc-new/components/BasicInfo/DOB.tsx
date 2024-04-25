@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react'
-import {SectionIds, STEP, ToastError} from "@/libs/constants";
+import {SectionIds, STEP, ToastError} from "@qtc-repo/common/constants";
 import {FormControl, MenuItem, Select} from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import InputHelper from "@/components/Form/InputHelper";

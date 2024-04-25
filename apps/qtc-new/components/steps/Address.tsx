@@ -6,8 +6,8 @@ import { useSystemValues } from "@/contexts/ValueContext";
 import { isValid, parse } from "postcode";
 import InputHelper from "../Form/InputHelper";
 import { toast } from "sonner";
-import { STEP, ToastError } from "@/libs/constants";
-import Utils from "@/libs/utils";
+import { STEP, ToastError } from "@qtc-repo/common/constants";
+import Utils from "@qtc-repo/common/utils";
 import TextInput from "../Form/TextInput";
 
 const Address = ({ offscreen = false }: { offscreen?: boolean }) => {

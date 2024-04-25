@@ -1,18 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import Title from "./Title";
 import { useSystemValues } from "@/contexts/ValueContext";
-import { Brands, STEP, ToastError } from "@/libs/constants";
+import { Brands, STEP, ToastError } from "@qtc-repo/common/constants";
 import {
   ACG_NEXT_BUTTON_TIMERS,
   NEXT_BUTTON_HELPERS,
   NEXT_BUTTON_TEXTS,
   QTC_NEXT_BUTTON_TIMERS,
-} from "@/libs/doms";
+} from "@qtc-repo/common/doms";
 import NextButton from "./Form/NextButton";
 import { nanoid } from "nanoid";
-import supabase from "utils/client";
-import { Earnings, EmploymentStatus } from "./steps/Income";
-import Utils, { toast } from "@/libs/utils";
+import supabase from "@qtc-repo/common/client";
+import { Earnings, EmploymentStatus } from "@qtc-repo/common/constants";
+import Utils, { toast } from "@qtc-repo/common/utils";
 import { isValid } from "postcode";
 import dynamic from "next/dynamic";
 

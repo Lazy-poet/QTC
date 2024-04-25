@@ -1,5 +1,5 @@
 import {useContext, createContext, useEffect, useState} from "react";
-import util from "@/libs/utils";
+import util from "../utils";
 
 export const ThemeContext = createContext(
     {} as { theme: THEME; changeTheme: (t: THEME) => void }

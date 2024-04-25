@@ -4,8 +4,8 @@ import { useRouter } from "next/router";
 import Footer from "./Footer";
 import dynamic from "next/dynamic";
 import MarketingBanner from "./MarketingBanner";
-import { useSystemValues, font } from "@/contexts/ValueContext";
-import { STEP } from "@/libs/constants";
+import { useSystemValues } from "@/contexts/ValueContext";
+import { font, STEP } from "@qtc-repo/common/constants";
 import { createTheme, ThemeProvider } from "@mui/material";
 
 const theme = createTheme({
@@ -13,7 +13,7 @@ const theme = createTheme({
     fontFamily: font.style.fontFamily,
   },
 });
-const Header = dynamic(() => import("@/components/Header"), {
+const Header = dynamic(() => import("@qtc-repo/ui/components/Header"), {
   ssr: false,
 });
 

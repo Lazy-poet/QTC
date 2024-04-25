@@ -1,6 +1,6 @@
 import {useSystemValues} from "@/contexts/ValueContext";
-import {STEP} from "@/libs/constants";
-import {SUB_TITLES, TITLES} from "@/libs/doms";
+import {STEP} from "@qtc-repo/common/constants";
+import {SUB_TITLES, TITLES} from "@qtc-repo/common/doms";
 
 type Props = {
     step: STEP;

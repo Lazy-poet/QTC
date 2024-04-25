@@ -5,7 +5,9 @@
   },
   "include": [
     ".",
-    "../configs/eslint",
-    ".eslintrc.js"
+    ".eslintrc.js",
+    "../../next-env.d.ts",
+    "../../**/*.ts",
+    "../../**/*.tsx",
   ]
 }

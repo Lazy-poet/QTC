@@ -1,6 +1,6 @@
 import React, {useEffect} from "react";
 import ReactPortal from "./Portal";
-import Utils from "@/libs/utils";
+import Utils from "@qtc-repo/common/utils";
 import {useSystemValues} from "@/contexts/ValueContext";
 
 type Props = {

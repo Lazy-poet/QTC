@@ -2,7 +2,7 @@ import {useSystemValues} from "@/contexts/ValueContext";
 import InputHelper from "../Form/InputHelper";
 import {ChangeEvent, useEffect, useState} from "react";
 import {toast} from "sonner";
-import {STEP, ToastError} from "@/libs/constants";
+import {STEP, ToastError} from "@qtc-repo/common/constants";
 import TextInput from "@/components/Form/TextInput";
 
 const isNino = require("is-national-insurance-number");

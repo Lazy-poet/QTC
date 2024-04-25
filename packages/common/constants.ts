@@ -1,11 +1,79 @@
-import {Earnings, EmploymentStatus} from "@/components/steps/Income";
-import {REFUNDS} from "@/contexts/ValueContext";
+import {Inter} from 'next/font/google'
+
+export type UserData = {
+    firstName: string;
+    lastName: string;
+    email: string;
+    postCode: string;
+    address: string;
+    phone: string;
+    day: string;
+    month: string;
+    year: string;
+    earnings: Earnings;
+    employment_status: EmploymentStatus;
+    signatureData: string;
+    insurance: string;
+};
+
+export type ManualAddr = {
+    addressLine1: string;
+    addressLine2?: string;
+    townOrCity: string;
+    postCode: string;
+};
+export type FirstEvents = {
+    [key in keyof UserData]: boolean;
+} & { [key in keyof ManualAddr]: boolean } & {
+    lendersData: boolean;
+    otherLender: boolean;
+    amount: boolean;
+    refunds: boolean;
+    signatureTermsChecked: boolean;
+    summary: boolean;
+    details: boolean;
+};
+
+export type REFUNDS = Record<
+    string,
+    {
+        year: string;
+        amount: string;
+        tax_deduction: string;
+        firstEvent: {
+            [key: string]: boolean;
+        };
+    }[]
+>;
+export type LendersData = {
+    selectedLenders: string[];
+    firstEvent: boolean;
+};
+
+export const font = Inter({
+    subsets: ['latin'],
+    display: 'swap',
+    variable: '--font-inter',
+})
 
 export enum TAX_TYPE {
     NONE,
     LAST_YEAR,
     CURRENT_YEAR,
     BOTH,
+}
+
+export enum Earnings {
+    LessThan12570 = "Less than £12,570",
+    Between12571And50270 = "£12,571 to £50,270",
+    MoreThan50271 = "More than £50,271",
+}
+
+export enum EmploymentStatus {
+    EMPLOYED = "Employed",
+    SELF_EMPLOYED = "Self employed",
+    UNEMPLOYED = "Unemployed",
+    RETIRED = "Retired",
 }
 
 export enum STEP {

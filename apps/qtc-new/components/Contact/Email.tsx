@@ -1,10 +1,10 @@
 import React, {ChangeEvent, useEffect, useState} from "react";
-import {SectionIds, STEP, ToastError} from "@/libs/constants";
+import {SectionIds, STEP, ToastError} from "@qtc-repo/common/constants";
 import TextInput from "@/components/Form/TextInput";
 import InputHelper from "@/components/Form/InputHelper";
 import {useSystemValues} from "@/contexts/ValueContext";
 import {useEmailValidator} from "@/hooks/useEmailValidator";
-import Utils from "@/libs/utils";
+import Utils from "@qtc-repo/common/utils";
 import {toast} from "sonner";
 
 const Email = ({offscreen}: { offscreen?: boolean }) => {

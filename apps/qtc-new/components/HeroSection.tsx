@@ -1,8 +1,8 @@
 import React, {MouseEvent} from "react";
 import {useSystemValues} from "@/contexts/ValueContext";
-import Utils, {toast as customToast} from "@/libs/utils";
-import supabase from "utils/client";
-import {Brands, STEP, ToastError} from "@/libs/constants";
+import Utils, {toast as customToast} from "@qtc-repo/common/utils";
+import supabase from "@qtc-repo/common/client";
+import {Brands, STEP, ToastError} from "@qtc-repo/common/constants";
 import {nanoid} from "nanoid";
 import NextButton from "@/components/Form/NextButton";
 import BasicInfo from "@/components/BasicInfo/BasicInfo";

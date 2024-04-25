@@ -1,6 +1,4 @@
-import { STEP } from "@/libs/constants";
-import Image from "next/image";
-import { useSystemValues } from "@/contexts/ValueContext";
+import { STEP } from "@qtc-repo/common/constants";
 const SideItem = ({ info }: { info: string }) => {
   return (
     <li className="flex items-center space-x-3">

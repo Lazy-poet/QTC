@@ -1,10 +1,10 @@
 import React, {useEffect} from "react";
 import CreatableSelect from "react-select/creatable";
 import {useSystemValues} from "@/contexts/ValueContext";
-import {STEP, ToastError} from "@/libs/constants";
+import {STEP, ToastError} from "@qtc-repo/common/constants";
 import {toast} from "sonner";
 import InputHelper from "@/components/Form/InputHelper";
-import {THEME, useThemeContext} from "@/contexts/ThemeContext";
+import {THEME, useThemeContext} from "@qtc-repo/common/contexts/ThemeContext";
 
 const LENDERS = [
     "Abbey National",

@@ -1,7 +1,7 @@
 import {useState} from "react";
-import {validateEmail} from "@/libs/utils";
+import {validateEmail} from "@qtc-repo/common/utils";
 import {useSystemValues} from "@/contexts/ValueContext";
-import {DATA8_TOKEN} from "@/libs/constants";
+import {DATA8_TOKEN} from "@qtc-repo/common/constants";
 
 enum RESULT {
     VALID = "Valid",

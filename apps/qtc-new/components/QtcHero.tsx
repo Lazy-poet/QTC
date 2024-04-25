@@ -3,7 +3,7 @@ import NextButton from "@/components/Form/NextButton";
 import Image from "next/image";
 import HeroImg from "@qtc-repo/assets/images/hero.png";
 import {useSystemValues} from "@/contexts/ValueContext";
-import {STEP} from "@/libs/constants";
+import {STEP} from "@qtc-repo/common/constants";
 
 const QtcHero = () => {
     const {brand, setStep, setReady} = useSystemValues()

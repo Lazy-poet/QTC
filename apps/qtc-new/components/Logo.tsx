@@ -4,7 +4,7 @@ import Img from "@qtc-repo/assets/images/favicon.png";
 import ImgDark from "@qtc-repo/assets/images/favicon-dark.png"
 import Image from "next/image";
 import {useSystemValues} from "@/contexts/ValueContext";
-import {STEP} from "@/libs/constants";
+import {STEP} from "@qtc-repo/common/constants";
 
 type Props = {
     dark?: boolean

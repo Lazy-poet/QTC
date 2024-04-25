@@ -1,4 +1,4 @@
-import { STEP } from "@/libs/constants";
+import { STEP } from "@qtc-repo/common/constants";
 import Trustpilot from "./Trustpilot";
 import { useSystemValues } from "@/contexts/ValueContext";
 const MarketingBanner = () => {

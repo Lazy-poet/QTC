@@ -1,10 +1,10 @@
-import {THEME, useThemeContext} from "@/contexts/ThemeContext";
-import Flag from "@qtc-repo/assets/images/union-flag.svg";
-import Logo from "./Logo";
+import {THEME, useThemeContext} from "../../common/contexts/ThemeContext";
+import Flag from "../../assets/images/union-flag.svg";
+import Logo from "../../../apps/qtc-new/components/Logo";
 import Image from "next/image";
-import Trustpilot from "./Trustpilot";
-import {useSystemValues} from "@/contexts/ValueContext";
-import {STEP} from "@/libs/constants";
+import Trustpilot from "../../../apps/qtc-new/components/Trustpilot";
+import {useSystemValues} from "../../common/contexts/SharedContext";
+import {STEP} from "../../common/constants";
 
 const Header = () => {
     const {theme, changeTheme} = useThemeContext();

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import ProgressBar from "@/components/ProgressBar";
-import { Brands, STEP } from "@/libs/constants";
+import { Brands, STEP } from "@qtc-repo/common/constants";
 import SidePanel from "@/components/SidePanel";
 import StepAlert from "@/components/StepAlert";
 import { useSystemValues } from "@/contexts/ValueContext";

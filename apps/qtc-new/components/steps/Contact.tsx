@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useSystemValues } from "@/contexts/ValueContext";
-import { Brands, STEP, ToastError, SectionIds } from "@/libs/constants";
+import { Brands, STEP, ToastError, SectionIds } from "@qtc-repo/common/constants";
 import { toast } from "sonner";
 import BasicInfo from "@/components/BasicInfo/BasicInfo";
 import Address from "./Address";

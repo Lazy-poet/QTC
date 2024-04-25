@@ -1,4 +1,3 @@
-import React from "react";
 import Contact from "@/components/steps/Contact";
 import Address from "@/components/steps/Address";
 

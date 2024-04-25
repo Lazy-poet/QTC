@@ -1,21 +1,11 @@
+import { EmploymentStatus, Earnings } from "@qtc-repo/common/constants";
 import {useSystemValues} from "@/contexts/ValueContext";
 import InputHelper from "../Form/InputHelper";
 import {useEffect, useRef} from "react";
-import {STEP, ToastError,SectionIds} from "@/libs/constants";
+import {STEP, ToastError,SectionIds} from "@qtc-repo/common/constants";
 import {toast} from "sonner";
 
-export enum Earnings {
-    LessThan12570 = "Less than £12,570",
-    Between12571And50270 = "£12,571 to £50,270",
-    MoreThan50271 = "More than £50,271",
-}
 
-export enum EmploymentStatus {
-    EMPLOYED = "Employed",
-    SELF_EMPLOYED = "Self employed",
-    UNEMPLOYED = "Unemployed",
-    RETIRED = "Retired",
-}
 
 const Income = () => {
     const {userData, firstEvents, setStepValid} = useSystemValues();

@@ -20,7 +20,7 @@ const cspHeader = `
 const nextConfig = {
     reactStrictMode: true,
     swcMinify: true,
-    transpilePackages: ["@qtc-repo/ui"],
+    transpilePackages: ["@qtc-repo/ui", "@qtc-repo/common"],
     i18n: {
         locales: ["en"],
         defaultLocale: "en",

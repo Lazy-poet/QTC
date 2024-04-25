@@ -1,10 +1,10 @@
 import {useEffect, useRef} from "react";
 import SignatureCanvas from "react-signature-canvas";
-import {THEME, useThemeContext} from "@/contexts/ThemeContext";
+import {THEME, useThemeContext} from "@qtc-repo/common/contexts/ThemeContext";
 import {useSystemValues} from "@/contexts/ValueContext";
 import InputHelper from "../Form/InputHelper";
 import {toast} from "sonner";
-import {STEP, ToastError} from "@/libs/constants";
+import {STEP, ToastError} from "@qtc-repo/common/constants";
 
 const Signature = () => {
     const canvasRef = useRef<SignatureCanvas>(null);

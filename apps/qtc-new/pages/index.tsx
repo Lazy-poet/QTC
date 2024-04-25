@@ -1,14 +1,14 @@
 import {useEffect, useState} from "react";
-import {DBData, STEP} from "@/libs/constants";
-import supabase from "utils/client";
-import {LendersData, REFUNDS, UserData, useSystemValues} from "@/contexts/ValueContext";
+import {DBData, LendersData, REFUNDS, STEP, UserData} from "@qtc-repo/common/constants";
+import supabase from "@qtc-repo/common/client";
+import {useSystemValues} from "@/contexts/ValueContext";
 import {GetServerSidePropsContext} from "next";
 import dynamic from "next/dynamic";
 import {useRouter} from "next/router";
 import Layout from "@/components/Layout";
 import {TAX_YEARS} from "@/components/steps/Refunds";
 import {parse} from "postcode";
-import utils from "@/libs/utils";
+import utils from "@qtc-repo/common/utils";
 import {isMobile, isTablet, mobileModel, mobileVendor,} from "react-device-detect";
 import {useEmailValidator} from "@/hooks/useEmailValidator";
 import {Toaster} from "sonner";
@@ -83,9 +83,8 @@ export default function Home(props: HomeProps) {
         emailValidation,
         userData,
         showBackdrop,
-        setShowBackdrop
+        setShowBackdrop,
     } = useSystemValues();
-
     const {ValidateEmail} = useEmailValidator();
 
     const router = useRouter();

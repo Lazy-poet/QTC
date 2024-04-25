@@ -1,4 +1,4 @@
-import {useSystemValues} from "@/contexts/ValueContext";
+import {useSystemValues} from "./contexts/SharedContext";
 import Box from '@mui/material/Box';
 
 export const TITLES = [
