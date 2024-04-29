@@ -3,10 +3,12 @@ import TextInput from "./TextInput";
 import { ChangeEvent, FocusEvent } from "react";
 import { useArgs } from "@storybook/preview-api";
 import { validateEmail } from "@qtc-repo/common/utils";
+import { withMaxWidthDecorator } from "../../../../.storybook/decorators";
 
 const meta: Meta<typeof TextInput> = {
   title: "Text Input",
   component: TextInput,
+  decorators: [withMaxWidthDecorator],
   tags: ["autodocs"],
   args: {
     label: "Next",
