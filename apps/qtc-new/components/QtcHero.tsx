@@ -1,12 +1,12 @@
 import React, {MouseEvent} from 'react';
-import NextButton from "@/components/Form/NextButton";
+import NextButton from "@qtc-repo/ui/components/Button/NextButton";
 import Image from "next/image";
 import HeroImg from "@qtc-repo/assets/images/hero.png";
 import {useSystemValues} from "@/contexts/ValueContext";
 import {STEP} from "@qtc-repo/common/constants";
 
 const QtcHero = () => {
-    const {brand, setStep, setReady} = useSystemValues()
+    const {brand, setStep, setReady, nextButtonRef, stepLoading} = useSystemValues()
     const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
         setStep(STEP.EARNINGS);
@@ -30,8 +30,8 @@ const QtcHero = () => {
                             onClick={handleClick}
                             timer={"It only takes a minute!"}
                             label={"Start now"}
-                            noRef
-                            secure={false}
+                            loading={stepLoading}
+                            buttonRef={nextButtonRef}
                         />
                     </div>
                     <div className="hidden lg:mt-0 lg:col-span-5 lg:flex">

@@ -13,7 +13,7 @@ const theme = createTheme({
     fontFamily: font.style.fontFamily,
   },
 });
-const Header = dynamic(() => import("@qtc-repo/ui/components/Header"), {
+const Header = dynamic(() => import("@qtc-repo/ui/components/Header/Header"), {
   ssr: false,
 });
 

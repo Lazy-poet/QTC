@@ -1,7 +1,7 @@
 import React, {ChangeEvent, useEffect, useState} from "react";
 import {SectionIds, STEP, ToastError} from "@qtc-repo/common/constants";
-import TextInput from "@/components/Form/TextInput";
-import InputHelper from "@/components/Form/InputHelper";
+import TextInput from "@qtc-repo/ui/components/TextInput/TextInput";
+import InputHelper from "@qtc-repo/ui/components/Form/InputHelper";
 import {useSystemValues} from "@/contexts/ValueContext";
 import {useEmailValidator} from "@/hooks/useEmailValidator";
 import Utils from "@qtc-repo/common/utils";

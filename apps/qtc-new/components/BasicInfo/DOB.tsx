@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react'
 import {SectionIds, STEP, ToastError} from "@qtc-repo/common/constants";
 import {FormControl, MenuItem, Select} from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import InputHelper from "@/components/Form/InputHelper";
+import InputHelper from "@qtc-repo/ui/components/Form/InputHelper";
 import {useSystemValues} from "@/contexts/ValueContext";
 import {SelectChangeEvent} from "@mui/material/Select";
 import {toast} from "sonner";

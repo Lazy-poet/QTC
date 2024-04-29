@@ -8,7 +8,7 @@ import {
   NEXT_BUTTON_TEXTS,
   QTC_NEXT_BUTTON_TIMERS,
 } from "@qtc-repo/common/doms";
-import NextButton from "./Form/NextButton";
+import NextButton from "@qtc-repo/ui/components/Button/NextButton";
 import { nanoid } from "nanoid";
 import supabase from "@qtc-repo/common/client";
 import { Earnings, EmploymentStatus } from "@qtc-repo/common/constants";
@@ -70,6 +70,8 @@ const ClaimStep = ({ children, step }: Props) => {
     payoutDone,
     setEmailValidation,
     setSubmittingClaims,
+    stepLoading,
+    nextButtonRef
   } = useSystemValues();
 
   const [recalibrate, setRecalibrate] = useState(false);
@@ -770,6 +772,8 @@ const ClaimStep = ({ children, step }: Props) => {
                 ? QTC_NEXT_BUTTON_TIMERS[step]
                 : ACG_NEXT_BUTTON_TIMERS[step]
             }
+            buttonRef={nextButtonRef}
+            loading={stepLoading}
             label={NEXT_BUTTON_TEXTS[step]}
             helper={NEXT_BUTTON_HELPERS(step, openPdf)}
           />

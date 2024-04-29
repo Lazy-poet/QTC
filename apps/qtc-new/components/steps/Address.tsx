@@ -4,11 +4,11 @@ import { SelectChangeEvent } from "@mui/material/Select";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { useSystemValues } from "@/contexts/ValueContext";
 import { isValid, parse } from "postcode";
-import InputHelper from "../Form/InputHelper";
+import InputHelper from "@qtc-repo/ui/components/Form/InputHelper";
 import { toast } from "sonner";
 import { STEP, ToastError } from "@qtc-repo/common/constants";
 import Utils from "@qtc-repo/common/utils";
-import TextInput from "../Form/TextInput";
+import TextInput from "@qtc-repo/ui/components/TextInput/TextInput";
 
 const Address = ({ offscreen = false }: { offscreen?: boolean }) => {
     const {

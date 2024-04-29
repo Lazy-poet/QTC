@@ -1,6 +1,6 @@
 import { ReactNode, useState, Dispatch, SetStateAction, FC } from "react";
-import TextInput from "@/components/Form/TextInput";
 import { font } from "@qtc-repo/common/constants";
+import TextInput from "@qtc-repo/ui/components/TextInput/TextInput";
 
 const PasswordProtectionWrapper = ({ children }: { children: ReactNode }) => {
   const [authenticated, setAuthenticated] = useState(false);

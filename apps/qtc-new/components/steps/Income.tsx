@@ -1,6 +1,6 @@
 import { EmploymentStatus, Earnings } from "@qtc-repo/common/constants";
 import {useSystemValues} from "@/contexts/ValueContext";
-import InputHelper from "../Form/InputHelper";
+import InputHelper from "@qtc-repo/ui/components/Form/InputHelper";
 import {useEffect, useRef} from "react";
 import {STEP, ToastError,SectionIds} from "@qtc-repo/common/constants";
 import {toast} from "sonner";

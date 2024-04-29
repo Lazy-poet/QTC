@@ -3,7 +3,7 @@ import CreatableSelect from "react-select/creatable";
 import {useSystemValues} from "@/contexts/ValueContext";
 import {STEP, ToastError} from "@qtc-repo/common/constants";
 import {toast} from "sonner";
-import InputHelper from "@/components/Form/InputHelper";
+import InputHelper from "@qtc-repo/ui/components/Form/InputHelper";
 import {THEME, useThemeContext} from "@qtc-repo/common/contexts/ThemeContext";
 
 const LENDERS = [

@@ -4,10 +4,10 @@ import Utils, {toast as customToast} from "@qtc-repo/common/utils";
 import supabase from "@qtc-repo/common/client";
 import {Brands, STEP, ToastError} from "@qtc-repo/common/constants";
 import {nanoid} from "nanoid";
-import NextButton from "@/components/Form/NextButton";
 import BasicInfo from "@/components/BasicInfo/BasicInfo";
 import dynamic from "next/dynamic";
 import Spinner from "@/components/BackdropSpinner";
+import NextButton from "@qtc-repo/ui/components/Button/NextButton";
 
 const QtcHero = dynamic(() => import("@/components/QtcHero"), {
     loading: () => <Spinner/>,
@@ -44,7 +44,9 @@ const HeroSection = () => {
         setStep,
         setReady,
         getNextStep,
-        editingSummary, stepValid
+        editingSummary, 
+        stepValid,
+        stepLoading
     } = useSystemValues();
 
 
@@ -195,7 +197,7 @@ const HeroSection = () => {
                                     onClick={handleClick}
                                     timer={"It only takes a minute!"}
                                     label={"Start now"}
-                                    noRef
+                                    loading={stepLoading}
                                 />
                             </div>
                             <TempDetails/>

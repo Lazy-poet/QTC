@@ -2,7 +2,7 @@ import {ChangeEvent, useEffect, useState} from "react";
 import CustomCurrencyField from "../CustomCurrencyField";
 import {FormControl, MenuItem, Select} from "@mui/material";
 import { useSystemValues} from "@/contexts/ValueContext";
-import InputHelper from "../Form/InputHelper";
+import InputHelper from "@qtc-repo/ui/components/Form/InputHelper";
 import TaxDeductionModal from "../TaxDeductionModal";
 import {REFUNDS, SectionIds, STEP} from "@qtc-repo/common/constants";
 import {toast} from "sonner";

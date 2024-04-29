@@ -2,7 +2,7 @@ import {useEffect, useRef} from "react";
 import SignatureCanvas from "react-signature-canvas";
 import {THEME, useThemeContext} from "@qtc-repo/common/contexts/ThemeContext";
 import {useSystemValues} from "@/contexts/ValueContext";
-import InputHelper from "../Form/InputHelper";
+import InputHelper from "@qtc-repo/ui/components/Form/InputHelper";
 import {toast} from "sonner";
 import {STEP, ToastError} from "@qtc-repo/common/constants";
 

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import AutoNumeric from "autonumeric";
-import InputHelper from "./Form/InputHelper";
+import InputHelper from "@qtc-repo/ui/components/Form/InputHelper";
 
 type Props = {
     [key: string]: any;

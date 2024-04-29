@@ -1,29 +1,78 @@
+import { SectionIds } from "@qtc-repo/common/constants";
 import { ChangeEvent } from "react";
 
 type InputProps = Omit<
   React.HTMLProps<HTMLInputElement>,
   "className" | "onChange"
 > & {
+  /**
+   * The Input label
+   */
   label: string;
+  /**
+   * The field name
+   */
   name: string;
+  /**
+   * The field id
+   */
   id: string;
+  /**
+   * State value for two-way binding
+   */
   value: string;
+  /**
+   * The icon displayed in the input element
+   */
   icon?: React.ReactNode;
+
+  /**
+   * change handler for input field
+   */
   onChange: (e: ChangeEvent<HTMLInputElement>) => void;
+  /**
+   * Loading state of the input component (in cases of data fetching or validation)
+   */
   loading?: boolean;
+
+  /**
+   * Boolean indicating whether to show error styles on the input element
+   */
+  error?: boolean;
+  /**
+   * Boolean indicating whether to show succeess styles on the input element
+   */
+  success?: boolean;
+
+  /**
+   * id of the input field's wrapper element
+   */
+  sectionId?: SectionIds;
+
+  /**
+   * Helper text for the input field
+   */
+  helper?: React.ReactNode | string;
 };
+
+/**
+ * Reusable text input component
+ */
 const TextInput = (props: InputProps) => {
   return (
-    <>
+    <div
+      className={`form-group ${props.loading ? "" : props.error ? "error" : props.success ? "success" : ""}`}
+      id={props.sectionId}
+    >
       <label
         htmlFor={props.id}
-        className="block mb-2 text-lg font-bold text-gray-900 dark:text-white"
+        className="inline-block mb-2 text-lg font-bold text-gray-900 dark:text-white"
       >
         {props.label}
       </label>
       <div className="icon-input w-full">
         {props.icon && (
-          <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+          <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none ">
             {props.icon}
           </div>
         )}
@@ -41,7 +90,8 @@ const TextInput = (props: InputProps) => {
           <span className="form-icon"></span>
         )}
       </div>
-    </>
+      {props.helper}
+    </div>
   );
 };
 
