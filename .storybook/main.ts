@@ -1,7 +1,6 @@
 import { join, dirname, resolve } from "path";
-import type { StorybookConfig } from '@storybook/nextjs';
-import TsconfigPathsPlugin from 'tsconfig-paths-webpack-plugin';
-
+import type { StorybookConfig } from "@storybook/nextjs";
+import TsconfigPathsPlugin from "tsconfig-paths-webpack-plugin";
 
 /**
  * This function is used to resolve the absolute path of a package.
@@ -16,6 +15,7 @@ const config: StorybookConfig = {
   stories: [
     "../packages/ui/**/*.mdx",
     "../packages/ui/**/*.stories.@(js|jsx|mjs|ts|tsx)",
+    "../apps/qtc-new/components/**/*.stories.@(js|jsx|mjs|ts|tsx)",
   ],
   addons: [
     getAbsolutePath("@storybook/addon-onboarding"),
@@ -24,7 +24,7 @@ const config: StorybookConfig = {
     getAbsolutePath("@chromatic-com/storybook"),
     getAbsolutePath("@storybook/addon-interactions"),
   ],
-  framework:"@storybook/nextjs",
+  framework: "@storybook/nextjs",
   docs: {
     autodocs: "tag",
   },
@@ -37,8 +37,6 @@ const config: StorybookConfig = {
           extensions: config.resolve.extensions,
           configFile: resolve(__dirname, "../apps/qtc-new", "tsconfig.json"),
         }),
-
-
       ];
     }
     return config;

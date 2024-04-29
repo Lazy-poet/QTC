@@ -40,7 +40,6 @@ export const withMaxWidthDecorator = (Story, context) => {
       style={{
         maxWidth: 600,
         margin: "auto",
-
       }}
     >
       <Story {...context} />
