@@ -8,7 +8,7 @@ type Props = {
   index: number;
 };
 
-const Accordion = ({ title, body, open, onClick, index }: Props) => {
+export const Accordion = ({ title, body, open, onClick, index }: Props) => {
   return (
     <>
       <h2 id={`accordion-flush-heading-${index}`} onClick={onClick}>
