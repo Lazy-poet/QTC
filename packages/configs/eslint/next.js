@@ -20,8 +20,9 @@ module.exports = {
     "@vercel/style-guide/eslint/react",
     "@vercel/style-guide/eslint/next",
     "eslint-config-turbo",
-  ].map(require.resolve)
-  .concat(['plugin:@next/next/recommended']),
+  ]
+    .map(require.resolve)
+    .concat(["plugin:@next/next/recommended"]),
   parserOptions: {
     project,
   },
@@ -61,7 +62,7 @@ module.exports = {
     "jsx-a11y/no-static-element-interactions": "off",
     "react/jsx-curly-brace-presence": "off",
     "jsx-a11y/anchor-is-valid": "off",
-    "camelcase": "off",
+    camelcase: "off",
     "@typescript-eslint/no-unnecessary-condition": "off",
     "@typescript-eslint/no-explicit-any": "off",
     "react/function-component-definition": "off",
@@ -121,8 +122,6 @@ module.exports = {
     "no-await-in-loop": "off",
     "prefer-named-capture-group": "off",
     "@typescript-eslint/consistent-indexed-object-style": "off",
-    "": "off",
-    "": "off",
-    
+    "import/no-extraneous-dependencies": "off",
   },
 };

@@ -9,11 +9,6 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@qtc-repo/eslint-config-custom": "*",
-    "@qtc-repo/tailwind-config": "*",
-    "@qtc-repo/tsconfig": "*",
-    "@qtc-repo/ui": "*",
-    "@qtc-repo/assets": "*",
     "@bugsnag/js": "^7.20.2",
     "@bugsnag/plugin-react": "^7.19.0",
     "@emotion/react": "^11.11.4",
@@ -21,6 +16,12 @@
     "@mui/icons-material": "^5.11.0",
     "@mui/material": "^5.15.14",
     "@mui/x-date-pickers": "^6.19.8",
+    "@qtc-repo/assets": "*",
+    "@qtc-repo/common": "^1.0.0",
+    "@qtc-repo/eslint-config-custom": "*",
+    "@qtc-repo/tailwind-config": "*",
+    "@qtc-repo/tsconfig": "*",
+    "@qtc-repo/ui": "*",
     "@react-pdf-viewer/core": "^3.10.0",
     "@react-pdf-viewer/default-layout": "^3.10.0",
     "@supabase/supabase-js": "^2.2.3",
@@ -59,8 +60,8 @@
     "@next/bundle-analyzer": "^14.1.4",
     "@types/ip": "^1.1.0",
     "@types/react-signature-canvas": "^1.0.2",
-    "daisyui": "^3.9.4",
     "autoprefixer": "^10.4.19",
+    "daisyui": "^3.9.4",
     "postcss": "^8.4.14",
     "tailwindcss": "^3.4.3"
   }
