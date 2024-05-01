@@ -2,12 +2,12 @@ import React from "react";
 import ThemeSwitcher from "@qtc-repo/ui/components/themeSwitcher";
 import { useState } from "@storybook/preview-api";
 import { ValueProvider } from "../apps/qtc-new/contexts/ValueContext";
-
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { Decorator } from "@storybook/react";
 
-export const withThemeDecorator = (Story, context) => {
-  const [theme, setTheme] = useState("dark");
+export const withThemeDecorator: Decorator = (Story, context) => {
+  const [theme, setTheme] = useState("light");
   const onClick = () => {
     if (theme === "light") setTheme("dark");
     else setTheme("light");
@@ -38,7 +38,7 @@ export const withThemeDecorator = (Story, context) => {
   );
 };
 
-export const withMaxWidthDecorator = (Story, context) => {
+export const withMaxWidthDecorator: Decorator = (Story, context) => {
   const [theme, setTheme] = useState("light");
   const onClick = () => {
     if (theme === "light") setTheme("dark");

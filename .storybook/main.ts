@@ -23,6 +23,8 @@ const config: StorybookConfig = {
     getAbsolutePath("@storybook/addon-essentials"),
     getAbsolutePath("@chromatic-com/storybook"),
     getAbsolutePath("@storybook/addon-interactions"),
+    getAbsolutePath("@storybook/addon-docs"),
+    getAbsolutePath("storybook-addon-react-docgen"),
   ],
   framework: "@storybook/nextjs",
   docs: {

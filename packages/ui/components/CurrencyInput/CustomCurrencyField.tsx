@@ -5,12 +5,28 @@ import TextInput, {
   InputProps,
 } from "@qtc-repo/ui/components/TextInput/TextInput";
 
-type Props = InputProps & {
-  noHelper?: boolean;
-  helperText?: string;
-};
+type Props = {
+  /**
+   * Currency symbol to be appended at the start of input component
+   * @default ￡
+   * */
+  currencySymbol: string;
+  //  * below props added to exclude icon prop in InputProps from storybook propsTable
+  /**
+   * @ignore
+   */
+  icon?: undefined;
+  /**
+   * @ignore
+   */
+  loading?: undefined;
+  /**
+   * @ignore
+   */
+  sectionId?: undefined;
+} & InputProps;
 
-const CurrencyTextField = (props: Props) => {
+const CurrencyTextField = (props: Omit<Props, "">) => {
   const input = useRef<HTMLInputElement>(null);
   const autonumeric = useRef<any>();
 
@@ -82,19 +98,10 @@ const CurrencyTextField = (props: Props) => {
          bg-transparent dark:text-gray-400 dark:border-gray-600
         "
         >
-          ￡
+          {props.currencySymbol}
         </span>
       }
-      helper={
-        props.helper && !props.noHelper ? (
-          props.helper
-        ) : props.helperText ? (
-          <InputHelper
-            text={props.helperText ?? "This can be an estimate"}
-            error={props.error}
-          />
-        ) : null
-      }
+      helper={props.helper}
       error={props.error}
       success={props.success}
     />

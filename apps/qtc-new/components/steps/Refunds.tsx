@@ -1,5 +1,5 @@
 import { ChangeEvent, useEffect, useState } from "react";
-import CustomCurrencyField from "../CustomCurrencyField";
+import CustomCurrencyField from "@qtc-repo/ui/components/CurrencyInput/CustomCurrencyField";
 import { FormControl, MenuItem, Select } from "@mui/material";
 import { useSystemValues } from "@/contexts/ValueContext";
 import InputHelper from "@qtc-repo/ui/components/Form/InputHelper";
@@ -329,6 +329,7 @@ const RefundSection = ({
             id={`${lender}-${index}-amount`}
             value={refund?.amount + "" || ""}
             label="Total amount received"
+            currencySymbol="￡"
             placeholder={" "}
             onChange={(e: ChangeEvent<HTMLInputElement>) => {
               handleChange("amount", lender, e.target.value);
@@ -364,10 +365,13 @@ const RefundSection = ({
                 !!refund?.amount && Number(refund.amount.replace(/,/g, "")) > 0
               ) && !refund?.firstEvent?.amount
             }
-            helperText={
-              !refund?.firstEvent?.amount && !refund?.amount
-                ? "Please enter the total PPI refund amount."
-                : ""
+            helper={
+              !refund?.firstEvent?.amount && !refund?.amount ? (
+                <InputHelper
+                  text="Please enter the total PPI refund amount."
+                  error
+                />
+              ) : null
             }
           />
         </div>
@@ -379,6 +383,7 @@ const RefundSection = ({
             value={refund?.tax_deduction + "" || ""}
             label="Tax deduction"
             placeholder={" "}
+            currencySymbol="￡"
             onChange={(e: ChangeEvent<HTMLInputElement>) =>
               handleChange("tax_deduction", lender, e.target.value)
             }
