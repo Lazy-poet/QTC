@@ -1,0 +1,4 @@
+.next
+node_modules
+packages/configs
+packages/assets

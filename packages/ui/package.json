@@ -1,0 +1,26 @@
+{
+  "name": "@qtc-repo/ui",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "tailwindcss -i ./styles/globals.css -o ./dist/index.css --watch"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    "./globals.css": "./dist/index.css",
+    "./components/*": "./components/*"
+  },
+  "dependencies": {
+    "autoprefixer": "^10.4.19",
+    "flowbite": "^1.5.5",
+    "flowbite-react": "^0.3.7",
+    "postcss": "^8.4.14",
+    "tailwindcss": "^3.4.3",
+    "daisyui": "^3.9.4",
+    "@qtc-repo/eslint-config-custom": "*",
+    "@qtc-repo/tsconfig": "*",
+    "@qtc-repo/assets": "*"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "extends": "@qtc-repo/tsconfig/base",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/components/*": ["components/*"],
+      "@/public/*": ["public/*"],
+      "@/contexts/*": ["contexts/*"],
+      "@/hooks/*": ["hooks/*"],
+      "@/styles/*": ["styles/*"],
+      "@/libs/*": ["libs/*"],
+      "@/interfaces/*": ["interfaces/*"]
+    },
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    "../../packages/**/*"],
+  "exclude": [
+    "node_modules"
+  ]
+}
