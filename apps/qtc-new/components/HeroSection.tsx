@@ -1,212 +1,239 @@
-import React, {MouseEvent} from "react";
-import {useSystemValues} from "@/contexts/ValueContext";
-import Utils, {toast as customToast} from "@qtc-repo/common/utils";
+import React, { MouseEvent } from "react";
+import { useSystemValues } from "@/contexts/ValueContext";
+import Utils, { toast as customToast } from "@qtc-repo/common/utils";
 import supabase from "@qtc-repo/common/client";
-import {Brands, STEP, ToastError} from "@qtc-repo/common/constants";
-import {nanoid} from "nanoid";
+import { Brands, STEP, ToastError } from "@qtc-repo/common/constants";
+import { nanoid } from "nanoid";
 import BasicInfo from "@/components/BasicInfo/BasicInfo";
 import dynamic from "next/dynamic";
 import Spinner from "@/components/BackdropSpinner";
 import NextButton from "@qtc-repo/ui/components/Button/NextButton";
+import Feature1 from "@qtc-repo/assets/images/feature-1.png";
+import Feature2 from "@qtc-repo/assets/images/feature-2.png";
+import Feature3 from "@qtc-repo/assets/images/feature-3.png";
+import Feature4 from "@qtc-repo/assets/images/feature-4.png";
+
+export const _data = [
+  {
+    href: "https://www.itv.com/thismorning/articles/did-you-know-you-can-get-ppi-payout-tax-back",
+    image: Feature1,
+  },
+
+  {
+    href: "https://www.dailymail.co.uk/news/article-8610431/New-PPI-gold-rush-Ruling-hidden-fees-spark-millions-fresh-payout-claims.html",
+    image: Feature2,
+  },
+  {
+    href: "https://www.mirror.co.uk/money/martin-lewis-tells-millions-brits-21425465",
+    image: Feature3,
+  },
+  {
+    href: "https://www.bbc.co.uk/news/business-15701101",
+    image: Feature4,
+  },
+];
 
 const QtcHero = dynamic(() => import("@/components/QtcHero"), {
-    loading: () => <Spinner/>,
+  loading: () => <Spinner />,
 });
 const Features = dynamic(() => import("@/components/Features"), {
-    loading: () => <Spinner/>,
+  loading: () => <Spinner />,
 });
 const TempDetails = dynamic(() => import("@/components/TempDetails"), {
-    loading: () => <Spinner/>,
+  loading: () => <Spinner />,
 });
 
 const HeroSection = () => {
-    const {
-        userData,
-        setUserData,
-        firstEvents,
-        setFirstEvents,
-        dbData,
-        updateSecondaryTable,
-        TABLE_NAME,
-        catchError,
-        utmParams,
-        setDbData,
-        setUserEmail,
-        device,
-        scrollToTop,
-        setSelectedAddress,
-        manualAddr,
-        useAutoComplete,
-        linkCode,
-        userIp,
-        setStepLoading,
-        brand,
-        setStep,
-        setReady,
-        getNextStep,
-        editingSummary, 
-        stepValid,
-        stepLoading
-    } = useSystemValues();
+  const {
+    userData,
+    setUserData,
+    firstEvents,
+    setFirstEvents,
+    dbData,
+    updateSecondaryTable,
+    TABLE_NAME,
+    catchError,
+    utmParams,
+    setDbData,
+    setUserEmail,
+    device,
+    scrollToTop,
+    setSelectedAddress,
+    manualAddr,
+    useAutoComplete,
+    linkCode,
+    userIp,
+    setStepLoading,
+    brand,
+    setStep,
+    setReady,
+    getNextStep,
+    editingSummary,
+    stepValid,
+    stepLoading,
+  } = useSystemValues();
 
+  const isPageComplete = stepValid[STEP.NAME] && stepValid[STEP.DOB];
 
-    const isPageComplete =
-        stepValid[STEP.NAME] &&
-        stepValid[STEP.DOB]
+  const handleClick = async (e: MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
 
-    const handleClick = async (e: MouseEvent<HTMLButtonElement>) => {
-        e.preventDefault();
+    setFirstEvents({
+      ...firstEvents,
+      firstName: false,
+      lastName: false,
+      day: false,
+      month: false,
+      year: false,
+    });
 
-        setFirstEvents({
-            ...firstEvents,
-            firstName: false,
-            lastName: false,
-            day: false,
-            month: false,
-            year: false,
-        });
+    if (!isPageComplete) {
+      scrollToTop();
+      const valid_year =
+        userData.year && +userData.year >= 1923 && +userData.year <= 2005;
+      if (!valid_year || !userData.month || !userData.day) {
+        customToast(ToastError.DOB);
+      }
+      if (!userData.lastName.length) {
+        customToast(ToastError.LAST_NAME);
+      }
+      if (!userData.firstName.length) {
+        customToast(ToastError.FIRST_NAME);
+      }
 
-        if (!isPageComplete) {
-            scrollToTop();
-            const valid_year = userData.year && +userData.year >= 1923 && +userData.year <= 2005
-            if (!valid_year || !userData.month || !userData.day) {
-                customToast(ToastError.DOB)
-            }
-            if (!userData.lastName.length) {
-                customToast(ToastError.LAST_NAME)
-            }
-            if (!userData.firstName.length) {
-                customToast(ToastError.FIRST_NAME)
-            }
+      return;
+    }
 
-            return;
+    if (userData.email) {
+      setStepLoading(true);
+      let details = { ...userData };
+      if (useAutoComplete) {
+        const { addressLine1, addressLine2, townOrCity, postCode } = manualAddr;
+        if (!addressLine1 || !townOrCity) {
+          details.address = ""; //prevent proceeding
+        } else {
+          Object.assign(details, {
+            address: `${addressLine1}, ${
+              addressLine2 ? addressLine2 + ", " : ""
+            }${townOrCity}`,
+            postCode,
+          });
+          setSelectedAddress(details.address);
+          setUserData((prev) => ({ ...prev, ...details }));
         }
+      }
 
-        if (userData.email) {
-            setStepLoading(true);
-            let details = {...userData};
-            if (useAutoComplete) {
-                const {addressLine1, addressLine2, townOrCity, postCode} = manualAddr;
-                if (!addressLine1 || !townOrCity) {
-                    details.address = ""; //prevent proceeding
-                } else {
-                    Object.assign(details, {
-                        address: `${addressLine1}, ${
-                            addressLine2 ? addressLine2 + ", " : ""
-                        }${townOrCity}`,
-                        postCode,
-                    });
-                    setSelectedAddress(details.address);
-                    setUserData((prev) => ({...prev, ...details}));
-                }
+      const formattedDetails = Utils.formatUserDetails(
+        Utils.excludeEmptyFields(details)
+      );
+
+      if (Utils.hasObjectValueChanged(formattedDetails, dbData)) {
+        if (dbData?.birthdate_str) {
+          const old_year = +dbData.birthdate_str.substr(
+            dbData.birthdate_str.lastIndexOf("/") + 1,
+            4
+          );
+
+          const new_year = +formattedDetails.birthdate_str.substr(
+            formattedDetails.birthdate_str.lastIndexOf("/") + 1,
+            4
+          );
+          if (
+            (old_year >= 1993 && new_year < 1993) ||
+            (old_year < 1993 && new_year >= 1993)
+          ) {
+            if (old_year >= 1993) {
+              await supabase
+                .from("PPI_Claim_Form_1993_2005")
+                .delete()
+                .match({ email: userData.email });
             }
-
-            const formattedDetails = Utils.formatUserDetails(
-                Utils.excludeEmptyFields(details)
-            );
-
-            if (Utils.hasObjectValueChanged(formattedDetails, dbData)) {
-                if (dbData?.birthdate_str) {
-                    const old_year = +dbData.birthdate_str.substr(
-                        dbData.birthdate_str.lastIndexOf("/") + 1,
-                        4
-                    );
-
-                    const new_year = +formattedDetails.birthdate_str.substr(
-                        formattedDetails.birthdate_str.lastIndexOf("/") + 1,
-                        4
-                    );
-                    if (
-                        (old_year >= 1993 && new_year < 1993) ||
-                        (old_year < 1993 && new_year >= 1993)
-                    ) {
-                        if (old_year >= 1993) {
-                            await supabase
-                                .from("PPI_Claim_Form_1993_2005")
-                                .delete()
-                                .match({email: userData.email});
-                        }
-                        if (new_year >= 1993) {
-                            await supabase
-                                .from("PPI_Claim_Form")
-                                .delete()
-                                .match({email: userData.email});
-                        }
-                    }
-                }
-                const link_code = linkCode || nanoid(9);
-                const {data, error} = await supabase
-                    .from(TABLE_NAME)
-                    .upsert(
-                        {
-                            ...utmParams,
-                            ...formattedDetails,
-                            link_code,
-                            link: `https://quicktaxclaims.co.uk?c=${link_code}`,
-                            user_ip: userIp,
-                            device,
-                            domain: "https://quicktaxclaims.co.uk",
-                        },
-                        {
-                            ignoreDuplicates: false,
-                            onConflict: "email",
-                        }
-                    )
-                    .select();
-
-                if (data?.[0]) {
-                    if (data[0].signatureUrl) {
-                        await updateSecondaryTable(data[0]);
-                    }
-                    setDbData(data[0]);
-                    setUserEmail(userData.email);
-                }
-                if (error) {
-                    catchError(error);
-                }
+            if (new_year >= 1993) {
+              await supabase
+                .from("PPI_Claim_Form")
+                .delete()
+                .match({ email: userData.email });
             }
+          }
         }
-        setStepLoading(false);
-        setStep(editingSummary ? STEP.SUMMARY : getNextStep());
-        setReady(true);
-    };
+        const link_code = linkCode || nanoid(9);
+        const { data, error } = await supabase
+          .from(TABLE_NAME)
+          .upsert(
+            {
+              ...utmParams,
+              ...formattedDetails,
+              link_code,
+              link: `https://quicktaxclaims.co.uk?c=${link_code}`,
+              user_ip: userIp,
+              device,
+              domain: "https://quicktaxclaims.co.uk",
+            },
+            {
+              ignoreDuplicates: false,
+              onConflict: "email",
+            }
+          )
+          .select();
 
-    return (
-        <>
-            <section className="bg-gradient-to-b from-gray-50 to-transparent dark:from-gray-900 dark:to-gray-900">
-                {brand === Brands.QTC ? <QtcHero/> :
-                    <div className="py-8 px-4 mx-auto max-w-screen-lg lg:py-16 lg:px-12"
-                         style={{opacity: Number(brand !== null)}}>
-                        <h1 className="mb-4 text-4xl font-extrabold tracking-tight text-center leading-none text-gray-900 md:text-5xl lg:text-6xl dark:text-white">
-                            Claim Your PPI Tax Refund Today!
-                        </h1>
-                        <p className="mb-8 lg:mb-10 text-lg font-normal text-gray-500 lg:text-xl text-center sm:px-16 xl:px-24 dark:text-gray-400">
-                            Now you can claim a tax refund in 60 seconds…
-                            <i>Guaranteed!</i> – simply enter your details below to get started!
-                        </p>
-                        {/*{step === STEP.INIT && (*/}
-                        {/*    <div className="mt-2 mb-10">*/}
-                        {/*        <Trustpilot/>*/}
-                        {/*    </div>*/}
-                        {/*)}*/}
-                        <form
-                            className="max-w-2xl grid grid-cols-1 gap-5  p-5 mx-auto bg-white rounded-lg border border-gray-200 shadow-sm dark:bg-gray-800 dark:border-gray-700 sm:grid-cols-2">
-                            <BasicInfo/>
-                            <div className={"sm:col-span-2 mt-5"}>
-                                <NextButton
-                                    onClick={handleClick}
-                                    timer={"It only takes a minute!"}
-                                    label={"Start now"}
-                                    loading={stepLoading}
-                                />
-                            </div>
-                            <TempDetails/>
-                        </form>
-                    </div>}
-            </section>
-            <Features/>
+        if (data?.[0]) {
+          if (data[0].signatureUrl) {
+            await updateSecondaryTable(data[0]);
+          }
+          setDbData(data[0]);
+          setUserEmail(userData.email);
+        }
+        if (error) {
+          catchError(error);
+        }
+      }
+    }
+    setStepLoading(false);
+    setStep(editingSummary ? STEP.SUMMARY : getNextStep());
+    setReady(true);
+  };
 
-            {/* <section className="bg-white dark:bg-gray-900">
+  return (
+    <>
+      <section className="bg-gradient-to-b from-gray-50 to-transparent dark:from-gray-900 dark:to-gray-900">
+        {brand === Brands.QTC ? (
+          <QtcHero />
+        ) : (
+          <div
+            className="py-8 px-4 mx-auto max-w-screen-lg lg:py-16 lg:px-12"
+            style={{ opacity: Number(brand !== null) }}
+          >
+            <h1 className="mb-4 text-4xl font-extrabold tracking-tight text-center leading-none text-gray-900 md:text-5xl lg:text-6xl dark:text-white">
+              Claim Your PPI Tax Refund Today!
+            </h1>
+            <p className="mb-8 lg:mb-10 text-lg font-normal text-gray-500 lg:text-xl text-center sm:px-16 xl:px-24 dark:text-gray-400">
+              Now you can claim a tax refund in 60 seconds…
+              <i>Guaranteed!</i> – simply enter your details below to get
+              started!
+            </p>
+            {/*{step === STEP.INIT && (*/}
+            {/*    <div className="mt-2 mb-10">*/}
+            {/*        <Trustpilot/>*/}
+            {/*    </div>*/}
+            {/*)}*/}
+            <form className="max-w-2xl grid grid-cols-1 gap-5  p-5 mx-auto bg-white rounded-lg border border-gray-200 shadow-sm dark:bg-gray-800 dark:border-gray-700 sm:grid-cols-2">
+              <BasicInfo />
+              <div className={"sm:col-span-2 mt-5"}>
+                <NextButton
+                  onClick={handleClick}
+                  timer={"It only takes a minute!"}
+                  label={"Start now"}
+                  loading={stepLoading}
+                />
+              </div>
+              <TempDetails />
+            </form>
+          </div>
+        )}
+      </section>
+
+      <Features data={_data} />
+      {/* <section className="bg-white dark:bg-gray-900">
         <div className="gap-8 items-center py-8 px-4 mx-auto max-w-screen-xl xl:gap-16 md:grid md:grid-cols-2 sm:py-16 lg:px-6">
           <Image src={CTAImage} className="w-full h-full object-cover" alt="" />
           <div className="mt-4 md:mt-0">
@@ -251,7 +278,7 @@ const HeroSection = () => {
           </div>
         </div>
       </section> */}
-            {/* <section className="bg-white dark:bg-gray-900">
+      {/* <section className="bg-white dark:bg-gray-900">
         <div className="max-w-screen-xl px-4 py-8 mx-auto text-center lg:py-16 lg:px-6">
           <figure className="max-w-screen-md mx-auto">
             <svg
@@ -292,8 +319,8 @@ const HeroSection = () => {
           </figure>
         </div>
       </section> */}
-        </>
-    );
+    </>
+  );
 };
 
 export default HeroSection;

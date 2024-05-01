@@ -6,9 +6,10 @@ import { ValueProvider } from "@/contexts/ValueContext";
 import { ThemeProvider } from "@qtc-repo/common/contexts/ThemeContext";
 import React, { useEffect } from "react";
 import getConfig from "next/config";
-import PasswordProtectionWrapper from "@/components/PasswordProtectionWrapper";
+
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import PasswordProtectionWrapper from "@/components/PasswordProtectionWrapper";
 
 export default function App({ Component, pageProps }: AppProps) {
   const { publicRuntimeConfig } = getConfig();
