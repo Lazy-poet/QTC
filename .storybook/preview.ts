@@ -2,8 +2,27 @@ import type { Preview } from "@storybook/react";
 import "../packages/ui/dist/index.css";
 import "../apps/qtc-new/styles/index.css";
 import { withThemeDecorator } from "./decorators";
-import { INITIAL_VIEWPORTS } from "@storybook/addon-viewport";
+import {
+  INITIAL_VIEWPORTS,
+  MINIMAL_VIEWPORTS,
+} from "@storybook/addon-viewport";
 
+const customViewports = {
+  mac: {
+    name: "Mac",
+    styles: {
+      width: "1920px",
+      height: "1080px",
+    },
+  },
+  windows: {
+    name: "Windows",
+    styles: {
+      width: "1366px",
+      height: "768px",
+    },
+  },
+};
 const preview: Preview = {
   parameters: {
     controls: {
@@ -12,7 +31,13 @@ const preview: Preview = {
         date: /Date$/i,
       },
     },
-    viewport: { viewports: INITIAL_VIEWPORTS },
+    viewport: {
+      viewports: {
+        ...customViewports,
+        ...MINIMAL_VIEWPORTS,
+        ...INITIAL_VIEWPORTS,
+      },
+    },
     docs: {
       toc: true,
     },
