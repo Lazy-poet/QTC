@@ -2,11 +2,8 @@
   "$schema": "https://turbo.build/schema.json",
   "pipeline": {
     "build": {
-      "outputs": [
-        ".next/**",
-        "!.next/cache/**",
-        "storybook-static/**"
-      ]
+      "outputs": [".next/**", "!.next/cache/**", "storybook-static/**"],
+      "dependsOn": ["^build"]
     },
     "type-check": {},
     "dev": {
