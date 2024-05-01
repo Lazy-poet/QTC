@@ -36,9 +36,12 @@ export const _data = [
 const QtcHero = dynamic(() => import("@/components/QtcHero"), {
   loading: () => <Spinner />,
 });
-const Features = dynamic(() => import("@/components/Features"), {
-  loading: () => <Spinner />,
-});
+const Features = dynamic(
+  () => import("@qtc-repo/ui/components/Features/Features"),
+  {
+    loading: () => <Spinner />,
+  }
+);
 const TempDetails = dynamic(() => import("@/components/TempDetails"), {
   loading: () => <Spinner />,
 });
@@ -232,7 +235,7 @@ const HeroSection = () => {
         )}
       </section>
 
-      <Features data={_data} />
+      <Features features={_data} header="PPI tax refunds has featured on" />
       {/* <section className="bg-white dark:bg-gray-900">
         <div className="gap-8 items-center py-8 px-4 mx-auto max-w-screen-xl xl:gap-16 md:grid md:grid-cols-2 sm:py-16 lg:px-6">
           <Image src={CTAImage} className="w-full h-full object-cover" alt="" />

@@ -26,7 +26,8 @@ import { Toaster } from "sonner";
 import Spinner from "@/components/BackdropSpinner";
 
 const deviceType = isMobile ? "mobile" : isTablet ? "tablet" : "desktop";
-export const questions = [
+
+const questions = [
   {
     title: "Why can I claim a tax refund on my PPI payout?",
     body: "You can claim a tax refund on your PPI payout because the interest paid on the compensation by the lender is subject to income tax. As a result, you are entitled to a tax refund on the interest paid, which is calculated based on the statutory interest rate set by HMRC.",
@@ -59,7 +60,7 @@ const Claim = dynamic(() => import("@/components/Claim"), {
     </div>
   ),
 });
-const Faq = dynamic(() => import("@/components/Faq"), {
+const Faq = dynamic(() => import("@qtc-repo/ui/components/Faq/Faq"), {
   loading: () => (
     <div className="w-screen h-screen bg-white dark:bg-gray-800 flex items-center justify-center text-gray-600 dark:text-white ">
       <Spinner />
