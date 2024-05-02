@@ -45,3 +45,6 @@ dist/
 .idea/
 *.iml
 *storybook.log
+
+#storybook
+storybook-static
