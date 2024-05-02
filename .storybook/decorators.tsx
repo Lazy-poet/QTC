@@ -6,38 +6,35 @@ import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { Decorator } from "@storybook/react";
 import { font } from "@qtc-repo/common/constants";
+import { withThemeByClassName } from "@storybook/addon-themes";
 
-export const withThemeDecorator: Decorator = (Story, context) => {
-  const [theme, setTheme] = useState("light");
-  const onClick = () => {
-    if (theme === "light") setTheme("dark");
-    else setTheme("light");
-  };
+export const withProvidersDecorator: Decorator = (Story, context) => {
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
       <ValueProvider>
         <div
-          className={`${theme} ${font.className} font-sans`}
+          className={`${font.className} font-sans bg-white dark:bg-gray-900`}
           style={{
             height: "fit-content",
             padding: 20,
-            background: theme === "dark" ? "#111827" : "white",
             margin: "auto",
             position: "relative",
           }}
         >
-          <div style={{ position: "absolute", top: 5, left: 5 }}>
-            <ThemeSwitcher onClick={onClick} isDark={theme === "dark"} />
-          </div>
-          <div style={{ marginTop: 30 }}>
-            <Story {...context} />
-          </div>
+          <Story {...context} />
         </div>
       </ValueProvider>
     </LocalizationProvider>
   );
 };
 
+export const withThemeDecorator: Decorator = withThemeByClassName({
+  themes: {
+    light: "light",
+    dark: "dark",
+  },
+  defaultTheme: "light",
+});
 export const withMaxWidthDecorator: Decorator = (Story, context) => {
   const [theme, setTheme] = useState("light");
   const onClick = () => {

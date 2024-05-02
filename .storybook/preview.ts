@@ -1,7 +1,7 @@
 import type { Preview } from "@storybook/react";
 import "@qtc-repo/ui/styles/globals.css";
 import "../apps/qtc-new/styles/index.css";
-import { withThemeDecorator } from "./decorators";
+import { withProvidersDecorator, withThemeDecorator } from "./decorators";
 import {
   INITIAL_VIEWPORTS,
   MINIMAL_VIEWPORTS,
@@ -44,6 +44,6 @@ const preview: Preview = {
   },
 };
 
-export const decorators = [withThemeDecorator];
+export const decorators = [withProvidersDecorator, withThemeDecorator];
 
 export default preview;
