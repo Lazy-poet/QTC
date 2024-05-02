@@ -1,4 +1,4 @@
-import "@qtc-repo/ui/globals.css";
+import "@qtc-repo/ui/dist/index.css";
 import "../styles/index.css";
 
 import type { AppProps } from "next/app";

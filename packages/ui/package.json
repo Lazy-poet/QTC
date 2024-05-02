@@ -9,10 +9,7 @@
   "sideEffects": [
     "*.css"
   ],
-  "exports": {
-    "./globals.css": "./dist/index.css",
-    "./components/*": "./components/*"
-  },
+
   "dependencies": {
     "autoprefixer": "^10.4.19",
     "flowbite": "^1.5.5",

@@ -48,5 +48,8 @@
     "extends": [
       "plugin:storybook/recommended"
     ]
+  },
+  "dependencies": {
+    "@qtc-repo/ui": "^1.0.0"
   }
 }
