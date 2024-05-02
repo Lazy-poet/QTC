@@ -1,12 +1,13 @@
 const baseConfig = require("@qtc-repo/tailwind-config/base");
+
 module.exports = {
-  ...baseConfig,
+  presets: [baseConfig],
   content: [
-    "./node_modules/flowbite-react/**/*.js",
     "./pages/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
     "./libs/**/*.{ts,tsx}",
     "./public/**/*.html",
+    "../../packages/ui/components/**/*.{ts,tsx}",
+    "../../packages/common/**/*.{ts,tsx}",
   ],
-  plugins: [require("flowbite/plugin"), require("daisyui")],
 };

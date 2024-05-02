@@ -5,6 +5,7 @@ import { ValueProvider } from "../apps/qtc-new/contexts/ValueContext";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { Decorator } from "@storybook/react";
+import { font } from "@qtc-repo/common/constants";
 
 export const withThemeDecorator: Decorator = (Story, context) => {
   const [theme, setTheme] = useState("light");
@@ -16,7 +17,7 @@ export const withThemeDecorator: Decorator = (Story, context) => {
     <LocalizationProvider dateAdapter={AdapterDayjs}>
       <ValueProvider>
         <div
-          className={theme}
+          className={`${theme} ${font.className} font-sans`}
           style={{
             height: "fit-content",
             padding: 20,
@@ -28,7 +29,7 @@ export const withThemeDecorator: Decorator = (Story, context) => {
           <div style={{ position: "absolute", top: 5, left: 5 }}>
             <ThemeSwitcher onClick={onClick} isDark={theme === "dark"} />
           </div>
-          <div style={{ marginTop: 30, }}>
+          <div style={{ marginTop: 30 }}>
             <Story {...context} />
           </div>
         </div>

@@ -33,8 +33,6 @@
     "dayjs": "^1.11.10",
     "eslint": "8.29.0",
     "eslint-config-next": "^12.0.4",
-    "flowbite": "^1.5.5",
-    "flowbite-react": "^0.3.7",
     "ip": "^1.1.8",
     "is-national-insurance-number": "^1.0.0",
     "nanoid": "^4.0.0",
@@ -59,10 +57,6 @@
   "devDependencies": {
     "@next/bundle-analyzer": "^14.1.4",
     "@types/ip": "^1.1.0",
-    "@types/react-signature-canvas": "^1.0.2",
-    "autoprefixer": "^10.4.19",
-    "daisyui": "^3.9.4",
-    "postcss": "^8.4.14",
-    "tailwindcss": "^3.4.3"
+    "@types/react-signature-canvas": "^1.0.2"
   }
 }

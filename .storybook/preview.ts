@@ -1,5 +1,5 @@
 import type { Preview } from "@storybook/react";
-import "@qtc-repo/ui/dist/index.css";
+import "@qtc-repo/ui/styles/globals.css";
 import "../apps/qtc-new/styles/index.css";
 import { withThemeDecorator } from "./decorators";
 import {
