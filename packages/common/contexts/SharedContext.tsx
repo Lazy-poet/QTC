@@ -342,25 +342,19 @@ const useValue = () => {
     setFileURL(path);
   };
   const handleFormChange = (key: string, value: string) => {
-    let data = {
-      ...userData,
-      [key]: value,
-    };
-    setUserData(data);
-    if (key === "day" || key === "month" || key === "year") {
-      setFirstEvents({
-        ...firstEvents,
-        day: false,
-        month: false,
-        year: false,
-      });
-    } else {
-      setFirstEvents({
-        ...firstEvents,
-        [key]: false,
-      });
-    }
-    localStorage.setItem("usr_data", JSON.stringify(data));
+    setUserData((prev) => {
+      const newData = {
+        ...prev,
+        [key]: value,
+      };
+      localStorage.setItem("usr_data", JSON.stringify(newData));
+      return newData;
+    });
+
+    setFirstEvents((prev) => ({
+      ...prev,
+      [key]: false,
+    }));
     localStorage.setItem("step_valid", JSON.stringify(stepValid));
   };
 
