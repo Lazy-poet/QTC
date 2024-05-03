@@ -26,7 +26,7 @@ type Props = {
   sectionId?: undefined;
 } & InputProps;
 
-const CurrencyTextField = (props: Omit<Props, "">) => {
+const CurrencyTextField = (props: Props) => {
   const input = useRef<HTMLInputElement>(null);
   const autonumeric = useRef<any>();
 
