@@ -8,7 +8,7 @@ const meta: Meta<typeof Faq> = {
 
 type Story = StoryObj<typeof Faq>;
 
-const questions = [
+export const questions = [
   {
     title: "Why can I claim a tax refund on my PPI payout?",
     body: "You can claim a tax refund on your PPI payout because the interest paid on the compensation by the lender is subject to income tax. As a result, you are entitled to a tax refund on the interest paid, which is calculated based on the statutory interest rate set by HMRC.",

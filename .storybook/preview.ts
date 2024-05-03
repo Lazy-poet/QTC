@@ -7,19 +7,53 @@ import {
   MINIMAL_VIEWPORTS,
 } from "@storybook/addon-viewport";
 
-const customViewports = {
-  mac: {
-    name: "Mac",
+const viewports = {};
+
+const MY_VIEWPORTS = {
+  smallMobile: {
+    name: "Small Mobile",
     styles: {
-      width: "1920px",
-      height: "1080px",
+      width: "320px",
+      height: "568px",
     },
   },
-  windows: {
-    name: "Windows",
+  largeMobile: {
+    name: "Large Mobile",
+    styles: {
+      width: "414px",
+      height: "896px",
+    },
+  },
+  tablet: {
+    name: "Tablet",
+    styles: {
+      width: "768px",
+      height: "1024px",
+    },
+  },
+
+  desktop: {
+    name: "Desktop",
     styles: {
       width: "1366px",
       height: "768px",
+    },
+  },
+};
+
+const customViewports = {
+  kindleFire2: {
+    name: "Kindle Fire 2",
+    styles: {
+      width: "600px",
+      height: "963px",
+    },
+  },
+  kindleFireHD: {
+    name: "Kindle Fire HD",
+    styles: {
+      width: "533px",
+      height: "801px",
     },
   },
 };
@@ -31,13 +65,7 @@ const preview: Preview = {
         date: /Date$/i,
       },
     },
-    viewport: {
-      viewports: {
-        ...customViewports,
-        ...MINIMAL_VIEWPORTS,
-        ...INITIAL_VIEWPORTS,
-      },
-    },
+    viewport: { viewports: MY_VIEWPORTS },
     docs: {
       toc: true,
     },

@@ -329,7 +329,7 @@ export default function Home(props: HomeProps) {
         ) : (
           <>
             <HeroSection />
-            <Faq questions={questions} />
+            <Faq />
           </>
         )}
       </div>
