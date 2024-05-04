@@ -44,6 +44,11 @@ type Props = {
    * Function called to handle errors in dob fields
    */
   handleFieldError: (error: boolean) => void;
+
+  /**
+   * @ignore
+   */
+  readOnly?: boolean;
 };
 
 const DatePicker = ({
@@ -53,6 +58,7 @@ const DatePicker = ({
   value,
   firstEvents,
   handleFieldError,
+  readOnly,
 }: Props) => {
   const [Dates, setDates] = useState<string[]>([]);
   const Months = [
@@ -89,7 +95,7 @@ const DatePicker = ({
       _years.push(y.toString());
     }
     setYears(_years);
-  }, []);
+  }, [maxYear, minYear]);
 
   const valid_year =
     value?.year && +value?.year >= minYear && +value?.year <= maxYear;
@@ -125,6 +131,7 @@ const DatePicker = ({
           minYear={minYear}
           handleFieldError={handleFieldError}
           value={value}
+          readOnly={readOnly}
         />
       </div>
       <div id="birthday" className="hidden sm:grid gap-5 sm:grid-cols-3">
@@ -156,6 +163,7 @@ const DatePicker = ({
                   onBlur={() =>
                     setInputFocused({ ...inputFocused, day: false })
                   }
+                  readOnly={readOnly}
                 >
                   <MenuItem value="" disabled sx={{ fontSize: "18px" }}>
                     Select...
@@ -210,6 +218,7 @@ const DatePicker = ({
                   }
                   displayEmpty
                   IconComponent={ExpandMoreIcon}
+                  readOnly={readOnly}
                 >
                   <MenuItem value="" disabled sx={{ fontSize: "18px" }}>
                     Select...
@@ -265,6 +274,7 @@ const DatePicker = ({
                 onBlur={() => setInputFocused({ ...inputFocused, year: false })}
                 displayEmpty
                 IconComponent={ExpandMoreIcon}
+                readOnly={readOnly}
               >
                 <MenuItem value="" disabled sx={{ fontSize: "18px" }}>
                   Select...
@@ -329,7 +339,7 @@ const MobileDatePicker = (props: Props) => {
   }, [hasError]);
 
   useEffect(() => {
-    const { day, month, year } = props.value;
+    const { day, month, year } = props.value || {};
     const error =
       !day || !month || !year || +year < props.minYear || +year > props.maxYear;
     setHasError(error);
@@ -371,6 +381,7 @@ const MobileDatePicker = (props: Props) => {
           onChange={handleMobileDOBChange}
           className={`icon-input ${isEmpty ? "empty" : ""}`}
           inputRef={inputRef}
+          readOnly={props.readOnly}
           inputProps={{
             onBlur: (e) => {
               const empty = e.target.value === "DD MMMM, YYYY";

@@ -1,7 +1,7 @@
 import { SectionIds, STEP, ToastError } from "@qtc-repo/common/constants";
 import { useSystemValues } from "@/contexts/ValueContext";
 import { toast } from "sonner";
-import DatePicker from "@/components/DatePicker";
+import DatePicker from "@qtc-repo/ui/components/DatePicker/DatePicker";
 import _ from "lodash";
 
 const DOB = () => {
