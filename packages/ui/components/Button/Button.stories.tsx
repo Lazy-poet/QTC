@@ -3,7 +3,7 @@ import Button from "./NextButton";
 import { withMaxWidthDecorator } from "../../../../.storybook/decorators";
 
 const meta: Meta<typeof Button> = {
-  title: "Next Button",
+  title: "Form/Next Button",
   component: Button,
   decorators: [withMaxWidthDecorator],
   tags: ["autodocs"],

@@ -6,7 +6,7 @@ import { validateEmail } from "@qtc-repo/common/utils";
 import { withMaxWidthDecorator } from "../../../../.storybook/decorators";
 
 const meta: Meta<typeof TextInput> = {
-  title: "Text Input",
+  title: "Form/Text Input",
   component: TextInput,
   decorators: [withMaxWidthDecorator],
   tags: ["autodocs"],
