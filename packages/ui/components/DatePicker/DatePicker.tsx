@@ -1,11 +1,10 @@
 import React, { useEffect, useState, useRef } from "react";
-import { FormControl, MenuItem, Select } from "@mui/material";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import InputHelper from "@qtc-repo/ui/components/Form/InputHelper";
 import { SelectChangeEvent } from "@mui/material/Select";
 import dayjs from "dayjs";
 import { useThemeContext, THEME } from "@qtc-repo/common/contexts/ThemeContext";
 import { DateField } from "@mui/x-date-pickers/DateField";
+import MuiSelect from "../Select/MuiSelect";
 
 type Props = {
   /**
@@ -136,107 +135,42 @@ const DatePicker = ({
       </div>
       <div id="birthday" className="hidden sm:grid gap-5 sm:grid-cols-3">
         <div className="grid gap-5 grid-cols-2 sm:col-span-2">
-          <div
-            className={
-              firstEvents?.day
-                ? ""
-                : value?.day
-                  ? "success"
-                  : inputFocused?.day
-                    ? ""
-                    : "error"
-            }
-          >
-            <div className="icon-input">
-              <FormControl className="w-full mui-select">
-                <Select
-                  id="day"
-                  name="day"
-                  className="bg-gray-50 border border-gray-300 text-gray-900 text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                  value={value?.day}
-                  onChange={(e) => handleMUISelectChange(e)}
-                  displayEmpty
-                  IconComponent={ExpandMoreIcon}
-                  onFocus={() =>
-                    setInputFocused((prev) => ({ ...prev, day: true }))
-                  }
-                  onBlur={() =>
-                    setInputFocused({ ...inputFocused, day: false })
-                  }
-                  readOnly={readOnly}
-                >
-                  <MenuItem value="" disabled sx={{ fontSize: "18px" }}>
-                    Select...
-                  </MenuItem>
-                  {Dates &&
-                    Dates.map((item: string, index: number) => (
-                      <MenuItem
-                        key={index}
-                        value={item}
-                        sx={{ fontSize: "18px" }}
-                      >
-                        {item}
-                      </MenuItem>
-                    ))}
-                </Select>
-                <span className="form-icon"></span>
-              </FormControl>
-            </div>
+          <div>
+            <MuiSelect
+              id="day"
+              name="day"
+              value={value?.day}
+              onChange={handleMUISelectChange}
+              onFocus={() =>
+                setInputFocused((prev) => ({ ...prev, day: true }))
+              }
+              onBlur={() => setInputFocused({ ...inputFocused, day: false })}
+              readOnly={readOnly}
+              error={!firstEvents.day && !inputFocused.day && !value.day}
+              success={!inputFocused.day && !!value.day}
+              options={Dates.map((date) => ({ label: date, value: date }))}
+            />
             {!value?.day && !firstEvents?.day && !inputFocused?.day ? (
               <InputHelper text="Select day" error />
             ) : (
               <InputHelper text="Day" />
             )}
           </div>
-          <div
-            className={
-              firstEvents?.month
-                ? ""
-                : value?.month
-                  ? "success"
-                  : inputFocused?.month
-                    ? ""
-                    : "error"
-            }
-          >
-            <div className="icon-input">
-              <FormControl className="w-full mui-select">
-                <Select
-                  id="month"
-                  name="month"
-                  className="bg-gray-50 border border-gray-300 text-gray-900 text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                  value={value?.month}
-                  onChange={(e) => handleMUISelectChange(e)}
-                  onFocus={() =>
-                    setInputFocused((prev) => ({
-                      ...prev,
-                      month: true,
-                    }))
-                  }
-                  onBlur={() =>
-                    setInputFocused({ ...inputFocused, month: false })
-                  }
-                  displayEmpty
-                  IconComponent={ExpandMoreIcon}
-                  readOnly={readOnly}
-                >
-                  <MenuItem value="" disabled sx={{ fontSize: "18px" }}>
-                    Select...
-                  </MenuItem>
-                  {Months &&
-                    Months.map((item: string, index: number) => (
-                      <MenuItem
-                        key={index}
-                        value={("0" + (index + 1)).slice(-2)}
-                        sx={{ fontSize: "18px" }}
-                      >
-                        {item}
-                      </MenuItem>
-                    ))}
-                </Select>
-                <span className="form-icon"></span>
-              </FormControl>
-            </div>
+          <div>
+            <MuiSelect
+              id="month"
+              name="month"
+              value={value?.month}
+              onChange={handleMUISelectChange}
+              onFocus={() =>
+                setInputFocused((prev) => ({ ...prev, month: true }))
+              }
+              onBlur={() => setInputFocused({ ...inputFocused, month: false })}
+              readOnly={readOnly}
+              error={!firstEvents.month && !inputFocused.month && !value.month}
+              success={!inputFocused.month && !!value.month}
+              options={Months.map((month) => ({ label: month, value: month }))}
+            />
             {!value?.month && !firstEvents?.month && !inputFocused?.month ? (
               <InputHelper text="Select month" error />
             ) : (
@@ -244,55 +178,23 @@ const DatePicker = ({
             )}
           </div>
         </div>
-
-        <div
-          className={
-            firstEvents?.year
-              ? ""
-              : valid_year
-                ? "success"
-                : inputFocused?.year
-                  ? ""
-                  : "error"
-          }
-        >
-          <div className="icon-input">
-            <FormControl className="w-full mui-select">
-              <Select
-                id="year"
-                name="year"
-                className="bg-gray-50 border border-gray-300 text-gray-900 text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                value={
-                  +value?.year < minYear || +value?.year > maxYear
-                    ? ""
-                    : value?.year
-                }
-                onChange={(e) => handleMUISelectChange(e)}
-                onFocus={() =>
-                  setInputFocused((prev) => ({ ...prev, year: true }))
-                }
-                onBlur={() => setInputFocused({ ...inputFocused, year: false })}
-                displayEmpty
-                IconComponent={ExpandMoreIcon}
-                readOnly={readOnly}
-              >
-                <MenuItem value="" disabled sx={{ fontSize: "18px" }}>
-                  Select...
-                </MenuItem>
-                {Years &&
-                  Years.map((item: string, index: number) => (
-                    <MenuItem
-                      key={index}
-                      value={item}
-                      sx={{ fontSize: "18px" }}
-                    >
-                      {item}
-                    </MenuItem>
-                  ))}
-              </Select>
-              <span className="form-icon"></span>
-            </FormControl>
-          </div>
+        <div>
+          <MuiSelect
+            id="year"
+            name="year"
+            value={
+              +value?.year < minYear || +value?.year > maxYear
+                ? ""
+                : value?.year
+            }
+            onChange={handleMUISelectChange}
+            onFocus={() => setInputFocused((prev) => ({ ...prev, year: true }))}
+            onBlur={() => setInputFocused({ ...inputFocused, year: false })}
+            readOnly={readOnly}
+            error={!firstEvents.year && !inputFocused.year && !value.year}
+            success={!inputFocused.year && !!value.year}
+            options={Years.map((year) => ({ label: year, value: year }))}
+          />
           {!value?.year && !firstEvents?.year && !inputFocused?.year ? (
             <InputHelper text="Select year" error />
           ) : (

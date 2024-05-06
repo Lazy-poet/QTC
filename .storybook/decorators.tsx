@@ -35,11 +35,6 @@ export const withThemeDecorator: Decorator = withThemeByClassName({
   defaultTheme: "light",
 });
 export const withMaxWidthDecorator: Decorator = (Story, context) => {
-  const [theme, setTheme] = useState("light");
-  const onClick = () => {
-    if (theme === "light") setTheme("dark");
-    else setTheme("light");
-  };
   return (
     <div
       style={{

@@ -11,7 +11,6 @@ const meta: Meta<typeof TextInput> = {
   decorators: [withMaxWidthDecorator],
   tags: ["autodocs"],
   args: {
-    label: "Next",
     loading: false,
     placeholder: "Enter text here",
   },

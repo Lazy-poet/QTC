@@ -1,12 +1,12 @@
 import { ChangeEvent, useEffect, useState } from "react";
 import CustomCurrencyField from "@qtc-repo/ui/components/CurrencyInput/CustomCurrencyField";
-import { FormControl, MenuItem, Select } from "@mui/material";
 import { useSystemValues } from "@/contexts/ValueContext";
 import InputHelper from "@qtc-repo/ui/components/Form/InputHelper";
 import TaxDeductionModal from "../TaxDeductionModal";
 import { REFUNDS, SectionIds, STEP } from "@qtc-repo/common/constants";
 import { toast } from "sonner";
 import Utils from "@qtc-repo/common/utils";
+import MuiSelect from "@qtc-repo/ui/components/Select/MuiSelect";
 
 export enum TAX_YEARS {
   APR062018_APR052019 = "6 April 2018 and 5 April 2019",
@@ -252,15 +252,22 @@ const RefundSection = ({
     .flat();
   return (
     <div key={lender} id={`${lender}-${index}-${SectionIds.REFUNDS}`}>
-      <div
-        className={`mb-5 ${
-          refund?.firstEvent?.year ? "" : refund?.year ? "success" : "error"
-        }`}
-      >
-        <label
-          htmlFor={`${lender}-${index}-refund-year`}
-          className="mb-2.5 font-bold text-gray-900 dark:text-white block"
-        >
+      <MuiSelect
+        id={`${lender}-${index}-refund-year`}
+        name={`${lender}-${index}-refund-year`}
+        value={refund?.year || ""}
+        onChange={(e) => handleChange("year", lender, e.target.value)}
+        error={!refund?.firstEvent?.year && !refund?.year}
+        success={!!refund?.year}
+        options={REFUND_YEARS.map((key) => ({
+          label: key,
+          value: key,
+          disabled: !!selectedYears.find(
+            ({ year, lender: lendr, index: idx }) =>
+              year === key && lendr === lender && index !== idx
+          ),
+        }))}
+        label={
           <div className={"flex justify-between items-end text-lg"}>
             <span className={"leading-tight"}>Select year</span>
             <span
@@ -289,39 +296,8 @@ const RefundSection = ({
               </span>
             </span>
           </div>
-        </label>
-        <FormControl className="w-full mui-select">
-          <Select
-            id={`${lender}-${index}-refund-year`}
-            name={`${lender}-${index}-refund-year`}
-            className="bg-gray-50 border border-gray-300 text-gray-900 text-lg rounded-lg focus:ring-blue-500 focus:border-blue-500 block dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-            value={refund?.year || ""}
-            onChange={(e) => handleChange("year", lender, e.target.value)}
-            displayEmpty
-            // IconComponent={ExpandMoreIcon}
-          >
-            <MenuItem sx={{ fontSize: "18px" }} value="" disabled selected>
-              Select...
-            </MenuItem>
-            {REFUND_YEARS.map((key) => (
-              <MenuItem
-                value={key}
-                sx={{ fontSize: "18px" }}
-                key={key}
-                disabled={
-                  !!selectedYears.find(
-                    ({ year, lender: lendr, index: idx }) =>
-                      year === key && lendr === lender && index !== idx
-                  )
-                }
-              >
-                {key}
-              </MenuItem>
-            ))}
-          </Select>
-          <span className="form-icon"></span>
-        </FormControl>
-      </div>
+        }
+      />
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-5 flex-col sm:flex-row w-full">
         <div className="sm:col-span-2">
           <CustomCurrencyField
