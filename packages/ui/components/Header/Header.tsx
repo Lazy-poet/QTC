@@ -6,16 +6,8 @@ import Trustpilot from "../../../../apps/qtc-new/components/Trustpilot";
 import { useSystemValues } from "@qtc-repo/common/contexts/SharedContext";
 import { STEP } from "@qtc-repo/common/constants";
 
-const Header = () => {
-  const { theme, changeTheme } = useThemeContext();
+const Header = ({ theme }: { theme: THEME }) => {
   const { step } = useSystemValues();
-  const toggleTheme = () => {
-    if (theme === THEME.LIGHT) {
-      changeTheme(THEME.DARK);
-    } else if (theme === THEME.DARK) {
-      changeTheme(THEME.LIGHT);
-    }
-  };
 
   return (
     <header className="bg-gradient-to-b from-gray-100 to-gray-50 dark:from-gray-900 dark:to-gray-900 z-20 relative">
