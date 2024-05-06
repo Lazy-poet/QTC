@@ -160,6 +160,9 @@ const CustomCreatableSelect = ({
             padding: 0,
             display: "grid",
             placeItems: "center",
+            ":hover": {
+              background: theme === THEME.LIGHT ? "#C3DDFD" : "#1C64F2",
+            },
           }),
 
           multiValueLabel: (base) => ({
