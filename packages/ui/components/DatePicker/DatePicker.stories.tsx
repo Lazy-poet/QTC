@@ -79,7 +79,7 @@ export const Valid: Story = {
     },
     value: {
       day: "20",
-      month: "02",
+      month: "May",
       year: "1995",
     },
     readOnly: true,

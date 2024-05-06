@@ -146,8 +146,8 @@ const DatePicker = ({
               }
               onBlur={() => setInputFocused({ ...inputFocused, day: false })}
               readOnly={readOnly}
-              error={!firstEvents.day && !inputFocused.day && !value.day}
-              success={!inputFocused.day && !!value.day}
+              error={!firstEvents.day && !inputFocused.day && !value?.day}
+              success={!inputFocused.day && !!value?.day}
               options={Dates.map((date) => ({ label: date, value: date }))}
             />
             {!value?.day && !firstEvents?.day && !inputFocused?.day ? (
@@ -167,8 +167,8 @@ const DatePicker = ({
               }
               onBlur={() => setInputFocused({ ...inputFocused, month: false })}
               readOnly={readOnly}
-              error={!firstEvents.month && !inputFocused.month && !value.month}
-              success={!inputFocused.month && !!value.month}
+              error={!firstEvents.month && !inputFocused.month && !value?.month}
+              success={!inputFocused.month && !!value?.month}
               options={Months.map((month) => ({ label: month, value: month }))}
             />
             {!value?.month && !firstEvents?.month && !inputFocused?.month ? (
@@ -191,8 +191,8 @@ const DatePicker = ({
             onFocus={() => setInputFocused((prev) => ({ ...prev, year: true }))}
             onBlur={() => setInputFocused({ ...inputFocused, year: false })}
             readOnly={readOnly}
-            error={!firstEvents.year && !inputFocused.year && !value.year}
-            success={!inputFocused.year && !!value.year}
+            error={!firstEvents.year && !inputFocused.year && !value?.year}
+            success={!inputFocused.year && !!value?.year}
             options={Years.map((year) => ({ label: year, value: year }))}
           />
           {!value?.year && !firstEvents?.year && !inputFocused?.year ? (
