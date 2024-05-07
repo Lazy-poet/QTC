@@ -4,23 +4,18 @@ import { Meta, Typeset } from "@storybook/blocks";
 
 export const typography = {
   type: {
-    primary: '"Nunito Sans", "Helvetica Neue", Helvetica, Arial, sans-serif',
+    primary:
+      ' "Inter","Nunito Sans", "Helvetica Neue", Helvetica, Arial, sans-serif',
   },
   weight: {
     regular: "400",
     bold: "700",
-    extrabold: "800",
     black: "900",
   },
   size: {
     s1: 12,
     s2: 14,
     s3: 16,
-    m1: 20,
-    m2: 24,
-    m3: 28,
-    l1: 32,
-    l2: 40,
     l3: 48,
   },
 };
@@ -30,23 +25,50 @@ export const SampleText =
 
 # Typography
 
-**Font:** Nunito Sans
+<table className="table-auto">
+  <thead>
+    <tr>
+      <th className="px-4 py-2">Typography</th>
+      <th className="px-4 py-2">Font Size</th>
+      <th className="px-4 py-2">Color</th>
+      <th className="px-4 py-2">Font Weight</th>
+      <th className="px-4 py-2">Font Faimly</th>
 
-**Weights:** 400(regular), 700(bold), 800(extrabold), 900(black)
+    </tr>
 
-<Typeset
-  fontSizes={[
-    Number(typography.size.s1),
-    Number(typography.size.s2),
-    Number(typography.size.s3),
-    Number(typography.size.m1),
-    Number(typography.size.m2),
-    Number(typography.size.m3),
-    Number(typography.size.l1),
-    Number(typography.size.l2),
-    Number(typography.size.l3),
-  ]}
-  fontWeight={typography.weight.black}
-  sampleText={SampleText}
-  fontFamily={typography.type.primary}
-/>
+  </thead>
+  <tbody>
+    <tr className="bg-red-500">
+      <td className="border px-4 py-2 text-6xl font-extrabold ">H1</td>
+      <td className="border px-4 py-2">60px</td>
+      <td className="border px-4 py-2">text-gray-900</td>
+      <td className="border px-4 py-2">800</td>
+      <td className="border px-4 py-2">Inter</td>
+
+    </tr>
+    <tr className="bg-red-200">
+      <td className="border px-4 py-2 font-extrabold text-3xl">h2 </td>
+      <td className="border px-4 py-2 ">36px</td>
+      <td className="border px-4 py-2">text-gray-900</td>
+      <td className="border px-4 py-2">800</td>
+      <td className="border px-4 py-2">Segoe UI</td>
+
+    </tr>
+    <tr>
+      <td className="border px-4 py-2 font-normal	text-xl	">HomePage subHeader</td>
+      <td className="border px-4 py-2">20px</td>
+      <td className="border px-4 py-2">text-gray-500</td>
+      <td className="border px-4 py-2">400</td>
+      <td className="border px-4 py-2">Noto Sans</td>
+    </tr>
+
+     <tr>
+      <td className="border px-4 py-2 font-extrabold	5xl">Step Header</td>
+      <td className="border px-4 py-2">48px</td>
+      <td className="border px-4 py-2">text-gray-900</td>
+      <td className="border px-4 py-2">800</td>
+      <td className="border px-4 py-2">Noto Sans</td>
+    </tr>
+
+  </tbody>
+</table>
