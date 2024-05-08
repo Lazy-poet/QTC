@@ -6,6 +6,11 @@ const meta: Meta<typeof Footer> = {
   title: "Layout/Footer",
   component: Footer,
   tags: ["autodocs"],
+  argTypes: {
+    theme: {
+      control: false
+    },
+  },
 };
 
 type Story = StoryObj<typeof Footer>;

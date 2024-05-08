@@ -5,6 +5,11 @@ const meta: Meta<typeof Header> = {
   title: "Layout/Header",
   component: Header,
   tags: ["autodocs"],
+  argTypes: {
+    theme: {
+      control: false,
+    },
+  },
 };
 
 type Story = StoryObj<typeof Header>;
