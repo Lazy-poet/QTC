@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import Utils from "@qtc-repo/common/utils";
 import MuiSelect from "@qtc-repo/ui/components/Select/MuiSelect";
 import Chip from "@qtc-repo/ui/components/Chip/Chip";
+import Checkbox from "@qtc-repo/ui/components/Checkbox/Checkbox";
 
 export enum TAX_YEARS {
   APR062018_APR052019 = "6 April 2018 and 5 April 2019",
@@ -141,39 +142,22 @@ const Refunds = () => {
                 Add another payout for <strong>{lender}</strong>
               </span>
             </a>
-            <div
-              className={"flex items-center w-fit"}
-              onClick={() => {
+            <Checkbox
+              id={`payout-done-${lender}`}
+              error={!firstEvents.refunds && !payoutDone[lender]}
+              checked={payoutDone[lender] || refunds[lender].length === 5}
+              onChange={(checked) => {
                 setPayoutDone({
                   ...payoutDone,
-                  [lender]: !payoutDone[lender] && refunds[lender].length < 5,
+                  [lender]: checked && refunds[lender].length < 5,
                 });
               }}
-            >
-              <input
-                id={`payout-done-${lender}`}
-                type="checkbox"
-                value=""
-                className={`w-4 h-4 mr-2 text-blue-600 bg-gray-100 ${
-                  !firstEvents.refunds && !payoutDone[lender]
-                    ? "border-red-600 "
-                    : "border-gray-300 dark:border-gray-600"
-                }w-4 h-4 text-blue-600 bg-gray-100 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700`}
-                checked={payoutDone[lender] || refunds[lender].length === 5}
-                onChange={(e) => {
-                  setPayoutDone({ ...payoutDone, [lender]: e.target.checked });
-                }}
-              />
-              <label
-                htmlFor={`payout-done-${lender}`}
-                className={`font-medium ${!firstEvents.refunds && !payoutDone[lender] && refunds[lender].length < 5 ? "text-red-600 dark:text-red-500" : "text-gray-900 dark:text-gray-400"} cursor-pointer`}
-                onClick={(e) => e.preventDefault()}
-              >
-                <span>
+              label={
+                <span className="text-base">
                   I don&apos;t have another payout for <strong>{lender}</strong>
                 </span>
-              </label>
-            </div>
+              }
+            />
           </div>
 
           {index < lendersData.selectedLenders.length - 1 && (

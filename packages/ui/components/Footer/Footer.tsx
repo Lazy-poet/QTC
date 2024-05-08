@@ -1,7 +1,7 @@
-import { useSystemValues } from "@/contexts/ValueContext";
 import Link from "next/link";
 import Logo from "../../../../apps/qtc-new/components/Logo";
 import { THEME } from "@qtc-repo/common/contexts/ThemeContext";
+import { useSystemValues } from "@qtc-repo/common/contexts/SharedContext";
 
 const Footer = ({ theme }: { theme: THEME }) => {
   const { openPdf } = useSystemValues();
