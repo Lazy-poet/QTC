@@ -14,7 +14,7 @@ function getAbsolutePath(value) {
 const config: StorybookConfig = {
   stories: [
     "../packages/ui/**/*.mdx",
-    "../packages/ui/**/*.stories.@(js|jsx|mjs|ts|tsx)",
+    "../packages/ui/**/*.stories.@(js|jsx|mjs|ts|tsx|mdx)",
     "../apps/qtc-new/components/**/*.stories.@(js|jsx|mjs|ts|tsx)",
   ],
 
