@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import Faq from "./Faq";
 const meta: Meta<typeof Faq> = {
-  title: "FAQ",
+  title: "Sections/FAQ",
   component: Faq,
   tags: ["autodocs"],
 };
@@ -20,7 +20,7 @@ const questions = [
 ];
 
 export const Default: Story = {
-  render: (args) => <Faq questions={questions} />,
+  render: () => <Faq questions={questions} />,
 };
 
 export default meta;

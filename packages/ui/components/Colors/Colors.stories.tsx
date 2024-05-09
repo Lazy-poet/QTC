@@ -1,10 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
 import Colors from "./Colors";
-const sampleText =
-  "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eligendi non quis exercitationem culpa nesciunt nihil aut nostrum explicabo reprehenderit optio amet ab temporibus asperiores quasi cupiditate. Voluptatum ducimus voluptates voluptas";
 const meta: Meta<typeof Colors> = {
-  title: "Color",
+  title: "Styles/Color",
   component: Colors,
   tags: ["autodocs"],
   args: {

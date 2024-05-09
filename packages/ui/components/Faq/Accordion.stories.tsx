@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Accordion } from "./Faq";
 import { useArgs } from "@storybook/preview-api";
 const meta: Meta<typeof Accordion> = {
-  title: "Accordion",
+  title: "Components/Accordion",
   component: Accordion,
   tags: ["autodocs"],
   args: {
@@ -23,7 +23,7 @@ type Story = StoryObj<typeof Accordion>;
 
 export const Default: Story = {
   render: (args) => {
-    const [arg, updateArgs] = useArgs();
+    const [_, updateArgs] = useArgs();
     const onClick = () => {
       updateArgs({ open: !args.open });
     };

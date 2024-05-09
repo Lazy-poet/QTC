@@ -1,10 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import Features from "./Features";
-import { ValueProvider } from "../../../../apps/qtc-new/contexts/ValueContext";
 import { _data } from "../../../../apps/qtc-new/components/HeroSection";
 
 const meta: Meta<typeof Features> = {
-  title: "Feature Cards",
+  title: "Sections/Feature Cards",
   component: Features,
   tags: ["autodocs"],
 };
@@ -16,9 +15,7 @@ export const Default: Story = {
     features: _data,
   },
   render: (args) => (
-    <ValueProvider>
       <Features {...args} />
-    </ValueProvider>
   ),
 };
 
