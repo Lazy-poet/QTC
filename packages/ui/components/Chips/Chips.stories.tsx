@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import Lenders from "../../../../apps/qtc-new/components/steps/Lenders";
 
 const meta: Meta<typeof Lenders> = {
-  title: "Chips",
+  title: "Components/Chips",
   component: Lenders,
   tags: ["autodocs"],
 };

@@ -101,7 +101,9 @@ const CurrencyTextField = (props: Omit<Props, "">) => {
           {props.currencySymbol}
         </span>
       }
-      helper={props.helper}
+      helper={
+        <span className="text-gray-900 dark:text-white">{props.helper}</span>
+      }
       error={props.error}
       success={props.success}
     />

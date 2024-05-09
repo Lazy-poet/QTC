@@ -4,7 +4,7 @@ import PageShell from "./PageShell";
 import Loading from "../../../../apps/qtc-new/components/Loading";
 
 const meta: Meta<typeof PageShell> = {
-  title: "Page Shell",
+  title: "Components/Page Shell",
   component: PageShell,
   tags: ["autodocs"],
 };

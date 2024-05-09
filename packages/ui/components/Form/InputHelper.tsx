@@ -22,12 +22,12 @@ const InputHelper = ({
   return (
     <p
       id="helper-text-explanation"
-      className={`mt-2 text-${align} text-sm gap-1  ${
+      className={`mt-2 text-${align} text-sm gap-1 text-gray-900 dark:text-white  ${
         error
           ? "text-red-600 dark:text-red-500"
           : success
-          ? "text-gray-500 dark:text-gray-400"
-          : "text-gray-500 dark:text-gray-400"
+            ? "text-gray-500 dark:text-gray-400"
+            : "text-gray-500 dark:text-gray-400"
       }`}
     >
       {!noIcon && (

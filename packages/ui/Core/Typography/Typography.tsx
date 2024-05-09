@@ -12,7 +12,10 @@ const Typography: React.FC<TypographyProps> = ({
   color,
 }) => {
   return (
-    <div className={`${font} ${fontWeight} ${color}`} style={{ color: color }}>
+    <div
+      className={`${font} ${fontWeight} ${color} dark:text-white`}
+      style={{ color: color }}
+    >
       {text}
     </div>
   );

@@ -11,7 +11,7 @@ type Props = {
 export const Accordion = ({ title, body, open, onClick, index }: Props) => {
   return (
     <>
-      <h2 id={`accordion-flush-heading-${index}`} onClick={onClick}>
+      <h2 id={`accordion-flush-heading-${index} `} onClick={onClick}>
         <button
           type="button"
           className={`flex justify-between items-center py-5 w-full font-medium text-left text-gray-${
@@ -41,11 +41,11 @@ export const Accordion = ({ title, body, open, onClick, index }: Props) => {
       </h2>
       <div
         id={`accordion-flush-body-${index}`}
-        className={open ? "" : "hidden"}
+        className={`${open ? "" : "hidden"}   dark:text-white`}
         aria-labelledby={`accordion-flush-heading-${index}`}
       >
-        <div className="py-5 border-b border-gray-200 dark:border-gray-700">
-          <p className="mb-2 text-gray-500 dark:text-gray-400">{body}</p>
+        <div className="py-5 border-b border-gray-200 dark:border-gray-700 ">
+          <p className="mb-2 ">{body}</p>
         </div>
       </div>
     </>

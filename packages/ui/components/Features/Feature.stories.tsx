@@ -4,7 +4,7 @@ import { ValueProvider } from "../../../../apps/qtc-new/contexts/ValueContext";
 import { _data } from "../../../../apps/qtc-new/components/HeroSection";
 
 const meta: Meta<typeof Features> = {
-  title: "Features Card",
+  title: "Components/Features Card",
   component: Features,
   tags: ["autodocs"],
 };

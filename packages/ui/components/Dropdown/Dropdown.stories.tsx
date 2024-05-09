@@ -4,7 +4,7 @@ import { DOB } from "../../../../apps/qtc-new/components/BasicInfo";
 import { ValueProvider } from "../../../../apps/qtc-new/contexts/ValueContext";
 
 const meta: Meta<typeof DOB> = {
-  title: "Dropdown",
+  title: "Components/Dropdown",
   component: DOB,
   tags: ["autodocs"],
 };

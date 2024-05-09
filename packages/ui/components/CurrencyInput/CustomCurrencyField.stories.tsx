@@ -3,7 +3,7 @@ import { TextInput } from "flowbite-react";
 import { withMaxWidthDecorator } from "../../../../.storybook/decorators";
 import CurrencyTextField from "./CustomCurrencyField";
 const meta: Meta<typeof CurrencyTextField> = {
-  title: "Currency Text Field",
+  title: "Components/Currency Text Field",
   component: CurrencyTextField,
   decorators: [withMaxWidthDecorator],
   tags: ["autodocs"],
@@ -16,7 +16,6 @@ const meta: Meta<typeof CurrencyTextField> = {
     helper: "Please enter the total PPI refund amount.",
     error: false,
     success: false,
-
   },
   argTypes: {},
 };

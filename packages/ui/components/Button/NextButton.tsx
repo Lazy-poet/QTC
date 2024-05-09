@@ -61,11 +61,11 @@ const NextButton = ({
                         Loading...
                       </>
                     ) : (
-                      <span>{label} </span>
+                      <span className=" dark:text-white">{label} </span>
                     )}
                   </div>
                   {timer && (
-                    <div className="flex justify-center items-center space-x-2 text-sm font-medium">
+                    <div className="flex justify-center items-center space-x-2 text-sm font-medium dark:text-white">
                       <svg
                         width="14"
                         height="14"
@@ -79,24 +79,28 @@ const NextButton = ({
                           d="M5.11409 6H8V8H2V1.99121H4V4.25645C6.23708 1.91056 8.78663 1 12 1C18.0751 1 23 5.92487 23 12C23 18.0751 18.0751 23 12 23C5.92487 23 1 18.0751 1 12H3C3 16.9706 7.02944 21 12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C9.15922 3 7.04466 3.79137 5.11409 6ZM13 11H17V13H11V6H13V11Z"
                         />
                       </svg>
-                      <span className="text-xs text-start m">{timer}</span>
+                      <span className="text-xs text-start m dark:text-white">
+                        {timer}
+                      </span>
                     </div>
                   )}
                 </div>
               </div>
-              <svg
-                aria-hidden="true"
-                className="ml-3 w-6 h-6"
-                fill="currentColor"
-                viewBox="0 0 20 20"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z"
-                  clipRule="evenodd"
-                ></path>
-              </svg>
+              <div className="dark:text-white">
+                <svg
+                  aria-hidden="true"
+                  className="ml-3 w-6 h-6"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    fillRule="evenodd"
+                    d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z"
+                    clipRule="evenodd"
+                  ></path>
+                </svg>
+              </div>
             </button>
             {helper && <InputHelper>{helper}</InputHelper>}
           </div>
