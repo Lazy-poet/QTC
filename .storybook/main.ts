@@ -14,7 +14,7 @@ function getAbsolutePath(value) {
 const config: StorybookConfig = {
   stories: [
     "../packages/ui/**/*.mdx",
-    "../packages/ui/**/*.stories.@(js|jsx|mjs|ts|tsx)",
+    "../packages/ui/**/*.stories.@(js|jsx|mjs|ts|tsx|mdx)",
     "../apps/qtc-new/components/**/*.stories.@(js|jsx|mjs|ts|tsx)",
   ],
   addons: [
@@ -23,7 +23,6 @@ const config: StorybookConfig = {
     getAbsolutePath("@storybook/addon-essentials"),
     getAbsolutePath("@chromatic-com/storybook"),
     getAbsolutePath("@storybook/addon-interactions"),
-    getAbsolutePath("@storybook/addon-docs"),
     getAbsolutePath("storybook-addon-react-docgen"),
     getAbsolutePath("@storybook/addon-themes"),
   ],

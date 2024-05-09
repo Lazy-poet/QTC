@@ -4,7 +4,7 @@ module.exports = {
   presets: [baseConfig],
   content: [
     "./pages/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
+    "./components/**/*.{ts,tsx,mdx}",
     "./libs/**/*.{ts,tsx}",
     "./public/**/*.html",
     "../../packages/ui/components/**/*.{ts,tsx}",

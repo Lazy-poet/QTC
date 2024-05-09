@@ -7,7 +7,7 @@
 .dark body {
     background: #111827;
     max-width: 100vw;
-    overflow-x: hidden
+    overflow-x: hidden;
 }
 
 .animated-container {
@@ -51,13 +51,12 @@ input:not([type="checkbox"], [type="radio"]) {
 
 /*WORKAROUND FOR MUI DATEFIELD PLACEHOLDER*/
 .empty input.MuiInputBase-input {
-    -webkit-text-fill-color: rgba(107, 114, 128, .25) !important;
+    -webkit-text-fill-color: rgba(107, 114, 128, 0.25) !important;
     -webkit-box-shadow: 0 0 0 40px #f9fafb inset !important;
-
 }
 
 .dark .empty input.MuiInputBase-input {
-    -webkit-text-fill-color: rgba(107, 114, 128, .75) !important;
+    -webkit-text-fill-color: rgba(107, 114, 128, 0.75) !important;
 }
 
 input:not([type="checkbox"], [type="radio"])::placeholder {
@@ -101,7 +100,6 @@ input::placeholder,
 .mui-select.editable .MuiSelect-select {
     color: #9ca3af !important;
     opacity: 1 !important;
-
 }
 
 .dark input::placeholder,
@@ -238,7 +236,7 @@ select:focus+.form-icon {
 .dark .mui-select .MuiInputBase-root.Mui-focused {
     border: 1px solid #3f83f8 !important;
     color: #fff !important;
-    -webkit-text-fill-color: #fff !important
+    -webkit-text-fill-color: #fff !important;
 }
 
 .dark .mui-select .MuiInputBase-root.Mui-focused+.form-icon {
@@ -278,7 +276,7 @@ select:focus+.form-icon {
 .success .form-icon.loading {
     background-image: url(../../assets/images/icons/spinner.svg) !important;
     /*color:*/
-    color: #0E9F6E
+    color: #0e9f6e;
 }
 
 /* MUI Select Menu List */
@@ -289,7 +287,6 @@ select:focus+.form-icon {
     display: block;
     max-height: 48px;
     line-height: 38px;
-
 }
 
 .MuiPopover-root .MuiMenu-list {
@@ -306,11 +303,11 @@ select:focus+.form-icon {
 .MuiPopover-root .MuiMenu-list .MuiMenuItem-root {
     padding-left: 2px;
     background: transparent;
-    color: #111827
+    color: #111827;
 }
 
 .dark .MuiPopover-root .MuiMenu-list .MuiMenuItem-root {
-    color: #fff
+    color: #fff;
 }
 
 .MuiPopover-root .MuiMenu-list .MuiMenuItem-root.Mui-selected {
@@ -537,20 +534,17 @@ select:focus+.form-icon {
 
 .radio-wrapper:has(.radio-hover):hover {
     border: 1px solid #1c64f2 !important;
-    background: #F3F4F6 !important;
-
+    background: #f3f4f6 !important;
 }
 
 .dark .radio-wrapper:has(.radio-hover):hover {
-    background: #1F2937 !important;
+    background: #1f2937 !important;
 }
 
 .radio-wrapper .radio-hover:hover {
     border: 1px solid #1c64f2 !important;
     background: transparent !important;
-
 }
-
 
 /* .radio-wrapper input, */
 .radio-wrapper input:focus {
@@ -558,11 +552,11 @@ select:focus+.form-icon {
 }
 
 .radio-wrapper:hover {
-    background: #F3F4F6;
+    background: #f3f4f6;
 }
 
 .dark .radio-wrapper:hover {
-    background: #4B5563;
+    background: #4b5563;
 }
 
 .dark .radio-wrapper input:focus {
@@ -669,7 +663,9 @@ select:focus+.form-icon {
     stroke-width: var(--checkmark-arrow-thickness);
     stroke-miterlimit: 10;
     /* box-shadow: inset 0 0 0 var(--checkmark-fill-color); */
-    animation: fill 0.4s ease-in-out 0.4s forwards, scale 0.3s ease-in-out 0.9s both;
+    animation:
+        fill 0.4s ease-in-out 0.4s forwards,
+        scale 0.3s ease-in-out 0.9s both;
 }
 
 .checkmark__circle {
@@ -723,7 +719,7 @@ select:focus+.form-icon {
 }
 
 .custom-spinner:before {
-    content: '';
+    content: "";
     box-sizing: border-box;
     position: absolute;
     top: 0;
@@ -735,7 +731,7 @@ select:focus+.form-icon {
     border-radius: 50%;
     border: 5px solid #00a400;
     border-top-color: transparent;
-    animation: custom-spinner .6s linear infinite;
+    animation: custom-spinner 0.6s linear infinite;
 }
 
 @keyframes custom-spinner {
@@ -745,33 +741,32 @@ select:focus+.form-icon {
 }
 
 /*WORKAROUND TO IMPLEMENT HORIZONTAL SLIDING OF SONNER TOAST*/
-[data-sonner-toast][data-y-position='top'] {
+[data-sonner-toast][data-y-position="top"] {
     --y: translateX(100%) !important;
 }
 
-[data-sonner-toast][data-mounted='true'] {
+[data-sonner-toast][data-mounted="true"] {
     --y: translateX(0) !important;
 }
 
-[data-sonner-toast][data-expanded='false'][data-front='false'] {
+[data-sonner-toast][data-expanded="false"][data-front="false"] {
     --y: translateY(calc(var(--lift-amount) * var(--toasts-before))) scale(calc(-1 * var(--scale))) !important;
 }
 
-[data-sonner-toast][data-removed='true'][data-front='true'][data-swipe-out='false'] {
+[data-sonner-toast][data-removed="true"][data-front="true"][data-swipe-out="false"] {
     --y: translateX(calc(var(--lift) * 100%)) !important;
 }
 
-
-[data-sonner-toast][data-removed='true'][data-front='false'][data-swipe-out='false'][data-expanded='true'] {
+[data-sonner-toast][data-removed="true"][data-front="false"][data-swipe-out="false"][data-expanded="true"] {
     --y: translateX(calc(var(--lift) * var(--offset) + var(--lift) * -100%)) !important;
 }
 
-[data-sonner-toast][data-removed='true'][data-front='false'][data-swipe-out='false'][data-expanded='false'] {
+[data-sonner-toast][data-removed="true"][data-front="false"][data-swipe-out="false"][data-expanded="false"] {
     --y: translateX(40%) !important;
 }
 
 /*RESPONSIBLE FOR EXPANDING STACK ON HOVER*/
-[data-sonner-toast][data-mounted='true'][data-expanded='true'] {
+[data-sonner-toast][data-mounted="true"][data-expanded="true"] {
     --y: translateY(calc(var(--lift) * var(--offset))) !important;
 }
 
@@ -784,7 +779,7 @@ input#react-select-custom-select-input:active {
 }
 
 .MuiFormControl-root .MuiInputBase-root input.MuiInputBase-input::placeholder {
-    opacity: .1 !important;
+    opacity: 0.1 !important;
     color: red !important;
 }
 
