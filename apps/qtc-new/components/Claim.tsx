@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import ProgressBar from "@/components/ProgressBar";
+import ProgressBar from "@qtc-repo/ui/components/ProgressBar/ProgressBar";
 import { Brands, STEP } from "@qtc-repo/common/constants";
 import SidePanel from "@/components/SidePanel";
 import StepAlert from "@/components/StepAlert";
@@ -8,6 +8,7 @@ import dynamic from "next/dynamic";
 import Spinner from "./BackdropSpinner";
 import ClaimStep from "./ClaimStep";
 import { toast } from "sonner";
+import { QTC_PERCENTS, ACG_PERCENTS } from "@qtc-repo/common/doms";
 
 const Contact = dynamic(() => import("@/components/steps/Contact"), {
   loading: () => <Spinner />,
@@ -81,13 +82,15 @@ function Claim() {
     // eslint-disable-next-line
   }, [step]);
 
+  const PERCENTS = brand === Brands.QTC ? QTC_PERCENTS : ACG_PERCENTS;
+
   return (
     <section>
       <div className="max-w-screen-xl lg:flex justify-start">
         <div className="flex items-start mx-auto lg:w-[45rem] px-4 sm:px-8 xl:px-0">
           <div className="w-full relative">
             <ProgressBar
-              step={step}
+              value={+PERCENTS[step]}
               goToPrevStep={() =>
                 setStep((step) => {
                   if (step === STEP.INSURANCE && brand === Brands.ACG)
