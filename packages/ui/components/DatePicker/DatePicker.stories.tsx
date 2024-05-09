@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import DatePicker from "./DatePicker";
+import {withMaxWidthDecorator} from "../../../../.storybook/decorators";
 
 const meta: Meta<typeof DatePicker> = {
   title: "Form/Date Picker",
@@ -33,6 +34,8 @@ const meta: Meta<typeof DatePicker> = {
       },
     },
   },
+  decorators: [withMaxWidthDecorator],
+
 };
 
 type Story = StoryObj<typeof DatePicker>;

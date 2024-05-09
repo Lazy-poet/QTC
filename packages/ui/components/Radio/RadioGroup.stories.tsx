@@ -4,6 +4,7 @@ import Radio, { Props } from "./Radio";
 import { useState } from "@storybook/preview-api";
 import { Default as DefaultRadio } from "./Radio.stories";
 import InputHelper from "../Form/InputHelper";
+import {withMaxWidthDecorator} from "../../../../.storybook/decorators";
 
 const meta: Meta<typeof RadioGroup> = {
   title: "Form/Radio/Radio Group",
@@ -27,6 +28,8 @@ const meta: Meta<typeof RadioGroup> = {
       control: false,
     },
   },
+  decorators: [withMaxWidthDecorator],
+
 };
 
 type Story = StoryObj<typeof RadioGroup>;

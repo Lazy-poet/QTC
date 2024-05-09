@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import Radio from "./Radio";
 import { useArgs } from "@storybook/preview-api";
+import {withMaxWidthDecorator} from "../../../../.storybook/decorators";
 
 const meta: Meta<typeof Radio> = {
   title: "Form/Radio/Radio",
@@ -17,6 +18,8 @@ const meta: Meta<typeof Radio> = {
       control: false,
     },
   },
+  decorators: [withMaxWidthDecorator],
+
 };
 
 type Story = StoryObj<typeof Radio>;
