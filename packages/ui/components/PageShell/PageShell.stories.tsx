@@ -17,6 +17,5 @@ export const Default: Story = {
   },
   render: (args) => <PageShell {...args} />,
 };
-``;
 
 export default meta;

@@ -1,12 +1,6 @@
 import type { Preview } from "@storybook/react";
 import "../packages/ui/dist/index.css";
 import { withThemeDecorator } from "./decorators";
-import {
-  INITIAL_VIEWPORTS,
-  MINIMAL_VIEWPORTS,
-} from "@storybook/addon-viewport";
-
-const viewports = {};
 
 const MY_VIEWPORTS = {
   smallMobile: {

@@ -107,7 +107,14 @@ export const calculateOurFee = (value: number) => {
 function PageShellForm() {
   const { step, setStep, scrollToTop, currentStepHeight, brand } =
     useSystemValues();
-
+  console.log(
+    "step, setStep, scrollToTop, currentStepHeight, brand",
+    step,
+    setStep,
+    scrollToTop,
+    currentStepHeight,
+    brand
+  );
   useEffect(() => {
     // always scroll to top on step change
     scrollToTop();
