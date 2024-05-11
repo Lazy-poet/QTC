@@ -169,7 +169,7 @@ const DatePicker = ({
               readOnly={readOnly}
               error={!firstEvents.month && !inputFocused.month && !value?.month}
               success={!inputFocused.month && !!value?.month}
-              options={Months.map((month) => ({ label: month, value: month }))}
+              options={Months.map((month, index) => ({ label: month, value:("0" + (index + 1)).slice(-2)}))}
             />
             {!value?.month && !firstEvents?.month && !inputFocused?.month ? (
               <InputHelper text="Select month" error />
