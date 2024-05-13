@@ -7,7 +7,8 @@ import { useSystemValues } from "../../../../apps/qtc-new/contexts/ValueContext"
 
 import Spinner from "../../../../apps/qtc-new/components/Spinner";
 import dynamic from "next/dynamic";
-import ProgressBar from "components/ProgressBar/ProgressBar";
+import ProgressBar from "../ProgressBar/ProgressBar";
+import { QTC_PERCENTS, ACG_PERCENTS } from "@qtc-repo/common/doms";
 const Contact = dynamic(
   () => import("../../../../apps/qtc-new/components/steps/Contact"),
   {
@@ -98,21 +99,17 @@ const AllDone = dynamic(
     loading: () => <Spinner />,
   }
 );
+
 export const calculateOurFee = (value: number) => {
   let feePercentage = 48;
   return +((value / 100) * feePercentage).toFixed(2);
 };
+
 function PageShellForm() {
   const { step, setStep, scrollToTop, currentStepHeight, brand } =
     useSystemValues();
-  console.log(
-    "step, setStep, scrollToTop, currentStepHeight, brand",
-    step,
-    setStep,
-    scrollToTop,
-    currentStepHeight,
-    brand
-  );
+  const PERCENTS = brand === Brands.QTC ? QTC_PERCENTS : ACG_PERCENTS;
+
   useEffect(() => {
     // always scroll to top on step change
     scrollToTop();
@@ -124,7 +121,7 @@ function PageShellForm() {
   return (
     <div className="w-full relative">
       <ProgressBar
-        step={step}
+        value={+PERCENTS[step]}
         goToPrevStep={() =>
           setStep((step) => {
             if (step === STEP.INSURANCE && brand === Brands.ACG)
