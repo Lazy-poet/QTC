@@ -3,6 +3,7 @@ interface TypographyProps {
   font: string;
   fontWeight: string;
   color: string;
+  fontFamily: string;
 }
 
 const Typography: React.FC<TypographyProps> = ({
@@ -10,9 +11,13 @@ const Typography: React.FC<TypographyProps> = ({
   font,
   fontWeight,
   color,
+  fontFamily,
 }) => {
   return (
-    <div className={`${font} ${fontWeight} ${color}`} style={{ color: color }}>
+    <div
+      className={`${font} ${fontWeight} ${color} ${fontFamily} dark:text-white`}
+      style={{ color: color }}
+    >
       {text}
     </div>
   );
