@@ -1,21 +1,15 @@
 import { MouseEvent, useEffect } from "react";
-import Portal from "@/components/Portal";
-import { useSystemValues } from "@/contexts/ValueContext";
-import { STEP } from "@qtc-repo/common/constants";
+import Portal from "../Portal";
+import { useSystemValues } from "@qtc-repo/common/contexts/SharedContext";
 import Utils from "@qtc-repo/common/utils";
 
-const Dropdown = () => {
-  const {
-    refunds,
-    setRefunds,
-    setLendersData,
-    lendersData,
-    setEditingSummary,
-    setStep,
-    tableMenuPosition,
-    setTableMenuPosition,
-    showBackdrop,
-  } = useSystemValues();
+type Props = {
+  onEdit: VoidFunction;
+  onDelete: VoidFunction;
+};
+const Dropdown = (props: Props) => {
+  const { tableMenuPosition, setTableMenuPosition, showBackdrop } =
+    useSystemValues();
 
   const clear = () => {
     setTableMenuPosition((prev) => ({ ...prev, show: false, id: "" }));
@@ -32,7 +26,7 @@ const Dropdown = () => {
 
   return (
     <div className={"absolute w-fit"}>
-      {tableMenuPosition?.show && (
+      {tableMenuPosition.show && (
         <Portal>
           <div
             className={"fixed top-0 left-0 w-screen h-screen bg-gray-50/0.5"}
@@ -55,8 +49,7 @@ const Dropdown = () => {
                   href="#"
                   onClick={(e) => {
                     e.preventDefault();
-                    setEditingSummary(true);
-                    setStep(STEP?.REFUNDS);
+                    props.onEdit();
                     clear();
                   }}
                   className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
@@ -69,21 +62,7 @@ const Dropdown = () => {
                   href="#"
                   onClick={(e) => {
                     e.preventDefault();
-                    const [lender, year] = tableMenuPosition.id.split("-");
-                    refunds[lender] = refunds[lender].filter(
-                      ({ year: payout_year }) =>
-                        payout_year?.toString() !== year?.toString()
-                    );
-                    if (refunds[lender].length === 0) {
-                      setLendersData({
-                        ...lendersData,
-                        selectedLenders: lendersData.selectedLenders.filter(
-                          (l) => l !== lender
-                        ),
-                      });
-                    }
-
-                    setRefunds({ ...refunds });
+                    props.onDelete();
                     clear();
                   }}
                   className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
@@ -110,6 +89,7 @@ export const Meatballs = ({ id }: { id: string }) => {
       setTableMenuPosition({ x: e.clientX + -170, y: y + 20, show: true, id });
     }
   };
+
   return (
     <button
       onClick={handleClick}

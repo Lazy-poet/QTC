@@ -109,6 +109,7 @@ const Refunds = () => {
                   year: "",
                   amount: "",
                   tax_deduction: "",
+                  id: "",
                   firstEvent: {
                     year: true,
                     amount: true,

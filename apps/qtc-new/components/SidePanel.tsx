@@ -27,7 +27,7 @@ const SidePanel = ({ step, amount }: { step: STEP; amount: number }) => {
         paddingTop: 40,
         transition: "padding .3s ease",
       }}
-      className={`side-panel hidden w-full max-w-md p-12 lg:block bg-primary-600 right-0 top-0  h-screen`}
+      className={`side-panel hidden w-full max-w-md p-12 lg:block bg-blue-600 right-0 top-0  h-screen`}
     >
       {/* <div className="block p-8 text-white rounded-lg bg-primary-500">
         <figure className="max-w-screen-md">

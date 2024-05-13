@@ -69,6 +69,7 @@ const Lenders = () => {
             year: "",
             amount: "",
             tax_deduction: "",
+            id: "",
             firstEvent: {
               year: true,
               amount: true,

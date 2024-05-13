@@ -284,6 +284,7 @@ const ClaimStep = ({ children, step }: Props) => {
         for (const lender in refunds) {
           refunds[lender] = refunds[lender].map((refund) => ({
             ...refund,
+            id: `${lender}-${refund.year}`,
             firstEvent: {
               year: false,
               amount: false,
