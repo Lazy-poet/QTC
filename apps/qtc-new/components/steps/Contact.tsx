@@ -1,16 +1,11 @@
-import { useEffect } from "react";
-import { useSystemValues } from "@/contexts/ValueContext";
-import {
-  Brands,
-  STEP,
-  ToastError,
-  SectionIds,
-} from "@qtc-repo/common/constants";
-import { toast } from "sonner";
-import BasicInfo from "@/components/BasicInfo/BasicInfo";
-import Address from "./Address";
-import { Email, Phone } from "@/components/Contact";
-import Checkbox from "@qtc-repo/ui/components/Checkbox/Checkbox";
+import { useEffect } from 'react'
+import { useSystemValues } from '@/contexts/ValueContext'
+import { Brands, STEP, ToastError, SectionIds } from '@qtc-repo/common/constants'
+import { toast } from 'sonner'
+import BasicInfo from '@/components/BasicInfo/BasicInfo'
+import Address from './Address'
+import { Email, Phone } from '@/components/Contact'
+import Checkbox from '@qtc-repo/ui/components/Checkbox/Checkbox'
 
 const Details = ({ offscreen }: { offscreen?: boolean }) => {
   const {
@@ -23,27 +18,27 @@ const Details = ({ offscreen }: { offscreen?: boolean }) => {
     setStepValid,
     brand,
     stepValid,
-  } = useSystemValues();
+  } = useSystemValues()
 
   useEffect(() => {
-    if (!titleRef.current) return;
+    if (!titleRef.current) return
     if (step === STEP.CONTACT) {
-      setTimeout(() => titleRef.current?.classList.add("flash"), 0);
+      setTimeout(() => titleRef.current?.classList.add('flash'), 0)
     } else {
-      titleRef.current?.classList.remove("flash");
+      titleRef.current?.classList.remove('flash')
     }
-  }, [titleRef, step]);
+  }, [titleRef, step])
 
-  const valid = stepValid[STEP.PHONE] && stepValid[STEP.EMAIL];
+  const valid = stepValid[STEP.PHONE] && stepValid[STEP.EMAIL]
 
   useEffect(() => {
-    setStepValid((prev) => ({ ...prev, [STEP.CONTACT]: valid }));
+    setStepValid(prev => ({ ...prev, [STEP.CONTACT]: valid }))
     //eslint-disable-next-line
-  }, [valid]);
+  }, [valid])
 
   return (
     <>
-      <div className="grid gap-5 mb-5 sm:grid-cols-2">
+      <div className="mb-5 grid gap-5 sm:grid-cols-2">
         {brand === Brands.QTC && <BasicInfo />}
         <Phone offscreen={offscreen} />
         <Email offscreen={offscreen} />
@@ -59,38 +54,37 @@ const Details = ({ offscreen }: { offscreen?: boolean }) => {
             id="radio-confirm-1"
             error={!firstEvents.details && !checked}
             checked={checked}
-            onChange={(checked) => {
-              setChecked(checked);
-              localStorage.setItem("details_checked", JSON.stringify(checked));
+            onChange={checked => {
+              setChecked(checked)
+              localStorage.setItem('details_checked', JSON.stringify(checked))
               if (checked) {
-                toast.dismiss(ToastError.DETAILS_CONFIRMATION);
+                toast.dismiss(ToastError.DETAILS_CONFIRMATION)
               }
             }}
             label={
               <>
-                I confirm that I have read the{" "}
+                I confirm that I have read the{' '}
                 <a
                   href="#"
-                  className="text-blue-600 dark:text-blue-500 underline"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    openPdf("privacy-policy.pdf");
+                  className="text-blue-600 underline dark:text-blue-500"
+                  onClick={e => {
+                    e.preventDefault()
+                    openPdf('privacy-policy.pdf')
                   }}
                 >
                   Privacy Policy
-                </a>{" "}
-                of Quick Tax Claims Limited and authorise the company to process
-                my personal data as set out therein.
+                </a>{' '}
+                of Quick Tax Claims Limited and authorise the company to process my personal data as set out therein.
               </>
             }
           />
         </div>
       </div>
-      <div className="max-h-0 absolute overflow-hidden">
+      <div className="absolute max-h-0 overflow-hidden">
         <Address offscreen />
       </div>
     </>
-  );
-};
+  )
+}
 
-export default Details;
+export default Details

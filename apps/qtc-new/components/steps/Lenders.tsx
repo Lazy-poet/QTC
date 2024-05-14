@@ -1,112 +1,111 @@
-import React, { useEffect } from "react";
-import CreatableSelect from "@qtc-repo/ui/components/Select/CreatableSelect";
-import { useSystemValues } from "@/contexts/ValueContext";
-import { STEP, ToastError } from "@qtc-repo/common/constants";
-import { toast } from "sonner";
-import { useThemeContext } from "@qtc-repo/common/contexts/ThemeContext";
+import React, { useEffect } from 'react'
+import CreatableSelect from '@qtc-repo/ui/components/Select/CreatableSelect'
+import { useSystemValues } from '@/contexts/ValueContext'
+import { STEP, ToastError } from '@qtc-repo/common/constants'
+import { toast } from 'sonner'
+import { useThemeContext } from '@qtc-repo/common/contexts/ThemeContext'
 
 const LENDERS = [
-  "Abbey National",
-  "Alliance & Leicester",
-  "Barclays",
-  "Bank of Scotland",
-  "Barclaycard",
-  "Black Horse",
-  "Capital One",
-  "Clydesdale Bank",
-  "Egg",
-  "Halifax",
-  "HSBC",
-  "Lloyds Bank",
-  "M&S",
-  "MBNA",
-  "Mint",
-  "Nationwide",
-  "NatWest",
-  "Northern Rock",
-  "RBS",
-  "Santander",
-  "The Co-operative",
-  "Yorkshire Bank",
-  "",
-];
+  'Abbey National',
+  'Alliance & Leicester',
+  'Barclays',
+  'Bank of Scotland',
+  'Barclaycard',
+  'Black Horse',
+  'Capital One',
+  'Clydesdale Bank',
+  'Egg',
+  'Halifax',
+  'HSBC',
+  'Lloyds Bank',
+  'M&S',
+  'MBNA',
+  'Mint',
+  'Nationwide',
+  'NatWest',
+  'Northern Rock',
+  'RBS',
+  'Santander',
+  'The Co-operative',
+  'Yorkshire Bank',
+  '',
+]
 
 const Lenders = () => {
-  const { lendersData, setLendersData, refunds, setRefunds, setStepValid } =
-    useSystemValues();
-  const { theme } = useThemeContext();
+  const { lendersData, setLendersData, refunds, setRefunds, setStepValid } = useSystemValues()
+  const { theme } = useThemeContext()
 
-  const valid = !!lendersData.selectedLenders.length;
+  const valid = !!lendersData.selectedLenders.length
   useEffect(() => {
-    setStepValid((prev) => ({ ...prev, [STEP.LENDERS]: valid }));
+    setStepValid(prev => ({ ...prev, [STEP.LENDERS]: valid }))
     if (valid) {
-      toast.dismiss(ToastError.LENDER);
+      toast.dismiss(ToastError.LENDER)
     }
     //eslint-disable-next-line
-  }, [valid]);
+  }, [valid])
 
   useEffect(() => {
     if (!lendersData.firstEvent) {
-      localStorage.setItem("lenders_data", JSON.stringify(lendersData));
-      localStorage.setItem("refunds_data", JSON.stringify(refunds));
+      localStorage.setItem('lenders_data', JSON.stringify(lendersData))
+      localStorage.setItem('refunds_data', JSON.stringify(refunds))
     }
-  }, [lendersData, refunds]);
+  }, [lendersData, refunds])
   const handleChange = (values: string[]) => {
     setLendersData({
       firstEvent: false,
       selectedLenders: values,
-    });
+    })
 
     for (const key in refunds) {
       if (!values.includes(key)) {
-        delete refunds[key];
+        delete refunds[key]
       }
     }
     for (const value of values) {
       if (!(value in refunds) || refunds[value].length === 0) {
         refunds[value] = [
           {
-            year: "",
-            amount: "",
-            tax_deduction: "",
-            id: "",
+            year: '',
+            amount: '',
+            tax_deduction: '',
+            id: '',
             firstEvent: {
               year: true,
               amount: true,
               tax_deduction: true,
             },
           },
-        ];
+        ]
       }
     }
 
-    setRefunds({ ...refunds });
-  };
+    setRefunds({ ...refunds })
+  }
 
   return (
     <CreatableSelect
-      id={"custom-select"}
+      id={'custom-select'}
       theme={theme}
       label=" Select lenders"
-      handleFieldError={(error) => {
-        setStepValid((prev) => ({
+      handleFieldError={error => {
+        setStepValid(prev => ({
           ...prev,
           [STEP.LENDERS]: !error,
-        }));
+        }))
         if (!error) {
-          toast.dismiss(ToastError.LENDER);
+          toast.dismiss(ToastError.LENDER)
         }
       }}
       error={!lendersData.firstEvent && !lendersData.selectedLenders.length}
       success={!!lendersData.selectedLenders.length}
-      value={lendersData.selectedLenders.map((lender) => ({
+      value={lendersData.selectedLenders.map(lender => ({
         label: lender,
         value: lender,
       }))}
       handleChange={handleChange}
-      options={LENDERS.map((lender) => ({ value: lender, label: lender }))}
+      options={LENDERS.map(lender => ({ value: lender, label: lender }))}
     />
-  );
-};
+  )
+}
 
-export default Lenders;
+export default Lenders

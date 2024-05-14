@@ -1,7 +1,7 @@
-import { useEffect } from "react";
+import { useEffect } from 'react'
 
 const loadHotJarScript = () => {
-  const script = document.createElement("script");
+  const script = document.createElement('script')
   script.innerHTML = `
       (function (h, o, t, j, a, r) {
   h.hj = h.hj || function () { (h.hj.q = h.hj.q || []).push(arguments) };
@@ -10,16 +10,16 @@ const loadHotJarScript = () => {
   r = o.createElement('script'); r.async = 1;
   r.src = t + h._hjSettings.hjid + j + h._hjSettings.hjsv;
   a.appendChild(r);
-})(window, document, 'https://static.hotjar.com/c/hotjar-', '.js?sv=');`;
-  document.head.appendChild(script);
-  console.log("hotjar script loaded");
-};
+})(window, document, 'https://static.hotjar.com/c/hotjar-', '.js?sv=');`
+  document.head.appendChild(script)
+  console.log('hotjar script loaded')
+}
 
 const LoadScripts = () => {
   useEffect(() => {
     // loadHotJarScript();
-  }, []);
-  return null;
-};
+  }, [])
+  return null
+}
 
-export default LoadScripts;
+export default LoadScripts

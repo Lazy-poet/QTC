@@ -1,20 +1,20 @@
-import { STEP } from "@qtc-repo/common/constants";
-import Trustpilot from "./Trustpilot";
-import { useSystemValues } from "@/contexts/ValueContext";
+import { STEP } from '@qtc-repo/common/constants'
+import Trustpilot from './Trustpilot'
+import { useSystemValues } from '@/contexts/ValueContext'
 const MarketingBanner = () => {
-  const { step } = useSystemValues();
+  const { step } = useSystemValues()
   return (
     <>
       {step === STEP.EARNINGS && (
         <div
           id="marketing-banner"
           tabIndex={-1}
-          className="hidden mt-5 relative z-10 flex flex-col md:flex-row justify-between w-[calc(100%-2rem)] p-5 mx-4 bg-white  border border-gray-100 rounded-lg shadow-sm lg:max-w-7xl dark:bg-gray-700 dark:border-gray-600"
+          className="relative z-10 mx-4 mt-5 flex hidden w-[calc(100%-2rem)] flex-col justify-between rounded-lg border border-gray-100  bg-white p-5 shadow-sm dark:border-gray-600 dark:bg-gray-700 md:flex-row lg:max-w-7xl"
         >
-          <div className="flex flex-col items-start md:items-center md:flex-row text-gray-900 dark:text-white">
+          <div className="flex flex-col items-start text-gray-900 dark:text-white md:flex-row md:items-center">
             <>
-              <div className="text-center flex flex-col gap-1 items-center justify-center w-full">
-                <div className="text-xs text-left">
+              <div className="flex w-full flex-col items-center justify-center gap-1 text-center">
+                <div className="text-left text-xs">
                   <Trustpilot />
                 </div>
               </div>
@@ -23,7 +23,7 @@ const MarketingBanner = () => {
         </div>
       )}
     </>
-  );
-};
+  )
+}
 
-export default MarketingBanner;
+export default MarketingBanner

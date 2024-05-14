@@ -1,24 +1,24 @@
-import ip from "ip";
-import type { NextApiRequest, NextApiResponse } from "next";
+import ip from 'ip'
+import type { NextApiRequest, NextApiResponse } from 'next'
 
 // start();
 
 export default function handler(req: NextApiRequest, res: NextApiResponse<{}>) {
   try {
-    let userIp = req.headers["x-forwarded-for"] || req.connection.remoteAddress;
+    let userIp = req.headers['x-forwarded-for'] || req.connection.remoteAddress
     if (userIp) {
-      if (typeof userIp === "string") {
-        userIp = userIp.split(",")[0].trim();
+      if (typeof userIp === 'string') {
+        userIp = userIp.split(',')[0].trim()
       } else {
         if (Array.isArray(userIp)) {
-          userIp = userIp[0];
+          userIp = userIp[0]
         }
       }
       if (!ip.isV6Format(userIp)) {
-        userIp = "N/A";
+        userIp = 'N/A'
       }
     }
-    res.json({ userIp });
+    res.json({ userIp })
   } catch (e: any) {
     // Bugsnag.notify(e, function (event) {
     //   event.severity = "error";
@@ -29,6 +29,6 @@ export default function handler(req: NextApiRequest, res: NextApiResponse<{}>) {
       JSON.stringify({
         error: e.message,
       })
-    );
+    )
   }
 }

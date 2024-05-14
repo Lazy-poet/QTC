@@ -1,91 +1,79 @@
-import { ChangeEvent, useEffect, useState } from "react";
-import CustomCurrencyField from "@qtc-repo/ui/components/CurrencyInput/CustomCurrencyField";
-import { useSystemValues } from "@/contexts/ValueContext";
-import InputHelper from "@qtc-repo/ui/components/Form/InputHelper";
-import TaxDeductionModal from "../TaxDeductionModal";
-import { REFUNDS, SectionIds, STEP } from "@qtc-repo/common/constants";
-import { toast } from "sonner";
-import Utils from "@qtc-repo/common/utils";
-import MuiSelect from "@qtc-repo/ui/components/Select/MuiSelect";
-import Chip from "@qtc-repo/ui/components/Chip/Chip";
-import Checkbox from "@qtc-repo/ui/components/Checkbox/Checkbox";
+import { ChangeEvent, useEffect, useState } from 'react'
+import CustomCurrencyField from '@qtc-repo/ui/components/CurrencyInput/CustomCurrencyField'
+import { useSystemValues } from '@/contexts/ValueContext'
+import InputHelper from '@qtc-repo/ui/components/Form/InputHelper'
+import TaxDeductionModal from '../TaxDeductionModal'
+import { REFUNDS, SectionIds, STEP } from '@qtc-repo/common/constants'
+import { toast } from 'sonner'
+import Utils from '@qtc-repo/common/utils'
+import MuiSelect from '@qtc-repo/ui/components/Select/MuiSelect'
+import Chip from '@qtc-repo/ui/components/Chip/Chip'
+import Checkbox from '@qtc-repo/ui/components/Checkbox/Checkbox'
 
 export enum TAX_YEARS {
-  APR062018_APR052019 = "6 April 2018 and 5 April 2019",
-  APR062019_APR052020 = "6 April 2019 and 5 April 2020",
-  APR062020_APR052021 = "6 April 2020 and 5 April 2021",
-  APR062021_APR052022 = "6 April 2021 and 5 April 2022",
+  APR062018_APR052019 = '6 April 2018 and 5 April 2019',
+  APR062019_APR052020 = '6 April 2019 and 5 April 2020',
+  APR062020_APR052021 = '6 April 2020 and 5 April 2021',
+  APR062021_APR052022 = '6 April 2021 and 5 April 2022',
 }
 
 export const calculateTaxDeduction = (value: string) => {
-  value = value.replace(/,/g, "");
-  const claim = Number(value) * 0.0952;
-  return claim.toFixed(2);
-};
+  value = value.replace(/,/g, '')
+  const claim = Number(value) * 0.0952
+  return claim.toFixed(2)
+}
 
 const Refunds = () => {
-  const {
-    setStepValid,
-    lendersData,
-    refunds,
-    setRefunds,
-    step,
-    setStep,
-    payoutDone,
-    setPayoutDone,
-    firstEvents,
-  } = useSystemValues();
-  const [showModal, setShowModal] = useState(false);
+  const { setStepValid, lendersData, refunds, setRefunds, step, setStep, payoutDone, setPayoutDone, firstEvents } =
+    useSystemValues()
+  const [showModal, setShowModal] = useState(false)
 
   const can_proceed =
     lendersData.selectedLenders.length > 0 &&
-    lendersData.selectedLenders.every((lender) => {
-      return (
-        refunds[lender].every((refund) => Utils.validateRefund(refund)) &&
-        payoutDone[lender]
-      );
-    });
+    lendersData.selectedLenders.every(lender => {
+      return refunds[lender].every(refund => Utils.validateRefund(refund)) && payoutDone[lender]
+    })
   useEffect(() => {
-    setStepValid((prevState) => ({
+    setStepValid(prevState => ({
       ...prevState,
       [STEP.REFUNDS]: can_proceed,
       [STEP.SUMMARY]: can_proceed,
-    }));
+    }))
     //eslint-disable-next-line
-  }, [can_proceed]);
+  }, [can_proceed])
 
   useEffect(() => {
     if (step === STEP.REFUNDS && lendersData.selectedLenders.length === 0) {
-      setStep(STEP.LENDERS);
+      setStep(STEP.LENDERS)
     }
     //eslint-disable-next-line
-  }, [lendersData]);
+  }, [lendersData])
 
   useEffect(() => {
     for (const lender of lendersData.selectedLenders) {
       if (payoutDone[lender]) {
-        toast.dismiss(`${lender}-payout-done-toast`);
+        toast.dismiss(`${lender}-payout-done-toast`)
       }
       for (let index = 0; index < refunds[lender].length; index++) {
-        const refund = refunds[lender][index];
-        if (+refund?.tax_deduction.replace(/,/g, "") > 0) {
-          toast.dismiss(`${lender}-${index}-refund-tax-toast`);
+        const refund = refunds[lender][index]
+        if (+refund?.tax_deduction.replace(/,/g, '') > 0) {
+          toast.dismiss(`${lender}-${index}-refund-tax-toast`)
         }
-        if (+refund?.amount.replace(/,/g, "") > 0) {
-          toast.dismiss(`${lender}-${index}-refund-amount-toast`);
+        if (+refund?.amount.replace(/,/g, '') > 0) {
+          toast.dismiss(`${lender}-${index}-refund-amount-toast`)
         }
         if (refund?.year) {
-          toast.dismiss(`${lender}-${index}-refund-year-toast`);
+          toast.dismiss(`${lender}-${index}-refund-year-toast`)
         }
       }
     }
-    localStorage.setItem("payout_done", JSON.stringify(payoutDone));
+    localStorage.setItem('payout_done', JSON.stringify(payoutDone))
     //eslint-disable-next-line
-  }, [refunds, payoutDone]);
+  }, [refunds, payoutDone])
   return (
     <div className="grid gap-5">
       {lendersData.selectedLenders.map((lender, index) => (
-        <div key={lender} className={"flex flex-col gap-5"}>
+        <div key={lender} className={'flex flex-col gap-5'}>
           {refunds[lender]?.map((refund, index) => (
             <RefundSection
               {...{
@@ -97,31 +85,31 @@ const Refunds = () => {
               key={`${lender}-${index}`}
             />
           ))}
-          <div className={"flex flex-col gap-4"}>
+          <div className={'flex flex-col gap-4'}>
             <a
               href="#"
-              onClick={(e) => {
-                e.preventDefault();
+              onClick={e => {
+                e.preventDefault()
                 if (refunds[lender].length === 5) {
-                  return;
+                  return
                 }
                 refunds[lender].push({
-                  year: "",
-                  amount: "",
-                  tax_deduction: "",
-                  id: "",
+                  year: '',
+                  amount: '',
+                  tax_deduction: '',
+                  id: '',
                   firstEvent: {
                     year: true,
                     amount: true,
                     tax_deduction: true,
                   },
-                });
+                })
                 if (refunds[lender].length === 5) {
-                  setPayoutDone({ ...payoutDone, [lender]: true });
+                  setPayoutDone({ ...payoutDone, [lender]: true })
                 }
-                setRefunds({ ...refunds });
+                setRefunds({ ...refunds })
               }}
-              className={`w-fit flex items-center flex-shrink-0 text-base font-medium text-primary-600 dark:text-primary-500  ${refunds[lender].length === 5 ? "cursor-not-allowed opacity-50 text-[currentColor] dark:text-[currentColor] no-underline" : "underline"}`}
+              className={`flex w-fit flex-shrink-0 items-center text-base font-medium text-primary-600 dark:text-primary-500  ${refunds[lender].length === 5 ? 'cursor-not-allowed text-[currentColor] no-underline opacity-50 dark:text-[currentColor]' : 'underline'}`}
             >
               <svg
                 width="16"
@@ -147,11 +135,11 @@ const Refunds = () => {
               id={`payout-done-${lender}`}
               error={!firstEvents.refunds && !payoutDone[lender]}
               checked={payoutDone[lender] || refunds[lender].length === 5}
-              onChange={(checked) => {
+              onChange={checked => {
                 setPayoutDone({
                   ...payoutDone,
                   [lender]: checked && refunds[lender].length < 5,
-                });
+                })
               }}
               label={
                 <span className="text-base">
@@ -162,56 +150,45 @@ const Refunds = () => {
           </div>
 
           {index < lendersData.selectedLenders.length - 1 && (
-            <div
-              className={
-                "border-b-2 border-gray-200 border-dashed dark:border-gray-700 my-3"
-              }
-            />
+            <div className={'my-3 border-b-2 border-dashed border-gray-200 dark:border-gray-700'} />
           )}
         </div>
       ))}
       <TaxDeductionModal show={showModal} onClose={() => setShowModal(false)} />
     </div>
-  );
-};
+  )
+}
 const RefundSection = ({
   refund,
   lender,
   index,
   setShowModal,
 }: {
-  refund: REFUNDS[string][number];
-  lender: string;
-  index: number;
-  setShowModal: (v: boolean) => void;
+  refund: REFUNDS[string][number]
+  lender: string
+  index: number
+  setShowModal: (v: boolean) => void
 }) => {
-  const { lendersData, setLendersData, refunds, setRefunds } =
-    useSystemValues();
-  const REFUND_YEARS = ["Before 2019", "2019", "2020", "2021", "2022"];
+  const { lendersData, setLendersData, refunds, setRefunds } = useSystemValues()
+  const REFUND_YEARS = ['Before 2019', '2019', '2020', '2021', '2022']
   const removeLender = () => {
-    refunds[lender] = refunds[lender].filter((_, idx) => idx !== index);
-    toast.dismiss(`${lender}-${index}-refund-tax-toast`);
-    toast.dismiss(`${lender}-${index}-refund-amount-toast`);
-    toast.dismiss(`${lender}-${index}-refund-year-toast`);
-    toast.dismiss(`${lender}-payout-done-toast`);
+    refunds[lender] = refunds[lender].filter((_, idx) => idx !== index)
+    toast.dismiss(`${lender}-${index}-refund-tax-toast`)
+    toast.dismiss(`${lender}-${index}-refund-amount-toast`)
+    toast.dismiss(`${lender}-${index}-refund-year-toast`)
+    toast.dismiss(`${lender}-payout-done-toast`)
 
     if (refunds[lender].length === 0) {
       setLendersData({
         ...lendersData,
-        selectedLenders: lendersData.selectedLenders.filter(
-          (l) => l !== lender
-        ),
-      });
+        selectedLenders: lendersData.selectedLenders.filter(l => l !== lender),
+      })
     }
 
-    setRefunds({ ...refunds });
-  };
-  const handleChange = (
-    field: "year" | "amount" | "tax_deduction",
-    lender: string,
-    value: string
-  ) => {
-    setRefunds((prev) => ({
+    setRefunds({ ...refunds })
+  }
+  const handleChange = (field: 'year' | 'amount' | 'tax_deduction', lender: string, value: string) => {
+    setRefunds(prev => ({
       ...prev,
       [lender]: prev[lender].map((lendr, idx) =>
         idx === index
@@ -225,61 +202,56 @@ const RefundSection = ({
             }
           : lendr
       ),
-    }));
-  };
+    }))
+  }
   const selectedYears = Object.keys(refunds)
-    .map((key) =>
+    .map(key =>
       refunds[key].map((refund, index) => ({
         lender: key,
         year: refund.year,
         index,
       }))
     )
-    .flat();
+    .flat()
   return (
     <div key={lender} id={`${lender}-${index}-${SectionIds.REFUNDS}`}>
       <MuiSelect
         id={`${lender}-${index}-refund-year`}
         name={`${lender}-${index}-refund-year`}
-        value={refund?.year || ""}
-        onChange={(e) => handleChange("year", lender, e.target.value)}
+        value={refund?.year || ''}
+        onChange={e => handleChange('year', lender, e.target.value)}
         error={!refund?.firstEvent?.year && !refund?.year}
         success={!!refund?.year}
-        options={REFUND_YEARS.map((key) => ({
+        options={REFUND_YEARS.map(key => ({
           label: key,
           value: key,
           disabled: !!selectedYears.find(
-            ({ year, lender: lendr, index: idx }) =>
-              year === key && lendr === lender && index !== idx
+            ({ year, lender: lendr, index: idx }) => year === key && lendr === lender && index !== idx
           ),
         }))}
         label={
-          <div className={"flex justify-between items-end text-lg"}>
-            <span className={"leading-tight"}>Select year</span>
+          <div className={'flex items-end justify-between text-lg'}>
+            <span className={'leading-tight'}>Select year</span>
             <Chip label={lender} onClear={removeLender} />
           </div>
         }
       />
-      <div className="grid grid-cols-1 sm:grid-cols-4 gap-5 flex-col sm:flex-row w-full">
+      <div className="grid w-full grid-cols-1 flex-col gap-5 sm:grid-cols-4 sm:flex-row">
         <div className="sm:col-span-2">
           <CustomCurrencyField
             name={`${lender}-${index}-amount`}
             id={`${lender}-${index}-amount`}
-            value={refund?.amount + "" || ""}
+            value={refund?.amount + '' || ''}
             label="Total amount received"
             currencySymbol="￡"
-            placeholder={" "}
+            placeholder={' '}
             onChange={(e: ChangeEvent<HTMLInputElement>) => {
-              handleChange("amount", lender, e.target.value);
-              if (Number(e.target.value.replace(",", "")) > 0) {
-                handleChange(
-                  "tax_deduction",
-                  lender,
-                  calculateTaxDeduction(e.target.value)
-                );
+              handleChange('amount', lender, e.target.value)
+              if (Number(e.target.value.replace(',', '')) > 0) {
+                handleChange('tax_deduction', lender, calculateTaxDeduction(e.target.value))
               } else {
-                handleChange("tax_deduction", lender, "");
-                setRefunds((prev) => ({
+                handleChange('tax_deduction', lender, '')
+                setRefunds(prev => ({
                   ...prev,
                   [lender]: prev[lender].map((lendr, idx) =>
                     idx === index
@@ -292,23 +264,14 @@ const RefundSection = ({
                         }
                       : lendr
                   ),
-                }));
+                }))
               }
             }}
-            success={
-              !!refund?.amount && Number(refund.amount.replace(/,/g, "")) > 0
-            }
-            error={
-              !(
-                !!refund?.amount && Number(refund.amount.replace(/,/g, "")) > 0
-              ) && !refund?.firstEvent?.amount
-            }
+            success={!!refund?.amount && Number(refund.amount.replace(/,/g, '')) > 0}
+            error={!(!!refund?.amount && Number(refund.amount.replace(/,/g, '')) > 0) && !refund?.firstEvent?.amount}
             helper={
               !refund?.firstEvent?.amount && !refund?.amount ? (
-                <InputHelper
-                  text="Please enter the total PPI refund amount."
-                  error
-                />
+                <InputHelper text="Please enter the total PPI refund amount." error />
               ) : null
             }
           />
@@ -318,42 +281,28 @@ const RefundSection = ({
           <CustomCurrencyField
             name={`${lender}-${index}-tax_deduction`}
             id={`${lender}-${index}-tax`}
-            value={refund?.tax_deduction + "" || ""}
+            value={refund?.tax_deduction + '' || ''}
             label="Tax deduction"
-            placeholder={" "}
+            placeholder={' '}
             currencySymbol="￡"
-            onChange={(e: ChangeEvent<HTMLInputElement>) =>
-              handleChange("tax_deduction", lender, e.target.value)
-            }
-            success={
-              !!refund?.tax_deduction &&
-              Number(refund.tax_deduction.replace(/,/g, "")) > 0
-            }
+            onChange={(e: ChangeEvent<HTMLInputElement>) => handleChange('tax_deduction', lender, e.target.value)}
+            success={!!refund?.tax_deduction && Number(refund.tax_deduction.replace(/,/g, '')) > 0}
             error={
-              !(
-                !!refund?.tax_deduction &&
-                Number(refund.tax_deduction.replace(/,/g, "")) > 0
-              ) && !refund?.firstEvent?.tax_deduction
+              !(!!refund?.tax_deduction && Number(refund.tax_deduction.replace(/,/g, '')) > 0) &&
+              !refund?.firstEvent?.tax_deduction
             }
             helper={
               <>
-                {!(
-                  refund?.firstEvent?.tax_deduction || refund?.tax_deduction
-                ) && (
-                  <InputHelper
-                    error={
-                      !refund?.firstEvent?.tax_deduction &&
-                      !refund?.tax_deduction
-                    }
-                  >
+                {!(refund?.firstEvent?.tax_deduction || refund?.tax_deduction) && (
+                  <InputHelper error={!refund?.firstEvent?.tax_deduction && !refund?.tax_deduction}>
                     <span>
-                      Please enter the tax deduction amount.{" "}
+                      Please enter the tax deduction amount.{' '}
                       <a
                         href="#"
-                        className="text-blue-600 dark:text-blue-500 underline"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          setShowModal(true);
+                        className="text-blue-600 underline dark:text-blue-500"
+                        onClick={e => {
+                          e.preventDefault()
+                          setShowModal(true)
                         }}
                       >
                         Tell me more
@@ -361,23 +310,17 @@ const RefundSection = ({
                     </span>
                   </InputHelper>
                 )}
-                <InputHelper
-                  noIcon={
-                    !refund?.firstEvent?.tax_deduction && !refund?.tax_deduction
-                  }
-                >
-                  {(refund?.firstEvent?.tax_deduction ||
-                    refund?.tax_deduction) && (
+                <InputHelper noIcon={!refund?.firstEvent?.tax_deduction && !refund?.tax_deduction}>
+                  {(refund?.firstEvent?.tax_deduction || refund?.tax_deduction) && (
                     <span className=" whitespace-pre-line ">
-                      We have estimated the amount of tax deducted based on
-                      average values. If this amount is incorrect, you can click
-                      to update and enter manually.{" "}
+                      We have estimated the amount of tax deducted based on average values. If this amount is incorrect,
+                      you can click to update and enter manually.{' '}
                       <a
                         href="#"
-                        className="text-blue-600 dark:text-blue-500 underline"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          setShowModal(true);
+                        className="text-blue-600 underline dark:text-blue-500"
+                        onClick={e => {
+                          e.preventDefault()
+                          setShowModal(true)
                         }}
                       >
                         Tell me more
@@ -391,6 +334,6 @@ const RefundSection = ({
         </div>
       </div>
     </div>
-  );
-};
-export default Refunds;
+  )
+}
+export default Refunds

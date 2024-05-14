@@ -1,38 +1,37 @@
-import getConfig from "next/config";
-import Head from "next/head";
-import { useRouter } from "next/router";
-import Footer from "@qtc-repo/ui/components/Footer/Footer";
-import dynamic from "next/dynamic";
-import MarketingBanner from "./MarketingBanner";
-import { useSystemValues } from "@/contexts/ValueContext";
-import { font, STEP } from "@qtc-repo/common/constants";
-import { createTheme, ThemeProvider } from "@mui/material";
-import { useThemeContext } from "@qtc-repo/common/contexts/ThemeContext";
+import getConfig from 'next/config'
+import Head from 'next/head'
+import { useRouter } from 'next/router'
+import Footer from '@qtc-repo/ui/components/Footer/Footer'
+import dynamic from 'next/dynamic'
+import MarketingBanner from './MarketingBanner'
+import { useSystemValues } from '@/contexts/ValueContext'
+import { font, STEP } from '@qtc-repo/common/constants'
+import { createTheme, ThemeProvider } from '@mui/material'
+import { useThemeContext } from '@qtc-repo/common/contexts/ThemeContext'
 
 const muiTheme = createTheme({
   typography: {
     fontFamily: font.style.fontFamily,
   },
-});
-const Header = dynamic(() => import("@qtc-repo/ui/components/Header/Header"), {
+})
+const Header = dynamic(() => import('@qtc-repo/ui/components/Header/Header'), {
   ssr: false,
-});
+})
 
-const { publicRuntimeConfig } = getConfig();
+const { publicRuntimeConfig } = getConfig()
 
 type LayoutProps = {
-  title?: string;
-  description?: string;
-  date?: string;
-  socialPreview?: string;
-  children: React.ReactNode;
-};
+  title?: string
+  description?: string
+  date?: string
+  socialPreview?: string
+  children: React.ReactNode
+}
 
 const Layout = ({ children, ...customMeta }: LayoutProps) => {
-  const router = useRouter();
-  const { asPath } = router;
-  const { name, url, title, description, socialPreview } =
-    publicRuntimeConfig.site;
+  const router = useRouter()
+  const { asPath } = router
+  const { name, url, title, description, socialPreview } = publicRuntimeConfig.site
 
   const meta = {
     name,
@@ -41,72 +40,33 @@ const Layout = ({ children, ...customMeta }: LayoutProps) => {
     description,
     socialPreview,
     ...customMeta,
-  };
-  const { theme } = useThemeContext();
+  }
+  const { theme } = useThemeContext()
 
-  const { step } = useSystemValues();
+  const { step } = useSystemValues()
   return (
-    <div
-      className={`${font.variable} font-sans flex flex-col justify-start min-h-screen `}
-    >
+    <div className={`${font.variable} flex min-h-screen flex-col justify-start font-sans `}>
       <Head>
         <link rel="icon" href="/images/favicon120.png" key="favicon" />
         <link rel="canonical" href={`${url}${asPath}`} key="canonical" />
-        <link
-          rel="apple-touch-icon"
-          sizes="120x120"
-          href="/images/favicon120.png"
-        />
-        <link
-          rel="apple-touch-icon"
-          sizes="152x152"
-          href="/images/favicon120.png"
-        />
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0"
-        />
+        <link rel="apple-touch-icon" sizes="120x120" href="/images/favicon120.png" />
+        <link rel="apple-touch-icon" sizes="152x152" href="/images/favicon120.png" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
         {/* Twitter */}
-        <meta
-          name="twitter:card"
-          content="summary_large_image"
-          key="twitter_card"
-        />
+        <meta name="twitter:card" content="summary_large_image" key="twitter_card" />
         <meta name="twitter:title" content={meta.title} key="twitter_title" />
-        <meta
-          name="twitter:description"
-          content={meta.description}
-          key="twitter_description"
-        />
-        <meta
-          name="twitter:image"
-          content={`${url}${socialPreview}`}
-          key="twitter_image"
-        />
+        <meta name="twitter:description" content={meta.description} key="twitter_description" />
+        <meta name="twitter:image" content={`${url}${socialPreview}`} key="twitter_image" />
         {/* Open Graph */}
         <meta property="og:url" content={`${url}${asPath}`} key="og_url" />
         <meta property="og:site_name" content={meta.name} key="og_site_name" />
         <meta property="og:title" content={meta.title} key="og_title" />
-        <meta
-          property="og:description"
-          content={meta.description}
-          key="og_description"
-        />
-        <meta
-          property="og:image"
-          content={`${url}${socialPreview}`}
-          key="og_image"
-        />
+        <meta property="og:description" content={meta.description} key="og_description" />
+        <meta property="og:image" content={`${url}${socialPreview}`} key="og_image" />
         <meta property="og:image:width" content={`1200`} key="og_image_width" />
-        <meta
-          property="og:image:height"
-          content={`630`}
-          key="og_image_height"
-        />
+        <meta property="og:image:height" content={`630`} key="og_image_height" />
         <meta name="description" content={meta.description} key="description" />
-        {meta.date && (
-          <meta property="article:published_time" content={meta.date} />
-        )}
+        {meta.date && <meta property="article:published_time" content={meta.date} />}
         <title key="title">{meta.title}</title>
       </Head>
       <ThemeProvider theme={muiTheme}>
@@ -116,8 +76,8 @@ const Layout = ({ children, ...customMeta }: LayoutProps) => {
             <Header theme={theme} />
           </>
         )}
-        <div className="flex flex-col flex-grow justify-between min-h-[100%] bg-gradient-to-b from-gray-50 to-transparent dark:from-gray-900 dark:to-gray-900">
-          <main className="relative w-screen max-w-screen  overflow-x-hidden">
+        <div className="flex min-h-[100%] flex-grow flex-col justify-between bg-gradient-to-b from-gray-50 to-transparent dark:from-gray-900 dark:to-gray-900">
+          <main className="max-w-screen relative w-screen  overflow-x-hidden">
             <MarketingBanner />
             {children}
           </main>
@@ -125,7 +85,7 @@ const Layout = ({ children, ...customMeta }: LayoutProps) => {
         </div>
       </ThemeProvider>
     </div>
-  );
-};
+  )
+}
 
-export default Layout;
+export default Layout

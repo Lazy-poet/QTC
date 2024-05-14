@@ -1,13 +1,13 @@
-import Name from "@/components/BasicInfo/Name";
-import DOB from "@/components/BasicInfo/DOB";
+import Name from '@/components/BasicInfo/Name'
+import DOB from '@/components/BasicInfo/DOB'
 
 const BasicInfo = () => {
-    return (
-        <div className={'w-full sm:col-span-2 flex flex-col gap-5'}>
-            <Name/>
-            <DOB/>
-        </div>
-    );
-};
+  return (
+    <div className={'flex w-full flex-col gap-5 sm:col-span-2'}>
+      <Name />
+      <DOB />
+    </div>
+  )
+}
 
-export default BasicInfo;
+export default BasicInfo

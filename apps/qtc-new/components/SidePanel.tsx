@@ -1,9 +1,9 @@
-import { STEP } from "@qtc-repo/common/constants";
+import { STEP } from '@qtc-repo/common/constants'
 const SideItem = ({ info }: { info: string }) => {
   return (
     <li className="flex items-center space-x-3">
       <svg
-        className="flex-shrink-0 w-5 h-5 text-green-300"
+        className="h-5 w-5 flex-shrink-0 text-green-300"
         fill="currentColor"
         viewBox="0 0 20 20"
         xmlns="http://www.w3.org/2000/svg"
@@ -16,8 +16,8 @@ const SideItem = ({ info }: { info: string }) => {
       </svg>
       <span>{info}</span>
     </li>
-  );
-};
+  )
+}
 
 const SidePanel = ({ step, amount }: { step: STEP; amount: number }) => {
   return (
@@ -25,9 +25,9 @@ const SidePanel = ({ step, amount }: { step: STEP; amount: number }) => {
       style={{
         // paddingTop: showBanner ? 96 : 40,
         paddingTop: 40,
-        transition: "padding .3s ease",
+        transition: 'padding .3s ease',
       }}
-      className={`side-panel hidden w-full max-w-md p-12 lg:block bg-blue-600 right-0 top-0  h-screen`}
+      className={`side-panel right-0 top-0 hidden h-screen w-full max-w-md bg-blue-600 p-12  lg:block`}
     >
       {/* <div className="block p-8 text-white rounded-lg bg-primary-500">
         <figure className="max-w-screen-md">
@@ -54,7 +54,7 @@ const SidePanel = ({ step, amount }: { step: STEP; amount: number }) => {
         </figure>
       </div> */}
     </div>
-  );
-};
+  )
+}
 
-export default SidePanel;
+export default SidePanel

@@ -1,3 +1,3 @@
 module.exports = {
-  extends: ["@qtc-repo/eslint-config-custom/next"],
-};
+  extends: ['@qtc-repo/eslint-config-custom/next'],
+}

@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "lint:fix": "next lint --fix",
+    "format": "prettier --check \"**/*.{js,jsx,ts,tsx}\"",
+    "format:fix": "prettier --write --list-different \"**/*.{js,jsx,ts,tsx}\" "
   },
   "dependencies": {
     "@bugsnag/js": "^7.20.2",

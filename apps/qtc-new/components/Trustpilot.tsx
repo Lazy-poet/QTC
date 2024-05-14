@@ -1,45 +1,40 @@
-import Image from "next/image";
+import Image from 'next/image'
 
 const Trustpilot = () => {
   return (
-    <div className="flex justify-center items-center divide-x divide-gray-200 dark:divide-gray-500">
-      <div className="flex pr-3 -space-x-4 sm:pr-5 ">
+    <div className="flex items-center justify-center divide-x divide-gray-200 dark:divide-gray-500">
+      <div className="flex -space-x-4 pr-3 sm:pr-5 ">
         <Image
           width={40}
           height={40}
-          className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-white dark:border-gray-800"
+          className="h-8 w-8 rounded-full border-2 border-white dark:border-gray-800 sm:h-10 sm:w-10"
           src="/images/profile/Farrah Hussein.jpeg"
           alt="bonnie avatar"
         />
         <Image
           width={40}
           height={40}
-          className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-white dark:border-gray-800"
+          className="h-8 w-8 rounded-full border-2 border-white dark:border-gray-800 sm:h-10 sm:w-10"
           src="/images/profile/Mark Taylor.jpeg"
           alt="jese avatar"
         />
         <Image
           width={40}
           height={40}
-          className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-white dark:border-gray-800"
+          className="h-8 w-8 rounded-full border-2 border-white dark:border-gray-800 sm:h-10 sm:w-10"
           src="/images/profile/Emily Patel.jpeg"
           alt="leslie avatar"
         />
         <Image
           width={40}
           height={40}
-          className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-white dark:border-gray-800"
+          className="h-8 w-8 rounded-full border-2 border-white dark:border-gray-800 sm:h-10 sm:w-10"
           src="/images/profile/Sarah Higgins.jpeg"
           alt="thomas avatar"
         />
       </div>
-      <div className="pl-3 text-gray-900 sm:pl-5 dark:text-white">
-        <svg
-          className="h-5 sm:h-6"
-          viewBox="0 0 107 21"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
+      <div className="pl-3 text-gray-900 dark:text-white sm:pl-5">
+        <svg className="h-5 sm:h-6" viewBox="0 0 107 21" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -50,21 +45,14 @@ const Trustpilot = () => {
             d="M19.8575 7.18847H12.6128L10.3826 0.195312L8.13926 7.18847L0.894531 7.17507L6.75366 11.5023L4.5103 18.4954L10.3694 14.1682L16.2286 18.4954L13.9984 11.5023L19.8575 7.18847Z"
             fill="#00B67A"
           />
-          <path
-            d="M14.5035 13.0941L14.004 11.5194L10.4023 14.175L14.5035 13.0941Z"
-            fill="#005128"
-          />
+          <path d="M14.5035 13.0941L14.004 11.5194L10.4023 14.175L14.5035 13.0941Z" fill="#005128" />
         </svg>
-        <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
-          Join{" "}
-          <span className="font-medium text-gray-900 dark:text-white">
-            30,000+
-          </span>{" "}
-          Successful Claimants
+        <p className="text-xs text-gray-500 dark:text-gray-400 sm:text-sm">
+          Join <span className="font-medium text-gray-900 dark:text-white">30,000+</span> Successful Claimants
         </p>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default Trustpilot;
+export default Trustpilot

@@ -1,71 +1,61 @@
-import { ReactNode, useState, Dispatch, SetStateAction, FC } from "react";
-import { font } from "@qtc-repo/common/constants";
-import TextInput from "@qtc-repo/ui/components/TextInput/TextInput";
+import { ReactNode, useState, Dispatch, SetStateAction, FC } from 'react'
+import { font } from '@qtc-repo/common/constants'
+import TextInput from '@qtc-repo/ui/components/TextInput/TextInput'
 
 const PasswordProtectionWrapper = ({ children }: { children: ReactNode }) => {
-  const [authenticated, setAuthenticated] = useState(false);
+  const [authenticated, setAuthenticated] = useState(false)
 
-  const enabled = true;
-  return (
-    <>
-      {authenticated || !enabled ? (
-        children
-      ) : (
-        <PasswordForm setAuthenticated={setAuthenticated} />
-      )}
-    </>
-  );
-};
+  const enabled = true
+  return <>{authenticated || !enabled ? children : <PasswordForm setAuthenticated={setAuthenticated} />}</>
+}
 
 const PasswordForm: FC<{
-  setAuthenticated: Dispatch<SetStateAction<boolean>>;
+  setAuthenticated: Dispatch<SetStateAction<boolean>>
 }> = ({ setAuthenticated }) => {
-  const pass = "password#123";
-  const [input, setInput] = useState("");
-  const [error, setError] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const pass = 'password#123'
+  const [input, setInput] = useState('')
+  const [error, setError] = useState(false)
+  const [loading, setLoading] = useState(false)
   return (
-    <section
-      className={`${font.variable} font-sans bg-gray-50 dark:bg-gray-900 w-screen h-screen flex items-center`}
-    >
-      <div className="w-full max-w-md flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0">
-        <div className="w-full bg-white rounded-lg shadow dark:border md:mt-0 xl:p-0 dark:bg-gray-800 dark:border-gray-700">
-          <div className="p-6 space-y-4 md:space-y-6 sm:p-8">
-            <h1 className="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl dark:text-white">
+    <section className={`${font.variable} flex h-screen w-screen items-center bg-gray-50 font-sans dark:bg-gray-900`}>
+      <div className="mx-auto flex w-full max-w-md flex-col items-center justify-center px-6 py-8 md:h-screen lg:py-0">
+        <div className="w-full rounded-lg bg-white shadow dark:border dark:border-gray-700 dark:bg-gray-800 md:mt-0 xl:p-0">
+          <div className="space-y-4 p-6 sm:p-8 md:space-y-6">
+            <h1 className="text-xl font-bold leading-tight tracking-tight text-gray-900 dark:text-white md:text-2xl">
               Authentication required
             </h1>
             <form className="space-y-6 " action="#">
-              <div className={error ? "error" : ""}>
+              <div className={error ? 'error' : ''}>
                 <TextInput
-                  label={"Password"}
+                  label={'Password'}
                   type="password"
                   name="password"
                   id="password"
                   placeholder="••••••••"
                   value={input}
-                  onChange={(e) => setInput(e.target.value)}
+                  onChange={e => setInput(e.target.value)}
                 />
               </div>
               <button
                 type="submit"
-                onClick={(e) => {
-                  e.preventDefault();
-                  const error = input !== pass;
-                  setError(error);
-                  if (input !== pass) return;
-                  setLoading(true);
+                onClick={e => {
+                  e.preventDefault()
+                  const error = input !== pass
+                  setError(error)
+                  if (input !== pass) return
+                  setLoading(true)
                   setTimeout(() => {
-                    setAuthenticated(!error);
-                    setLoading(false);
-                  }, 1000);
+                    setAuthenticated(!error)
+                    setLoading(false)
+                  }, 1000)
                 }}
-                className="inline-flex justify-center items-center p-5 w-full focus:outline-none text-white ring-4 ring-[#00A400] bg-[#00A400] hover:bg-[#00A100] focus:ring-4 focus:ring-green-300 font-medium rounded-lg dark:bg-[#00A400] dark:hover:bg-[#00A100] dark:focus:ring-green-800"
+                className="inline-flex w-full items-center justify-center rounded-lg bg-[#00A400] p-5 font-medium text-white ring-4 ring-[#00A400] hover:bg-[#00A100] focus:outline-none focus:ring-4 focus:ring-green-300 dark:bg-[#00A400] dark:hover:bg-[#00A100] dark:focus:ring-green-800"
               >
                 {loading ? (
                   <svg
                     aria-hidden="true"
                     role="status"
-                    className="inline w-5 h-5 me-3 text-white animate-spin"
+                    className="me-3 inline h-5 w-5 animate-spin text-white"
                     viewBox="0 0 100 101"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
@@ -80,7 +70,7 @@ const PasswordForm: FC<{
                     />
                   </svg>
                 ) : (
-                  "Continue"
+                  'Continue'
                 )}
               </button>
             </form>
@@ -88,6 +78,6 @@ const PasswordForm: FC<{
         </div>
       </div>
     </section>
-  );
-};
-export default PasswordProtectionWrapper;
+  )
+}
+export default PasswordProtectionWrapper
