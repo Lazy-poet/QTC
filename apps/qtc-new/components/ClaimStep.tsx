@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Title from './Title'
 import { useSystemValues } from '@/contexts/ValueContext'
-import { Brands, STEP, ToastError } from '@qtc-repo/common/constants'
+import { Brands, STEP, ToastError , Earnings, EmploymentStatus } from '@qtc-repo/common/constants'
 import {
   ACG_NEXT_BUTTON_TIMERS,
   NEXT_BUTTON_HELPERS,
@@ -11,7 +11,6 @@ import {
 import NextButton from '@qtc-repo/ui/components/Button/NextButton'
 import { nanoid } from 'nanoid'
 import supabase from '@qtc-repo/common/client'
-import { Earnings, EmploymentStatus } from '@qtc-repo/common/constants'
 import Utils, { toast } from '@qtc-repo/common/utils'
 import { isValid } from 'postcode'
 import dynamic from 'next/dynamic'

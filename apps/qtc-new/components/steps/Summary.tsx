@@ -68,7 +68,7 @@ const Summary = () => {
     if (summaryConfirmed) {
       toast.dismiss(ToastError.SUMMARY_TERMS)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [summaryConfirmed])
   useEffect(() => {
     if (lendersData.firstEvent) return

@@ -15,7 +15,7 @@ const SignatureCanvas = ({ signatureData, sendRef, reset, debounceReset }: Signa
 
   const passRef = () => {
     if (!canvasRef.current) return
-    let canvasRefCopy = Object.assign({}, canvasRef)
+    let canvasRefCopy = { ...canvasRef}
     canvasRefCopy.current!.getContext('2d')!.strokeStyle = 'black'
     let toSave = canvasRefCopy.current!.toDataURL('image/png')
     sendRef(toSave)
