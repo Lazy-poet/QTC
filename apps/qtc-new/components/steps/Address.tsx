@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef, ChangeEvent, FocusEvent } from 'react'
+import { ChangeEvent, FocusEvent, useEffect, useRef, useState } from 'react'
 import { FormControl, MenuItem, Select } from '@mui/material'
 import { SelectChangeEvent } from '@mui/material/Select'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
@@ -10,6 +10,7 @@ import { STEP, ToastError } from '@qtc-repo/common/constants'
 import Utils from '@qtc-repo/common/utils'
 import TextInput from '@qtc-repo/ui/components/TextInput/TextInput'
 import AddressCard from '@qtc-repo/ui/components/AddressCard/AddressCard'
+import PostcodeInput from '@qtc-repo/ui/components/TextInput/PostcodeInput'
 
 const Address = ({ offscreen = false }: { offscreen?: boolean }) => {
   const {
@@ -249,105 +250,42 @@ const Address = ({ offscreen = false }: { offscreen?: boolean }) => {
     <>
       <div className="grid gap-5 sm:grid-cols-2">
         <>
-          {' '}
           {!selectedAddress && !useManualAddr && (
-            <div
-              className={`form-group sm:col-span-2 ${
-                firstEvents.postCode && !data.postCode
-                  ? ''
-                  : data.postCode && isValid(data.postCode)
-                    ? 'success'
-                    : postCodeFocus
-                      ? ''
-                      : 'error'
-              }`}
-            >
-              <label htmlFor="postCode" className="mb-2 block text-lg font-bold text-gray-900 dark:text-white">
-                Postcode
-              </label>
-              <div className="relative">
-                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                  <svg
-                    aria-hidden="true"
-                    className="h-5 w-5 text-gray-500 dark:text-gray-400"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg"
+            <PostcodeInput
+              onSearch={() => {
+                searchAddressByPostcode(data.postCode)
+                if (showPulse) {
+                  // pulse should disappear after addresses have been fetched
+                  setShowPulse(false)
+                }
+              }}
+              error={!postCodeFocus && !firstEvents.postCode && !isValid(data.postCode || '')}
+              success={!postCodeFocus && isValid(data.postCode || '')}
+              showPulse={showPulse}
+              label={'Postcode'}
+              value={isValid(data.postCode) ? (parse(data.postCode).postcode as string) : data.postCode}
+              onChange={handleInputChange}
+              onFocus={() => setPostCodeFocus(true)}
+              onBlur={() => setPostCodeFocus(false)}
+              loading={fetchingAddresses}
+              placeholder="e.g. CH5 3UZ"
+              helper={
+                <InputHelper noIcon>
+                  <span className={'text-base font-medium'}>or</span>{' '}
+                  <a
+                    href="#"
+                    className="inline-block text-base font-medium text-blue-600 underline dark:text-blue-500 "
+                    onClick={e => {
+                      e.preventDefault()
+                      setUseManualAddr(true)
+                      setFirstEvents(prev => ({ ...prev, postCode: true }))
+                    }}
                   >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                    ></path>
-                  </svg>
-                </div>
-                <input
-                  type="text"
-                  name="postCode"
-                  className=" block w-full rounded-lg border border-gray-300 bg-gray-50 p-4 pl-10 text-lg text-gray-900 focus:border-blue-500 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:focus:border-blue-500 dark:focus:ring-blue-500"
-                  placeholder="e.g. CH5 3UZ"
-                  required
-                  value={isValid(data.postCode) ? (parse(data.postCode).postcode as string) : data.postCode}
-                  onChange={e => handleInputChange(e)}
-                  onFocus={() => setPostCodeFocus(true)}
-                  onBlur={() => setPostCodeFocus(false)}
-                />
-                <button
-                  type="button"
-                  className={`${
-                    showPulse ? 'search-pulse' : ''
-                  } absolute bottom-2.5 right-2.5 inline-flex items-center gap-2 rounded-lg bg-slate-900 px-5 py-2.5 text-center text-sm font-medium text-white hover:bg-slate-950 focus:outline-none focus:ring-4 focus:ring-blue-300 dark:bg-slate-900 dark:hover:bg-slate-950 dark:focus:ring-blue-800`}
-                  onClick={() => {
-                    searchAddressByPostcode(data.postCode)
-                    if (showPulse) {
-                      // pulse should disappear after addresses have been fetched
-                      setShowPulse(false)
-                    }
-                  }}
-                >
-                  {fetchingAddresses ? (
-                    <>
-                      <svg
-                        aria-hidden="true"
-                        role="status"
-                        className="me-3 inline h-4 w-4 animate-spin text-gray-200 dark:text-gray-600"
-                        viewBox="0 0 100 101"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z"
-                          fill="currentColor"
-                        />
-                        <path
-                          d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z"
-                          fill="#1C64F2"
-                        />
-                      </svg>
-                      Loading...
-                    </>
-                  ) : (
-                    'Search'
-                  )}
-                </button>
-              </div>
-              <InputHelper noIcon>
-                <span className={'text-base font-medium'}>or</span>{' '}
-                <a
-                  href="#"
-                  className="inline-block text-base font-medium text-blue-600 underline dark:text-blue-500 "
-                  onClick={e => {
-                    e.preventDefault()
-                    setUseManualAddr(true)
-                    setFirstEvents(prev => ({ ...prev, postCode: true }))
-                  }}
-                >
-                  enter your address manually instead
-                </a>
-              </InputHelper>
-            </div>
+                    enter your address manually instead
+                  </a>
+                </InputHelper>
+              }
+            />
           )}
           {!useManualAddr && !selectedAddress && data.postCode && addressList?.length > 0 ? (
             <>

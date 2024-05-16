@@ -171,5 +171,4 @@ export const InsuranceInput: Story = {
     id: "insurance",
   },
 };
-
 export default meta;
