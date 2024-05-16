@@ -42,6 +42,12 @@ const preview: Preview = {
     docs: {
       toc: true,
     },
+    options: {
+      storySort: {
+        method: "alphabetical",
+        includeNames: true
+      },
+    }
   },
 };
 
