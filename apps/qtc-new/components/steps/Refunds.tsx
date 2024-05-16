@@ -9,7 +9,7 @@ import Utils from '@qtc-repo/common/utils'
 import MuiSelect from '@qtc-repo/ui/components/Select/MuiSelect'
 import Chip from '@qtc-repo/ui/components/Chip/Chip'
 import Checkbox from '@qtc-repo/ui/components/Checkbox/Checkbox'
-import AddMore from "@qtc-repo/ui/components/AddMore/AddMore";
+import AddMore from '@qtc-repo/ui/components/AddMore/AddMore'
 
 export enum TAX_YEARS {
   APR062018_APR052019 = '6 April 2018 and 5 April 2019',
@@ -87,26 +87,34 @@ const Refunds = () => {
             />
           ))}
           <div className={'flex flex-col gap-4'}>
-            <AddMore disabled={refunds[lender].length === 5} label={<>Add another payout for <strong>{lender}</strong></>} onClick={() => {
-              if (refunds[lender].length === 5) {
-                return
+            <AddMore
+              disabled={refunds[lender].length === 5}
+              label={
+                <>
+                  Add another payout for <strong>{lender}</strong>
+                </>
               }
-              refunds[lender].push({
-                year: '',
-                amount: '',
-                tax_deduction: '',
-                id: '',
-                firstEvent: {
-                  year: true,
-                  amount: true,
-                  tax_deduction: true,
-                },
-              })
-              if (refunds[lender].length === 5) {
-                setPayoutDone({ ...payoutDone, [lender]: true })
-              }
-              setRefunds({ ...refunds })
-            }} />
+              onClick={() => {
+                if (refunds[lender].length === 5) {
+                  return
+                }
+                refunds[lender].push({
+                  year: '',
+                  amount: '',
+                  tax_deduction: '',
+                  id: '',
+                  firstEvent: {
+                    year: true,
+                    amount: true,
+                    tax_deduction: true,
+                  },
+                })
+                if (refunds[lender].length === 5) {
+                  setPayoutDone({ ...payoutDone, [lender]: true })
+                }
+                setRefunds({ ...refunds })
+              }}
+            />
             <Checkbox
               id={`payout-done-${lender}`}
               error={!firstEvents.refunds && !payoutDone[lender]}
