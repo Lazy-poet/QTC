@@ -1,11 +1,12 @@
 import { useEffect } from 'react'
 import { useSystemValues } from '@/contexts/ValueContext'
-import { Brands, STEP, ToastError, SectionIds } from '@qtc-repo/common/constants'
+import { Brands, SectionIds, STEP, ToastError } from '@qtc-repo/common/constants'
 import { toast } from 'sonner'
 import BasicInfo from '@/components/BasicInfo/BasicInfo'
 import Address from './Address'
 import { Email, Phone } from '@/components/Contact'
 import Checkbox from '@qtc-repo/ui/components/Checkbox/Checkbox'
+import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
 
 const Details = ({ offscreen }: { offscreen?: boolean }) => {
   const {
@@ -64,17 +65,8 @@ const Details = ({ offscreen }: { offscreen?: boolean }) => {
             label={
               <>
                 I confirm that I have read the{' '}
-                <a
-                  href="#"
-                  className="text-blue-600 underline dark:text-blue-500"
-                  onClick={e => {
-                    e.preventDefault()
-                    openPdf('privacy-policy.pdf')
-                  }}
-                >
-                  Privacy Policy
-                </a>{' '}
-                of Quick Tax Claims Limited and authorise the company to process my personal data as set out therein.
+                <LinkText text={'Privacy Policy'} onClick={() => openPdf('privacy-policy.pdf')} /> of Quick Tax Claims
+                Limited and authorise the company to process my personal data as set out therein.
               </>
             }
           />

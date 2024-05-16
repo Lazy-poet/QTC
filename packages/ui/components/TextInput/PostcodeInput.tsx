@@ -1,6 +1,3 @@
-import React from 'react';
-import {isValid} from "postcode";
-
 type Props = {
     /**
      * function called when a valid postcode is entered and search button is clicked
@@ -102,6 +99,7 @@ const PostcodeInput = (props: Props) => {
                 )}
             </button>
         </div>
+            {props.helper}
         </div>
     );
 };

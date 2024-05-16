@@ -11,6 +11,7 @@ import Utils from '@qtc-repo/common/utils'
 import TextInput from '@qtc-repo/ui/components/TextInput/TextInput'
 import AddressCard from '@qtc-repo/ui/components/AddressCard/AddressCard'
 import PostcodeInput from '@qtc-repo/ui/components/TextInput/PostcodeInput'
+import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
 
 const Address = ({ offscreen = false }: { offscreen?: boolean }) => {
   const {
@@ -271,18 +272,16 @@ const Address = ({ offscreen = false }: { offscreen?: boolean }) => {
               placeholder="e.g. CH5 3UZ"
               helper={
                 <InputHelper noIcon>
-                  <span className={'text-base font-medium'}>or</span>{' '}
-                  <a
-                    href="#"
-                    className="inline-block text-base font-medium text-blue-600 underline dark:text-blue-500 "
-                    onClick={e => {
-                      e.preventDefault()
-                      setUseManualAddr(true)
-                      setFirstEvents(prev => ({ ...prev, postCode: true }))
-                    }}
-                  >
-                    enter your address manually instead
-                  </a>
+                  <span className={'text-base font-medium'}>
+                    or{' '}
+                    <LinkText
+                      text={'enter your address manually instead'}
+                      onClick={() => {
+                        setUseManualAddr(true)
+                        setFirstEvents(prev => ({ ...prev, postCode: true }))
+                      }}
+                    />
+                  </span>
                 </InputHelper>
               }
             />
@@ -482,18 +481,18 @@ const ManualAddress = ({ cleanup, offscreen }: { cleanup: () => void; offscreen:
           onFocus={handleInputFocus}
           onBlur={handleInputBlur}
         />
+        <InputHelper noIcon>
+          <span className={'text-base'}>
+            <LinkText
+              text={' Try the lookup again'}
+              onClick={() => {
+                cleanup()
+                setUseManualAddr(false)
+              }}
+            />
+          </span>
+        </InputHelper>
       </div>
-      <a
-        onClick={e => {
-          e.preventDefault()
-          cleanup()
-          setUseManualAddr(false)
-        }}
-        href="#"
-        className="-mt-4 font-medium text-blue-600 underline dark:text-blue-500"
-      >
-        Try the lookup again
-      </a>
     </>
   )
 }

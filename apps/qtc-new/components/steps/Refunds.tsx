@@ -10,6 +10,7 @@ import MuiSelect from '@qtc-repo/ui/components/Select/MuiSelect'
 import Chip from '@qtc-repo/ui/components/Chip/Chip'
 import Checkbox from '@qtc-repo/ui/components/Checkbox/Checkbox'
 import AddMore from '@qtc-repo/ui/components/AddMore/AddMore'
+import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
 
 export enum TAX_YEARS {
   APR062018_APR052019 = '6 April 2018 and 5 April 2019',
@@ -281,16 +282,7 @@ const RefundSection = ({
                   <InputHelper error={!refund?.firstEvent?.tax_deduction && !refund?.tax_deduction}>
                     <span>
                       Please enter the tax deduction amount.{' '}
-                      <a
-                        href="#"
-                        className="text-blue-600 underline dark:text-blue-500"
-                        onClick={e => {
-                          e.preventDefault()
-                          setShowModal(true)
-                        }}
-                      >
-                        Tell me more
-                      </a>
+                      <LinkText text={'Tell me more'} onClick={() => setShowModal(true)} />
                     </span>
                   </InputHelper>
                 )}
@@ -299,16 +291,7 @@ const RefundSection = ({
                     <span className=" whitespace-pre-line ">
                       We have estimated the amount of tax deducted based on average values. If this amount is incorrect,
                       you can click to update and enter manually.{' '}
-                      <a
-                        href="#"
-                        className="text-blue-600 underline dark:text-blue-500"
-                        onClick={e => {
-                          e.preventDefault()
-                          setShowModal(true)
-                        }}
-                      >
-                        Tell me more
-                      </a>
+                      <LinkText text={'Tell me more'} onClick={() => setShowModal(true)} />
                     </span>
                   )}
                 </InputHelper>

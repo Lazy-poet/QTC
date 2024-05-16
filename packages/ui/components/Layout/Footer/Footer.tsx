@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Logo from "qtc-new/components/Logo";
-import { THEME } from "@qtc-repo/common/contexts/ThemeContext";
-import { useSystemValues } from "@qtc-repo/common/contexts/SharedContext";
+import {THEME} from "@qtc-repo/common/contexts/ThemeContext";
+import {useSystemValues} from "@qtc-repo/common/contexts/SharedContext";
+import LinkText from "../../LinkText/LinkText";
 
 const Footer = ({ theme }: { theme: THEME }) => {
   const { openPdf } = useSystemValues();
@@ -19,27 +20,9 @@ const Footer = ({ theme }: { theme: THEME }) => {
           </p>
           <p className="max-w-2xl mx-auto text-gray-500 dark:text-gray-400">
             Quick Tax Claims Limited provides services in line with its{" "}
-            <a
-              href="#"
-              className="text-blue-600 dark:text-blue-500 underline"
-              onClick={(e) => {
-                e.preventDefault();
-                openPdf("Terms of Engagement.pdf");
-              }}
-            >
-              Terms of Engagement
-            </a>{" "}
+            <LinkText text={"Terms of Engagement"} onClick={() => openPdf("Terms of Engagement.pdf")}/>{" "}
             and{" "}
-            <a
-              href="#"
-              className="text-blue-600 dark:text-blue-500 underline"
-              onClick={(e) => {
-                e.preventDefault();
-                openPdf("privacy-policy.pdf");
-              }}
-            >
-              Privacy Policy
-            </a>
+            <LinkText text={"Privacy Policy"} onClick={() => openPdf("privacy-policy.pdf")}/>
           </p>
           <span className="w-full text-gray-500 sm:text-center dark:text-gray-400 text-sm">
             © 2023&nbsp;

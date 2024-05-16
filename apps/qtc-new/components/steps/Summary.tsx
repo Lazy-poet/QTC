@@ -7,6 +7,7 @@ import DropdownMenu from '@qtc-repo/ui/components/Dropdown/Dropdown'
 import Checkbox from '@qtc-repo/ui/components/Checkbox/Checkbox'
 import UserDetailsTable from '@qtc-repo/ui/components/Tables/UserDetailsTable'
 import ClaimTable from '@qtc-repo/ui/components/Tables/ClaimTable'
+import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
 
 const USER_DETAILS = (details: UserData, brand: Brands) => {
   const { firstName, lastName, address, postCode, day, month, year, insurance, phone, email } = details
@@ -143,31 +144,13 @@ const Summary = () => {
               I confirm that the information voluntarily provided by me to Quick Tax Claims Limited (the “Company”)
               through this form is true, accurate and correct to the best of my knowledge and belief. By submitting this
               information to the Company, I acknowledge and agree with the company’s{' '}
-              <a
-                href="#"
-                className="text-blue-600 underline dark:text-blue-500"
-                onClick={e => {
-                  e.preventDefault()
-                  openPdf('Terms of Engagement.pdf')
-                }}
-              >
-                Terms of Engagement
-              </a>{' '}
-              and authorise the Company to process my personal data in line with the Company’s{' '}
-              <a
-                href="#"
-                className="text-blue-600 underline dark:text-blue-500"
-                onClick={e => {
-                  e.preventDefault()
-                  openPdf('privacy-policy.pdf')
-                }}
-              >
-                Privacy Policy
-              </a>
-              . I further authorise the Company to process my personal data for the purpose of submitting a claim for an
-              overpayment of tax on my behalf from HMRC, I agree to appoint the Company or its representatives as my
-              nominee in relation to the relevant claim, and I acknowledge and agree that in consideration for its
-              services the Company may charge me a commission of 48% of any rebate received on my behalf from HMRC.
+              <LinkText text={'Terms of Engagement'} onClick={() => openPdf('Terms of Engagement.pdf')} /> and authorise
+              the Company to process my personal data in line with the Company’s{' '}
+              <LinkText text={'Privacy Policy'} onClick={() => openPdf('privacy-policy.pdf')} />. I further authorise
+              the Company to process my personal data for the purpose of submitting a claim for an overpayment of tax on
+              my behalf from HMRC, I agree to appoint the Company or its representatives as my nominee in relation to
+              the relevant claim, and I acknowledge and agree that in consideration for its services the Company may
+              charge me a commission of 48% of any rebate received on my behalf from HMRC.
             </>
           }
         />
