@@ -1,5 +1,5 @@
 import LinearProgress from '@mui/material/LinearProgress'
-import { useEffect, useRef, useState } from 'react'
+import {useEffect, useRef, useState} from 'react'
 
 function createRandomArray(n: number) {
   let numbers = []
@@ -16,13 +16,35 @@ function createRandomArray(n: number) {
   return numbers
 }
 
-export default function LinearBuffer({ timer }: { timer: number }) {
+type Props = {
+  /**
+   * loader duration
+   */
+  timer: number,
+  /**
+   * restart loader after timer ends
+   */
+  loop?: boolean
+}
+export default function LinearBuffer({timer, loop}: Props) {
   const numBuffers = Math.ceil(timer / 500)
   const incrementRef = useRef<{ index: number; arr: number[] }>({ index: 0, arr: [] })
+  const timerRef = useRef<any>(null);
   const [progress, setProgress] = useState(0)
   const [buffer, setBuffer] = useState(10)
 
   const progressRef = useRef(() => {})
+
+  const cleanup = () => {
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null
+    }
+    setProgress(0);
+    setBuffer(10)
+    incrementRef.current.index = 0;
+  }
+
   useEffect(() => {
     progressRef.current = () => {
       if (progress < 100) {
@@ -30,19 +52,24 @@ export default function LinearBuffer({ timer }: { timer: number }) {
         setProgress(progress + incrementValue)
         setBuffer(progress + incrementValue + Math.random() * 10) // Random increment for buffer
         incrementRef.current.index++
+      } else if (loop) {
+       cleanup()
       }
     }
   })
+
   useEffect(() => {
+    cleanup();
     incrementRef.current.arr = createRandomArray(numBuffers)
     const timer = setInterval(() => {
       progressRef.current()
     }, 500)
 
+    timerRef.current = timer;
     return () => {
       clearInterval(timer)
     }
-  }, [])
+  }, [timer, loop])
 
   return (
     <div className={'w-full text-[#00A400]'}>

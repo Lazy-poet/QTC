@@ -1,6 +1,7 @@
 import React from 'react'
 import { useSystemValues } from '@/contexts/ValueContext'
-import LinearBuffer from '@/components/LinearBuffer'
+import LinearBuffer from '@qtc-repo/ui/components/Loaders/LinearBuffer'
+import DefaultSpinner from '@qtc-repo/ui/components/Loaders/DefaultSpinner'
 
 const Spinner = ({
   className,
@@ -35,7 +36,7 @@ const Spinner = ({
           </p>
         </div>
       ) : (
-        <div className="custom-spinner" />
+        <DefaultSpinner />
       )}
       {}
     </div>
