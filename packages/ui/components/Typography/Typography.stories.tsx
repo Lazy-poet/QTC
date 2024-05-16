@@ -100,4 +100,6 @@ export const InputPlaceholder: Story = {
     fontFamily: "sans-serif",
   },
 };
+
+
 export default meta;

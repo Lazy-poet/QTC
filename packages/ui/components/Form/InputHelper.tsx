@@ -2,10 +2,21 @@ import React from "react";
 
 type Props = {
   children?: React.ReactNode;
+  /**
+   * html string to be injected as children
+   */
   text?: string;
+  /**
+   * show error state
+   */
   error?: boolean;
+  /**
+   * show success state
+   */
   success?: boolean;
-  align?: "left" | "center";
+  /**
+   * Hide leading icon
+   */
   noIcon?: boolean;
 };
 
@@ -14,7 +25,6 @@ const InputHelper = ({
   error,
   success,
   children,
-  align = "left",
   noIcon = false,
 }: Props) => {
   if (!text && !children) return null;
@@ -22,7 +32,7 @@ const InputHelper = ({
   return (
     <p
       id="helper-text-explanation"
-      className={`mt-2 text-${align} text-sm gap-1  ${
+      className={`mt-2 text-left mx-auto text-sm gap-1  ${
         error
           ? "text-red-600 dark:text-red-500"
           : success
