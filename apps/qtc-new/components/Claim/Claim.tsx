@@ -63,7 +63,6 @@ const Claim = () => {
     toast.dismiss()
     // eslint-disable-next-line
   }, [step])
-  console.log('currStepheight', window.innerHeight - currentStepHeight)
   return (
     <ClaimWrapper>
       <div className="relative w-full">

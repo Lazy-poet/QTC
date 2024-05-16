@@ -12,7 +12,7 @@ const Wrapper = ({ children }: WrapperProps) => {
         <div className="mx-auto flex items-start px-4 sm:px-8 lg:w-[45rem] xl:px-0">{children}</div>
         <div className="hidden w-full max-w-md p-12 lg:block lg:h-auto" />
 
-        <div className="z-10">
+        <div className="absolute right-0 z-10">
           <SidePanel />
         </div>
       </div>

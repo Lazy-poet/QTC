@@ -1,11 +1,10 @@
 import React from "react"
-import { useState } from "@storybook/preview-api"
-import { ValueProvider } from "../apps/qtc-new/contexts/ValueContext"
-import { LocalizationProvider } from "@mui/x-date-pickers"
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs"
-import { Decorator } from "@storybook/react"
-import { font } from "@qtc-repo/common/constants"
-import { withThemeByClassName } from "@storybook/addon-themes"
+import {ValueProvider} from "../apps/qtc-new/contexts/ValueContext"
+import {LocalizationProvider} from "@mui/x-date-pickers"
+import {AdapterDayjs} from "@mui/x-date-pickers/AdapterDayjs"
+import {Decorator} from "@storybook/react"
+import {font} from "@qtc-repo/common/constants"
+import {withThemeByClassName} from "@storybook/addon-themes"
 
 export const withProvidersDecorator: Decorator = (Story, context) => {
   return (
@@ -16,7 +15,8 @@ export const withProvidersDecorator: Decorator = (Story, context) => {
           style={{
             height: "fit-content",
             width: "100%",
-            margin: "16px auto",
+              padding: '16px 0',
+              margin: "auto",
             position: "relative",
             transform: "scale(1)",
           }}

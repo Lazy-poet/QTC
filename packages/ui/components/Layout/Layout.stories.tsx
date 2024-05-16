@@ -38,7 +38,7 @@ export const PageShell: StoryObj<typeof Main> = {
                 </ClaimWrapper>
                 </div>
             </Main>
-            <div className={'fixed -bottom-4 shadow-md w-screen h-10 bg-white dark:bg-gray-900 z-50'} />
+            <div className={'absolute -bottom-4 shadow-md w-full h-8 bg-white dark:bg-gray-900 z-50'} />
         </div>
     }
 }
