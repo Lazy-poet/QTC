@@ -4,7 +4,7 @@ import ClaimWrapper from "qtc-new/components/Claim/ClaimWrapper";
 import ClaimStep from "qtc-new/components/Claim/ClaimStep";
 import {useSystemValues} from "@qtc-repo/common/contexts/SharedContext";
 import {useEffect} from '@storybook/preview-api'
-import {font} from "@qtc-repo/common/constants";
+import {font, STEP} from "@qtc-repo/common/constants";
 import ProgressBarShell from "../ProgressBar/ProgressBar.shell";
 
 const meta: Meta<typeof Main> = {
@@ -15,9 +15,9 @@ const meta: Meta<typeof Main> = {
 
 export const PageShell: StoryObj<typeof Main> = {
     render: () => {
-        const {step, setStep} = useSystemValues()
+        const { setStep} = useSystemValues()
         useEffect(() => {
-            setStep(-2)
+            setStep(STEP.STORYBOOK_SHELL)
         }, []);
         return <div className={`${font.variable} flex max-h-[calc(100vh-32px)] overflow-hidden flex-col justify-start font-sans   shadow-sm `}>
             <Main>
@@ -29,7 +29,7 @@ export const PageShell: StoryObj<typeof Main> = {
                         <div
                             className="w-full relative flex overflow-hidden h-[calc(100vh-140px)]"
                         >
-                            <ClaimStep step={-2}>
+                            <ClaimStep step={STEP.STORYBOOK_SHELL}>
                                 <div
                                     className={'block w-full h-[200px] sm:h-[400px] rounded-lg gap-5 sm:grid-cols-2 bg-gray-200 dark:bg-gray-700'}/>
                             </ClaimStep>

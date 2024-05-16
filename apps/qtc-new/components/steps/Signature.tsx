@@ -8,7 +8,6 @@ import { STEP, ToastError } from '@qtc-repo/common/constants'
 import SignatureBox from '@qtc-repo/ui/components/SignatureBox/SignatureBox'
 
 const Signature = () => {
-  const canvasRef = useRef<SignatureCanvas>(null)
   const { theme } = useThemeContext()
 
   const { userData, firstEvents, handleFormChange, setStepValid } = useSystemValues()
