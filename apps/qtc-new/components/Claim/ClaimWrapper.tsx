@@ -1,0 +1,23 @@
+import { type ReactNode } from 'react'
+import SidePanel from '@/components/SidePanel'
+
+interface WrapperProps {
+  children: ReactNode
+}
+
+const Wrapper = ({ children }: WrapperProps) => {
+  return (
+    <section>
+      <div className="max-w-screen-xl justify-start lg:flex">
+        <div className="mx-auto flex items-start px-4 sm:px-8 lg:w-[45rem] xl:px-0">{children}</div>
+        <div className="hidden w-full max-w-md p-12 lg:block lg:h-auto" />
+
+        <div className="z-10">
+          <SidePanel />
+        </div>
+      </div>
+    </section>
+  )
+}
+export default Wrapper
+;``

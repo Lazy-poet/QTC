@@ -1,4 +1,4 @@
-import { EmploymentStatus, Earnings , STEP, ToastError, SectionIds } from '@qtc-repo/common/constants'
+import { EmploymentStatus, Earnings, STEP, ToastError, SectionIds } from '@qtc-repo/common/constants'
 import { useSystemValues } from '@/contexts/ValueContext'
 import InputHelper from '@qtc-repo/ui/components/Form/InputHelper'
 import { useEffect, useRef } from 'react'

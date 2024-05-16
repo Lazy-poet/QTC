@@ -42,7 +42,7 @@ const questions = [
     body: 'The amount of time it takes to receive your tax refund can vary, but in most cases, you should expect to receive your refund within a few weeks of submitting your claim to HMRC.',
   },
 ]
-const Claim = dynamic(() => import('@/components/Claim'), {
+const Claim = dynamic(() => import('@/components/Claim/Claim'), {
   loading: () => (
     <div className="flex h-screen w-screen items-center justify-center bg-white text-gray-600 dark:bg-gray-800 dark:text-white ">
       <Spinner />

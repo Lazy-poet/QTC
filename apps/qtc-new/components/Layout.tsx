@@ -1,20 +1,21 @@
 import getConfig from 'next/config'
 import Head from 'next/head'
 import { useRouter } from 'next/router'
-import Footer from '@qtc-repo/ui/components/Footer/Footer'
+import Footer from '@qtc-repo/ui/components/Layout/Footer/Footer'
 import dynamic from 'next/dynamic'
 import MarketingBanner from './MarketingBanner'
 import { useSystemValues } from '@/contexts/ValueContext'
 import { font, STEP } from '@qtc-repo/common/constants'
 import { createTheme, ThemeProvider } from '@mui/material'
 import { useThemeContext } from '@qtc-repo/common/contexts/ThemeContext'
+import Main from '@qtc-repo/ui/components/Layout/Main'
 
 const muiTheme = createTheme({
   typography: {
     fontFamily: font.style.fontFamily,
   },
 })
-const Header = dynamic(() => import('@qtc-repo/ui/components/Header/Header'), {
+const Header = dynamic(() => import('@qtc-repo/ui/components/Layout/Header/Header'), {
   ssr: false,
 })
 
@@ -45,7 +46,7 @@ const Layout = ({ children, ...customMeta }: LayoutProps) => {
 
   const { step } = useSystemValues()
   return (
-    <div className={`${font.variable} flex min-h-screen flex-col justify-start font-sans `}>
+    <div className={`${font.variable} flex min-h-screen w-full flex-col justify-start font-sans `}>
       <Head>
         <link rel="icon" href="/images/favicon120.png" key="favicon" />
         <link rel="canonical" href={`${url}${asPath}`} key="canonical" />
@@ -76,13 +77,11 @@ const Layout = ({ children, ...customMeta }: LayoutProps) => {
             <Header theme={theme} />
           </>
         )}
-        <div className="flex min-h-[100%] flex-grow flex-col justify-between bg-gradient-to-b from-gray-50 to-transparent dark:from-gray-900 dark:to-gray-900">
-          <main className="max-w-screen relative w-screen  overflow-x-hidden">
-            <MarketingBanner />
-            {children}
-          </main>
-          <Footer theme={theme} />
-        </div>
+        <Main>
+          <MarketingBanner />
+          {children}
+        </Main>
+        <Footer theme={theme} />
       </ThemeProvider>
     </div>
   )

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Logo from "../../../../apps/qtc-new/components/Logo";
+import Logo from "qtc-new/components/Logo";
 import { THEME } from "@qtc-repo/common/contexts/ThemeContext";
 import { useSystemValues } from "@qtc-repo/common/contexts/SharedContext";
 

@@ -68,7 +68,6 @@ const Summary = () => {
     if (summaryConfirmed) {
       toast.dismiss(ToastError.SUMMARY_TERMS)
     }
-     
   }, [summaryConfirmed])
   useEffect(() => {
     if (lendersData.firstEvent) return

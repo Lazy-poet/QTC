@@ -78,6 +78,7 @@ export enum EmploymentStatus {
 }
 
 export enum STEP {
+    STORYBOOK_SHELL= -2,
     INIT = -1,
     EARNINGS,
     LENDERS,

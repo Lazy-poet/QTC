@@ -1,8 +1,8 @@
 import { THEME, useThemeContext } from "@qtc-repo/common/contexts/ThemeContext";
-import Flag from "../../../assets/images/union-flag.svg";
-import Logo from "../../../../apps/qtc-new/components/Logo";
+import Flag from "../../../../assets/images/union-flag.svg";
+import Logo from "qtc-new/components/Logo";
 import Image from "next/image";
-import Trustpilot from "../../../../apps/qtc-new/components/Trustpilot";
+import Trustpilot from "qtc-new/components/Trustpilot";
 import { useSystemValues } from "@qtc-repo/common/contexts/SharedContext";
 import { STEP } from "@qtc-repo/common/constants";
 

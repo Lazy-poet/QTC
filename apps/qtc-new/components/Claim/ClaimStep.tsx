@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import Title from './Title'
+import Title from '../Title'
 import { useSystemValues } from '@/contexts/ValueContext'
-import { Brands, STEP, ToastError , Earnings, EmploymentStatus } from '@qtc-repo/common/constants'
+import { Brands, STEP, ToastError, Earnings, EmploymentStatus } from '@qtc-repo/common/constants'
 import {
   ACG_NEXT_BUTTON_TIMERS,
   NEXT_BUTTON_HELPERS,
@@ -706,14 +706,18 @@ const ClaimStep = ({ children, step }: Props) => {
       </form>
       {step !== STEP.ALL_DONE && (
         <div className={'mb-8 md:mb-20'}>
-          <NextButton
-            onClick={nextStep}
-            timer={brand === Brands.QTC ? QTC_NEXT_BUTTON_TIMERS[step] : ACG_NEXT_BUTTON_TIMERS[step]}
-            buttonRef={nextButtonRef}
-            loading={stepLoading}
-            label={NEXT_BUTTON_TEXTS[step]}
-            helper={NEXT_BUTTON_HELPERS(step, openPdf)}
-          />
+          {step === STEP.STORYBOOK_SHELL ? (
+            <div className={'h-16 w-full rounded-lg bg-gray-200 dark:bg-gray-700 md:h-20'} />
+          ) : (
+            <NextButton
+              onClick={nextStep}
+              timer={brand === Brands.QTC ? QTC_NEXT_BUTTON_TIMERS[step] : ACG_NEXT_BUTTON_TIMERS[step]}
+              buttonRef={nextButtonRef}
+              loading={stepLoading}
+              label={NEXT_BUTTON_TEXTS[step]}
+              helper={NEXT_BUTTON_HELPERS(step, openPdf)}
+            />
+          )}
         </div>
       )}
     </div>
