@@ -7,6 +7,7 @@
     },
     "type-check": {},
     "lint": {},
+    "start": {},
     "lint:fix": {},
     "format": {},
     "format:fix": {},

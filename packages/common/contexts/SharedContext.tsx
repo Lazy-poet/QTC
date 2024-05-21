@@ -40,7 +40,7 @@ const useValue = () => {
   const [selectedAddress, setSelectedAddress] = useState("")
   const [useAutoComplete, setUseAutoComplete] = useState(false)
   const [showBanner, setShowBanner] = React.useState(true)
-  const [currentStepHeight, setCurrentStepHeight] = useState(0)
+  const [currentStepHeight, setCurrentStepHeight] = useState(700)
   const [emailValidation, setEmailValidation] = useState<Record<"loading" | "isValid" | "proceed", boolean>>({
     loading: false,
     isValid: false,

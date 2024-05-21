@@ -40,7 +40,7 @@ export type InputProps = Omit<
    */
   error?: boolean;
   /**
-   * Boolean indicating whether to show succeess styles on the input element
+   * Boolean indicating whether to show success styles on the input element
    */
   success?: boolean;
 

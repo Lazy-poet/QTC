@@ -6,54 +6,54 @@ import ClaimStep from '@/components/Claim/ClaimStep'
 import { ACG_PERCENTS, QTC_PERCENTS } from '@qtc-repo/common/doms'
 import { useEffect } from 'react'
 import { toast } from 'sonner'
-import Spinner from '../Spinner'
 import dynamic from 'next/dynamic'
+import ClaimSkeleton, { ClaimFormSkeleton } from './Claim.skeleton'
 
 const Contact = dynamic(() => import('../steps/Contact'), {
-  loading: () => <Spinner />,
+  loading: () => <ClaimFormSkeleton />,
 })
 const Address = dynamic(() => import('../steps/Address'), {
-  loading: () => <Spinner />,
+  loading: () => <ClaimFormSkeleton />,
 })
 const Income = dynamic(() => import('../steps/Income'), {
-  loading: () => <Spinner />,
+  loading: () => <ClaimFormSkeleton />,
 })
 const Name = dynamic(() => import('../BasicInfo/Name'), {
-  loading: () => <Spinner />,
+  loading: () => <ClaimFormSkeleton />,
 })
 const DOB = dynamic(() => import('../BasicInfo').then(mod => mod.DOB), {
-  loading: () => <Spinner />,
+  loading: () => <ClaimFormSkeleton />,
 })
 const Email = dynamic(() => import('../Contact').then(mod => mod.Email), {
-  loading: () => <Spinner />,
+  loading: () => <ClaimFormSkeleton />,
 })
 const Phone = dynamic(() => import('../Contact').then(mod => mod.Phone), {
-  loading: () => <Spinner />,
+  loading: () => <ClaimFormSkeleton />,
 })
 
 const Signature = dynamic(() => import('../steps/Signature'), {
-  loading: () => <Spinner />,
+  loading: () => <ClaimFormSkeleton />,
 })
 
 const Insurance = dynamic(() => import('../steps/Insurance'), {
-  loading: () => <Spinner />,
+  loading: () => <ClaimFormSkeleton />,
 })
 
 const Lenders = dynamic(() => import('../steps/Lenders'), {
-  loading: () => <Spinner />,
+  loading: () => <ClaimFormSkeleton />,
 })
 const Refunds = dynamic(() => import('../steps/Refunds'), {
-  loading: () => <Spinner />,
+  loading: () => <ClaimFormSkeleton />,
 })
 const Summary = dynamic(() => import('../steps/Summary'), {
-  loading: () => <Spinner />,
+  loading: () => <ClaimFormSkeleton />,
 })
 const AllDone = dynamic(() => import('../steps/AllDone'), {
-  loading: () => <Spinner />,
+  loading: () => <ClaimFormSkeleton />,
 })
 
 const Claim = () => {
-  const { step, setStep, scrollToTop, currentStepHeight, brand } = useSystemValues()
+  const { step, setStep, scrollToTop, currentStepHeight, brand, showBackdrop } = useSystemValues()
   const PERCENTS = brand === Brands.QTC ? QTC_PERCENTS : ACG_PERCENTS
 
   useEffect(() => {
@@ -76,61 +76,64 @@ const Claim = () => {
             })
           }
         />
-
-        <div
-          style={{
-            height: currentStepHeight,
-          }}
-          className="relative flex w-full overflow-hidden"
-        >
-          {brand === Brands.ACG ? (
-            <ClaimStep step={STEP.CONTACT}>
-              <Contact />
+        {showBackdrop ? (
+          <ClaimSkeleton />
+        ) : (
+          <div
+            style={{
+              height: currentStepHeight,
+            }}
+            className="relative flex w-full overflow-hidden"
+          >
+            {brand === Brands.ACG ? (
+              <ClaimStep step={STEP.CONTACT}>
+                <Contact />
+              </ClaimStep>
+            ) : (
+              <>
+                <ClaimStep step={STEP.NAME}>
+                  <Name />
+                </ClaimStep>
+                <ClaimStep step={STEP.DOB}>
+                  <DOB />
+                </ClaimStep>
+                <ClaimStep step={STEP.EMAIL}>
+                  <Email />
+                </ClaimStep>
+                <ClaimStep step={STEP.PHONE}>
+                  <Phone />
+                </ClaimStep>
+              </>
+            )}
+            {brand === Brands.QTC && (
+              <ClaimStep step={STEP.ADDRESS}>
+                <Address />
+              </ClaimStep>
+            )}
+            <ClaimStep step={STEP.EARNINGS}>
+              <Income />
             </ClaimStep>
-          ) : (
-            <>
-              <ClaimStep step={STEP.NAME}>
-                <Name />
-              </ClaimStep>
-              <ClaimStep step={STEP.DOB}>
-                <DOB />
-              </ClaimStep>
-              <ClaimStep step={STEP.EMAIL}>
-                <Email />
-              </ClaimStep>
-              <ClaimStep step={STEP.PHONE}>
-                <Phone />
-              </ClaimStep>
-            </>
-          )}
-          {brand === Brands.QTC && (
-            <ClaimStep step={STEP.ADDRESS}>
-              <Address />
+            <ClaimStep step={STEP.SIGNATURE}>
+              <Signature />
             </ClaimStep>
-          )}
-          <ClaimStep step={STEP.EARNINGS}>
-            <Income />
-          </ClaimStep>
-          <ClaimStep step={STEP.SIGNATURE}>
-            <Signature />
-          </ClaimStep>
-          <ClaimStep step={STEP.INSURANCE}>
-            <Insurance />
-          </ClaimStep>
-          <ClaimStep step={STEP.REFUNDS}>
-            <Refunds />
-          </ClaimStep>
-          <ClaimStep step={STEP.LENDERS}>
-            <Lenders />
-          </ClaimStep>
-          <ClaimStep step={STEP.SUMMARY}>
-            <Summary />
-          </ClaimStep>
+            <ClaimStep step={STEP.INSURANCE}>
+              <Insurance />
+            </ClaimStep>
+            <ClaimStep step={STEP.REFUNDS}>
+              <Refunds />
+            </ClaimStep>
+            <ClaimStep step={STEP.LENDERS}>
+              <Lenders />
+            </ClaimStep>
+            <ClaimStep step={STEP.SUMMARY}>
+              <Summary />
+            </ClaimStep>
 
-          <ClaimStep step={STEP.ALL_DONE}>
-            <AllDone />
-          </ClaimStep>
-        </div>
+            <ClaimStep step={STEP.ALL_DONE}>
+              <AllDone />
+            </ClaimStep>
+          </div>
+        )}
       </div>
     </ClaimWrapper>
   )
