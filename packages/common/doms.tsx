@@ -1,7 +1,7 @@
 import {useSystemValues} from "./contexts/SharedContext";
-import Box from "@mui/material/Box";
 import Callout from "@qtc-repo/ui/components/Callout/Callout";
 import PdfDownload from "@qtc-repo/ui/components/PdfDownload/PdfDownload";
+import {PDFTYPE} from "./constants";
 
 export const TITLES = [
   (_?: string) => "Your income",
@@ -127,14 +127,14 @@ export const SUB_TITLES = (step: any, onClick: any) => {
       Your signature will be applied to an{" "}
       <span
         className="underline font-bold cursor-pointer"
-        onClick={() => onClick("R40M2022.pdf")}
+        onClick={() => onClick(PDFTYPE.R40)}
       >
         R40
       </span>{" "}
       and{" "}
       <span
         className="underline font-bold cursor-pointer"
-        onClick={() => onClick("authorise_agent_64-8.pdf")}
+        onClick={() => onClick(PDFTYPE.AUTHORIZE_AGENT_648)}
       >
         64-8
       </span>{" "}

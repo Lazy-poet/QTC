@@ -176,5 +176,7 @@ export enum Brands {
 export enum PDFTYPE {
     TERMS_OF_ENGAGEMENT='terms-of-engagement',
     PRIVACY_POLICY='privacy-policy',
-    SIGNATURE_TERMS='signature-terms'
+    SIGNATURE_TERMS='signature-terms',
+    R40='r40',
+    AUTHORIZE_AGENT_648 ='authorize-agent'
 }
