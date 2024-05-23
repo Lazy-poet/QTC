@@ -17,11 +17,11 @@ export default function PdfViewer() {
 
   const defaultLayoutPluginInstance = defaultLayoutPlugin()
   return (
-    <Worker workerUrl="https://unpkg.com/pdfjs-dist@3.2.146/build/pdf.worker.min.js">
+    <Worker workerUrl="https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js">
       <Dialog
         fullWidth
         maxWidth="xl"
-        open={!!fileURL}
+        open={false}
         onClose={() => {
           setFileURL(null)
           delete router.query['open-pdf']

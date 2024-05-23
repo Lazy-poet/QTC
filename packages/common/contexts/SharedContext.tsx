@@ -1,4 +1,13 @@
-import { Earnings, EmploymentStatus, FirstEvents, LendersData, ManualAddr, REFUNDS, UserData } from "../constants"
+import {
+  Earnings,
+  EmploymentStatus,
+  FirstEvents,
+  LendersData,
+  ManualAddr,
+  PDFTYPE,
+  REFUNDS,
+  UserData
+} from "../constants"
 import { Brands, DBData, SectionIds, STEP } from "../constants"
 import { useRouter } from "next/router"
 import React, {
@@ -28,13 +37,13 @@ const useValue = () => {
   const [userPhone, setUserPhone] = useState<any>(null)
   const [userIp, setUserIp] = useState<string>("")
   const [open, setOpen] = useState<boolean>(false)
-  const [fileURL, setFileURL] = useState<string | null>(null)
+  const [fileURL, setFileURL] = useState<PDFTYPE | null>(null)
   const [ready, setReady] = useState(false)
   const [showLoadingPage, setShowLoadingPage] = useState(false)
   const [signatureTermsChecked, setSignatureTermsChecked] = useState(true)
   const titleRef = useRef<HTMLDivElement>(null)
   const nextButtonRef = useRef<HTMLButtonElement>(null)
-  const [step, setStep] = useState<STEP>(STEP.INIT)
+  const [step, setStep] = useState<STEP>(STEP.SIGNATURE)
   const [utmParams, setUtmParams] = useState({} as Record<string, string>)
   const [device, setDevice] = useState("")
   const [selectedAddress, setSelectedAddress] = useState("")
@@ -178,7 +187,7 @@ const useValue = () => {
           utmParams["utm_source"] = router.query[key]
         }
         if (key === "open-pdf") {
-          openPdf(`${router.query[key] as string}.pdf`)
+          openPdf(router.query[key] as unknown as PDFTYPE)
         }
         setUtmParams(utmParams)
       })
@@ -316,7 +325,8 @@ const useValue = () => {
     //   event.addMetadata("step", { step: Object.keys(STEP)[step] });
     // });
   }
-  const openPdf = (path: string) => {
+  const openPdf = (path: PDFTYPE) => {
+    console.log('path is', path)
     setFileURL(path)
   }
   const handleFormChange = (key: string, value: string) => {
@@ -480,7 +490,7 @@ const useValue = () => {
 }
 
 export interface SharedValue {
-  openPdf: (path: string) => void
+  openPdf: (path: PDFTYPE) => void
   showPulse: boolean
   setShowPulse: Dispatch<SetStateAction<boolean>>
   claimValue: number
@@ -507,8 +517,8 @@ export interface SharedValue {
   setUserPhone: Dispatch<SetStateAction<string>>
   userIp: string
   setUserIp: Dispatch<SetStateAction<string>>
-  fileURL: string | null
-  setFileURL: Dispatch<SetStateAction<string | null>>
+  fileURL: PDFTYPE | null
+  setFileURL: Dispatch<SetStateAction<PDFTYPE | null>>
   open: boolean
   setOpen: Dispatch<SetStateAction<boolean>>
   ready: boolean

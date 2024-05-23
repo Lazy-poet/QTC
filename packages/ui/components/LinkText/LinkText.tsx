@@ -1,15 +1,17 @@
 type Props = {
     text: string;
-    onClick: VoidFunction
+    onClick?: VoidFunction;
+    href?: string
 }
 const LinkText = (props: Props) => {
     return (
         <a
-            href="#"
+            href={props.href || '#'}
+            target={'__blank'}
             className=" text-blue-600 underline dark:text-blue-500"
             onClick={e => {
-                e.preventDefault()
-               props.onClick()
+               if (!props.href) e.preventDefault()
+               props.onClick?.()
             }}
         >
             {props.text}

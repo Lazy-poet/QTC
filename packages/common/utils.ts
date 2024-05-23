@@ -1,5 +1,5 @@
-import { ToastError, REFUNDS } from "./constants";
-import { toast as SonnerToast } from "sonner";
+import {REFUNDS, ToastError} from "./constants";
+import {toast as SonnerToast} from "sonner";
 
 export const validateEmail = (e: string) => {
   return /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,3}$/i.test(e);

@@ -1,7 +1,7 @@
-import { useEffect, ReactNode } from "react";
-import ReactPortal from "@qtc-repo/ui/components/Portal";
+import {ReactNode, useEffect} from "react";
+import {useSystemValues} from "@qtc-repo/common/contexts/SharedContext";
+import ModalPopover from "../ModalPopover";
 import Utils from "@qtc-repo/common/utils";
-import { useSystemValues } from "@qtc-repo/common/contexts/SharedContext";
 
 type Props = {
   /**
@@ -20,48 +20,65 @@ type Props = {
    * Body content of the modal
    */
   body: ReactNode;
+  /**
+   * size of the modal
+   * @default default
+   */
+  size?: 'sm' | 'default' | 'lg' | 'xl'
 };
 
-const TaxDeductionModal = (props: Props) => {
-  const { showBackdrop } = useSystemValues();
+const BaseModal = ({size = 'default', ...props}: Props) => {
   useEffect(() => {
-    if (showBackdrop) return;
-    props.show ? Utils.disableScroll() : Utils.enableScroll();
+    if (props.show) Utils.disableScroll()
   }, [props.show]);
+
+  const sizes = {
+    sm: 'max-w-md',
+    default: 'max-w-2xl',
+    lg: 'max-w-4xl',
+    xl: 'max-w-7xl'
+
+  }
   return (
-    <ReactPortal>
-      <div
-        tabIndex={-1}
-        className={`${
-          props.show ? "flex" : "hidden"
-        } overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full`}
+      <ModalPopover
+          show={props.show}
+          content={<div
+              tabIndex={-1}
+              className={`${
+                  props.show ? "flex" : "hidden"
+              } overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full`}
       >
-        <div className="bg-gray-900/50 dark:bg-gray-900/80 fixed inset-0 h-screen w-screen top-0 left-0 backdrop-blur" />
-        <div className="relative w-full max-w-2xl p-4 max-h-full">
+            <div
+                className="bg-gray-900/50 dark:bg-gray-900/80 fixed inset-0 h-screen w-screen top-0 left-0 backdrop-blur"/>
+            <div className={`relative w-full ${sizes[size]} p-4 max-h-full`}>
           <div className="relative w-full bg-white rounded-lg shadow dark:bg-gray-700">
-            <div className="flex items-center justify-between p-4 md:p-5 border-b rounded-t dark:border-gray-600">
+            <div
+                className="flex items-center z-10 justify-between p-4 md:p-5 border-b rounded-t dark:border-gray-600 sticky top-0 left-0 bg-white dark:bg-gray-700">
               <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
                 {props.title}
               </h3>
               <button
-                type="button"
-                className="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white"
-                data-modal-hide="default-modal"
-                onClick={props.onClose}
+                  type="button"
+                  className="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white"
+                  data-modal-hide="default-modal"
+                  onClick={() => {
+                    Utils.enableScroll();
+                    props.onClose();
+                  }}
               >
                 <svg
-                  className="w-3 h-3"
-                  aria-hidden="true"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 14 14"
+                    className="w-3 h-3"
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 14 14"
                 >
                   <path
-                    stroke="currentColor"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"
+                      stroke="currentColor"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"
                   />
                 </svg>
                 <span className="sr-only">Close modal</span>
@@ -72,11 +89,13 @@ const TaxDeductionModal = (props: Props) => {
                 {props.body}
               </p>
             </div>
+            <div className="flex items-center p-4 md:p-5 border-t border-gray-200 rounded-b dark:border-gray-600">
+              <span className={'py-3.5 px-5'}/>
+            </div>
           </div>
         </div>
-      </div>
-    </ReactPortal>
+          </div>}/>
   );
 };
 
-export default TaxDeductionModal;
+export default BaseModal;

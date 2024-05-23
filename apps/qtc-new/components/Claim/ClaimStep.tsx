@@ -695,7 +695,7 @@ const ClaimStep = ({ children, step }: Props) => {
       ref={ref}
       className={`absolute w-full px-1 transition-[opacity,left] ease-in delay-${Math.abs(
         50 * (currStep - step) || 50
-      )}  duration-[500ms] ${
+      )} duration-500 ${
         step === currStep ? 'opacity-1 left-0' : step < currStep ? `-left-[150%] opacity-0` : `left-[100vw] opacity-0`
       }`}
     >

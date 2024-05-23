@@ -4,7 +4,7 @@ const ClaimSkeleton = () => {
   return (
     <div
       role={'status'}
-      className={`opacity-1 left-0 w-full animate-pulse px-1 transition-[opacity,left] duration-[500ms] ease-in`}
+      className={`opacity-1 left-0 w-full animate-pulse px-1 transition-[opacity,left] duration-500 ease-in`}
     >
       {/*TITLE*/}
       <div className="mx-auto w-full pt-4 text-center lg:pt-8">

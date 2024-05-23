@@ -3,6 +3,7 @@ import Logo from "qtc-new/components/Logo";
 import {THEME} from "@qtc-repo/common/contexts/ThemeContext";
 import {useSystemValues} from "@qtc-repo/common/contexts/SharedContext";
 import LinkText from "../../LinkText/LinkText";
+import {PDFTYPE} from "@qtc-repo/common/constants";
 
 const Footer = ({ theme }: { theme: THEME }) => {
   const { openPdf } = useSystemValues();
@@ -20,9 +21,9 @@ const Footer = ({ theme }: { theme: THEME }) => {
           </p>
           <p className="max-w-2xl mx-auto text-gray-500 dark:text-gray-400">
             Quick Tax Claims Limited provides services in line with its{" "}
-            <LinkText text={"Terms of Engagement"} onClick={() => openPdf("Terms of Engagement.pdf")}/>{" "}
+            <LinkText text={"Terms of Engagement"} onClick={() => openPdf(PDFTYPE.TERMS_OF_ENGAGEMENT)}/>{" "}
             and{" "}
-            <LinkText text={"Privacy Policy"} onClick={() => openPdf("privacy-policy.pdf")}/>
+            <LinkText text={"Privacy Policy"} onClick={() => openPdf(PDFTYPE.PRIVACY_POLICY)}/>
           </p>
           <span className="w-full text-gray-500 sm:text-center dark:text-gray-400 text-sm">
             © 2023&nbsp;

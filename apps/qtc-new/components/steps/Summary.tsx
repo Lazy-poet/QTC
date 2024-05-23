@@ -1,7 +1,7 @@
 import { useSystemValues } from '@/contexts/ValueContext'
 import { useEffect } from 'react'
 import Utils from '@qtc-repo/common/utils'
-import { Brands, SectionIds, STEP, ToastError, UserData } from '@qtc-repo/common/constants'
+import { Brands, PDFTYPE, SectionIds, STEP, ToastError, UserData } from '@qtc-repo/common/constants'
 import { toast } from 'sonner'
 import DropdownMenu from '@qtc-repo/ui/components/Dropdown/Dropdown'
 import Checkbox from '@qtc-repo/ui/components/Checkbox/Checkbox'
@@ -144,9 +144,9 @@ const Summary = () => {
               I confirm that the information voluntarily provided by me to Quick Tax Claims Limited (the “Company”)
               through this form is true, accurate and correct to the best of my knowledge and belief. By submitting this
               information to the Company, I acknowledge and agree with the company’s{' '}
-              <LinkText text={'Terms of Engagement'} onClick={() => openPdf('Terms of Engagement.pdf')} /> and authorise
-              the Company to process my personal data in line with the Company’s{' '}
-              <LinkText text={'Privacy Policy'} onClick={() => openPdf('privacy-policy.pdf')} />. I further authorise
+              <LinkText text={'Terms of Engagement'} onClick={() => openPdf(PDFTYPE.TERMS_OF_ENGAGEMENT)} /> and
+              authorise the Company to process my personal data in line with the Company’s{' '}
+              <LinkText text={'Privacy Policy'} onClick={() => openPdf(PDFTYPE.PRIVACY_POLICY)} />. I further authorise
               the Company to process my personal data for the purpose of submitting a claim for an overpayment of tax on
               my behalf from HMRC, I agree to appoint the Company or its representatives as my nominee in relation to
               the relevant claim, and I acknowledge and agree that in consideration for its services the Company may

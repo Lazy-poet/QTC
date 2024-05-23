@@ -173,3 +173,8 @@ export enum Brands {
     QTC,
     ACG,
 }
+export enum PDFTYPE {
+    TERMS_OF_ENGAGEMENT='terms-of-engagement',
+    PRIVACY_POLICY='privacy-policy',
+    SIGNATURE_TERMS='signature-terms'
+}

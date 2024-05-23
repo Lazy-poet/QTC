@@ -1,5 +1,5 @@
+/** @type {import('tailwindcss').Config} */
 const baseConfig = require('@qtc-repo/tailwind-config/base')
-
 module.exports = {
   presets: [baseConfig],
   content: [
@@ -11,5 +11,5 @@ module.exports = {
     '../../packages/common/**/*.{ts,tsx}',
     '../../node_modules/flowbite-react/**/*.js',
   ],
-  plugins: [require('flowbite/plugin'), require('daisyui')],
+  plugins: [require('flowbite/plugin'), require('daisyui'), require('tailwindcss-animate')],
 }

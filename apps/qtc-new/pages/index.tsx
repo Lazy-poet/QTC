@@ -13,6 +13,8 @@ import { isMobile, isTablet, mobileModel, mobileVendor } from 'react-device-dete
 import { useEmailValidator } from '@/hooks/useEmailValidator'
 import { Toaster } from 'sonner'
 import Spinner from '@/components/BackdropSpinner'
+import TermsModal from '@/components/Modals/TermsModal'
+import PrivacyModal from '@/components/Modals/PrivacyModal'
 
 const deviceType = isMobile ? 'mobile' : isTablet ? 'tablet' : 'desktop'
 
@@ -300,7 +302,12 @@ export default function Home(props: HomeProps) {
 
   return (
     <Layout>
-      {fileURL && <PdfViewer />}
+      {!!fileURL && (
+        <>
+          <TermsModal />
+          <PrivacyModal />
+        </>
+      )}
       {showLoadingPage && <Loading />}
       <div>
         {<Spinner open={showBackdrop} onClose={() => {}} />}

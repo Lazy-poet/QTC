@@ -1,6 +1,3 @@
-import { useEffect } from 'react'
-import Utils from '@qtc-repo/common/utils'
-import { useSystemValues } from '@qtc-repo/common/contexts/SharedContext'
 import BaseModal from '@qtc-repo/ui/components/Modal/BaseModal'
 
 type Props = {
@@ -9,11 +6,6 @@ type Props = {
 }
 
 const TaxDeductionModal = (props: Props) => {
-  const { showBackdrop } = useSystemValues()
-  useEffect(() => {
-    if (showBackdrop) return
-    props.show ? Utils.disableScroll() : Utils.enableScroll()
-  }, [props.show])
   return (
     <BaseModal
       title={'Tax deductions'}
