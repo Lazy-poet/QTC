@@ -9,8 +9,8 @@ const ModalBody = (
     <h2 className={'font-semibold'}>
       The following Terms of Engagement apply to services provided by Quick Tax Claims Limited, a private limited
       company registered under the laws of England and Wales with Company Number 14377745 and registered office at
-      Woolwich House, 61 Mosley Street, Manchester, England, M2 3HZ (hereafter, "Quick Tax Claims", “we”, “us” or
-      “our”).
+      Woolwich House, 61 Mosley Street, Manchester, England, M2 3HZ (hereafter, &ldquo;Quick Tax Claims&rdquo;,
+      &ldquo;we&rdquo;, &ldquo;us&rdquo; or &ldquo;our&rdquo;).
     </h2>
     <h2 className="font-semibold uppercase">
       PLEASE READ THIS DOCUMENT CAREFULLY BEFORE USING OUR SERVICES. BY USING, ACCESSING, UPLOADING OR DOWNLOADING ANY
@@ -29,7 +29,7 @@ const ModalBody = (
             rebate from HMRC on your behalf.
           </li>
           <li>
-            Where applicable, we will generate the claim form using the given information for HMRC's convenience in
+            Where applicable, we will generate the claim form using the given information for HMRC&apos;s convenience in
             processing your claim. Please note HMRC reserves the right to check for overpayments of tax and conduct a
             full review of your previous four tax years irrespective of the documentation provided by you or us.
           </li>
@@ -110,7 +110,7 @@ const ModalBody = (
             You acknowledge that the timescale to process your claim can vary. We aim to resolve claims as per the
             timescales provided by HMRC of 6-8 weeks, however, on some occasions, this may extend to 24 months. We are
             not responsible for the delays to your claim caused by HMRC. For the most accurate estimate, please use the
-            'Where's My Reply' tool on the HMRC website. You can access this here:{' '}
+            &lsquo;Where&apos;s My Reply&rsquo; tool on the HMRC website. You can access this here:{' '}
             <LinkText
               text={'https://www.gov.uk/guidance/check-when-you-can-expect- a-reply-from-hmrc.'}
               href={'https://www.gov.uk/guidance/check-when-you-can-expect- a-reply-from-hmrc.'}
@@ -185,7 +185,7 @@ const ModalBody = (
           </li>
           <li>
             In the event that HMRC initiates inquiries into your claim, we will not be involved in these communications
-            or responsible for responding to such inquiries. Dealing with and responding to HMRC's enquiries falls
+            or responsible for responding to such inquiries. Dealing with and responding to HMRC&apos;s enquiries falls
             outside the scope of our services. We will not take any action in response to such enquiries without prior
             written instructions from you.
           </li>
@@ -230,10 +230,10 @@ const ModalBody = (
           <li>
             You agree to indemnify, defend and hold harmless Quick Tax Claims, its officers, directors, employees,
             agents, licensors, consultants, representatives and agents from and against all losses, damages, suits,
-            judgments, costs and expenses (including litigation costs and reasonable attorneys' fees) arising out of or
-            in connection with (i) your use of or inability to use our services (ii) your violation of any provision of
-            these Terms of Engagement or your violation of any rights of a third party, or (iii) your violation of any
-            applicable laws, rules or regulations.
+            judgments, costs and expenses (including litigation costs and reasonable attorneys&apos; fees) arising out
+            of or in connection with (i) your use of or inability to use our services (ii) your violation of any
+            provision of these Terms of Engagement or your violation of any rights of a third party, or (iii) your
+            violation of any applicable laws, rules or regulations.
           </li>
           <li>
             Quick Tax Claims reserves the right, at its own cost, to assume the exclusive defence and control of any

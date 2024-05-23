@@ -15,8 +15,8 @@ import { Toaster } from 'sonner'
 import Spinner from '@/components/BackdropSpinner'
 import TermsModal from '@/components/Modals/TermsModal'
 import PrivacyModal from '@/components/Modals/PrivacyModal'
-import R40Modal from "@/components/Modals/R40Modal";
-import AuthorizeAgentModal from "@/components/Modals/648Modal";
+import R40Modal from '@/components/Modals/R40Modal'
+import AuthorizeAgentModal from '@/components/Modals/648Modal'
 
 const deviceType = isMobile ? 'mobile' : isTablet ? 'tablet' : 'desktop'
 
@@ -74,7 +74,6 @@ const HeroSection = dynamic(() => import('@/components/HeroSection'), {
     </div>
   ),
 })
-const PdfViewer = dynamic(() => import('@/components/PdfViewer'))
 
 type HomeProps = {
   link_code: string

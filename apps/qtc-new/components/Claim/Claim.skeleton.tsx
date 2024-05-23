@@ -2,10 +2,7 @@ import React from 'react'
 
 const ClaimSkeleton = () => {
   return (
-    <div
-      role={'status'}
-      className={`opacity-1 left-0 w-full animate-pulse px-1 transition-[opacity,left] duration-500 ease-in`}
-    >
+    <div role={'status'} className={`opacity-1 left-0 w-full animate-pulse px-1 transition-[opacity,left] ease-in`}>
       {/*TITLE*/}
       <div className="mx-auto w-full pt-4 text-center lg:pt-8">
         <h1 className="mx-auto mb-4 max-w-screen-xl text-left text-4xl font-extrabold leading-none tracking-tight text-gray-900 dark:text-white md:text-5xl">
