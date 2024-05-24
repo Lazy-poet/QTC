@@ -43,7 +43,7 @@ const useValue = () => {
   const [signatureTermsChecked, setSignatureTermsChecked] = useState(true)
   const titleRef = useRef<HTMLDivElement>(null)
   const nextButtonRef = useRef<HTMLButtonElement>(null)
-  const [step, setStep] = useState<STEP>(STEP.SIGNATURE)
+  const [step, setStep] = useState<STEP>(STEP.INIT)
   const [utmParams, setUtmParams] = useState({} as Record<string, string>)
   const [device, setDevice] = useState("")
   const [selectedAddress, setSelectedAddress] = useState("")
