@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Title from '../Title'
 import { useSystemValues } from '@/contexts/ValueContext'
-import { Brands, STEP, ToastError, Earnings, EmploymentStatus } from '@qtc-repo/common/constants'
+import { Brands, Earnings, EmploymentStatus, STEP, ToastError } from '@qtc-repo/common/constants'
 import {
   ACG_NEXT_BUTTON_TIMERS,
   NEXT_BUTTON_HELPERS,
@@ -14,6 +14,7 @@ import supabase from '@qtc-repo/common/client'
 import Utils, { toast } from '@qtc-repo/common/utils'
 import { isValid } from 'postcode'
 import dynamic from 'next/dynamic'
+import { upsertDetails } from '../../lib/utils'
 
 type Props = {
   children: React.ReactNode
@@ -40,10 +41,8 @@ const ClaimStep = ({ children, step }: Props) => {
     userData,
     setUserData,
     setStep,
-    updateSecondaryTable,
     catchError,
     setShowLoadingPage,
-    TABLE_NAME,
     utmParams,
     device,
     useManualAddr,
@@ -219,20 +218,14 @@ const ClaimStep = ({ children, step }: Props) => {
           const valueChanged =
             userData.earnings !== dbData.earnings || userData.employment_status !== dbData.employment_status
           if ((userEmail || linkCode) && valueChanged) {
-            const { data, error } = await supabase
-              .from(TABLE_NAME)
-              .update({
-                employment_status: userData.employment_status,
-                earnings: userData.earnings,
-                brand: Brands[brand!],
-              })
-              .match(userEmail ? { email: userEmail } : { link_code: linkCode })
-              .select()
-            if (data?.length) {
-              await updateSecondaryTable({
-                ...data[0],
-              })
-              setDbData(data[0])
+            const { data, error } = await upsertDetails({
+              employment_status: userData.employment_status,
+              earnings: userData.earnings,
+              brand: Brands[brand!],
+              ...(userEmail ? { email: userEmail } : { link_code: linkCode }),
+            })
+            if (data) {
+              setDbData(data)
             }
             if (error) {
               catchError(error)
@@ -360,33 +353,20 @@ const ClaimStep = ({ children, step }: Props) => {
                 : Utils.getObjectDifference({}, { ...dbData, insurance: null, ...formattedDetails }) // strip out empty fields;
             // set a new link_code either if there isnt an existing one or when user email has changed
             const link_code = linkCode ? (details.email !== userEmail ? nanoid(9) : linkCode) : nanoid(9)
-            const { data, error } = await supabase
-              .from(TABLE_NAME)
-              .upsert(
-                {
-                  ...utmParams,
-                  ...diff,
-                  link_code,
-                  link: `https://quicktaxclaims.co.uk?c=${link_code}`,
-                  email: details.email,
-                  user_ip: userIp,
-                  domain: 'https://quicktaxclaims.co.uk',
-                  device,
-                  brand: Brands[brand!],
-                },
-                {
-                  // upserting with these options creates new entry if email doesn't exist or merge existing fields if it does
-                  ignoreDuplicates: false,
-                  onConflict: 'email',
-                }
-              )
-              .select()
 
-            if (data?.[0]) {
-              setDbData(data[0])
-              await updateSecondaryTable({
-                ...data[0],
-              })
+            const { data, error } = await upsertDetails({
+              ...utmParams,
+              ...diff,
+              link_code,
+              link: `https://quicktaxclaims.co.uk?c=${link_code}`,
+              email: details.email,
+              user_ip: userIp,
+              domain: 'https://quicktaxclaims.co.uk',
+              device,
+              brand: Brands[brand!],
+            })
+            if (data) {
+              setDbData(data)
               setUserEmail(details.email)
               setLinkCode(link_code)
             }
@@ -460,35 +440,23 @@ const ClaimStep = ({ children, step }: Props) => {
           const formattedDetails = Utils.formatUserDetails(userData)
           const { firstName, lastName, phone, email, birthdate_str } = formattedDetails
           const link_code = linkCode || nanoid(9)
-          const { data, error } = await supabase
-            .from(TABLE_NAME)
-            .upsert(
-              {
-                ...utmParams,
-                link_code,
-                link: `https://quicktaxclaims.co.uk?c=${link_code}`,
-                email,
-                phone,
-                firstName,
-                lastName,
-                user_ip: userIp,
-                domain: 'https://quicktaxclaims.co.uk',
-                device,
-                brand: Brands[brand!],
-                birthdate_str,
-              },
-              {
-                ignoreDuplicates: false,
-                onConflict: 'email',
-              }
-            )
-            .select()
+          const { data, error } = await upsertDetails({
+            ...utmParams,
+            link_code,
+            link: `https://quicktaxclaims.co.uk?c=${link_code}`,
+            email,
+            phone,
+            firstName,
+            lastName,
+            user_ip: userIp,
+            domain: 'https://quicktaxclaims.co.uk',
+            device,
+            brand: Brands[brand!],
+            birthdate_str,
+          })
 
-          if (data?.[0]) {
-            setDbData(data[0])
-            await updateSecondaryTable({
-              ...data[0],
-            })
+          if (data) {
+            setDbData(data)
             setUserEmail(userData.email)
             setLinkCode(link_code)
           }
@@ -520,19 +488,14 @@ const ClaimStep = ({ children, step }: Props) => {
         }
         if (stepValid[STEP.ADDRESS]) {
           if (address !== dbData.address) {
-            const { data, error } = await supabase
-              .from(TABLE_NAME)
-              .update({
-                address,
-                postCode,
-                brand: Brands[brand!],
-              })
-              .match({ email: userEmail })
-              .select()
-
-            if (data?.length) {
-              setDbData(data[0])
-              await updateSecondaryTable(data[0])
+            const { data, error } = await upsertDetails({
+              address,
+              postCode,
+              brand: Brands[brand!],
+              email: userEmail,
+            })
+            if (data) {
+              setDbData(data)
             }
             if (error) {
               catchError(error)
@@ -548,15 +511,13 @@ const ClaimStep = ({ children, step }: Props) => {
 
         if (stepValid[STEP.INSURANCE]) {
           if (userData.insurance !== dbData.insurance) {
-            const { data, error } = await supabase
-              .from(TABLE_NAME)
-              .update({ insurance: userData.insurance, brand: Brands[brand!] })
-              .match({ email: userEmail })
-              .select()
-
-            if (data?.length) {
-              setDbData(data[0])
-              await updateSecondaryTable(data[0])
+            const { data, error } = await upsertDetails({
+              email: userEmail,
+              insurance: userData.insurance,
+              brand: Brands[brand!],
+            })
+            if (data) {
+              setDbData(data)
             }
             if (error) {
               catchError(error)
@@ -603,18 +564,14 @@ const ClaimStep = ({ children, step }: Props) => {
             }
           }
           if (Utils.hasObjectValueChanged(refund_data, dbData.refunds_summary || {})) {
-            const { data, error } = await supabase
-              .from(TABLE_NAME)
-              .update({
-                refunds_summary: refund_data,
-                refunds_breakdown: refunds,
-                brand: Brands[brand!],
-              })
-              .match({ email: userEmail })
-              .select()
-            if (data?.length) {
-              setDbData(data[0])
-              await updateSecondaryTable(data[0])
+            const { data, error } = await upsertDetails({
+              refunds_summary: refund_data,
+              refunds_breakdown: refunds,
+              brand: Brands[brand!],
+              email: userEmail,
+            })
+            if (data) {
+              setDbData(data)
             }
             if (error) {
               catchError(error)
@@ -641,18 +598,15 @@ const ClaimStep = ({ children, step }: Props) => {
             .from('signatures')
             .upload(`claim-form/${+new Date()}.png`, await base64ToFile(userData.signatureData))
 
-          const { data, error } = await supabase
-            .from(TABLE_NAME)
-            .update({
-              signatureUrl: signatureUrlPrefix + sigData?.path,
-              completed: true,
-              brand: Brands[brand!],
-            })
-            .match({ email: userEmail })
-            .select()
-          if (data?.length) {
-            setDbData(data[0])
-            await updateSecondaryTable(data[0])
+          const { data, error } = await upsertDetails({
+            email: userEmail,
+            signatureUrl: signatureUrlPrefix + sigData?.path,
+            completed: true,
+            brand: Brands[brand!],
+          })
+
+          if (data) {
+            setDbData(data)
           }
           if (error) {
             catchError(error)

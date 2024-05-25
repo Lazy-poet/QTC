@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { DBData, LendersData, REFUNDS, STEP, UserData } from '@qtc-repo/common/constants'
-import supabase from '@qtc-repo/common/client'
 import { useSystemValues } from '@/contexts/ValueContext'
 import { GetServerSidePropsContext } from 'next'
 import dynamic from 'next/dynamic'
@@ -17,6 +16,8 @@ import TermsModal from '@/components/Modals/TermsModal'
 import PrivacyModal from '@/components/Modals/PrivacyModal'
 import R40Modal from '@/components/Modals/R40Modal'
 import AuthorizeAgentModal from '@/components/Modals/648Modal'
+import { createClient as createServerClient } from '@qtc-repo/common/supabase/server-props'
+import { upsertDetails } from '../lib/utils'
 
 const deviceType = isMobile ? 'mobile' : isTablet ? 'tablet' : 'desktop'
 
@@ -77,7 +78,7 @@ const HeroSection = dynamic(() => import('@/components/HeroSection'), {
 
 type HomeProps = {
   link_code: string
-  data: DBData[]
+  data: DBData
 }
 export default function Home(props: HomeProps) {
   const [init, setInit] = useState(true)
@@ -114,45 +115,45 @@ export default function Home(props: HomeProps) {
   const { ValidateEmail } = useEmailValidator()
 
   const router = useRouter()
-  const getPrevData = async (data: Array<DBData>) => {
-    if (!data?.length) {
+  const getPrevData = async (data: DBData) => {
+    if (!data) {
       return
     }
     let dob = { day: '', month: '', year: '' }
-    if (data?.[0].birthdate_str) {
-      const separator = data[0].birthdate_str.includes('/') ? '/' : data[0].birthdate_str.includes('-') ? '-' : ' '
-      const [day, month, year] = data[0].birthdate_str.split(separator)
+    if (data?.birthdate_str) {
+      const separator = data.birthdate_str.includes('/') ? '/' : data.birthdate_str.includes('-') ? '-' : ' '
+      const [day, month, year] = data.birthdate_str.split(separator)
       dob = { day, month, year }
     }
     let signatureData = ''
-    if (data[0].signatureUrl) {
-      signatureData = await utils.getBase64Image(data[0].signatureUrl)
+    if (data?.signatureUrl) {
+      signatureData = await utils.getBase64Image(data.signatureUrl)
     }
 
-    if (data[0].refunds_breakdown) {
-      const selectedLenders = Object.keys(data[0].refunds_breakdown)
+    if (data?.refunds_breakdown) {
+      const selectedLenders = Object.keys(data.refunds_breakdown)
       setLendersData({
         firstEvent: false,
         selectedLenders,
       })
-      setRefunds(data[0].refunds_breakdown)
+      setRefunds(data.refunds_breakdown)
     }
     /* update the form data with existing user data */
 
     const user_data = {
-      firstName: data?.[0]?.firstName ? data?.[0].firstName : '',
-      lastName: data?.[0].lastName ? data?.[0].lastName : '',
-      email: data?.[0].email ? data?.[0].email : '',
-      postCode: data?.[0].postCode ? (parse(data[0].postCode).postcode as string) : '',
-      address: data?.[0].address ? data?.[0].address : '',
+      firstName: data?.firstName ? data.firstName : '',
+      lastName: data?.lastName ? data.lastName : '',
+      email: data?.email ? data.email : '',
+      postCode: data?.postCode ? (parse(data.postCode).postcode as string) : '',
+      address: data?.address ? data.address : '',
       day: dob.day,
       month: dob.month,
       year: dob.year,
-      phone: data?.[0]?.phone || '',
+      phone: data?.phone || '',
       signatureData,
-      earnings: data?.[0]?.earnings || '',
-      employment_status: data?.[0]?.employment_status || '',
-      insurance: data?.[0]?.insurance || '',
+      earnings: data?.earnings || '',
+      employment_status: data?.employment_status || '',
+      insurance: data?.insurance || '',
     }
     setUserData(user_data)
     if (user_data.email) {
@@ -174,7 +175,7 @@ export default function Home(props: HomeProps) {
     setTaxYears({
       tax_years: Object.keys(TAX_YEARS).reduce(
         (obj, key) => {
-          obj[key] = data?.[0]?.tax_years?.[key]
+          obj[key] = data?.tax_years?.[key]
           return obj
         },
         {} as Record<string, string>
@@ -183,7 +184,7 @@ export default function Home(props: HomeProps) {
 
       firstEvents: Object.keys(TAX_YEARS).reduce(
         (obj, key) => {
-          obj[key] = !data?.[0]?.tax_years?.[key]
+          obj[key] = !data?.tax_years?.[key]
           return obj
         },
         {} as Record<string, boolean>
@@ -240,7 +241,7 @@ export default function Home(props: HomeProps) {
         void router.push('/')
       }
       setLinkCode(props.link_code)
-      const data = props.data?.[0]
+      const data = props.data
       if (data) {
         setDbData(_ => ({ ...data }))
         setUserEmail(data.email)
@@ -253,12 +254,7 @@ export default function Home(props: HomeProps) {
       setUserIp(userIp)
       if (props.link_code) {
         await getPrevData(props.data)
-        await supabase
-          .from('PPI_Claim_Form')
-          .update({
-            user_ip: userIp,
-          })
-          .match({ link_code: props.link_code })
+        await upsertDetails({ link_code: props.link_code, user_ip: userIp })
       }
       setInit(false)
     })()
@@ -334,7 +330,6 @@ export default function Home(props: HomeProps) {
         }}
       />
     </Layout>
-    // </Worker>
   )
 }
 
@@ -342,33 +337,20 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   context.res.setHeader('Cache-Control', 'public, s-maxage=10, stale-while-revalidate=59')
   let { c: link_code } = context.query
 
-  let data = [] as any
-
-  const fetchRow = async (table: string) => {
-    const { data: result } = await supabase.from(table).select().match({ link_code }).select()
-    if (result?.[0]) {
-      if (result[0].signatureUrl) {
-        link_code = undefined
-      } else {
-        data = result
-      }
-      return result
-    }
-  }
-  const tables_to_check = ['Incomplete_Entries', 'PPI_Claim_Form', 'PPI_Claim_Form_1993_2005', 'AutoComplete']
+  let data = null as Record<string, any> | null
 
   if (link_code) {
-    let found = false
-    for (const entry of tables_to_check) {
-      if (found) break
-      if (await fetchRow(entry)) {
-        found = true
-      }
+    const supabase = createServerClient(context)
+    const { data: result } = await supabase.rpc('fetch_customer', { p_unique_link: link_code })
+    if (result?.signatureUrl) {
+      link_code = undefined
+    } else {
+      data = result
     }
   }
   return {
     props: {
-      link_code: link_code && data?.length ? link_code : null,
+      link_code: link_code && data ? link_code : null,
       data,
     },
   }

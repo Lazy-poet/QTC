@@ -75,6 +75,7 @@ const Claim = () => {
               return step - 1
             })
           }
+          hide={step > STEP.SIGNATURE}
         />
         {showBackdrop ? (
           <ClaimSkeleton />

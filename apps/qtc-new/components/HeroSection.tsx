@@ -12,6 +12,7 @@ import Feature1 from '@qtc-repo/assets/images/feature-1.png'
 import Feature2 from '@qtc-repo/assets/images/feature-2.png'
 import Feature3 from '@qtc-repo/assets/images/feature-3.png'
 import Feature4 from '@qtc-repo/assets/images/feature-4.png'
+import { upsertDetails } from '../lib/utils'
 
 export const _data = [
   {
@@ -50,8 +51,6 @@ const HeroSection = () => {
     firstEvents,
     setFirstEvents,
     dbData,
-    updateSecondaryTable,
-    TABLE_NAME,
     catchError,
     utmParams,
     setDbData,
@@ -140,30 +139,17 @@ const HeroSection = () => {
           }
         }
         const link_code = linkCode || nanoid(9)
-        const { data, error } = await supabase
-          .from(TABLE_NAME)
-          .upsert(
-            {
-              ...utmParams,
-              ...formattedDetails,
-              link_code,
-              link: `https://quicktaxclaims.co.uk?c=${link_code}`,
-              user_ip: userIp,
-              device,
-              domain: 'https://quicktaxclaims.co.uk',
-            },
-            {
-              ignoreDuplicates: false,
-              onConflict: 'email',
-            }
-          )
-          .select()
-
-        if (data?.[0]) {
-          if (data[0].signatureUrl) {
-            await updateSecondaryTable(data[0])
-          }
-          setDbData(data[0])
+        const { data, error } = await upsertDetails({
+          ...utmParams,
+          ...formattedDetails,
+          link_code,
+          link: `https://quicktaxclaims.co.uk?c=${link_code}`,
+          user_ip: userIp,
+          device,
+          domain: 'https://quicktaxclaims.co.uk',
+        })
+        if (data) {
+          setDbData(data)
           setUserEmail(userData.email)
         }
         if (error) {

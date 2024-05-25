@@ -30,7 +30,6 @@ const Insurance = () => {
   const valid = !!(userData.insurance && isNino(userData.insurance.replace(/-/g, '')))
 
   useEffect(() => {
-    if (step !== STEP.INSURANCE) return
     setStepValid(prev => ({ ...prev, [STEP.INSURANCE]: valid }))
     if (valid) {
       toast.dismiss(ToastError.INSURANCE)

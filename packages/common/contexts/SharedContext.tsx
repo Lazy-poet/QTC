@@ -22,8 +22,6 @@ import React, {
 } from "react"
 import Utils from "../utils"
 
-import supabase from "../client"
-
 const useValue = () => {
   const router = useRouter()
 
@@ -139,42 +137,6 @@ const useValue = () => {
   )
   const [showBackdrop, setShowBackdrop] = useState(true)
   const [submittingClaims, setSubmittingClaims] = useState(false)
-  const TABLE_NAME = useAutoComplete
-    ? "AutoComplete"
-    : userData.employment_status === EmploymentStatus.SELF_EMPLOYED
-      ? "Self_Employed"
-      : userData.earnings === Earnings.MoreThan50271
-        ? "Earnings>50k"
-        : "Incomplete_Entries"
-
-  const COMPLETED_TABLE_NAME = +userData.year > 1992 ? "PPI_Claim_Form_Completed_1993_2005" : "PPI_Claim_Form_Completed"
-
-  // this is a table based off the completed table but with a fewer columns
-  const DUPLICATE_COMPLETED_TABLE_NAME = "PPI_Claim_Form_Completed_Duplicate"
-
-  const DUPLICATE_COMPLETED_COLUMN_NAMES = [
-    "createdAt",
-    "estimated_total_difference",
-    "tax_years",
-    "postCode",
-    "address",
-    "insurance",
-    "utm_source",
-    "signatureUrl",
-    "birthdate_str",
-    "estimated_total",
-    "earnings",
-    "phone",
-    "APR062018_APR052019",
-    "APR062019_APR052020",
-    "APR062020_APR052021",
-    "APR062021_APR052022",
-    "user_ip",
-    "domain",
-    "firstName",
-    "lastName",
-    "email",
-  ]
 
   useEffect(() => {
     if (!!router.query) {
@@ -258,66 +220,6 @@ const useValue = () => {
         scrollToTop()
     }
   }
-  const cleanupTable = async (email: string) => {
-    await supabase.from(TABLE_NAME).delete().match({ email })
-  }
-  /**
-   * This function updates the PPI_Claim_Form_Completed table with data from the primary table after the user has completed the signature step
-   */
-  const updateSecondaryTable = async (record: Record<string, any>) => {
-    if (
-      userData.employment_status === EmploymentStatus.SELF_EMPLOYED ||
-      userData.earnings === Earnings.MoreThan50271 ||
-      !record.insurance ||
-      !record.signatureUrl
-    )
-      return
-    const { createdAt, id, ...data } = record
-    const { error: secondary_table_error, data: secondary_table_response } = await supabase
-      .from(COMPLETED_TABLE_NAME)
-      .upsert(
-        {
-          ...data,
-          ...(userEmail && !data.email && { email: userEmail }),
-          ...(userPhone && !data.phone && { phone: userPhone }),
-          ...(linkCode &&
-            !data.link_code && {
-              link_code: linkCode,
-              link: `https://quicktaxclaims.co.uk?c=${linkCode}`,
-            }),
-        },
-        {
-          ignoreDuplicates: false,
-          onConflict: userEmail || data.email ? "email" : "link_code",
-        }
-      )
-      .select()
-    if (secondary_table_response && secondary_table_response[0]) {
-      const data = DUPLICATE_COMPLETED_COLUMN_NAMES.reduce(
-        (obj, col) => {
-          if (col in secondary_table_response[0]) {
-            obj[col] = secondary_table_response[0][col]
-          }
-          return obj
-        },
-        {} as Record<string, any>
-      )
-
-      const { error: error } = await supabase.from(DUPLICATE_COMPLETED_TABLE_NAME).upsert(data, {
-        ignoreDuplicates: false,
-        onConflict: "email",
-      })
-
-      if (error) {
-        catchError(error)
-      }
-    }
-    await cleanupTable(data.email)
-    if (secondary_table_error) {
-      catchError(secondary_table_error)
-    }
-  }
-
   const catchError = (_e: any) => {
     // Bugsnag.notify(new Error(e.message), function (event) {
     //   event.severity = "error";
@@ -326,7 +228,6 @@ const useValue = () => {
     // });
   }
   const openPdf = (path: PDFTYPE) => {
-    console.log('path is', path)
     setFileURL(path)
   }
   const handleFormChange = (key: string, value: string) => {
@@ -438,9 +339,7 @@ const useValue = () => {
     titleRef,
     step,
     setStep,
-    updateSecondaryTable,
     catchError,
-    TABLE_NAME,
     utmParams,
     setUtmParams,
     device,
@@ -538,9 +437,7 @@ export interface SharedValue {
   nextButtonRef: RefObject<HTMLButtonElement>
   step: STEP
   setStep: Dispatch<SetStateAction<STEP>>
-  updateSecondaryTable: (r: Record<string, any>) => Promise<void>
   catchError: (e: any) => void
-  TABLE_NAME: string
   utmParams: Record<string, string>
   setUtmParams: Dispatch<SetStateAction<Record<string, string>>>
   device: string
