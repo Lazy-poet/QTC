@@ -194,9 +194,10 @@ export default function Home(props: HomeProps) {
 
   useEffect(() => {
     ;(async () => {
-      const minutes = new Date().getMinutes()
-      const brand = Math.floor(minutes / 10) % 2
-      setBrand(brand)
+      // disable auto brand switching
+      // const minutes = new Date().getMinutes()
+      // const brand = Math.floor(minutes / 10) % 2
+      // setBrand(brand)
       if (!props.link_code) {
         const usr_dat = localStorage.getItem('usr_data')
         if (usr_dat) {
@@ -283,7 +284,7 @@ export default function Home(props: HomeProps) {
           setShowBackdrop(false)
           utils.enableScroll()
         },
-        nextStep === STEP.INIT ? 0 : 2000
+        nextStep === STEP.INIT ? 0 : 10
       )
     }, 0)
 

@@ -1,4 +1,6 @@
 import {
+  Brands,
+  DBData,
   Earnings,
   EmploymentStatus,
   FirstEvents,
@@ -6,10 +8,11 @@ import {
   ManualAddr,
   PDFTYPE,
   REFUNDS,
+  SectionIds,
+  STEP,
   UserData
 } from "../constants"
-import { Brands, DBData, SectionIds, STEP } from "../constants"
-import { useRouter } from "next/router"
+import {useRouter} from "next/router"
 import React, {
   createContext,
   Dispatch,
@@ -56,7 +59,7 @@ const useValue = () => {
   const [summaryConfirmed, setSummaryConfirmed] = useState(false)
   const [stepLoading, setStepLoading] = useState(false)
   const [refunds, setRefunds] = useState({} as REFUNDS)
-  const [brand, setBrand] = useState<Brands | null>(null)
+  const [brand, setBrand] = useState<Brands | null>(Brands.ACG)
   const [lendersData, setLendersData] = useState<LendersData>({
     selectedLenders: [],
     firstEvent: true,
