@@ -309,7 +309,6 @@ export default function Home(props: HomeProps) {
       )}
       {showLoadingPage && <Loading />}
       <div>
-        {<Spinner open={showBackdrop} onClose={() => {}} />}
         {step > STEP.INIT ? (
           <Claim />
         ) : (
