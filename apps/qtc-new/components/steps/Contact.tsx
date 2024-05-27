@@ -64,9 +64,8 @@ const Details = ({ offscreen }: { offscreen?: boolean }) => {
             }}
             label={
               <>
-                I confirm that I have read the{' '}
-                <LinkText text={'Privacy Policy'} onClick={() => openPdf(PDFTYPE.PRIVACY_POLICY)} /> of Quick Tax Claims
-                Limited and authorise the company to process my personal data as set out therein.
+                By clicking continue, you confirm that you have read and agree to the{' '}
+                <LinkText text={'Privacy Policy'} onClick={() => openPdf(PDFTYPE.PRIVACY_POLICY)} />
               </>
             }
           />
