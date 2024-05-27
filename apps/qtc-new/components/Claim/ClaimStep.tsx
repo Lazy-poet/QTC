@@ -320,7 +320,7 @@ const ClaimStep = ({ children, step }: Props) => {
         const { insurance, signatureData, ...details } = userData
         if (useManualAddr) {
           const { addressLine1, addressLine2, townOrCity, postCode } = manualAddr
-          if (!addressLine1 || !townOrCity) {
+          if (!addressLine1 || !townOrCity || !isValid(postCode)) {
             details.address = '' //prevent proceeding
           } else {
             Object.assign(details, {

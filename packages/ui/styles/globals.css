@@ -448,12 +448,12 @@ select:focus+.form-icon {
 }
 
 .search-pulse {
-    border-radius: 0.5rem;
-    animation: pulse 1.5s infinite;
-    -webkit-animation: pulse 1.5s infinite;
+    border-radius: 0.5rem !important;
+    animation: search-pulse 1.5s infinite !important;
+    -webkit-animation: search-pulse 1.5s infinite !important;
 }
 
-@-webkit-keyframes pulse {
+@-webkit-keyframes search-pulse {
     0% {
         -webkit-box-shadow: 0 0 0 4px rgba(240, 82, 82, 1);
     }
@@ -467,7 +467,7 @@ select:focus+.form-icon {
     }
 }
 
-@keyframes pulse {
+@keyframes search-pulse {
     0% {
         -moz-box-shadow: 0 0 0 0 rgba(240, 82, 82, 1);
         box-shadow: 0 0 0 0 rgba(240, 82, 82, 1);
