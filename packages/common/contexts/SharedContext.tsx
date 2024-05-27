@@ -10,9 +10,9 @@ import {
   REFUNDS,
   SectionIds,
   STEP,
-  UserData
-} from "../constants"
-import {useRouter} from "next/router"
+  UserData,
+} from '../constants'
+import { useRouter } from 'next/router'
 import React, {
   createContext,
   Dispatch,
@@ -22,8 +22,8 @@ import React, {
   useEffect,
   useRef,
   useState,
-} from "react"
-import Utils from "../utils"
+} from 'react'
+import Utils from '../utils'
 
 const useValue = () => {
   const router = useRouter()
@@ -36,7 +36,7 @@ const useValue = () => {
   const [dbData, setDbData] = useState({} as DBData)
   const [userEmail, setUserEmail] = useState<any>(null)
   const [userPhone, setUserPhone] = useState<any>(null)
-  const [userIp, setUserIp] = useState<string>("")
+  const [userIp, setUserIp] = useState<string>('')
   const [open, setOpen] = useState<boolean>(false)
   const [fileURL, setFileURL] = useState<PDFTYPE | null>(null)
   const [ready, setReady] = useState(false)
@@ -46,12 +46,12 @@ const useValue = () => {
   const nextButtonRef = useRef<HTMLButtonElement>(null)
   const [step, setStep] = useState<STEP>(STEP.INIT)
   const [utmParams, setUtmParams] = useState({} as Record<string, string>)
-  const [device, setDevice] = useState("")
-  const [selectedAddress, setSelectedAddress] = useState("")
+  const [device, setDevice] = useState('')
+  const [selectedAddress, setSelectedAddress] = useState('')
   const [useAutoComplete, setUseAutoComplete] = useState(false)
   const [showBanner, setShowBanner] = React.useState(true)
   const [currentStepHeight, setCurrentStepHeight] = useState(700)
-  const [emailValidation, setEmailValidation] = useState<Record<"loading" | "isValid" | "proceed", boolean>>({
+  const [emailValidation, setEmailValidation] = useState<Record<'loading' | 'isValid' | 'proceed', boolean>>({
     loading: false,
     isValid: false,
     proceed: false,
@@ -68,23 +68,23 @@ const useValue = () => {
     x: 0,
     y: 0,
     show: false,
-    id: "",
+    id: '',
   })
   const [userData, setUserData] = useState({
-    firstName: "",
-    lastName: "",
-    email: "",
-    postCode: "",
-    address: "",
-    phone: "",
-    day: "",
-    month: "",
-    year: "",
-    signatureData: "",
-    earnings: "" as Earnings,
-    insurance: "",
-    amount: "",
-    employment_status: "" as EmploymentStatus,
+    firstName: '',
+    lastName: '',
+    email: '',
+    postCode: '',
+    address: '',
+    phone: '',
+    day: '',
+    month: '',
+    year: '',
+    signatureData: '',
+    earnings: '' as Earnings,
+    insurance: '',
+    amount: '',
+    employment_status: '' as EmploymentStatus,
   } as UserData)
   const [firstEvents, setFirstEvents] = useState({
     firstName: true,
@@ -111,10 +111,10 @@ const useValue = () => {
     refunds: true,
   })
   const [manualAddr, setManualAddr] = useState({
-    addressLine1: "",
-    addressLine2: "",
-    townOrCity: "",
-    postCode: "",
+    addressLine1: '',
+    addressLine2: '',
+    townOrCity: '',
+    postCode: '',
   } as ManualAddr)
   const [detailsChecked, setDetailsChecked] = useState(false)
   const [stepValid, setStepValid] = useState({} as Record<STEP, boolean>)
@@ -144,14 +144,14 @@ const useValue = () => {
   useEffect(() => {
     if (!!router.query) {
       let utmParams: any = {}
-      Object.keys(router.query).forEach((key) => {
-        if (key.startsWith("utm_")) {
+      Object.keys(router.query).forEach(key => {
+        if (key.startsWith('utm_')) {
           utmParams[key] = router.query[key]
         }
-        if (key === "s") {
-          utmParams["utm_source"] = router.query[key]
+        if (key === 's') {
+          utmParams['utm_source'] = router.query[key]
         }
-        if (key === "open-pdf") {
+        if (key === 'open-pdf') {
           openPdf(router.query[key] as unknown as PDFTYPE)
         }
         setUtmParams(utmParams)
@@ -183,16 +183,16 @@ const useValue = () => {
             if (
               !(
                 refunds[lender][j]?.amount &&
-                Number(refunds[lender][j].amount.replace(/,/g, "")) > 0 &&
-                Number(refunds[lender][j].tax_deduction.replace(/,/g, "")) > 0 &&
+                Number(refunds[lender][j].amount.replace(/,/g, '')) > 0 &&
+                Number(refunds[lender][j].tax_deduction.replace(/,/g, '')) > 0 &&
                 refunds[lender][j]?.year
               )
             ) {
-              scrollToTop(getElementTop(lender + "-" + j + "-" + SectionIds.REFUNDS))
+              scrollToTop(getElementTop(lender + '-' + j + '-' + SectionIds.REFUNDS))
               break parentLoop
             }
             if (j === refunds[lender].length - 1 && !payoutDone[lender]) {
-              scrollToTop(getElementTop(lender + "-" + j + "-" + SectionIds.REFUNDS))
+              scrollToTop(getElementTop(lender + '-' + j + '-' + SectionIds.REFUNDS))
               break parentLoop
             }
           }
@@ -234,26 +234,26 @@ const useValue = () => {
     setFileURL(path)
   }
   const handleFormChange = (key: string, value: string) => {
-    setUserData((prev) => {
+    setUserData(prev => {
       const newData = {
         ...prev,
         [key]: value,
       }
-      localStorage.setItem("usr_data", JSON.stringify(newData))
+      localStorage.setItem('usr_data', JSON.stringify(newData))
       return newData
     })
 
-    setFirstEvents((prev) => ({
+    setFirstEvents(prev => ({
       ...prev,
       [key]: false,
     }))
-    localStorage.setItem("step_valid", JSON.stringify(stepValid))
+    localStorage.setItem('step_valid', JSON.stringify(stepValid))
   }
 
   const checkStepCompleteness = (step: STEP) => {
     switch (step) {
       case STEP.INIT:
-        return brand === Brands.QTC ? !!localStorage.getItem("usr_data") : stepValid[STEP.NAME] && stepValid[STEP.DOB]
+        return brand === Brands.QTC ? !!localStorage.getItem('usr_data') : stepValid[STEP.NAME] && stepValid[STEP.DOB]
       case STEP.EARNINGS:
         return stepValid[STEP.EARNINGS]
       case STEP.LENDERS:
@@ -269,13 +269,11 @@ const useValue = () => {
       case STEP.EMAIL:
         return Utils.validateEmail(userData.email) && emailValidation.isValid
       case STEP.PHONE:
-        return userData.phone?.length === 11 && userData.phone?.startsWith("07")
+        return userData.phone?.length === 11 && userData.phone?.startsWith('07')
       case STEP.DOB:
         return !!(userData.day && userData.month && userData.year)
       case STEP.INSURANCE:
         return stepValid[STEP.INSURANCE]
-      case STEP.SUMMARY:
-        return summaryConfirmed
       default:
         return false
     }
@@ -299,7 +297,7 @@ const useValue = () => {
   }
 
   const scrollToTop = (top?: number) => {
-    setTimeout(() => window.scrollTo({ top: top ?? 0, behavior: "smooth" }), 100)
+    setTimeout(() => window.scrollTo({ top: top ?? 0, behavior: 'smooth' }), 100)
   }
   return {
     scrollToIncompleteSection,
@@ -460,7 +458,7 @@ export interface SharedValue {
   setStepLoading: Dispatch<SetStateAction<boolean>>
   currentStepHeight: number
   setCurrentStepHeight: Dispatch<SetStateAction<number>>
-  emailValidation: Record<"loading" | "isValid" | "proceed", any>
+  emailValidation: Record<'loading' | 'isValid' | 'proceed', any>
   setEmailValidation: Dispatch<SetStateAction<Record<string, any>>>
   refunds: REFUNDS
   setRefunds: Dispatch<SetStateAction<REFUNDS>>

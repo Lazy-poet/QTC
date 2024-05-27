@@ -530,60 +530,53 @@ const ClaimStep = ({ children, step }: Props) => {
         break
       case STEP.SUMMARY:
         setFirstEvents(prev => ({ ...prev, summary: false }))
-        if (summaryConfirmed) {
-          const refund_data = {} as {
-            [year: string]: {
-              amount: string
-              tax_deduction: string
-              gross: string
-              net: string
-            }
+        const refund_data = {} as {
+          [year: string]: {
+            amount: string
+            tax_deduction: string
+            gross: string
+            net: string
           }
-          for (const lender in refunds) {
-            if (lendersData.selectedLenders.includes(lender)) {
-              for (const refund of refunds[lender]) {
-                const lender_year = refund.year
-                const prev_data = refund_data[lender_year] || {
-                  amount: 0,
-                  tax_deduction: 0,
-                }
-                const amount = (+prev_data['amount'] + Number(refund.amount.replace(/,/g, ''))).toFixed(2)
-                const tax_deduction = (
-                  +prev_data['tax_deduction'] + Number(refund.tax_deduction.replace(/,/g, ''))
-                ).toFixed(2)
-                const gross = (+tax_deduction / 0.2).toFixed(2)
-                const net = (+gross - +tax_deduction).toFixed(2)
+        }
+        for (const lender in refunds) {
+          if (lendersData.selectedLenders.includes(lender)) {
+            for (const refund of refunds[lender]) {
+              const lender_year = refund.year
+              const prev_data = refund_data[lender_year] || {
+                amount: 0,
+                tax_deduction: 0,
+              }
+              const amount = (+prev_data['amount'] + Number(refund.amount.replace(/,/g, ''))).toFixed(2)
+              const tax_deduction = (
+                +prev_data['tax_deduction'] + Number(refund.tax_deduction.replace(/,/g, ''))
+              ).toFixed(2)
+              const gross = (+tax_deduction / 0.2).toFixed(2)
+              const net = (+gross - +tax_deduction).toFixed(2)
 
-                refund_data[lender_year] = {
-                  amount,
-                  tax_deduction,
-                  gross,
-                  net,
-                }
+              refund_data[lender_year] = {
+                amount,
+                tax_deduction,
+                gross,
+                net,
               }
             }
           }
-          if (Utils.hasObjectValueChanged(refund_data, dbData.refunds_summary || {})) {
-            const { data, error } = await upsertDetails({
-              refunds_summary: refund_data,
-              refunds_breakdown: refunds,
-              brand: Brands[brand!],
-              email: userEmail,
-            })
-            if (data) {
-              setDbData(data)
-            }
-            if (error) {
-              catchError(error)
-            }
-            proceed = true
-          }
-        } else {
-          if (!summaryConfirmed) {
-            toast(ToastError.SUMMARY_TERMS)
-          }
-          refund_toast()
         }
+        if (Utils.hasObjectValueChanged(refund_data, dbData.refunds_summary || {})) {
+          const { data, error } = await upsertDetails({
+            refunds_summary: refund_data,
+            refunds_breakdown: refunds,
+            brand: Brands[brand!],
+            email: userEmail,
+          })
+          if (data) {
+            setDbData(data)
+          }
+          if (error) {
+            catchError(error)
+          }
+        }
+        setStep(STEP.SIGNATURE)
         break
       case STEP.SIGNATURE:
         setFirstEvents({

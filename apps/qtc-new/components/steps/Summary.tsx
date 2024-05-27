@@ -133,8 +133,9 @@ const Summary = () => {
       <div className="mt-1 flex flex-col items-start gap-3 text-sm" id={SectionIds.SUMMARY_CONFIRM}>
         <p className={'text-sm font-medium'}>
           The information I&apos;ve provided is true and complete to the best of my knowledge. I appoint the Company or
-          its representative as my nominee and request HMRC to recalculate the entire tax year(s). I understand that if
-          my claim is successful, a commission of 48% will be charged on all rebates. I have read and agree to the{' '}
+          its <LinkText text={'representative'} onClick={() => {}} /> as my nominee and request HMRC to recalculate the
+          entire tax year(s). I understand that if my claim is successful, a commission of 48% will be charged on all
+          rebates. I have read and agree to the{' '}
           <LinkText text={'Terms of Engagement'} onClick={() => openPdf(PDFTYPE.TERMS_OF_ENGAGEMENT)} />
         </p>
       </div>
