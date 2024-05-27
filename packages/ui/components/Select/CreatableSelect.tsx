@@ -168,7 +168,7 @@ const CustomCreatableSelect = ({
           multiValueLabel: (base) => ({
             ...base,
             color: theme === THEME.LIGHT ? "#1E429F" : "#A4CAFE",
-            fontSize: "18px",
+            fontSize: "14px",
             fontWeight: 500,
           }),
           placeholder: (base) => ({

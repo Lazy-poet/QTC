@@ -29,7 +29,7 @@ const Chip = ({ color = "blue", ...props }: Props) => {
   const clearBtnClassName = `text-${color}-400 bg-transparent hover:bg-${color}-200 hover:text-${color}-900 dark:hover:bg-${color}-600 dark:hover:text-${color}-300`;
   return (
     <span
-      className={`w-fit gap-2 flex items-center justify-between font-medium  px-3 py-1.5 rounded-full ${chipColorVariants[color]}`}
+      className={`w-fit gap-2 flex items-center justify-between text-sm font-medium  px-3 py-1.5 rounded-full ${chipColorVariants[color]}`}
     >
       {props.label}
       <span
