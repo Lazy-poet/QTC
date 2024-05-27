@@ -97,6 +97,10 @@ input::placeholder,
     color: #6b7280 !important;
 }
 
+.Mui-focused .MuiSelect-select {
+opacity: 1 !important
+}
+
 .mui-select.editable .MuiSelect-select {
     color: #9ca3af !important;
     opacity: 1 !important;
