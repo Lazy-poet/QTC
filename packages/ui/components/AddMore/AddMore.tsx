@@ -12,7 +12,7 @@ const AddMore = (props: Props) => {
                 e.preventDefault()
                props.onClick()
             }}
-            className={`flex w-fit flex-shrink-0 items-center text-base font-medium text-primary-600 dark:text-primary-500  ${props.disabled ? 'cursor-not-allowed text-[currentColor] no-underline opacity-50 dark:text-[currentColor]' : 'underline'}`}
+            className={`flex w-fit flex-shrink-0 items-center text-base font-medium text-blue-600 dark:text-blue-500  ${props.disabled ? 'cursor-not-allowed text-[currentColor] no-underline opacity-50 dark:text-[currentColor]' : 'underline'}`}
         >
             <svg
                 width="16"
