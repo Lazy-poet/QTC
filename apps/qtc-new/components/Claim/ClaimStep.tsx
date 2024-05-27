@@ -15,6 +15,7 @@ import Utils, { toast } from '@qtc-repo/common/utils'
 import { isValid } from 'postcode'
 import dynamic from 'next/dynamic'
 import { upsertDetails } from '../../lib/utils'
+import SslSecure from '@qtc-repo/ui/components/Form/SslSecure'
 
 type Props = {
   children: React.ReactNode
@@ -656,14 +657,15 @@ const ClaimStep = ({ children, step }: Props) => {
           {step === STEP.STORYBOOK_SHELL ? (
             <div className={'h-16 w-full rounded-lg bg-gray-200 dark:bg-gray-700 md:h-20'} />
           ) : (
-            <NextButton
-              onClick={nextStep}
-              timer={brand === Brands.QTC ? QTC_NEXT_BUTTON_TIMERS[step] : ACG_NEXT_BUTTON_TIMERS[step]}
-              buttonRef={nextButtonRef}
-              loading={stepLoading}
-              label={NEXT_BUTTON_TEXTS[step]}
-              helper={NEXT_BUTTON_HELPERS(step, openPdf)}
-            />
+              <NextButton
+                onClick={nextStep}
+                timer={brand === Brands.QTC ? QTC_NEXT_BUTTON_TIMERS[step] : ACG_NEXT_BUTTON_TIMERS[step]}
+                buttonRef={nextButtonRef}
+                loading={stepLoading}
+                label={NEXT_BUTTON_TEXTS[step]}
+                helper={NEXT_BUTTON_HELPERS(step, openPdf)}
+                secure
+              />
           )}
         </div>
       )}

@@ -13,6 +13,7 @@ import Feature2 from '@qtc-repo/assets/images/feature-2.png'
 import Feature3 from '@qtc-repo/assets/images/feature-3.png'
 import Feature4 from '@qtc-repo/assets/images/feature-4.png'
 import { upsertDetails } from '../lib/utils'
+import SslSecure from '@qtc-repo/ui/components/Form/SslSecure'
 
 export const _data = [
   {
@@ -192,6 +193,7 @@ const HeroSection = () => {
                   timer={'It only takes a minute!'}
                   label={'Start now'}
                   loading={stepLoading}
+                  secure
                 />
               </div>
               <TempDetails />

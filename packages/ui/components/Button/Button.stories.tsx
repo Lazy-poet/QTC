@@ -14,6 +14,7 @@ const meta: Meta<typeof Button> = {
     timer: "60 seconds remaining",
     onClick: () => {},
     buttonRef: undefined,
+    secure: true
   },
   argTypes: {
     buttonRef: {

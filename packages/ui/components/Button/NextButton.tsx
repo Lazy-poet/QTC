@@ -1,50 +1,60 @@
-import InputHelper from "../Form/InputHelper";
-import SslSecure from "../Form/SslSecure";
-import { MouseEvent, MutableRefObject } from "react";
+import InputHelper from '../Form/InputHelper'
+import SslSecure from '../Form/SslSecure'
+import { MouseEvent, MutableRefObject } from 'react'
 
 type Props = {
-  /**Button Click handler */
-  onClick: (e: MouseEvent<HTMLButtonElement>) => void;
-  /**Value used for the timer displayed on the button */
-  timer?: string;
-  /**The text shown on button */
-  label: string;
-  /**Optional helper text for button */
-  helper?: string | any;
-  /**Ref object for button */
-  buttonRef?: MutableRefObject<HTMLButtonElement | null>;
-  /**Boolean value indicating if to show button in its loading state or not */
-  loading?: boolean;
-};
+  /**
+   * Button Click handler 
+   */
+  onClick: (e: MouseEvent<HTMLButtonElement>) => void
+  /**
+   * Value used for the timer displayed on the button 
+   */
+  timer?: string
+  /**
+   * The text shown on button 
+   */
+  label: string
+  /**
+   * Optional helper text for button 
+   */
+  helper?: string | any
+  /**
+   * Ref object for button
+   */
+  buttonRef?: MutableRefObject<HTMLButtonElement | null>
+  /**
+   * Boolean value indicating if to show button in its loading state or not
+   *
+   */
+  loading?: boolean
+  /**
+   * boolean value indicating if to show ssl secure logo at the bottom of the button
+   */
+  secure?: boolean
+}
 
-const NextButton = ({
-  onClick,
-  timer = "",
-  label = "Next",
-  helper = "",
-  buttonRef,
-  loading,
-}: Props) => {
+const NextButton = ({ onClick, timer = '', label = 'Next', helper = '', buttonRef, loading, secure }: Props) => {
   return (
-    <div className="w-full text-gray-500 px-1">
-      <ul className="grid gap-6 w-full md:grid-cols-2">
+    <div className="w-full px-1 text-gray-500">
+      <ul className="grid w-full gap-6 md:grid-cols-2">
         <li className="md:col-span-2">
           <div>
             <button
               {...(buttonRef && { ref: buttonRef })}
               id="btnNext"
-              className="inline-flex justify-between items-center p-5 w-full focus:outline-none text-white ring-[#00A400] bg-[#00A400] hover:bg-[#00A100] focus:ring-4 focus:ring-green-300 font-medium rounded-lg dark:bg-[#00A400] dark:hover:bg-[#00A100] dark:focus:ring-green-800"
+              className="inline-flex w-full items-center justify-between rounded-lg bg-[#00A400] p-5 font-medium text-white ring-[#00A400] hover:bg-[#00A100] focus:outline-none focus:ring-4 focus:ring-green-300 dark:bg-[#00A400] dark:hover:bg-[#00A100] dark:focus:ring-green-800"
               onClick={onClick}
             >
               <div className="flex-grow">
-                <div className="w-full flex flex-col justify-center items-center text-lg font-semibold">
+                <div className="flex w-full flex-col items-center justify-center text-lg font-semibold">
                   <div className="flex items-center">
                     {loading ? (
                       <>
                         <svg
                           aria-hidden="true"
                           role="status"
-                          className="inline w-5 h-5 me-2.5 text-white animate-spin"
+                          className="me-2.5 inline h-5 w-5 animate-spin text-white"
                           viewBox="0 0 100 101"
                           fill="none"
                           xmlns="http://www.w3.org/2000/svg"
@@ -65,7 +75,7 @@ const NextButton = ({
                     )}
                   </div>
                   {timer && (
-                    <div className="flex justify-center items-center space-x-2 text-sm font-medium">
+                    <div className="flex items-center justify-center space-x-2 text-sm font-medium">
                       <svg
                         width="14"
                         height="14"
@@ -86,7 +96,7 @@ const NextButton = ({
               </div>
               <svg
                 aria-hidden="true"
-                className="ml-3 w-6 h-6"
+                className="ml-3 h-6 w-6"
                 fill="currentColor"
                 viewBox="0 0 20 20"
                 xmlns="http://www.w3.org/2000/svg"
@@ -98,12 +108,12 @@ const NextButton = ({
                 ></path>
               </svg>
             </button>
-            {helper && <InputHelper>{helper}</InputHelper>}
+            {secure ? <SslSecure /> : helper ? <InputHelper>{helper}</InputHelper> : null}
           </div>
         </li>
       </ul>
     </div>
-  );
-};
+  )
+}
 
-export default NextButton;
+export default NextButton
