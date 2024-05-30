@@ -123,5 +123,14 @@ module.exports = {
     "prefer-named-capture-group": "off",
     "@typescript-eslint/consistent-indexed-object-style": "off",
     "import/no-extraneous-dependencies": "off",
+    "react/no-unknown-property": [
+      2,
+      {
+        "ignore": [
+          "jsx",
+          "global",
+        ]
+      }
+    ]
   },
 };

@@ -99,7 +99,6 @@ export default function Home(props: HomeProps) {
     setStep,
     getNextStep,
     fileURL,
-    setBrand,
     setLendersData,
     setRefunds,
     setPayoutDone,
@@ -109,7 +108,6 @@ export default function Home(props: HomeProps) {
     setSummaryConfirmed,
     emailValidation,
     userData,
-    showBackdrop,
     setShowBackdrop,
   } = useSystemValues()
   const { ValidateEmail } = useEmailValidator()
