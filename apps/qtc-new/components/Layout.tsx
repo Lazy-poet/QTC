@@ -46,7 +46,7 @@ const Layout = ({ children, ...customMeta }: LayoutProps) => {
 
   const { step } = useSystemValues()
   return (
-    <div className={`${font.variable} flex min-h-screen w-full flex-col justify-start font-sans `}>
+    <div className={`flex min-h-screen w-full flex-col justify-start`}>
       <Head>
         <link rel="icon" href="/images/favicon120.png" key="favicon" />
         <link rel="canonical" href={`${url}${asPath}`} key="canonical" />
@@ -69,20 +69,32 @@ const Layout = ({ children, ...customMeta }: LayoutProps) => {
         <meta name="description" content={meta.description} key="description" />
         {meta.date && <meta property="article:published_time" content={meta.date} />}
         <title key="title">{meta.title}</title>
+        <style jsx global>{`
+          html {
+            font-family: ${font.style.fontFamily};
+          }
+        `}</style>
       </Head>
-      <ThemeProvider theme={muiTheme}>
-        {step === STEP.INIT && (
-          <>
-            {/* <Banner /> */}
-            <Header theme={theme} />
-          </>
-        )}
-        <Main>
-          <MarketingBanner />
-          {children}
-        </Main>
-        <Footer theme={theme} />
-      </ThemeProvider>
+      <body>
+        <style jsx global>{`
+          html {
+            font-family: ${font.style.fontFamily};
+          }
+        `}</style>
+        <ThemeProvider theme={muiTheme}>
+          {step === STEP.INIT && (
+            <>
+              {/* <Banner /> */}
+              <Header theme={theme} />
+            </>
+          )}
+          <Main>
+            <MarketingBanner />
+            {children}
+          </Main>
+          <Footer theme={theme} />
+        </ThemeProvider>
+      </body>
     </div>
   )
 }

@@ -10,19 +10,24 @@ export const withProvidersDecorator: Decorator = (Story, context) => {
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
       <ValueProvider>
-        <div
-          className={`${font.className} bg-white font-sans dark:bg-gray-900`}
-          style={{
-            height: "fit-content",
-            width: "100%",
-              padding: '16px',
-              margin: "auto",
-            position: "relative",
-            transform: "scale(1)",
-          }}
-        >
-          <Story {...context} />
-        </div>
+          <div
+              className={`bg-white dark:bg-gray-900`}
+              style={{
+                  height: "fit-content",
+                  width: "100%",
+                  padding: '16px',
+                  margin: "auto",
+                  position: "relative",
+                  transform: "scale(1)",
+              }}
+          >
+              <style jsx global>{`
+                  html {
+                      font-family: ${font.style.fontFamily};
+                  }
+              `}</style>
+              <Story {...context} />
+          </div>
       </ValueProvider>
     </LocalizationProvider>
   )

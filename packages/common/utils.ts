@@ -1,5 +1,11 @@
 import {REFUNDS, ToastError} from "./constants";
 import {toast as SonnerToast} from "sonner";
+import {ClassValue, clsx} from "clsx";
+import {twMerge} from "tailwind-merge";
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs))
+}
 
 export const validateEmail = (e: string) => {
   return /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,3}$/i.test(e);
