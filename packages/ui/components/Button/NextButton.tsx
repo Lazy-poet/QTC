@@ -36,7 +36,7 @@ type Props = {
 
 const NextButton = ({ onClick, timer = '', label = 'Next', helper = '', buttonRef, loading, secure }: Props) => {
   return (
-    <div className="w-full px-1 text-gray-500">
+    <div className="w-full text-gray-500">
       <ul className="grid w-full gap-6 md:grid-cols-2">
         <li className="md:col-span-2">
           <div>

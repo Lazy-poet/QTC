@@ -59,6 +59,8 @@ const Summary = () => {
     tableMenuPosition,
     setLendersData,
     setRefunds,
+    setPayoutDone,
+    setFirstEvents,
   } = useSystemValues()
 
   const saveToLocalStorage = (data: boolean) => {
@@ -75,10 +77,24 @@ const Summary = () => {
     if (step === STEP.SUMMARY && !lendersData.selectedLenders.length) {
       setStep(STEP.LENDERS)
       setEditingSummary(true)
+      setFirstEvents(f => ({ ...f, refunds: true }))
     }
     //eslint-disable-next-line
   }, [lendersData])
 
+  const onDelete = (id: string) => {
+    const [lender, year] = id.split('-')
+    refunds[lender] = refunds[lender].filter(({ year: payout_year }) => payout_year?.toString() !== year?.toString())
+    if (refunds[lender].length === 0) {
+      setPayoutDone(p => ({ ...p, [lender]: false }))
+      setLendersData({
+        ...lendersData,
+        selectedLenders: lendersData.selectedLenders.filter(l => l !== lender),
+      })
+    }
+
+    setRefunds({ ...refunds })
+  }
   return (
     <div className="grid gap-5">
       <UserDetailsTable
@@ -90,44 +106,55 @@ const Summary = () => {
       />
       {Utils.isObjectFilled(refunds) && (
         <>
-          <ClaimTable
-            rows={Object.keys(refunds).reduce(
-              (result, key) => {
-                for (const { amount, year, tax_deduction, id } of refunds[key]) {
-                  result.push({
-                    Lender: key,
-                    Payout: amount,
-                    Year: year,
-                    Tax: tax_deduction,
-                    id,
-                  })
-                }
-                return result
-              },
-              [] as ({ id: string } & Record<string, any>)[]
-            )}
-            columns={['Lender', 'Year', 'Payout', 'Tax']}
-          />
-          <DropdownMenu
-            onEdit={() => {
-              setEditingSummary(true)
-              setStep(STEP?.REFUNDS)
-            }}
-            onDelete={() => {
-              const [lender, year] = tableMenuPosition.id.split('-')
-              refunds[lender] = refunds[lender].filter(
-                ({ year: payout_year }) => payout_year?.toString() !== year?.toString()
-              )
-              if (refunds[lender].length === 0) {
-                setLendersData({
-                  ...lendersData,
-                  selectedLenders: lendersData.selectedLenders.filter(l => l !== lender),
-                })
-              }
+          <div className="hidden table:table">
+            <ClaimTable
+              rows={Object.keys(refunds).reduce(
+                (result, key) => {
+                  for (const { amount, year, tax_deduction, id } of refunds[key]) {
+                    result.push({
+                      Lender: key,
+                      Payout: amount,
+                      Year: year,
+                      Tax: tax_deduction,
+                      id,
+                    })
+                  }
+                  return result
+                },
+                [] as ({ id: string } & Record<string, any>)[]
+              )}
+              columns={['Lender', 'Year', 'Payout', 'Tax']}
+              onEdit={() => {
+                setEditingSummary(true)
+                setStep(STEP?.REFUNDS)
+              }}
+              onDelete={(id: string) => onDelete(id)}
+            />
+          </div>
 
-              setRefunds({ ...refunds })
-            }}
-          />
+          <div className="table:hidden">
+            <ClaimTable
+              rows={Object.keys(refunds).reduce(
+                (result, key) => {
+                  for (const { amount, year, tax_deduction, id } of refunds[key]) {
+                    result.push({
+                      Lender: key,
+                      'Tax deduction': `${year}, ￡${tax_deduction}`,
+                      id,
+                    })
+                  }
+                  return result
+                },
+                [] as ({ id: string } & Record<string, any>)[]
+              )}
+              columns={['Lender', 'Tax deduction']}
+              onEdit={() => {
+                setEditingSummary(true)
+                setStep(STEP?.REFUNDS)
+              }}
+              onDelete={(id: string) => onDelete(id)}
+            />
+          </div>
         </>
       )}
       <div className="mt-1 flex flex-col items-start gap-3 text-sm" id={SectionIds.SUMMARY_CONFIRM}>

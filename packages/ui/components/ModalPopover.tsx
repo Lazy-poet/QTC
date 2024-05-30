@@ -1,11 +1,11 @@
-import {ReactNode, useEffect, useRef} from 'react';
+import { ReactNode, useEffect, useRef } from 'react'
 
 type Props = {
-    content: ReactNode,
-    show: boolean
+  content: ReactNode
+  show: boolean
 }
-const ReusablePopover = ({content, show}: Props) => {
-    const popoverRef = useRef<HTMLDivElement>(null);
+const ReusablePopover = ({ content, show }: Props) => {
+  const popoverRef = useRef<HTMLDivElement>(null)
 
 
     useEffect(() => {
@@ -17,21 +17,21 @@ const ReusablePopover = ({content, show}: Props) => {
         }
     }, [show, popoverRef.current]);
     if (!show) return null
-    return (
-        <>
+  return (
+    <>
             <div ref={popoverRef} data-popover={'true'}>
-                {content}
-            </div>
-            <style jsx>{`
-                [popover] {
-                    display: none;
-                }
+        {content}
+      </div>
+      <style jsx>{`
+        [popover] {
+          display: none;
+        }
 
-                [popover-open] {
-                    display: block;
-                }
-            `}</style>
-        </>
+        [popover-open] {
+          display: block;
+        }
+      `}</style>
+    </>
     );
 };
 

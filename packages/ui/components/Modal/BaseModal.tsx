@@ -49,11 +49,11 @@ const BaseModal = ({size = 'default', ...props}: Props) => {
               } overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full`}
       >
             <div
-                className="bg-gray-900/50 dark:bg-gray-900/80 fixed inset-0 h-screen w-screen top-0 left-0 backdrop-blur"/>
+                className="bg-gray-900/50 dark:bg-gray-900/60 fixed inset-0 h-screen w-screen top-0 left-0 backdrop-blur"/>
             <div className={`relative w-full ${sizes[size]} p-4 max-h-full`}>
-          <div className="relative w-full bg-white rounded-lg shadow dark:bg-gray-700">
+          <div className="relative w-full bg-white rounded-lg shadow dark:bg-gray-900">
             <div
-                className="flex items-center z-10 justify-between p-4 md:p-5 border-b rounded-t dark:border-gray-600 sticky top-0 left-0 bg-white dark:bg-gray-700">
+                className="flex items-center z-10 justify-between p-4 md:p-5 border-b rounded-t dark:border-gray-600 sticky top-0 left-0 bg-white dark:bg-gray-900">
               <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
                 {props.title}
               </h3>

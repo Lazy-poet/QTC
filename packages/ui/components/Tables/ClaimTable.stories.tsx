@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type {Meta, StoryObj} from "@storybook/react";
 import ClaimTable from "./ClaimTable";
 import DropdownMenu from "../Dropdown/Dropdown";
 
@@ -14,6 +14,10 @@ const meta: Meta<typeof ClaimTable> = {
       control: false,
     },
   },
+  args: {
+    onEdit: () => {},
+    onDelete: id => {}
+  }
 };
 
 type Story = StoryObj<typeof ClaimTable>;
@@ -44,11 +48,19 @@ const args = {
     },
   ],
 };
+const mobileArgs = {
+  columns:['Lender', 'Tax deduction'],
+  rows: args.rows.map(({Lender, Year, Tax, id}) => ({
+    Lender,
+    'Tax deduction': `${Year}, ￡${Tax}`,
+    id,
+  })),
+};
 export const Default: Story = {
   render: (args) => (
     <>
-      <ClaimTable {...args} />
-      <DropdownMenu onEdit={() => {}} onDelete={() => {}} />
+      <div className={'hidden w-full table:table'}><ClaimTable {...args} /></div>
+      <div className="table:hidden"><ClaimTable {...args} {...mobileArgs} /></div>
     </>
   ),
   args,

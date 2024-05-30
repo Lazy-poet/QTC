@@ -72,10 +72,10 @@ const CurrencyTextField = (props: Props) => {
           name="currency"
           id={props.id}
           className="
-              block rounded-lg border-2
-              border-gray-300 bg-transparent text-center
+              focus:border-primary-600 focus:ring-primary-600 block
+              rounded-lg border-2 border-gray-300
+              bg-transparent text-center
               text-base text-gray-900
-              focus:border-primary-600 focus:ring-primary-600
               dark:border-gray-600 dark:text-white dark:placeholder-gray-500
               dark:placeholder-opacity-75
               "

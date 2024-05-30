@@ -1,4 +1,6 @@
 import { STEP } from "@qtc-repo/common/constants";
+import {Card, CardContent, CardHeader, CardTitle} from "../shadcn/card";
+import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from "../shadcn/table";
 
 type Props = {
   /**
@@ -15,91 +17,77 @@ type Props = {
 };
 const UserDetailsTable = ({ rows, onEdit }: Props) => {
   return (
-    <>
-      <div className={"hidden table:block"}>
-        <h3 className="font-semibold text-gray-900 text-lg dark:text-white mb-2">
-          Your details
-        </h3>
-        <div className="relative">
-          <table className="w-full whitespace-nowrap text-left text-gray-500 dark:text-gray-400">
-            <tbody>
-              {rows.map((row) => {
-                return (
-                  <tr
-                    key={`${row.key}`}
-                    className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 grid grid-cols-[150px_1fr_auto]"
-                  >
-                    <th
-                      scope="row"
-                      className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
-                    >
-                      {row.key}
-                    </th>
-                    <td className="px-6 py-4 truncate">{row.value}</td>
-                    <td className="px-6 py-4 text-center">
-                      <a
-                        onClick={(e) => {
-                          e.preventDefault();
-                          onEdit(row);
-                        }}
-                        className="cursor-pointer font-medium text-blue-600 dark:text-blue-500 hover:underline text-center block text-base"
-                      >
-                        Edit
-                      </a>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <MobileUserDetails rows={rows} onEdit={onEdit} />
-    </>
+        <Card>
+            <CardHeader>
+                <CardTitle className={'text-lg'}>Your details</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <Table className={'hidden table:table'}>
+                    <TableBody>
+                        {rows.map((row) => {
+                            return (
+                                <TableRow
+                                    key={`${row.key}`}
+                                >
+                                    <TableHead
+                                        scope="row"
+                                        className="font-medium "
+                                    >
+                                        {row.key}
+                                    </TableHead>
+                                    <TableCell className="truncate">{row.value}</TableCell>
+                                    <TableCell className="ext-center">
+                                        <a
+                                            onClick={(e) => {
+                                                e.preventDefault();
+                                                onEdit(row);
+                                            }}
+                                            className="cursor-pointer font-medium text-blue-600 dark:text-blue-500 hover:underline text-center block"
+                                        >
+                                            Edit
+                                        </a>
+                                    </TableCell>
+                                </TableRow>
+                            );
+                        })}
+                    </TableBody>
+                </Table>
+                <MobileUserDetails rows={rows} onEdit={onEdit} />
+            </CardContent>
+        </Card>
   );
 };
 
 const MobileUserDetails = ({ rows, onEdit }: Props) => {
   return (
-    <div className={"table:hidden"}>
-      <h3 className="font-semibold text-gray-900 text-lg dark:text-white mb-2">
-        Your details
-      </h3>
-      <div className="grid gap-4 sm:gap-6">
-        <dl className="border border-gray-200 rounded-lg dark:border-gray-700 bg-white dark:bg-gray-800 max-w-[calc(100vw-40px)] sm:max-w-[calc(100vw-72px)]">
+    <Table className={"table:hidden"}>
+      <TableBody>
           {rows.map((row, index) => {
             return (
-              <div
-                className={`relative py-4 ${
-                  index === rows.length - 1 ? "" : " border-b "
-                } dark:border-gray-700`}
-                key={row.key}
-              >
-                <div className={"px-6 "}>
-                  <dt className="mb-2 font-medium text-gray-900 dark:text-white ">
-                    {row.key}
-                  </dt>
-                  <dd className="leading-none text-gray-500 dark:text-gray-400 mx-w-5/6 truncate pr-6">
-                    {row.value}
-                  </dd>
-                </div>
-                <div className={`absolute top-1/2 -translate-y-1/2 right-4`}>
+              <TableRow>
+                  <TableCell>
+                      <div className="font-medium text-muted-foreground">{row.key}</div>
+                      <div className="text-sm  md:inline truncate">
+                          {row.value}
+                      </div>
+                  </TableCell>
+                  <TableCell>
                   <a
                     onClick={(e) => {
                       e.preventDefault();
                       onEdit(row);
                     }}
-                    className="cursor-pointer font-medium text-blue-600 dark:text-blue-500 hover:underline text-center block text-base"
+                    className="cursor-pointer font-medium text-blue-600 dark:text-blue-500 hover:underline text-center block"
                   >
                     Edit
                   </a>
-                </div>
-              </div>
+                  </TableCell>
+
+              </TableRow>
             );
           })}
-        </dl>
-      </div>
-    </div>
+      </TableBody>
+    </Table>
   );
 };
 

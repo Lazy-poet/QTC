@@ -3,7 +3,16 @@ import { useRouter } from 'next/router'
 import BaseModal from '@qtc-repo/ui/components/Modal/BaseModal'
 import { PDFTYPE } from '@qtc-repo/common/constants'
 import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '../ui/table'
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@qtc-repo/ui/components/shadcn/table'
+import { Card, CardContent } from '@qtc-repo/ui/components/shadcn/card'
 
 const PurposeDetailsData = [
   {
@@ -64,28 +73,32 @@ const PurposeDetailsData = [
 
 const PurposeDetailsTable = () => {
   return (
-    <Table>
-      <TableCaption className={'text-left italic'}>
-        *Under the Privacy and Electronic Communications (EC Directive) Regulations 2003 (PECR), we send such emails
-        based on the existing customer (soft opt-in) exemption.
-      </TableCaption>
-      <TableHeader>
-        <TableRow>
-          <TableHead className={'w-1/3'}>Purpose</TableHead>
-          <TableHead className={'w-1/3'}>Details</TableHead>
-          <TableHead className={'w-1/3'}>Legal Basis</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {PurposeDetailsData.map((data, index) => (
-          <TableRow key={`${index}-${data.purpose}`}>
-            <TableCell className="font-medium">{data.purpose}</TableCell>
-            <TableCell>{data.details}</TableCell>
-            <TableCell>{data.legalBasis}</TableCell>
-          </TableRow>
-        ))}
-      </TableBody>
-    </Table>
+    <Card>
+      <CardContent>
+        <Table>
+          <TableCaption className={'text-left italic'}>
+            *Under the Privacy and Electronic Communications (EC Directive) Regulations 2003 (PECR), we send such emails
+            based on the existing customer (soft opt-in) exemption.
+          </TableCaption>
+          <TableHeader>
+            <TableRow>
+              <TableHead className={'w-1/3'}>Purpose</TableHead>
+              <TableHead className={'w-1/3'}>Details</TableHead>
+              <TableHead className={'w-1/3'}>Legal Basis</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {PurposeDetailsData.map((data, index) => (
+              <TableRow key={`${index}-${data.purpose}`}>
+                <TableCell className="font-medium">{data.purpose}</TableCell>
+                <TableCell>{data.details}</TableCell>
+                <TableCell>{data.legalBasis}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </CardContent>
+    </Card>
   )
 }
 const COOKIES_PURPOSE_TABLE_DATA = [
@@ -174,22 +187,26 @@ const COOKIES_PURPOSE_TABLE_DATA = [
 ]
 const CookiePurposeTable = () => {
   return (
-    <Table>
-      <TableHeader>
-        <TableRow>
-          <TableHead className={'w-1/3'}>Cookie</TableHead>
-          <TableHead className={'w-2/3'}>Purpose</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {COOKIES_PURPOSE_TABLE_DATA.map((data, index) => (
-          <TableRow key={`${index}-${data.purpose}`}>
-            <TableCell className="font-medium">{data.cookie}</TableCell>
-            <TableCell>{data.purpose}</TableCell>
-          </TableRow>
-        ))}
-      </TableBody>
-    </Table>
+    <Card>
+      <CardContent>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead className={'w-1/3'}>Cookie</TableHead>
+              <TableHead className={'w-2/3'}>Purpose</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {COOKIES_PURPOSE_TABLE_DATA.map((data, index) => (
+              <TableRow key={`${index}-${data.purpose}`}>
+                <TableCell className="font-medium">{data.cookie}</TableCell>
+                <TableCell>{data.purpose}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </CardContent>
+    </Card>
   )
 }
 const ModalBody = (
