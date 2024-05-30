@@ -43,7 +43,7 @@ const Checkbox = (props: Props) => {
         id={props.id}
         type="checkbox"
         checked={props.checked}
-        className={`checkbox-item  w-4 h-4 focus:ring-2 rounded dark:bg-gray-700 bg-gray-100 border-gray-300 dark:border-gray-600 ${
+        className={`checkbox-item w-4 h-4 focus:ring-2 rounded dark:bg-gray-700 bg-gray-100 border-gray-300 dark:border-gray-600 ${
           props.error ? "error" : "focus:ring-blue-500 dark:focus:ring-blue-600"
         } text-blue-600  dark:ring-offset-gray-800 cursor-pointer`}
         onChange={(e) => {

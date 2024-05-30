@@ -89,10 +89,6 @@
     display: inline-flex !important;
 }
 
-.checkbox-item {
-    border-radius: 8px;
-}
-
 .checkbox-item.success {
     background: #f3faf7;
     border: 1px solid #0e9f6e;
