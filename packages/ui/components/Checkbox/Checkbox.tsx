@@ -30,7 +30,7 @@ type Props = {
 };
 
 const Checkbox = (props: Props) => {
-  const [checked, setChecked] = useState<boolean>(false);
+  const [checked, setChecked] = useState<boolean>(props.checked);
   return (
     <div
       className="flex items-start w-fit"

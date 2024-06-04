@@ -1,6 +1,6 @@
 import InputHelper from '../Form/InputHelper'
 import SslSecure from '../Form/SslSecure'
-import { MouseEvent, MutableRefObject } from 'react'
+import {MouseEvent, MutableRefObject} from 'react'
 
 type Props = {
   /**
@@ -32,9 +32,22 @@ type Props = {
    * boolean value indicating if to show ssl secure logo at the bottom of the button
    */
   secure?: boolean
+  /**
+   * id to assign to button
+   */
+  id?: string
 }
 
-const NextButton = ({ onClick, timer = '', label = 'Next', helper = '', buttonRef, loading, secure }: Props) => {
+const NextButton = ({
+                      onClick,
+                      timer = '',
+                      label = 'Next',
+                      helper = '',
+                      buttonRef,
+                      loading,
+                      secure,
+                      id = 'btnNext'
+                    }: Props) => {
   return (
     <div className="w-full text-gray-500">
       <ul className="grid w-full gap-6 md:grid-cols-2">
@@ -42,7 +55,7 @@ const NextButton = ({ onClick, timer = '', label = 'Next', helper = '', buttonRe
           <div>
             <button
               {...(buttonRef && { ref: buttonRef })}
-              id="btnNext"
+              id={id}
               className="inline-flex w-full items-center justify-between rounded-lg bg-[#00A400] p-5 font-medium text-white ring-[#00A400] hover:bg-[#00A100] focus:outline-none focus:ring-4 focus:ring-green-300 dark:bg-[#00A400] dark:hover:bg-[#00A100] dark:focus:ring-green-800"
               onClick={onClick}
             >

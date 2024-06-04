@@ -68,7 +68,6 @@ module.exports = {
     "react/function-component-definition": "off",
     "@typescript-eslint/no-unsafe-argument": "off",
     "@typescript-eslint/no-non-null-assertion": "off",
-    "react/no-array-index-key": "off",
     "@typescript-eslint/prefer-reduce-type-parameter": "off",
     "@typescript-eslint/no-unnecessary-type-assertion": "off",
     "jsx-a11y/no-noninteractive-element-interactions": "off",
@@ -78,7 +77,6 @@ module.exports = {
     "no-implicit-coercion": "off",
     "react/self-closing-comp": "off",
     "@typescript-eslint/no-unsafe-assignment": "off",
-    "react/no-array-index-key": "off",
     "import/order": "off",
     "@typescript-eslint/consistent-type-import": "off",
     "no-nested-ternary": "off",
@@ -131,6 +129,6 @@ module.exports = {
           "global",
         ]
       }
-    ]
+    ],
   },
 };

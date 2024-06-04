@@ -26,8 +26,18 @@ export const calculateTaxDeduction = (value: string) => {
 }
 
 const Refunds = () => {
-  const { setStepValid, lendersData, refunds, setRefunds, step, setStep, payoutDone, setPayoutDone, firstEvents } =
-    useSystemValues()
+  const {
+    stepValid,
+    setStepValid,
+    lendersData,
+    refunds,
+    setRefunds,
+    step,
+    setStep,
+    payoutDone,
+    setPayoutDone,
+    firstEvents,
+  } = useSystemValues()
   const [showModal, setShowModal] = useState(false)
 
   const can_proceed =
@@ -72,6 +82,27 @@ const Refunds = () => {
     localStorage.setItem('payout_done', JSON.stringify(payoutDone))
     //eslint-disable-next-line
   }, [refunds, payoutDone])
+  const scrollToNextSection = (lender_index: number) => {
+    let scroll_point_found = false
+    for (const lender of lendersData.selectedLenders.slice(lender_index + 1)) {
+      for (let j = 0; j < refunds[lender].length; j++) {
+        if (!Utils.validateRefund(refunds[lender][j])) {
+          Utils.scrollToTop(Utils.getElementTop(lender + '-' + j + '-' + SectionIds.REFUNDS))
+          scroll_point_found = true
+          break
+        }
+        if (j === refunds[lender].length - 1 && !payoutDone[lender]) {
+          Utils.scrollToTop(Utils.getElementTop(lender + '-' + j + '-' + SectionIds.REFUNDS))
+          scroll_point_found = true
+          break
+        }
+      }
+    }
+
+    if (!scroll_point_found) {
+      Utils.scrollToTop(Utils.getElementTop('btnNext-' + step))
+    }
+  }
   return (
     <div className="grid gap-5">
       {lendersData.selectedLenders.map((lender, index) => (
@@ -90,11 +121,7 @@ const Refunds = () => {
           <div className={'flex flex-col gap-4'}>
             <AddMore
               disabled={refunds[lender].length === 5}
-              label={
-                <>
-                  Add another payout for <strong>{lender}</strong>
-                </>
-              }
+              label={<>Add another</>}
               onClick={() => {
                 if (refunds[lender].length === 5) {
                   return
@@ -125,6 +152,9 @@ const Refunds = () => {
                   ...payoutDone,
                   [lender]: checked && refunds[lender].length < 5,
                 })
+                if (checked) {
+                  setTimeout(() => scrollToNextSection(index), 0)
+                }
               }}
               label={
                 <span className="text-base">
