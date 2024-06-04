@@ -1,6 +1,5 @@
 import type {Meta, StoryObj} from "@storybook/react";
 import ClaimTable from "./ClaimTable";
-import DropdownMenu from "../Dropdown/Dropdown";
 
 const meta: Meta<typeof ClaimTable> = {
   title: "Components/Tables/Claim Table",
@@ -16,7 +15,7 @@ const meta: Meta<typeof ClaimTable> = {
   },
   args: {
     onEdit: () => {},
-    onDelete: id => {}
+    onDelete: _ => {}
   }
 };
 
@@ -26,33 +25,34 @@ const args = {
   columns: ["Lender", "Year", "Payout", "Tax"],
   rows: [
     {
-      Lender: "Lender 1",
+      Lender: "Bank Lender 1",
       Payout: "45.00",
-      Year: 2019,
+      Year: 'Before 2019',
       Tax: "4.28",
-      id: "Lender 1-2019",
+      id: "Lender 1-Before 2019",
     },
     {
-      Lender: "Lender 1",
+      Lender: "Lender 2",
       Payout: "90.00",
-      Year: 2020,
+      Year: 2019,
       Tax: "8.56",
-      id: "Lender 1-2020",
+      id: "Lender 1-2019",
     },
     {
       Lender: "Lender 2",
       Payout: "213.00",
-      Year: 2019,
+      Year: 2020,
       Tax: "20.28",
-      id: "Lender 2-2019",
+      id: "Lender 2-2020",
     },
   ],
 };
 const mobileArgs = {
-  columns:['Lender', 'Tax deduction'],
+  columns:['Lender', 'Year', 'Tax'],
   rows: args.rows.map(({Lender, Year, Tax, id}) => ({
     Lender,
-    'Tax deduction': `${Year}, ￡${Tax}`,
+    'Tax': `￡${Tax}`,
+    Year,
     id,
   })),
 };

@@ -26,17 +26,8 @@ export const calculateTaxDeduction = (value: string) => {
 }
 
 const Refunds = () => {
-  const {
-    setStepValid,
-    lendersData,
-    refunds,
-    setRefunds,
-    step,
-    setStep,
-    payoutDone,
-    setPayoutDone,
-    firstEvents,
-  } = useSystemValues()
+  const { setStepValid, lendersData, refunds, setRefunds, step, setStep, payoutDone, setPayoutDone, firstEvents } =
+    useSystemValues()
   const [showModal, setShowModal] = useState(false)
 
   const can_proceed =

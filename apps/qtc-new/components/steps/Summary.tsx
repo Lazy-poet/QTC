@@ -134,7 +134,8 @@ const Summary = () => {
                   for (const { year, tax_deduction, id } of refunds[key]) {
                     result.push({
                       Lender: key,
-                      'Tax deduction': `${year}, ￡${tax_deduction}`,
+                      Tax: `￡${tax_deduction}`,
+                      Year: year,
                       id,
                     })
                   }
@@ -142,7 +143,7 @@ const Summary = () => {
                 },
                 [] as ({ id: string } & Record<string, any>)[]
               )}
-              columns={['Lender', 'Tax deduction']}
+              columns={['Lender', 'Year', 'Tax']}
               onEdit={() => {
                 setEditingSummary(true)
                 setStep(STEP.REFUNDS)
