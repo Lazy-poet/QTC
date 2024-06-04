@@ -294,7 +294,7 @@ export default function Home(props: HomeProps) {
       return
     }
     localStorage.setItem('step_valid', JSON.stringify(stepValid))
-  }, [stepValid])
+  }, [JSON.stringify(stepValid)])
 
   return (
     <Layout>
