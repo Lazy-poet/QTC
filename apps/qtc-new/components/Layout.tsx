@@ -2,6 +2,7 @@ import getConfig from 'next/config'
 import Head from 'next/head'
 import { useRouter } from 'next/router'
 import Footer from '@qtc-repo/ui/components/Layout/Footer/Footer'
+import SmallFooter from '@qtc-repo/ui/components/Layout/Footer/SmallFooter'
 import dynamic from 'next/dynamic'
 import MarketingBanner from './MarketingBanner'
 import { useSystemValues } from '@/contexts/ValueContext'
@@ -69,11 +70,6 @@ const Layout = ({ children, ...customMeta }: LayoutProps) => {
         <meta name="description" content={meta.description} key="description" />
         {meta.date && <meta property="article:published_time" content={meta.date} />}
         <title key="title">{meta.title}</title>
-        <style jsx global>{`
-          html {
-            font-family: ${font.style.fontFamily};
-          }
-        `}</style>
       </Head>
       <body>
         <style jsx global>{`
@@ -92,7 +88,7 @@ const Layout = ({ children, ...customMeta }: LayoutProps) => {
             <MarketingBanner />
             {children}
           </Main>
-          <Footer theme={theme} />
+          {step === STEP.INIT ? <Footer theme={theme} /> : <SmallFooter />}
         </ThemeProvider>
       </body>
     </div>
