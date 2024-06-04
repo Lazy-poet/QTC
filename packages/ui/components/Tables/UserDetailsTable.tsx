@@ -36,13 +36,13 @@ const UserDetailsTable = ({ rows, onEdit }: Props) => {
                                         {row.key}
                                     </TableHead>
                                     <TableCell className="truncate">{row.value}</TableCell>
-                                    <TableCell className="ext-center">
+                                    <TableCell className="text-right">
                                         <a
                                             onClick={(e) => {
                                                 e.preventDefault();
                                                 onEdit(row);
                                             }}
-                                            className="cursor-pointer font-medium text-blue-600 dark:text-blue-500 hover:underline text-center block"
+                                            className="cursor-pointer font-medium text-blue-600 dark:text-blue-500 hover:underline"
                                         >
                                             Edit
                                         </a>

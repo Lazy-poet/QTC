@@ -49,7 +49,7 @@ const ClaimTable = ({ rows, columns, onEdit, onDelete, onAdd }: Props) => {
                       <TableHeader>
                           <TableRow>
                               {columns.concat("").map((col) => (
-                                  <TableHead scope="col">
+                                  <TableHead scope="col" key={col}>
                                       {col}
                                   </TableHead>
                               ))}
@@ -61,30 +61,25 @@ const ClaimTable = ({ rows, columns, onEdit, onDelete, onAdd }: Props) => {
                                   <TableRow
                                       key={row.id}
                                   >
-                                      {columns.map((col, index) => {
-                                          return index === 0 ? (
+                                      {columns.map((col, index) => (
                                               <TableCell
                                                   scope="row"
-
+                                                  className={index === 0 ? 'font-medium' : ''}
+                                                  key={`${row.id}-${row[col]}-${index}`}
                                               >
                                                   {row[col]}
                                               </TableCell>
-                                          ) : (
-                                              <TableCell>
-                          <span>
-                            {row[col]}
-                          </span>
-                                              </TableCell>
-                                          );
-                                      })}
+                                          )
+                                      )}
 
-                                      <TableCell>
+                                      <TableCell className={'text-right'}>
                                           <DropdownMenu>
                                               <DropdownMenuTrigger asChild>
                                                   <Button
                                                       aria-haspopup="true"
                                                       size="icon"
                                                       variant="ghost"
+                                                      className={'justify-end w-fit '}
                                                   >
                                                       <MoreHorizontal className="h-4 w-4"/>
                                                       <span className="sr-only">Toggle menu</span>
@@ -104,7 +99,7 @@ const ClaimTable = ({ rows, columns, onEdit, onDelete, onAdd }: Props) => {
                   </Table>
               </CardContent>
               <CardFooter className="justify-start border-t p-4">
-                  <Button size="sm" variant="ghost" className="gap-1 text-sm" onClick={event => {
+                  <Button size="sm" variant="ghost" className="gap-1" onClick={event => {
                       event.preventDefault();
                       onAdd();
                   }}>
