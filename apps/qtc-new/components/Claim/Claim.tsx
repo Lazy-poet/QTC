@@ -8,6 +8,7 @@ import { useEffect } from 'react'
 import { toast } from 'sonner'
 import dynamic from 'next/dynamic'
 import ClaimSkeleton, { ClaimFormSkeleton } from './Claim.skeleton'
+import Utils from '@qtc-repo/common/utils'
 
 const Contact = dynamic(() => import('../steps/Contact'), {
   loading: () => <ClaimFormSkeleton />,
@@ -53,15 +54,14 @@ const AllDone = dynamic(() => import('../steps/AllDone'), {
 })
 
 const Claim = () => {
-  const { step, setStep, scrollToTop, currentStepHeight, brand, showBackdrop } = useSystemValues()
+  const { step, setStep, currentStepHeight, brand, showBackdrop } = useSystemValues()
   const PERCENTS = brand === Brands.QTC ? QTC_PERCENTS : ACG_PERCENTS
 
   useEffect(() => {
     // always scroll to top on step change
-    scrollToTop()
+    Utils.scrollToTop()
     // dismiss all toasts on step change
     toast.dismiss()
-    // eslint-disable-next-line
   }, [step])
   return (
     <ClaimWrapper>

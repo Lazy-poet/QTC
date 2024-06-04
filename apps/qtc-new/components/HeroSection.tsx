@@ -57,7 +57,6 @@ const HeroSection = () => {
     setDbData,
     setUserEmail,
     device,
-    scrollToTop,
     setSelectedAddress,
     manualAddr,
     useAutoComplete,
@@ -88,7 +87,7 @@ const HeroSection = () => {
     })
 
     if (!isPageComplete) {
-      scrollToTop()
+      Utils.scrollToTop()
       const valid_year = userData.year && +userData.year >= 1923 && +userData.year <= 2005
       if (!valid_year || !userData.month || !userData.day) {
         customToast(ToastError.DOB)

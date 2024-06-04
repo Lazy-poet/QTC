@@ -12,7 +12,7 @@ import {
   STEP,
   UserData,
 } from '../constants'
-import { useRouter } from 'next/router'
+import {useRouter} from 'next/router'
 import React, {
   createContext,
   Dispatch,
@@ -24,6 +24,7 @@ import React, {
   useState,
 } from 'react'
 import Utils from '../utils'
+
 
 const useValue = () => {
   const router = useRouter()
@@ -160,14 +161,8 @@ const useValue = () => {
   }, [router.query, router])
 
   const scrollToIncompleteSection = () => {
-    const getElementTop = (id: string) => {
-      const element = document.getElementById(id)
-      if (element) {
-        const { top } = element.getBoundingClientRect()
-        return top + window.scrollY - 20 // allow 20px space at top of page
-      }
-      return 0
-    }
+    const getElementTop = Utils.getElementTop;
+    const scrollToTop = Utils.scrollToTop;
     switch (step) {
       case STEP.EARNINGS:
         if (!userData.employment_status) {
@@ -181,12 +176,7 @@ const useValue = () => {
           const lender = lendersData.selectedLenders[i]
           for (let j = 0; j < refunds[lender].length; j++) {
             if (
-              !(
-                refunds[lender][j]?.amount &&
-                Number(refunds[lender][j].amount.replace(/,/g, '')) > 0 &&
-                Number(refunds[lender][j].tax_deduction.replace(/,/g, '')) > 0 &&
-                refunds[lender][j]?.year
-              )
+                !Utils.validateRefund(refunds[lender][j])
             ) {
               scrollToTop(getElementTop(lender + '-' + j + '-' + SectionIds.REFUNDS))
               break parentLoop
@@ -296,9 +286,7 @@ const useValue = () => {
     return i
   }
 
-  const scrollToTop = (top?: number) => {
-    setTimeout(() => window.scrollTo({ top: top ?? 0, behavior: 'smooth' }), 100)
-  }
+
   return {
     scrollToIncompleteSection,
     checkedYears,
@@ -352,7 +340,6 @@ const useValue = () => {
     selectedAddress,
     setSelectedAddress,
     getNextStep,
-    scrollToTop,
     useAutoComplete,
     setUseAutoComplete,
     showBanner,
@@ -450,7 +437,6 @@ export interface SharedValue {
   useAutoComplete: boolean
   setUseAutoComplete: Dispatch<SetStateAction<boolean>>
   getNextStep: () => STEP
-  scrollToTop: (top?: number) => void
   scrollToIncompleteSection: () => void
   showBanner: boolean
   setShowBanner: Dispatch<SetStateAction<boolean>>

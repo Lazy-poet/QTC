@@ -30,7 +30,6 @@ const Address = ({ offscreen = false }: { offscreen?: boolean }) => {
     setUseManualAddr,
     selectedAddress,
     setSelectedAddress,
-    scrollToTop,
     setUseAutoComplete,
     setStepValid,
   } = useSystemValues()
@@ -129,7 +128,7 @@ const Address = ({ offscreen = false }: { offscreen?: boolean }) => {
   }, [])
 
   useEffect(() => {
-    scrollToTop()
+    Utils.scrollToTop()
     currentAddressListPostCode.current = data.postCode
     //eslint-disable-next-line
   }, [])

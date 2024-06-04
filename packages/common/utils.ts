@@ -124,6 +124,19 @@ const enableScroll = () => {
   document.body.style.overflow = "auto";
 };
 
+const scrollToTop = (top?: number) => {
+  setTimeout(() => window.scrollTo({ top: top ?? 0, behavior: 'smooth' }), 100)
+}
+
+const getElementTop = (id: string) => {
+  const element = document.getElementById(id)
+  if (element) {
+    const { top } = element.getBoundingClientRect()
+    return top + window.scrollY - 20 // allow 20px space at top of page
+  }
+  return 0
+}
+
 const validateRefund = (refund: REFUNDS[string][number]) => {
   return (
     refund?.amount &&
@@ -214,7 +227,9 @@ const exports = {
   getBase64Image,
   excludeEmptyFields,
   disableScroll,
+  scrollToTop,
   enableScroll,
+  getElementTop
 };
 
 export default exports;
