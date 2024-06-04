@@ -1,7 +1,7 @@
 const { resolve } = require("node:path");
 
 const project = resolve(process.cwd(), "tsconfig.json");
-const package = resolve("../../packages/configs/tsconfig", "base.json");
+const ts_package = resolve("../../packages/configs/tsconfig", "base.json");
 
 /*
  * This is a custom ESLint configuration for use with
@@ -36,7 +36,7 @@ module.exports = {
     },
     "import/resolver": {
       typescript: {
-        project: [project, package],
+        project: [project, ts_package],
       },
       node: {
         extensions: [".mjs", ".js", ".jsx", ".ts", ".tsx"],
@@ -88,7 +88,6 @@ module.exports = {
     "@typescript-eslint/array-type": "off",
     "@typescript-eslint/ban-ts-comment": "off",
     "jsx-a11y/interactive-supports-focus": "off",
-    "@typescript-eslint/no-misused-promises": "off",
     "prefer-template": "off",
     "@typescript-eslint/no-useless-template-literals": "off",
     "@typescript-eslint/no-misused-promises": "off",
@@ -102,7 +101,6 @@ module.exports = {
     "@typescript-eslint/naming-convention": "off",
     "@typescript-eslint/no-shadow": "off",
     "@typescript-eslint/no-unused-vars": "off",
-    "import/newline-after-import": "off",
     "no-useless-return": "off",
     "import/newline-after-import": "off",
     "@typescript-eslint/prefer-optional-chain": "off",

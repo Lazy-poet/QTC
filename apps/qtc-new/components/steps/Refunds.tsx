@@ -27,7 +27,6 @@ export const calculateTaxDeduction = (value: string) => {
 
 const Refunds = () => {
   const {
-    stepValid,
     setStepValid,
     lendersData,
     refunds,

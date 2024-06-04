@@ -1,6 +1,6 @@
 import { STEP } from "@qtc-repo/common/constants";
 import {Card, CardContent, CardHeader, CardTitle} from "../shadcn/card";
-import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from "../shadcn/table";
+import {Table, TableBody, TableCell, TableHead, TableRow} from "../shadcn/table";
 
 type Props = {
   /**
@@ -62,7 +62,7 @@ const MobileUserDetails = ({ rows, onEdit }: Props) => {
   return (
     <Table className={"table:hidden"}>
       <TableBody>
-          {rows.map((row, index) => {
+          {rows.map((row) => {
             return (
               <TableRow>
                   <TableCell>
