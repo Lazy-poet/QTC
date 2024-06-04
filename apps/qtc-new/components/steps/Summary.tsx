@@ -3,8 +3,6 @@ import { useEffect } from 'react'
 import Utils from '@qtc-repo/common/utils'
 import { Brands, PDFTYPE, SectionIds, STEP, ToastError, UserData } from '@qtc-repo/common/constants'
 import { toast } from 'sonner'
-import DropdownMenu from '@qtc-repo/ui/components/Dropdown/Dropdown'
-import Checkbox from '@qtc-repo/ui/components/Checkbox/Checkbox'
 import UserDetailsTable from '@qtc-repo/ui/components/Tables/UserDetailsTable'
 import ClaimTable from '@qtc-repo/ui/components/Tables/ClaimTable'
 import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
@@ -53,19 +51,12 @@ const Summary = () => {
     brand,
     userData,
     refunds,
-    firstEvents,
     summaryConfirmed,
-    setSummaryConfirmed,
-    tableMenuPosition,
     setLendersData,
     setRefunds,
     setPayoutDone,
     setFirstEvents,
   } = useSystemValues()
-
-  const saveToLocalStorage = (data: boolean) => {
-    localStorage.setItem('summary_confirmed', JSON.stringify(data))
-  }
 
   useEffect(() => {
     if (summaryConfirmed) {
@@ -129,6 +120,10 @@ const Summary = () => {
                 setStep(STEP?.REFUNDS)
               }}
               onDelete={(id: string) => onDelete(id)}
+              onAdd={() => {
+                setEditingSummary(true)
+                setStep(STEP.LENDERS)
+              }}
             />
           </div>
 
@@ -136,7 +131,7 @@ const Summary = () => {
             <ClaimTable
               rows={Object.keys(refunds).reduce(
                 (result, key) => {
-                  for (const { amount, year, tax_deduction, id } of refunds[key]) {
+                  for (const { year, tax_deduction, id } of refunds[key]) {
                     result.push({
                       Lender: key,
                       'Tax deduction': `${year}, ￡${tax_deduction}`,
@@ -150,13 +145,18 @@ const Summary = () => {
               columns={['Lender', 'Tax deduction']}
               onEdit={() => {
                 setEditingSummary(true)
-                setStep(STEP?.REFUNDS)
+                setStep(STEP.REFUNDS)
               }}
               onDelete={(id: string) => onDelete(id)}
+              onAdd={() => {
+                setEditingSummary(true)
+                setStep(STEP.LENDERS)
+              }}
             />
           </div>
         </>
       )}
+
       <div className="mt-1 flex flex-col items-start gap-3 text-sm" id={SectionIds.SUMMARY_CONFIRM}>
         <p className={'text-sm font-medium'}>
           The information I&apos;ve provided is true and complete to the best of my knowledge. I appoint the Company or

@@ -1,8 +1,7 @@
-import {Meatballs} from "../Dropdown/Dropdown";
 import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from "../shadcn/table";
-import {MoreHorizontal} from "lucide-react"
+import {MoreHorizontal, PlusCircle} from "lucide-react"
 
-import {Card, CardContent, CardHeader, CardTitle,} from "../shadcn/card"
+import {Card, CardContent, CardFooter, CardHeader, CardTitle,} from "../shadcn/card"
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -31,10 +30,14 @@ type Props = {
      * @param id id of row to be deleted
      *
      */
-  onDelete: (id: string) => void
+  onDelete: (id: string) => void;
+    /**
+     * handler function for adding new row to table
+     */
+  onAdd: () => void;
 
 };
-const ClaimTable = ({ rows, columns, onEdit, onDelete }: Props) => {
+const ClaimTable = ({ rows, columns, onEdit, onDelete, onAdd }: Props) => {
   return (
       <>
           <Card>
@@ -53,7 +56,7 @@ const ClaimTable = ({ rows, columns, onEdit, onDelete }: Props) => {
                           </TableRow>
                       </TableHeader>
                       <TableBody>
-                          {rows.map((row, index) => {
+                          {rows.map((row) => {
                               return (
                                   <TableRow
                                       key={row.id}
@@ -100,6 +103,15 @@ const ClaimTable = ({ rows, columns, onEdit, onDelete }: Props) => {
                       </TableBody>
                   </Table>
               </CardContent>
+              <CardFooter className="justify-start border-t p-4">
+                  <Button size="sm" variant="ghost" className="gap-1 text-sm" onClick={event => {
+                      event.preventDefault();
+                      onAdd();
+                  }}>
+                      <PlusCircle className="h-3.5 w-3.5" />
+                      Add another
+                  </Button>
+              </CardFooter>
           </Card>
     </>
   );

@@ -49,7 +49,7 @@ const Refunds = () => {
       setStep(STEP.LENDERS)
     }
     //eslint-disable-next-line
-  }, [lendersData])
+  }, [lendersData, step])
 
   useEffect(() => {
     for (const lender of lendersData.selectedLenders) {
