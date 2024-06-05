@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react'
 import { toast } from 'sonner'
 import Radio from '@qtc-repo/ui/components/Radio/Radio'
 import RadioGroup from '@qtc-repo/ui/components/Radio/RadioGroup'
+import Utils from "@qtc-repo/common/utils";
 
 const Income = () => {
   const { userData, firstEvents, setStepValid } = useSystemValues()
@@ -60,14 +61,14 @@ const Income = () => {
 }
 
 const EarningsSection = () => {
-  const { userData, firstEvents, step, scrollToTop } = useSystemValues()
+  const { userData, firstEvents, step } = useSystemValues()
   const earningsInputRef = useRef<HTMLDivElement>(null)
   const show = userData.employment_status && userData.employment_status !== EmploymentStatus.UNEMPLOYED
 
   const scroll = () => {
     if (earningsInputRef.current) {
       const top = earningsInputRef.current.getBoundingClientRect().top
-      scrollToTop(top)
+      Utils.scrollToTop(top)
     }
   }
   useEffect(() => {
