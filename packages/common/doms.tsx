@@ -97,8 +97,7 @@ export const SUB_TITLES = (step: any, onClick: any) => {
     "Tell us who issued your PPI refund(s)",
     "Select the year, and input the total amount received and tax deduction for each lender",
     <span key="contact-page">
-      You qualify for our service. To initiate your claim, please provide your
-      details below
+      <span className={'highlight text-gray-50 dark:text-indigo-300 '}>  You're eligible</span>. Start your claim by providing your details below
     </span>,
 
     <span key="name-page">
