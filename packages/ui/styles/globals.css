@@ -7,6 +7,7 @@
     --checkmark-arrow-color: #fff;
     --checkmark-arrow-thickness: 5;
 }
+
 @layer base {
     :root {
         --background: 0 0% 100%;
@@ -44,10 +45,10 @@
         --background: 224 71.4% 4.1%;
         --foreground: 210 20% 98%;
 
-        --card: 224 71.4% 4.1%;
+        --card:215 28% 17%;
         --card-foreground: 210 20% 98%;
 
-        --popover: 224 71.4% 4.1%;
+        --popover: 215 28% 17%;
         --popover-foreground: 210 20% 98%;
 
         --primary: 210 20% 98%;
@@ -65,7 +66,7 @@
         --destructive: 0 62.8% 30.6%;
         --destructive-foreground: 210 20% 98%;
 
-        --border: 215 27.9% 16.9%;
+        --border: 217 19% 27%;
         --input: 215 27.9% 16.9%;
         --ring: 216 12.2% 83.9%;
     }
@@ -112,7 +113,9 @@
 /* Form Validation */
 .form-group:has(input:focus:not([type="radio"])) label,
 .form-group:has(select:focus) label {
-    color: #111928;
+    /*color: #111928;*/
+    color: #1F2937
+
 }
 
 input:not([type="checkbox"], [type="radio"]) {
