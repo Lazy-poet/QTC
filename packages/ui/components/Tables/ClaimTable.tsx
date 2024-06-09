@@ -79,7 +79,6 @@ const ClaimTable = ({ rows, columns, onEdit, onDelete, onAdd }: Props) => {
                                                       aria-haspopup="true"
                                                       size="icon"
                                                       variant="ghost"
-                                                      className={'justify-end w-fit '}
                                                   >
                                                       <MoreHorizontal className="h-4 w-4"/>
                                                       <span className="sr-only">Toggle menu</span>

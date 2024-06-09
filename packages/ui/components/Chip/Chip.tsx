@@ -21,19 +21,19 @@ const Chip = ({ color = "blue", ...props }: Props) => {
     yellow: `bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300`,
   };
   const clearBtnColorVariants = {
-    red: `text-red-400 bg-transparent hover:bg-red-200 hover:text-red-900 dark:hover:bg-red-600 dark:hover:text-red-300`,
-    blue: `text-blue-400 bg-transparent hover:bg-blue-200 hover:text-blue-900 dark:hover:bg-blue-600 dark:hover:text-blue-300`,
-    green: `text-green-400 bg-transparent hover:bg-green-200 hover:text-green-900 dark:hover:bg-green-600 dark:hover:text-green-300`,
-    yellow: `text-yellow-400 bg-transparent hover:bg-yellow-200 hover:text-yellow-900 dark:hover:bg-yellow-600 dark:hover:text-yellow-300`,
+    red: `bg-red-300 hover:bg-red-200 hover:text-red-900 dark:hover:bg-red-600 dark:hover:text-red-300`,
+    blue: `bg-blue-300 hover:bg-blue-200 hover:text-blue-900 dark:hover:bg-blue-600 dark:hover:text-blue-300`,
+    green: `bg-green-300 hover:bg-green-200 hover:text-green-900 dark:hover:bg-green-600 dark:hover:text-green-300`,
+    yellow: `bg-yellow-300 hover:bg-yellow-200 hover:text-yellow-900 dark:hover:bg-yellow-600 dark:hover:text-yellow-300`,
   };
   return (
     <span
-      className={`w-fit gap-2 flex items-center justify-between text-sm font-medium  px-3 py-1.5 rounded-full ${chipColorVariants[color]}`}
+      className={`w-fit gap-2 flex items-center justify-between text-sm font-bold  px-3 py-1.5 rounded-full ${chipColorVariants[color]}`}
     >
       {props.label}
       <span
         role="button"
-        className={`dark:bg-gray-800 hover:bg-[#FFBDAD] hover:text-[#DE350B] h-5 w-5 rounded-full inline-flex items-center justify-center ${clearBtnColorVariants[color]}`}
+        className={`dark:bg-gray-800  hover:bg-[#FFBDAD] hover:text-[#DE350B] h-5 w-5 rounded-full inline-flex items-center justify-center ${clearBtnColorVariants[color]}`}
         onClick={props.onClear}
       >
         <svg

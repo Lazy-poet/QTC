@@ -21,9 +21,9 @@ const Footer = ({ theme }: { theme: THEME }) => {
           </p>
           <p className="max-w-2xl mx-auto text-gray-500 dark:text-gray-400">
             Quick Tax Claims Limited provides services in line with its{" "}
-            <LinkText text={"Terms of Engagement"} onClick={() => openPdf(PDFTYPE.TERMS_OF_ENGAGEMENT)}/>{" "}
+            <LinkText hover text={"Terms of Engagement"} onClick={() => openPdf(PDFTYPE.TERMS_OF_ENGAGEMENT)}/>{" "}
             and{" "}
-            <LinkText text={"Privacy Policy"} onClick={() => openPdf(PDFTYPE.PRIVACY_POLICY)}/>
+            <LinkText hover={true} text={"Privacy Policy"} onClick={() => openPdf(PDFTYPE.PRIVACY_POLICY)}/>
           </p>
           <span className="w-full text-gray-500 sm:text-center dark:text-gray-400 text-sm">
             © 2023&nbsp;

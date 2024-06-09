@@ -36,7 +36,7 @@ const UserDetailsTable = ({ rows, onEdit }: Props) => {
                                         {row.key}
                                     </TableHead>
                                     <TableCell className="truncate">{row.value}</TableCell>
-                                    <TableCell className="text-right">
+                                    <TableCell className="text-center">
                                         <a
                                             onClick={(e) => {
                                                 e.preventDefault();

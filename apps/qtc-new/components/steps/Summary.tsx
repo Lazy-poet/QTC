@@ -87,7 +87,7 @@ const Summary = () => {
     setRefunds({ ...refunds })
   }
   return (
-    <div className="grid gap-5">
+    <div className="grid gap-10">
       <UserDetailsTable
         rows={USER_DETAILS(userData, brand!)}
         onEdit={field => {
@@ -158,13 +158,10 @@ const Summary = () => {
         </>
       )}
 
-      <div className="mt-1 flex flex-col items-start gap-3 text-sm" id={SectionIds.SUMMARY_CONFIRM}>
+      <div className="-mt-5 flex flex-col items-start gap-3 text-sm" id={SectionIds.SUMMARY_CONFIRM}>
         <p className={'text-sm font-medium'}>
-          The information I&apos;ve provided is true and complete to the best of my knowledge. I appoint the Company or
-          its <LinkText text={'representative'} onClick={() => {}} /> as my nominee and request HMRC to recalculate the
-          entire tax year(s). I understand that if my claim is successful, a commission of 48% will be charged on all
-          rebates. I have read and agree to the{' '}
-          <LinkText text={'Terms of Engagement'} onClick={() => openPdf(PDFTYPE.TERMS_OF_ENGAGEMENT)} />
+          The information I&apos;ve provided is true and complete to the best of my knowledge. I understand I can submit my claim directly to HMRC for free, but I choose to authorise Quick Tax Claims Limited or its{" "}<LinkText text={'representative'} /> as my nominee to request a recalculation of the entire tax year(s) and claim any outstanding rebates. If my claim is successful, a commission of 48% will be charged on all rebates. I have read and agree to the{' '}
+          <LinkText text={'Terms of Engagement'} onClick={() => openPdf(PDFTYPE.TERMS_OF_ENGAGEMENT)} />{" "}and understand I can remove my nomination at any time.
         </p>
       </div>
     </div>

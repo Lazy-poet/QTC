@@ -95,7 +95,7 @@ export const SUB_TITLES = (step: any, onClick: any) => {
   const subtitles = [
     "Tell us about your income when you received your PPI refund(s)",
     "Tell us who issued your PPI refund(s)",
-    "Select the year, and input the total amount received and tax deduction for each lender",
+    "Select the year for each refund, then enter the total amount and tax deducted",
     <span key="contact-page">
       <span className={'highlight text-gray-50 dark:text-indigo-300 '}>  You're eligible</span>. Start your claim by providing your details below
     </span>,
@@ -118,8 +118,7 @@ export const SUB_TITLES = (step: any, onClick: any) => {
     </span>,
     "Please enter your current address",
     <span key="insurance">
-      Your National Insurance (NI) number is required for HMRC to verify your
-      identity
+      Enter your National Insurance (NI) number to verify your identity
     </span>,
     "Please review the details you have entered below and provide your consent. This information will be used to submit your claim to HMRC",
     <span key="tos">

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import CreatableSelect from "react-select/creatable";
 import InputHelper from "@qtc-repo/ui/components/Form/InputHelper";
 import { THEME } from "@qtc-repo/common/contexts/ThemeContext";
+import Chip from "../Chip/Chip";
 
 type Props = {
   /**
@@ -68,6 +69,12 @@ const CustomCreatableSelect = ({
     //eslint-disable-next-line
   }, [valid]);
 
+  const MultiValue = (props: any) => {
+    const {data, removeProps} = props;
+    return <div>
+      <Chip label={data.label} onClear={removeProps.onClick}/>
+    </div>
+  }
   return (
     <div>
       <p
@@ -79,6 +86,7 @@ const CustomCreatableSelect = ({
       </p>
       <CreatableSelect
         instanceId={id}
+        components={{MultiValue}}
         styles={{
           control: (base, state) => ({
             ...base,
@@ -139,38 +147,7 @@ const CustomCreatableSelect = ({
                 : "#111827",
             paddingLeft: "2px",
           }),
-          multiValue: (base) => ({
-            ...base,
-            background: theme === THEME.LIGHT ? "#E1EFFE" : "#233876",
-            color: theme === THEME.LIGHT ? "#1E429F" : "#A4CAFE",
-            padding: "6px 12px",
-            borderRadius: "20px",
-            "> div:first-child": {
-              padding: 0,
-              paddingLeft: 0,
-            },
-          }),
-          multiValueRemove: (base) => ({
-            ...base,
-            background: theme === THEME.LIGHT ? "#A4CAFE" : "#1F2937",
-            height: "20px",
-            width: "20px",
-            borderRadius: "50%",
-            margin: "auto 0px auto 8px",
-            padding: 0,
-            display: "grid",
-            placeItems: "center",
-            ":hover": {
-              background: theme === THEME.LIGHT ? "#C3DDFD" : "#1C64F2",
-            },
-          }),
 
-          multiValueLabel: (base) => ({
-            ...base,
-            color: theme === THEME.LIGHT ? "#1E429F" : "#A4CAFE",
-            fontSize: "14px",
-            fontWeight: 500,
-          }),
           placeholder: (base) => ({
             ...base,
             marginLeft: "5px",

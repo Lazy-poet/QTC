@@ -14,11 +14,11 @@ const Footer = () => {
     </span>
                 <ul className="flex flex-wrap items-center mt-3 text-sm font-medium text-gray-500 dark:text-gray-400 sm:mt-0">
                     <li className={'me-4 md:me-6'}>
-                        <LinkText text={"Terms of Engagement"}
+                        <LinkText hover text={"Terms of Engagement"}
                                   onClick={() => openPdf(PDFTYPE.TERMS_OF_ENGAGEMENT)}/>
                     </li>
                     <li className={'me-4'}>
-                        <LinkText text={"Privacy Policy"} onClick={() => openPdf(PDFTYPE.PRIVACY_POLICY)}/>
+                        <LinkText hover text={"Privacy Policy"} onClick={() => openPdf(PDFTYPE.PRIVACY_POLICY)}/>
                     </li>
                 </ul>
             </div>
