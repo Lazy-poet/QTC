@@ -1,3 +1,5 @@
+import {HTMLProps} from "react";
+
 type Props = {
   /**
    * Label to be displayed in chip
@@ -11,7 +13,7 @@ type Props = {
    * Color variant to be applied to chip
    */
   color?: "blue" | "red" | "yellow" | "green";
-};
+} & HTMLProps<HTMLSpanElement>;
 
 const Chip = ({ color = "blue", ...props }: Props) => {
   const chipColorVariants = {
@@ -35,6 +37,7 @@ const Chip = ({ color = "blue", ...props }: Props) => {
         role="button"
         className={`dark:bg-gray-800  hover:bg-[#FFBDAD] hover:text-[#DE350B] h-5 w-5 rounded-full inline-flex items-center justify-center ${clearBtnColorVariants[color]}`}
         onClick={props.onClear}
+        {...props}
       >
         <svg
           height="14"

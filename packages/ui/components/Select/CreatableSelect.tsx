@@ -72,7 +72,7 @@ const CustomCreatableSelect = ({
   const MultiValue = (props: any) => {
     const {data, removeProps} = props;
     return <div>
-      <Chip label={data.label} onClear={removeProps.onClick}/>
+      <Chip label={data.label} onClear={removeProps.onClick} {...removeProps}/>
     </div>
   }
   return (
