@@ -104,9 +104,9 @@ const Summary = () => {
                   for (const { amount, year, tax_deduction, id } of refunds[key]) {
                     result.push({
                       Lender: key,
-                      Payout: amount,
+                      Payout: `￡${amount}`,
                       Year: year,
-                      Tax: tax_deduction,
+                      Tax: `￡${tax_deduction}`,
                       id,
                     })
                   }
@@ -160,8 +160,13 @@ const Summary = () => {
 
       <div className="-mt-5 flex flex-col items-start gap-3 text-sm" id={SectionIds.SUMMARY_CONFIRM}>
         <p className={'text-sm font-medium'}>
-          The information I&apos;ve provided is true and complete to the best of my knowledge. I understand I can submit my claim directly to HMRC for free, but I choose to authorise Quick Tax Claims Limited or its{" "}<LinkText text={'representative'} /> as my nominee to request a recalculation of the entire tax year(s) and claim any outstanding rebates. If my claim is successful, a commission of 48% will be charged on all rebates. I have read and agree to the{' '}
-          <LinkText text={'Terms of Engagement'} onClick={() => openPdf(PDFTYPE.TERMS_OF_ENGAGEMENT)} />{" "}and understand I can remove my nomination at any time.
+          The information I&apos;ve provided is true and complete to the best of my knowledge. I understand I can submit
+          my claim directly to HMRC for free, but I choose to authorise Quick Tax Claims Limited or its{' '}
+          <LinkText text={'representative'} /> as my nominee to request a recalculation of the entire tax year(s) and
+          claim any outstanding rebates. If my claim is successful, a commission of 48% will be charged on all rebates.
+          I have read and agree to the{' '}
+          <LinkText text={'Terms of Engagement'} onClick={() => openPdf(PDFTYPE.TERMS_OF_ENGAGEMENT)} /> and understand
+          I can remove my nomination at any time.
         </p>
       </div>
     </div>

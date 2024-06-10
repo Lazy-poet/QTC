@@ -658,7 +658,7 @@ const ClaimStep = ({ children, step }: Props) => {
         <TempDetails />
       </form>
       {step !== STEP.ALL_DONE && (
-        <div className={'mb-8 md:mb-20'}>
+        <div className={'mb-20'}>
           {step === STEP.STORYBOOK_SHELL ? (
             <div className={'h-16 w-full rounded-lg bg-gray-200 dark:bg-gray-700 md:h-20'} />
           ) : (

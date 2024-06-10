@@ -39,12 +39,18 @@ type Props = {
    * Apply error class
    */
   error?: boolean;
+
+  /**
+   * Default disabled option to be displayed at the top of the menu list.
+   * @default Select...
+   */
+  defaultOption?: string
 };
 
 const MuiSelect = (props: Props) => {
   return (
     <div
-      className={`mb-5 ${
+      className={` ${
         props.success ? "success" : props.error ? "error" : ""
       }`}
     >
@@ -70,8 +76,8 @@ const MuiSelect = (props: Props) => {
             readOnly={props.readOnly}
             IconComponent={ExpandMoreIcon}
           >
-            <MenuItem sx={{ fontSize: "18px" }} value="" disabled selected>
-              Select...
+            <MenuItem sx={{ fontSize: "18px" }} value="" disabled>
+              {props.defaultOption  || "Select..."}
             </MenuItem>
             {props.options.map((option) => (
               <MenuItem

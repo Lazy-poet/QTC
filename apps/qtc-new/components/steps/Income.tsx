@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react'
 import { toast } from 'sonner'
 import Radio from '@qtc-repo/ui/components/Radio/Radio'
 import RadioGroup from '@qtc-repo/ui/components/Radio/RadioGroup'
-import Utils from "@qtc-repo/common/utils";
+import Utils from '@qtc-repo/common/utils'
 
 const Income = () => {
   const { userData, firstEvents, setStepValid } = useSystemValues()

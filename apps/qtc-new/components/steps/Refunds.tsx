@@ -1,17 +1,17 @@
-import {ChangeEvent, useEffect, useState} from 'react'
+import { ChangeEvent, useEffect, useState } from 'react'
 import CustomCurrencyField from '@qtc-repo/ui/components/CurrencyInput/CustomCurrencyField'
-import {useSystemValues} from '@/contexts/ValueContext'
+import { useSystemValues } from '@/contexts/ValueContext'
 import InputHelper from '@qtc-repo/ui/components/Form/InputHelper'
 import TaxDeductionModal from '../Modals/TaxDeductionModal'
-import {REFUNDS, SectionIds, STEP} from '@qtc-repo/common/constants'
-import {toast} from 'sonner'
+import { REFUNDS, SectionIds, STEP } from '@qtc-repo/common/constants'
+import { toast } from 'sonner'
 import Utils from '@qtc-repo/common/utils'
 import MuiSelect from '@qtc-repo/ui/components/Select/MuiSelect'
 import Chip from '@qtc-repo/ui/components/Chip/Chip'
 import Checkbox from '@qtc-repo/ui/components/Checkbox/Checkbox'
 import AddMore from '@qtc-repo/ui/components/AddMore/AddMore'
 import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
-import Divider from "@qtc-repo/ui/components/Divider/Divider";
+import Divider from '@qtc-repo/ui/components/Divider/Divider'
 
 export enum TAX_YEARS {
   APR062018_APR052019 = '6 April 2018 and 5 April 2019',
@@ -245,7 +245,7 @@ const RefundSection = ({
           </div>
         }
       />
-      <div className="grid w-full grid-cols-1 flex-col gap-5 sm:grid-cols-4 sm:flex-row">
+      <div className="mt-5 grid w-full grid-cols-1 flex-col gap-5 sm:grid-cols-4 sm:flex-row">
         <div className="sm:col-span-2">
           <CustomCurrencyField
             name={`${lender}-${index}-amount`}

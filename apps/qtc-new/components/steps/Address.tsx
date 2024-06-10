@@ -1,7 +1,5 @@
 import { ChangeEvent, FocusEvent, useEffect, useRef, useState } from 'react'
-import { FormControl, MenuItem, Select } from '@mui/material'
 import { SelectChangeEvent } from '@mui/material/Select'
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import { useSystemValues } from '@/contexts/ValueContext'
 import { isValid, parse } from 'postcode'
 import InputHelper from '@qtc-repo/ui/components/Form/InputHelper'
@@ -12,6 +10,7 @@ import TextInput from '@qtc-repo/ui/components/TextInput/TextInput'
 import AddressCard from '@qtc-repo/ui/components/AddressCard/AddressCard'
 import PostcodeInput from '@qtc-repo/ui/components/TextInput/PostcodeInput'
 import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
+import MuiSelect from '@qtc-repo/ui/components/Select/MuiSelect'
 
 const Address = ({ offscreen = false }: { offscreen?: boolean }) => {
   const {
@@ -287,37 +286,22 @@ const Address = ({ offscreen = false }: { offscreen?: boolean }) => {
           )}
           {!useManualAddr && !selectedAddress && data.postCode && addressList?.length > 0 ? (
             <>
-              <div
-                className={`form-group max-w-full sm:col-span-2 ${
-                  firstEvents.address ? '' : isAddressValid ? 'success' : 'error'
-                }`}
-              >
-                <label htmlFor="address" className="mb-2 block text-lg font-bold text-gray-900 dark:text-white">
-                  Select your address
-                </label>
-                <div className="icon-input">
-                  <FormControl className="mui-select w-full">
-                    <Select
-                      id="address"
-                      name="address"
-                      className="block rounded-lg border border-gray-300 bg-gray-50 text-lg text-gray-900 focus:border-blue-500 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:focus:border-blue-500 dark:focus:ring-blue-500"
-                      value={data.address}
-                      onChange={e => handleMUISelectChange(e)}
-                      displayEmpty
-                      IconComponent={ExpandMoreIcon}
-                    >
-                      <MenuItem value="" disabled>
-                        {`${addressList.length} address${addressList.length > 1 ? 'es' : ''} found`}
-                      </MenuItem>
-                      {addressList.map((item: any, index: number) => (
-                        <MenuItem key={index} value={item.suggestion.substr(0, item.suggestion.lastIndexOf(','))}>
-                          {item.suggestion.substr(0, item.suggestion.lastIndexOf(','))}
-                        </MenuItem>
-                      ))}
-                    </Select>
-                    <span className="form-icon"></span>
-                  </FormControl>
-                </div>
+              <div className={'sm:col-span-2'}>
+                <MuiSelect
+                  label={'Select your address'}
+                  id={'address'}
+                  value={data.address}
+                  onChange={e => handleMUISelectChange(e)}
+                  name="address"
+                  defaultOption={`${addressList.length} address${addressList.length > 1 ? 'es' : ''} found`}
+                  options={addressList.map((item: any) => ({
+                    label: item.suggestion.substr(0, item.suggestion.lastIndexOf(',')),
+                    value: item.suggestion.substr(0, item.suggestion.lastIndexOf(',')),
+                  }))}
+                  success={isAddressValid}
+                  error={!firstEvents.address && !isAddressValid}
+                />
+
                 {!firstEvents.address && !data.address && (
                   <InputHelper text="Please select your address from the list" error />
                 )}

@@ -54,7 +54,7 @@ const AllDone = dynamic(() => import('../steps/AllDone'), {
 })
 
 const Claim = () => {
-  const { step, setStep, currentStepHeight, brand, showBackdrop } = useSystemValues()
+  const { step, setStep, currentStepHeight, brand, showBackdrop, editingSummary, setEditingSummary } = useSystemValues()
   const PERCENTS = brand === Brands.QTC ? QTC_PERCENTS : ACG_PERCENTS
 
   useEffect(() => {
@@ -70,6 +70,7 @@ const Claim = () => {
           value={+PERCENTS[step]}
           goToPrevStep={() =>
             setStep(step => {
+              if (editingSummary) setEditingSummary(false)
               if (step === STEP.INSURANCE && brand === Brands.ACG) return STEP.CONTACT
               if (brand === Brands.QTC && step === STEP.NAME) return STEP.REFUNDS
               return step - 1

@@ -383,7 +383,9 @@ select:focus+.form-icon {
     background: transparent;
     color: #111827;
 }
-
+.MuiPopover-root .MuiMenu-list .MuiMenuItem-root:hover {
+    background: rgba(0, 0, 0, 0.04)
+}
 .dark .MuiPopover-root .MuiMenu-list .MuiMenuItem-root {
     color: #fff;
 }
