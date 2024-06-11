@@ -56,8 +56,13 @@ const NextButton = ({
             <button
               {...(buttonRef && { ref: buttonRef })}
               id={id}
+              type={'submit'}
               className="inline-flex w-full items-center justify-between rounded-lg bg-[#00A400] p-5 font-medium text-white ring-[#00A400] hover:bg-[#00A100] focus:outline-none focus:ring-4 focus:ring-green-300 dark:bg-[#00A400] dark:hover:bg-[#00A100] dark:focus:ring-green-800"
-              onClick={onClick}
+              onClick={(e) => {
+                  e.preventDefault();
+                  onClick(e)
+              }
+              }
             >
               <div className="flex-grow">
                 <div className="flex w-full flex-col items-center justify-center text-lg font-semibold">

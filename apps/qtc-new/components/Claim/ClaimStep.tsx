@@ -69,6 +69,7 @@ const ClaimStep = ({ children, step }: Props) => {
     setSubmittingClaims,
     stepLoading,
     nextButtonRef,
+    summaryConfirmed,
   } = useSystemValues()
 
   const [recalibrate, setRecalibrate] = useState(false)
@@ -529,60 +530,67 @@ const ClaimStep = ({ children, step }: Props) => {
         break
       case STEP.SUMMARY:
         setFirstEvents(prev => ({ ...prev, summary: false }))
-        const refund_data = {} as {
-          [year: string]: {
-            amount: string
-            tax_deduction: string
-            gross: string
-            net: string
+        if (summaryConfirmed) {
+          const refund_data = {} as {
+            [year: string]: {
+              amount: string
+              tax_deduction: string
+              gross: string
+              net: string
+            }
           }
-        }
-        const refunds_breakdown = {} as Record<string, any>
+          const refunds_breakdown = {} as Record<string, any>
 
-        for (const lender in refunds) {
-          if (lendersData.selectedLenders.includes(lender)) {
-            for (const refund of refunds[lender]) {
-              const lender_year = refund.year
-              const prev_data = refund_data[lender_year] || {
-                amount: 0,
-                tax_deduction: 0,
+          for (const lender in refunds) {
+            if (lendersData.selectedLenders.includes(lender)) {
+              for (const refund of refunds[lender]) {
+                const lender_year = refund.year
+                const prev_data = refund_data[lender_year] || {
+                  amount: 0,
+                  tax_deduction: 0,
+                }
+                const amount = (+prev_data['amount'] + Number(refund.amount.replace(/,/g, ''))).toFixed(2)
+                const tax_deduction = (
+                  +prev_data['tax_deduction'] + Number(refund.tax_deduction.replace(/,/g, ''))
+                ).toFixed(2)
+                const gross = (+tax_deduction / 0.2).toFixed(2)
+                const net = (+gross - +tax_deduction).toFixed(2)
+
+                refund_data[lender_year] = {
+                  amount,
+                  tax_deduction,
+                  gross,
+                  net,
+                }
               }
-              const amount = (+prev_data['amount'] + Number(refund.amount.replace(/,/g, ''))).toFixed(2)
-              const tax_deduction = (
-                +prev_data['tax_deduction'] + Number(refund.tax_deduction.replace(/,/g, ''))
-              ).toFixed(2)
-              const gross = (+tax_deduction / 0.2).toFixed(2)
-              const net = (+gross - +tax_deduction).toFixed(2)
-
-              refund_data[lender_year] = {
+              refunds_breakdown[lender] = refunds[lender].map(({ year, amount, tax_deduction }) => ({
+                year,
                 amount,
                 tax_deduction,
-                gross,
-                net,
-              }
+              }))
             }
-            refunds_breakdown[lender] = refunds[lender].map(({ year, amount, tax_deduction }) => ({
-              year,
-              amount,
-              tax_deduction,
-            }))
           }
+          if (Utils.hasObjectValueChanged(refund_data, dbData.refunds_summary || {})) {
+            const { data, error } = await upsertDetails({
+              refunds_summary: refund_data,
+              refunds_breakdown,
+              brand: Brands[brand!],
+              email: userEmail,
+            })
+            if (data) {
+              setDbData(data)
+            }
+            if (error) {
+              catchError(error)
+            }
+          }
+          setStep(STEP.SIGNATURE)
+        } else {
+          if (!summaryConfirmed) {
+            toast(ToastError.SUMMARY_TERMS)
+          }
+          refund_toast()
         }
-        if (Utils.hasObjectValueChanged(refund_data, dbData.refunds_summary || {})) {
-          const { data, error } = await upsertDetails({
-            refunds_summary: refund_data,
-            refunds_breakdown,
-            brand: Brands[brand!],
-            email: userEmail,
-          })
-          if (data) {
-            setDbData(data)
-          }
-          if (error) {
-            catchError(error)
-          }
-        }
-        setStep(STEP.SIGNATURE)
         break
       case STEP.SIGNATURE:
         setFirstEvents({
@@ -653,28 +661,31 @@ const ClaimStep = ({ children, step }: Props) => {
       }`}
     >
       <Title step={step} />
-      <form className={'mb-10 mt-6'}>
+      <form className={'mb-20 mt-10'}>
         {children}
         <TempDetails />
+        {step !== STEP.ALL_DONE && (
+          <div className={'mt-10'}>
+            {step === STEP.STORYBOOK_SHELL ? (
+              <div className={'h-16 w-full rounded-lg bg-gray-200 dark:bg-gray-700 md:h-20'} />
+            ) : (
+              <>
+                <div className="h-1 w-full text-lg"></div>
+                <NextButton
+                  onClick={nextStep}
+                  timer={brand === Brands.QTC ? QTC_NEXT_BUTTON_TIMERS[step] : ACG_NEXT_BUTTON_TIMERS[step]}
+                  buttonRef={nextButtonRef}
+                  loading={stepLoading}
+                  label={NEXT_BUTTON_TEXTS[step]}
+                  helper={NEXT_BUTTON_HELPERS(step, openPdf)}
+                  secure
+                  id={`btnNext-${step}`}
+                />
+              </>
+            )}
+          </div>
+        )}
       </form>
-      {step !== STEP.ALL_DONE && (
-        <div className={'mb-20'}>
-          {step === STEP.STORYBOOK_SHELL ? (
-            <div className={'h-16 w-full rounded-lg bg-gray-200 dark:bg-gray-700 md:h-20'} />
-          ) : (
-            <NextButton
-              onClick={nextStep}
-              timer={brand === Brands.QTC ? QTC_NEXT_BUTTON_TIMERS[step] : ACG_NEXT_BUTTON_TIMERS[step]}
-              buttonRef={nextButtonRef}
-              loading={stepLoading}
-              label={NEXT_BUTTON_TEXTS[step]}
-              helper={NEXT_BUTTON_HELPERS(step, openPdf)}
-              secure
-              id={`btnNext-${step}`}
-            />
-          )}
-        </div>
-      )}
     </div>
   )
 }
