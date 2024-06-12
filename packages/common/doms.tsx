@@ -120,7 +120,7 @@ export const SUB_TITLES = (step: any, onClick: any) => {
     <span key="insurance">
       Enter your National Insurance (NI) number to verify your identity
     </span>,
-    "Please review the details you have entered below and provide your consent. This information will be used to submit your claim to HMRC",
+    <span key="summary">Please review your details below and provide your consent to submit your claim to HMRC</span>,
     <span key="tos">
       Your signature will be applied to an{" "}
       <span

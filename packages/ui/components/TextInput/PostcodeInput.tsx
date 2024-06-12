@@ -1,3 +1,5 @@
+import {KeyboardEvent, useRef} from "react";
+
 type Props = {
     /**
      * function called when a valid postcode is entered and search button is clicked
@@ -31,6 +33,14 @@ type Props = {
     "className"
 >
 const PostcodeInput = (props: Props) => {
+    const submitRef = useRef<HTMLButtonElement>(null);
+    const handleKeyPress = (e: KeyboardEvent<HTMLInputElement>) => {
+        if (e.key === 'Enter'){
+            e.preventDefault();
+            e.currentTarget.blur();
+            submitRef.current?.click()
+        }
+    }
     return (
         <div
             className={`form-group sm:col-span-2 ${
@@ -71,6 +81,7 @@ const PostcodeInput = (props: Props) => {
                     onChange={props.onChange}
                     onFocus={props.onFocus}
                     onBlur={props.onBlur}
+                    onKeyDown={handleKeyPress}
                 />
                 <button
                     type="button"
@@ -78,6 +89,7 @@ const PostcodeInput = (props: Props) => {
                         props.showPulse ? 'search-pulse' : ''
                     } absolute bottom-2.5 right-2.5 inline-flex items-center gap-2 rounded-lg bg-slate-900 px-5 py-2.5 text-center text-sm font-medium text-white hover:bg-slate-950 focus:outline-none focus:ring-4 focus:ring-blue-300 dark:bg-slate-900 dark:hover:bg-slate-950 dark:focus:ring-blue-800`}
                     onClick={props.onSearch}
+                    ref={submitRef}
                 >
                     {props.loading ? (
                         <>
