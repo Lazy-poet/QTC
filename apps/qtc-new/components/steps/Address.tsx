@@ -318,6 +318,7 @@ const Address = ({ offscreen = false }: { offscreen?: boolean }) => {
                 maxHeight: 0,
                 overflow: 'hidden',
                 position: 'absolute',
+                visibility: 'hidden'
               }),
             }}
           >

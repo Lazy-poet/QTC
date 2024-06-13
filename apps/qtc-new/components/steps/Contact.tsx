@@ -71,9 +71,6 @@ const Details = ({ offscreen }: { offscreen?: boolean }) => {
           />
         </div>
       </div>
-      <div className="absolute max-h-0 overflow-hidden">
-        <Address offscreen />
-      </div>
     </>
   )
 }

@@ -650,15 +650,23 @@ const ClaimStep = ({ children, step }: Props) => {
       setStepLoading(false)
     }
   }
+  /**
+   * This state value hides all the children of inactive steps by setting their visibility to hidden so they don't mess up tabbing flow
+   */
+  const [hideChildren, setHideChildren] = useState(false)
+
+  useEffect(() => {
+    setTimeout(() => setHideChildren(currStep !== step), 200)
+  }, [currStep]);
 
   return (
     <div
       ref={ref}
-      className={`absolute w-full px-1 transition-[opacity,left] ease-in delay-${Math.abs(
+      className={`absolute w-full px-1 transition-[visibility,left] [&_*]:transition-all  [&_*]:linear  ease-in delay-${Math.abs(
         50 * (currStep - step) || 50
       )} duration-500 ${
-        step === currStep ? 'opacity-1 left-0' : step < currStep ? `-left-[150%] opacity-0` : `left-[100vw] opacity-0`
-      }`}
+        step === currStep ? 'opacity-1 left-0 visible' : step < currStep ? `-left-[150%] invisible` : `left-[100vw] invisible`
+      } ${hideChildren ? '[&_*]:invisible' : ''}`}
     >
       <Title step={step} />
       <form className={'mb-20 mt-10'}>
