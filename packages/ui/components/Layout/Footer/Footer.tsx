@@ -8,7 +8,7 @@ import {PDFTYPE} from "@qtc-repo/common/constants";
 const Footer = ({ theme }: { theme: THEME }) => {
   const { openPdf } = useSystemValues();
   return (
-    <footer className="px-4 py-16 bg-white dark:bg-gray-800 relative z-20">
+    <footer className="px-4 py-16 bg-gray-50 dark:bg-gray-800 relative z-20">
       <div className="mx-auto max-w-screen-xl text-center">
         <div className="w-max mx-auto">
           <Logo dark={theme === THEME.LIGHT} />

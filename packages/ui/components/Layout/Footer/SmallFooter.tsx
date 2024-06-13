@@ -7,7 +7,7 @@ const Footer = () => {
     return (
 
         <footer
-            className=" relative z-20 w-full lg:max-w-[calc(100%-28rem)] py-4 bg-white border-t border-gray-200 shadow  md:py-6 dark:bg-gray-800 dark:border-gray-600">
+            className=" relative z-20 w-full lg:max-w-[calc(100%-28rem)] py-4 bg-gray-50 border-t border-gray-200 shadow  md:py-6 dark:bg-gray-800 dark:border-gray-600">
             <div
                 className="mx-auto sm:flex sm:gap-3 flex-wrap sm:items-center sm:justify-between px-4 sm:px-8 lg:w-[45rem] max-w-full xl:px-0">
     <span className="text-sm text-gray-500 sm:text-center dark:text-gray-400">© 2023 Quick Tax Claims Limited. All Rights Reserved.
