@@ -1,7 +1,7 @@
-import { useEffect } from "react";
+import {useEffect} from "react";
 import CreatableSelect from "react-select/creatable";
 import InputHelper from "@qtc-repo/ui/components/Form/InputHelper";
-import { THEME } from "@qtc-repo/common/contexts/ThemeContext";
+import {THEME} from "@qtc-repo/common/contexts/ThemeContext";
 import Chip from "../Chip/Chip";
 
 type Props = {
@@ -134,20 +134,9 @@ const CustomCreatableSelect = ({
           menu: (base) => ({
             ...base,
             fontSize: "18px",
-            padding: "8px 12px",
+            padding: "8px 0",
             background: theme === THEME.DARK ? "#374151" : "#F9FAFB",
           }),
-          option: (base, { isFocused }) => ({
-            ...base,
-            background: isFocused ? "#CECECE" : "transparent",
-            color: isFocused
-              ? "#101010"
-              : theme === THEME.DARK
-                ? "#FFFFFF"
-                : "#111827",
-            paddingLeft: "2px",
-          }),
-
           placeholder: (base) => ({
             ...base,
             marginLeft: "5px",
@@ -164,6 +153,7 @@ const CustomCreatableSelect = ({
         onChange={(values) => handleChange(values.map(({ value }) => value))}
         isMulti
         options={options}
+        classNamePrefix={'custom-react-select'}
       />
       <InputHelper
         error={error}

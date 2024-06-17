@@ -97,8 +97,8 @@ const ClaimTable = ({ rows, columns, onEdit, onDelete, onAdd }: Props) => {
                       </TableBody>
                   </Table>
               </CardContent>
-              <CardFooter className="justify-start border-t p-4">
-                  <Button size="sm" variant="ghost" className="gap-1" onClick={event => {
+              <CardFooter className="justify-start gap-5 border-t p-4">
+                  <Button size="sm" variant="default" className="gap-1" onClick={event => {
                       event.preventDefault();
                       onAdd();
                   }}>

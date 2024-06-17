@@ -28,7 +28,6 @@ const LENDERS = [
   'Santander',
   'The Co-operative',
   'Yorkshire Bank',
-  '',
 ]
 
 const Lenders = () => {

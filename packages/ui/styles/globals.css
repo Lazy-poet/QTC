@@ -365,34 +365,78 @@ select:focus+.form-icon {
     display: block;
     max-height: 48px;
     line-height: 38px;
+    background: transparent;
+    padding: 6px 16px;
+    width: 100%;
+    color: #111827;
 }
+
+.dark .MuiPopover-root .MuiMenu-list .MuiMenuItem-root {
+    color: #fff;
+}
+
 
 .MuiPopover-root .MuiMenu-list {
     background: #F9FAFB;
-    padding: 8px 12px
+    padding: 8px 0;
 }
 
 .dark .MuiPopover-root .MuiMenu-list {
     background: #374151;
     color: #fff;
-    padding: 8px 12px
 }
 
-.MuiPopover-root .MuiMenu-list .MuiMenuItem-root {
-    padding-left: 2px;
-    background: transparent;
-    color: #111827;
-}
+
 .MuiPopover-root .MuiMenu-list .MuiMenuItem-root:hover {
     background: rgba(0, 0, 0, 0.04)
 }
-.dark .MuiPopover-root .MuiMenu-list .MuiMenuItem-root {
-    color: #fff;
+
+.custom-react-select__option {
+    padding: 6px 16px !important;
+    line-height: 38px !important;
+    color: #111827 !important;
+}
+
+.dark .custom-react-select__option {
+    color: #fff !important;
+
+}
+
+.custom-react-select__option--is-focused {
+    cursor: pointer !important;
+    background: rgba(0, 0, 0, 0.04) !important;
+}
+
+.dark .custom-react-select__option--is-focused {
+    background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.dark .MuiPopover-root .MuiMenu-list .MuiMenuItem-root:hover {
+    background: rgba(255, 255, 255, 0.08)
 }
 
 .MuiPopover-root .MuiMenu-list .MuiMenuItem-root.Mui-selected {
+    background-color: rgba(25, 118, 210, 0.08);
+    font-weight: 500;
+}
+
+.dark .MuiPopover-root .MuiMenu-list .MuiMenuItem-root.Mui-selected {
+    background-color: rgba(144, 202, 249, 0.16);
+}
+
+.MuiPopover-root .MuiMenu-list .MuiMenuItem-root.Mui-focusVisible {
     background-color: #CECECE;
-    color: #101010
+    color: #101010;
+}
+
+.dark .MuiPopover-root .MuiMenu-list .MuiMenuItem-root.Mui-focusVisible {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #fff
+}
+
+
+.MuiPopover-root .MuiMenu-list .MuiMenuItem-root.Mui-selected:hover, .MuiPopover-root .MuiMenu-list .MuiMenuItem-root.Mui-selected.Mui-focusVisible {
+    background-color: rgba(144, 202, 249, 0.24)
 }
 
 .mui-select {
