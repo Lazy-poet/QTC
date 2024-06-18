@@ -67,7 +67,7 @@ const MobileUserDetails = ({ rows, onEdit }: Props) => {
               <TableRow>
                   <TableCell>
                       <div className="font-medium text-muted-foreground">{row.key}</div>
-                      <div className="text-sm  md:inline truncate">
+                      <div className="text-sm  md:inline truncate max-w-[27ch] sm:max-w-[250px]">
                           {row.value}
                       </div>
                   </TableCell>
@@ -82,7 +82,6 @@ const MobileUserDetails = ({ rows, onEdit }: Props) => {
                     Edit
                   </a>
                   </TableCell>
-
               </TableRow>
             );
           })}

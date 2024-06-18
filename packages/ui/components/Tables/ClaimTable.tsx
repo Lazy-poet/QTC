@@ -73,7 +73,7 @@ const ClaimTable = ({ rows, columns, onEdit, onDelete, onAdd }: Props) => {
                                       )}
 
                                       <TableCell className={'text-right'}>
-                                          <DropdownMenu>
+                                          <DropdownMenu modal={false}>
                                               <DropdownMenuTrigger asChild>
                                                   <Button
                                                       aria-haspopup="true"
