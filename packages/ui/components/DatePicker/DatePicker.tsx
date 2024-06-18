@@ -279,7 +279,7 @@ const MobileDatePicker = (props: Props) => {
       <div className="icon-input w-full">
         <DateField
           color="error"
-          format="DD MMMM, YYYY"
+          format="DD/MM/YYYY"
           onChange={handleMobileDOBChange}
           className={`icon-input ${isEmpty ? "empty" : ""}`}
           inputRef={inputRef}

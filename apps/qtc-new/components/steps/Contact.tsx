@@ -50,7 +50,7 @@ const Details = ({ offscreen }: { offscreen?: boolean }) => {
           </div>
         )}
 
-        <div id={SectionIds.CONTACT_CONFIRM} className="sm:col-span-2 mt-5">
+        <div id={SectionIds.CONTACT_CONFIRM} className="mt-5 sm:col-span-2">
           <Checkbox
             id="radio-confirm-1"
             error={!firstEvents.details && !checked}

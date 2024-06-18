@@ -657,15 +657,19 @@ const ClaimStep = ({ children, step }: Props) => {
 
   useEffect(() => {
     setTimeout(() => setHideChildren(currStep !== step), 200)
-  }, [currStep]);
+  }, [currStep])
 
   return (
     <div
       ref={ref}
-      className={`absolute w-full px-1 transition-[visibility,left] [&_*]:transition-[visibility]  [&_*]:linear  ease-in delay-${Math.abs(
+      className={`[&_*]:linear absolute w-full px-1 transition-[visibility,left]  ease-in  [&_*]:transition-[visibility] delay-${Math.abs(
         50 * (currStep - step) || 50
       )} duration-500 ${
-        step === currStep ? 'opacity-1 left-0 visible' : step < currStep ? `-left-[150%] invisible` : `left-[100vw] invisible`
+        step === currStep
+          ? 'opacity-1 visible left-0'
+          : step < currStep
+            ? `invisible -left-[150%]`
+            : `invisible left-[100vw]`
       } ${hideChildren ? '[&_*]:invisible' : ''}`}
     >
       <Title step={step} />

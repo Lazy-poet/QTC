@@ -10,7 +10,7 @@ import { font, STEP } from '@qtc-repo/common/constants'
 import { createTheme, ThemeProvider } from '@mui/material'
 import { useThemeContext } from '@qtc-repo/common/contexts/ThemeContext'
 import Main from '@qtc-repo/ui/components/Layout/Main'
-import {useEffect} from "react";
+import { useEffect } from 'react'
 
 const muiTheme = createTheme({
   typography: {
@@ -46,11 +46,11 @@ const Layout = ({ children, ...customMeta }: LayoutProps) => {
   }
   const { theme } = useThemeContext()
 
-  const { step } = useSystemValues();
+  const { step } = useSystemValues()
 
   useEffect(() => {
-    document.documentElement.style.fontFamily = font.style.fontFamily;
-  }, []);
+    document.documentElement.style.fontFamily = font.style.fontFamily
+  }, [])
 
   return (
     <div className={`flex min-h-screen w-full flex-col justify-start`}>
@@ -77,19 +77,19 @@ const Layout = ({ children, ...customMeta }: LayoutProps) => {
         {meta.date && <meta property="article:published_time" content={meta.date} />}
         <title key="title">{meta.title}</title>
       </Head>
-        <ThemeProvider theme={muiTheme}>
-          {step === STEP.INIT && (
-            <>
-              {/* <Banner /> */}
-              <Header theme={theme} />
-            </>
-          )}
-          <Main>
-            <MarketingBanner />
-            {children}
-          </Main>
-          {step === STEP.INIT ? <Footer theme={theme} /> : <SmallFooter />}
-        </ThemeProvider>
+      <ThemeProvider theme={muiTheme}>
+        {step === STEP.INIT && (
+          <>
+            {/* <Banner /> */}
+            <Header theme={theme} />
+          </>
+        )}
+        <Main>
+          <MarketingBanner />
+          {children}
+        </Main>
+        {step === STEP.INIT ? <Footer theme={theme} /> : <SmallFooter />}
+      </ThemeProvider>
     </div>
   )
 }

@@ -109,33 +109,32 @@ const Refunds = () => {
               key={`${lender}-${index}`}
             />
           ))}
-          <div className={'flex flex-col'}>
-            <AddMore
-              disabled={refunds[lender].length === 5}
-              label={<>Add another</>}
-              onClick={() => {
-                if (refunds[lender].length === 5) {
-                  return
-                }
-                refunds[lender].push({
-                  year: '',
-                  amount: '',
-                  tax_deduction: '',
-                  id: '',
-                  firstEvent: {
-                    year: true,
-                    amount: true,
-                    tax_deduction: true,
-                  },
-                })
-                if (refunds[lender].length === 5) {
-                  setPayoutDone({ ...payoutDone, [lender]: true })
-                }
-                setRefunds({ ...refunds })
-              }}
-            />
-            <div className={'w-1/2'}>
-              <Divider>or</Divider>
+          <div className={'mt-5 flex flex-col gap-5'}>
+            <div className={'w-fit'}>
+              <AddMore
+                disabled={refunds[lender].length === 5}
+                label={<>Add another</>}
+                onClick={() => {
+                  if (refunds[lender].length === 5) {
+                    return
+                  }
+                  refunds[lender].push({
+                    year: '',
+                    amount: '',
+                    tax_deduction: '',
+                    id: '',
+                    firstEvent: {
+                      year: true,
+                      amount: true,
+                      tax_deduction: true,
+                    },
+                  })
+                  if (refunds[lender].length === 5) {
+                    setPayoutDone({ ...payoutDone, [lender]: true })
+                  }
+                  setRefunds({ ...refunds })
+                }}
+              />
             </div>
             <Checkbox
               id={`payout-done-${lender}`}
@@ -159,7 +158,7 @@ const Refunds = () => {
           </div>
 
           {index < lendersData.selectedLenders.length - 1 && (
-            <div className={'my-3 border-b-2 border-dashed border-gray-200 dark:border-gray-700'} />
+            <div className={'my-5 border-b-2 border-dashed border-gray-200 dark:border-gray-700'} />
           )}
         </div>
       ))}
