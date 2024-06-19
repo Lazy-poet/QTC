@@ -5,7 +5,7 @@ import { cn } from '@qtc-repo/common/utils'
 const Table = React.forwardRef<HTMLTableElement, React.HTMLAttributes<HTMLTableElement>>(
   ({ className, ...props }, ref) => (
     <div className="relative w-full overflow-auto">
-      <table ref={ref} className={cn('w-full caption-bottom text-sm', className)} {...props} />
+      <table ref={ref} className={cn('w-full caption-bottom text-sm text-gray-500 dark:text-gray-400', className)} {...props} />
     </div>
   )
 )
@@ -46,7 +46,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, React.ThHTMLAttributes<
     <th
       ref={ref}
       className={cn(
-        'text-muted-foreground h-12 px-1 text-left align-middle font-medium [&:has([role=checkbox])]:pr-0',
+        'text-gray-700 dark:text-gray-400 text-xs uppercase  h-12 px-1 text-left align-middle font-bold [&:has([role=checkbox])]:pr-0',
         className
       )}
       {...props}

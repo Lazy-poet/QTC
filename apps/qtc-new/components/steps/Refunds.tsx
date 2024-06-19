@@ -97,7 +97,7 @@ const Refunds = () => {
   return (
     <div className="grid gap-5">
       {lendersData.selectedLenders.map((lender, index) => (
-        <div key={lender} className={'flex flex-col gap-5'}>
+        <div key={lender} className={'flex flex-col gap-10'}>
           {refunds[lender]?.map((refund, index) => (
             <RefundSection
               {...{
@@ -109,7 +109,7 @@ const Refunds = () => {
               key={`${lender}-${index}`}
             />
           ))}
-          <div className={'mt-5 flex flex-col gap-5'}>
+          <div className={'flex flex-col gap-5'}>
             <div className={'w-fit'}>
               <AddMore
                 disabled={refunds[lender].length === 5}

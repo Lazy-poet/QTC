@@ -31,7 +31,7 @@ const UserDetailsTable = ({ rows, onEdit }: Props) => {
                                 >
                                     <TableHead
                                         scope="row"
-                                        className="font-medium "
+                                        className="text-gray-900 dark:text-white "
                                     >
                                         {row.key}
                                     </TableHead>
@@ -66,7 +66,7 @@ const MobileUserDetails = ({ rows, onEdit }: Props) => {
             return (
               <TableRow>
                   <TableCell>
-                      <div className="font-medium text-muted-foreground">{row.key}</div>
+                      <div className="text-gray-900 dark:text-white font-medium">{row.key}</div>
                       <div className="text-sm  md:inline truncate max-w-[27ch] sm:max-w-[250px]">
                           {row.value}
                       </div>

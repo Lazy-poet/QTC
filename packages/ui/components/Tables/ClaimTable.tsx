@@ -64,7 +64,7 @@ const ClaimTable = ({ rows, columns, onEdit, onDelete, onAdd }: Props) => {
                                       {columns.map((col, index) => (
                                               <TableCell
                                                   scope="row"
-                                                  className={(index === 0 ? 'font-medium max-w-24 overflow-hidden whitespace-nowrap overflow-ellipsis' : index === 1  ? 'max-w-12' : '')}
+                                                  className={(index === 0 ? 'font-medium max-w-24 overflow-hidden whitespace-nowrap overflow-ellipsis text-gray-900 dark:text-white' : index === 1  ? 'max-w-12' : '')}
                                                   key={`${row.id}-${row[col]}-${index}`}
                                               >
                                                   {row[col]}
