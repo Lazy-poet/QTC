@@ -147,8 +147,7 @@ input:not([type="checkbox"], [type="radio"])::placeholder {
     -webkit-box-shadow: 0 0 0 40px #374151 inset !important;
 }
 
-input:focus:not([type="checkbox"], [type="radio"]),
-input:focus:not([type="checkbox"], [type="radio"]),
+input:focus:not([type="checkbox"], [type="radio"], .custom-react-select__input),
 select:focus,
 .success input:focus:not([type="checkbox"], [type="radio"]),
 .success select:focus,
@@ -157,7 +156,9 @@ select:focus,
 .error select:focus,
 .error .mui-select .MuiInputBase-root:focus {
     background: #f9fafb !important;
-    border: 1px solid #1c64f2 !important;
+    border: 1px solid transparent !important;
+    outline: 2px solid #1c64f2 !important;
+    outline-offset: -1px !important;
     font-style: normal;
     font-weight: 400;
     color: #6b7280 !important;
@@ -230,7 +231,7 @@ select:focus+.form-icon {
     color: #ffffff;
 }
 
-.dark input:focus:not([type="checkbox"], [type="radio"]),
+.dark input:focus:not([type="checkbox"], [type="radio"], .custom-react-select__input),
 .dark select:focus,
 .dark .mui-select .MuiInputBase-root:focus,
 .dark .success input:focus:not([type="checkbox"], [type="radio"]),
@@ -241,8 +242,9 @@ select:focus+.form-icon {
 .dark .error select:focus,
 .dark .error .mui-select .MuiInputBase-root {
     background: #374151 !important;
-    outline: none;
-    border: 1px solid #3f83f8 !important;
+    border: 1px solid transparent !important;
+    outline: 2px solid #3f83f8 !important;
+    outline-offset: -1px !important;
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
     -webkit-box-shadow: 0 0 0 40px #374151 inset !important;
@@ -308,11 +310,14 @@ select:focus+.form-icon {
 }
 
 .mui-select .MuiInputBase-root.Mui-focused {
-    border: 1px solid #1c64f2 !important;
+    border: 1px solid transparent !important;
+    outline: 2px solid #1c64f2 !important;
+    outline-offset: -1px;
 }
 
 .dark .mui-select .MuiInputBase-root.Mui-focused {
-    border: 1px solid #3f83f8 !important;
+    border: 1px solid transparent !important;
+    outline: 2px solid #3f83f8 !important;
     color: #fff !important;
     -webkit-text-fill-color: #fff !important;
 }

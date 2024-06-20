@@ -80,7 +80,7 @@ const TextInput = forwardRef(
           <input
             type={"text"}
             {...props}
-            className={`bg-gray-50 border border-gray-300 text-gray-900 text-lg rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-4 ${props.icon ? "pl-10" : ""} dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white`}
+            className={`bg-gray-50 border border-gray-300 text-gray-900 text-lg rounded-lg  block w-full p-4 ${props.icon ? "pl-10" : ""} dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:text-white`}
             placeholder={props.placeholder || ""}
             maxLength={64}
             ref={ref}

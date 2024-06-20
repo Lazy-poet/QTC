@@ -35,7 +35,7 @@ const UserDetailsTable = ({ rows, onEdit }: Props) => {
                                     >
                                         {row.key}
                                     </TableHead>
-                                    <TableCell className="truncate">{row.value}</TableCell>
+                                    <TableCell className="truncate max-w-[30ch]">{row.value}</TableCell>
                                     <TableCell className="text-center">
                                         <a
                                             onClick={(e) => {

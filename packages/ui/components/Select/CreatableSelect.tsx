@@ -102,7 +102,7 @@ const CustomCreatableSelect = ({
                 : "#374151",
             color: "#9ca3af",
             border: state.isFocused
-              ? "1px solid #3f83f8"
+              ? "1px solid transparent"
               : success
                 ? "1px solid #0e9f6e"
                 : error
@@ -111,11 +111,11 @@ const CustomCreatableSelect = ({
             boxShadow: "none",
             padding: "5px",
             borderRadius: "8px",
+            outline: state.isFocused ? `2px solid ${theme === THEME.LIGHT ? "#1c64f2" : "#3f83f8"}` : 'none',
             ":hover": {
-              outline: "none",
               transform: state.isFocused ? "none" : "",
               border: state.isFocused
-                ? "1px solid #3f83f8"
+                ? "1px solid transparent"
                 : success
                   ? "1px solid #0e9f6e"
                   : error
