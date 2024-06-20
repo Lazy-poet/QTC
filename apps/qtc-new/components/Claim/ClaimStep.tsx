@@ -474,7 +474,7 @@ const ClaimStep = ({ children, step }: Props) => {
           postCode: false,
           ...(useManualAddr ? { addressLine1: false, townOrCity: false } : { address: addressList.length === 0 }),
         })
-        let { address, postCode } = userData
+        let { address, postCode , email} = userData
         if (useManualAddr) {
           const { addressLine1, addressLine2, townOrCity, postCode: pc } = manualAddr
           if (!addressLine1 || !townOrCity) {
@@ -492,7 +492,7 @@ const ClaimStep = ({ children, step }: Props) => {
               address,
               postCode,
               brand: Brands[brand!],
-              email: userEmail,
+              email,
             })
             if (data) {
               setDbData(data)
@@ -508,12 +508,11 @@ const ClaimStep = ({ children, step }: Props) => {
         break
       case STEP.INSURANCE:
         setFirstEvents({ ...firstEvents, insurance: false })
-
         if (stepValid[STEP.INSURANCE]) {
           if (userData.insurance !== dbData.insurance) {
             const { data, error } = await upsertDetails({
-              email: userEmail,
-              insurance: userData.insurance,
+              email: userData.email,
+              insurance: userData.insurance?.replace(/-/g, ''),
               brand: Brands[brand!],
             })
             if (data) {
@@ -575,7 +574,7 @@ const ClaimStep = ({ children, step }: Props) => {
               refunds_summary: refund_data,
               refunds_breakdown,
               brand: Brands[brand!],
-              email: userEmail,
+              email: userData.email,
             })
             if (data) {
               setDbData(data)
@@ -606,7 +605,7 @@ const ClaimStep = ({ children, step }: Props) => {
             .upload(`claim-form/${+new Date()}.png`, await base64ToFile(userData.signatureData))
 
           const { data, error } = await upsertDetails({
-            email: userEmail,
+            email: userData.email,
             signatureUrl: signatureUrlPrefix + sigData?.path,
             completed: true,
             brand: Brands[brand!],
