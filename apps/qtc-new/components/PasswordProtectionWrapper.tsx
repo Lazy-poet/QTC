@@ -5,7 +5,7 @@ import TextInput from '@qtc-repo/ui/components/TextInput/TextInput'
 const PasswordProtectionWrapper = ({ children }: { children: ReactNode }) => {
   const [authenticated, setAuthenticated] = useState(false)
 
-  const enabled = true
+  const enabled = false
   return <>{authenticated || !enabled ? children : <PasswordForm setAuthenticated={setAuthenticated} />}</>
 }
 
