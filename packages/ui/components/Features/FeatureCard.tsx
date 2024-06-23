@@ -17,7 +17,8 @@ const FeatureCard = (props: FeatureCardProps) => {
     <a
       href={props?.href}
       target="__blank"
-      className="block py-12 px-8 text-center bg-gray-50 rounded dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700"
+      className="block py-12 px-8 text-center bg-gray-50 rounded dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700" 
+      aria-label={`Link to ${props.href}`}
     >
       <Image
         src={props?.image}

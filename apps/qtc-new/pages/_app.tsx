@@ -6,8 +6,6 @@ import { ThemeProvider } from '@qtc-repo/common/contexts/ThemeContext'
 import { useEffect } from 'react'
 import getConfig from 'next/config'
 
-import { LocalizationProvider } from '@mui/x-date-pickers'
-import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
 import PasswordProtectionWrapper from '@/components/PasswordProtectionWrapper'
 
 export default function App({ Component, pageProps }: AppProps) {
@@ -22,14 +20,12 @@ export default function App({ Component, pageProps }: AppProps) {
     } catch {}
   }, [domain])
   return (
-    <LocalizationProvider dateAdapter={AdapterDayjs}>
-      <ValueProvider>
-        <ThemeProvider>
-          <PasswordProtectionWrapper>
-            <Component {...pageProps} />
-          </PasswordProtectionWrapper>
-        </ThemeProvider>
-      </ValueProvider>
-    </LocalizationProvider>
+    <ValueProvider>
+      <ThemeProvider>
+        <PasswordProtectionWrapper>
+          <Component {...pageProps} />
+        </PasswordProtectionWrapper>
+      </ThemeProvider>
+    </ValueProvider>
   )
 }

@@ -474,7 +474,7 @@ const ClaimStep = ({ children, step }: Props) => {
           postCode: false,
           ...(useManualAddr ? { addressLine1: false, townOrCity: false } : { address: addressList.length === 0 }),
         })
-        let { address, postCode , email} = userData
+        let { address, postCode, email } = userData
         if (useManualAddr) {
           const { addressLine1, addressLine2, townOrCity, postCode: pc } = manualAddr
           if (!addressLine1 || !townOrCity) {

@@ -1,11 +1,12 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, {useEffect, useRef, useState} from "react";
 import InputHelper from "@qtc-repo/ui/components/Form/InputHelper";
-import { SelectChangeEvent } from "@mui/material/Select";
+import {SelectChangeEvent} from "@mui/material/Select";
 import dayjs from "dayjs";
-import { useThemeContext, THEME } from "@qtc-repo/common/contexts/ThemeContext";
-import { DateField } from "@mui/x-date-pickers/DateField";
+import {THEME, useThemeContext} from "@qtc-repo/common/contexts/ThemeContext";
+import {DateField} from "@mui/x-date-pickers/DateField";
 import MuiSelect from "../Select/MuiSelect";
-
+import {AdapterDayjs} from "@mui/x-date-pickers/AdapterDayjs";
+import { LocalizationProvider } from '@mui/x-date-pickers'
 type Props = {
   /**
    *
@@ -273,7 +274,8 @@ const MobileDatePicker = (props: Props) => {
     };
   }, []);
   return (
-    <div
+      <LocalizationProvider dateAdapter={AdapterDayjs}>
+        <div
       className={props.firstEvents?.day ? "" : !hasError ? "success" : "error"}
     >
       <div className="icon-input w-full">
@@ -322,6 +324,7 @@ const MobileDatePicker = (props: Props) => {
         <span className="form-icon"></span>
       </div>
     </div>
+      </LocalizationProvider>
   );
 };
 

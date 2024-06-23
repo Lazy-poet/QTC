@@ -8,6 +8,11 @@
     --checkmark-arrow-thickness: 5;
 }
 
+.MuiCircularProgress-circle {
+    will-change: transform;
+    /* or other appropriate property */
+}
+
 @layer base {
     :root {
         --background: 0 0% 100%;

@@ -59,7 +59,7 @@ const Layout = ({ children, ...customMeta }: LayoutProps) => {
         <link rel="canonical" href={`${url}${asPath}`} key="canonical" />
         <link rel="apple-touch-icon" sizes="120x120" href="/images/favicon120.png" />
         <link rel="apple-touch-icon" sizes="152x152" href="/images/favicon120.png" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" key="twitter_card" />
         <meta name="twitter:title" content={meta.title} key="twitter_title" />
