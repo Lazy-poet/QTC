@@ -1,5 +1,5 @@
 import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from "../shadcn/table";
-import {MoreHorizontal, PlusCircle} from "lucide-react"
+import {MoreHorizontal} from "lucide-react"
 
 import {Card, CardContent, CardFooter, CardHeader, CardTitle,} from "../shadcn/card"
 import {
@@ -10,6 +10,7 @@ import {
     DropdownMenuTrigger,
 } from "../shadcn/dropdown-menu"
 import {Button} from "../shadcn/button";
+import AddMore from "../AddMore/AddMore"
 
 type Props = {
   /**
@@ -98,13 +99,7 @@ const ClaimTable = ({ rows, columns, onEdit, onDelete, onAdd }: Props) => {
                   </Table>
               </CardContent>
               <CardFooter className="justify-start gap-5 border-t p-4">
-                  <Button size="sm" variant="default" className="gap-1" onClick={event => {
-                      event.preventDefault();
-                      onAdd();
-                  }}>
-                      <PlusCircle className="h-3.5 w-3.5" />
-                      Add another
-                  </Button>
+                  <AddMore label="Add another" onClick={onAdd} />
               </CardFooter>
           </Card>
     </>

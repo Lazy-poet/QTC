@@ -8,7 +8,7 @@ disabled?: boolean
 }
 const AddMore = (props: Props) => {
     return (
-        <Button disabled={props.disabled} size="sm" variant="default" className="gap-1" onClick={event => {
+        <Button disabled={props.disabled} size="sm" variant="default" className="gap-1 focus:outline-none focus:ring-4 focus:ring-gray-300 dark:border-gray-700 dark:focus:ring-gray-700" onClick={event => {
             event.preventDefault();
             props.onClick()
         }}>
