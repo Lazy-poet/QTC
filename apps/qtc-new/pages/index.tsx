@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { DBData, LendersData, REFUNDS, STEP, UserData } from '@qtc-repo/common/constants'
+import {DBData, LendersData, PDFTYPE, REFUNDS, STEP, UserData} from '@qtc-repo/common/constants'
 import { useSystemValues } from '@/contexts/ValueContext'
 import { GetServerSidePropsContext } from 'next'
 import dynamic from 'next/dynamic'
@@ -12,10 +12,7 @@ import { isMobile, isTablet, mobileModel, mobileVendor } from 'react-device-dete
 import { useEmailValidator } from '@/hooks/useEmailValidator'
 import { Toaster } from 'sonner'
 import Spinner from '@/components/BackdropSpinner'
-import TermsModal from '@/components/Modals/TermsModal'
-import PrivacyModal from '@/components/Modals/PrivacyModal'
-import R40Modal from '@/components/Modals/R40Modal'
-import AuthorizeAgentModal from '@/components/Modals/648Modal'
+
 import { createClient as createServerClient } from '@qtc-repo/common/supabase/server-props'
 import { upsertDetails } from '../lib/utils'
 
@@ -75,6 +72,10 @@ const HeroSection = dynamic(() => import('@/components/HeroSection'), {
     </div>
   ),
 })
+const TermsModal = dynamic(() => import('@/components/Modals/TermsModal'))
+const PrivacyModal = dynamic(() => import('@/components/Modals/PrivacyModal'))
+const R40Modal = dynamic(() => import('@/components/Modals/R40Modal'))
+const AuthorizeAgentModal = dynamic(() => import('@/components/Modals/648Modal'))
 
 type HomeProps = {
   link_code: string
@@ -298,14 +299,12 @@ export default function Home(props: HomeProps) {
 
   return (
     <Layout>
-      {!!fileURL && (
         <>
-          <TermsModal />
-          <PrivacyModal />
-          <R40Modal />
-          <AuthorizeAgentModal />
+          {fileURL === PDFTYPE.TERMS_OF_ENGAGEMENT && <TermsModal/>}
+          {fileURL === PDFTYPE.PRIVACY_POLICY && <PrivacyModal />}
+          {fileURL === PDFTYPE.R40 && <R40Modal />}
+          {fileURL === PDFTYPE.AUTHORIZE_AGENT_648 && <AuthorizeAgentModal />}
         </>
-      )}
       {showLoadingPage && <Loading />}
       <div>
         {step > STEP.INIT ? (

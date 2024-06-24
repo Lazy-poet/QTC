@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import {useEffect, useRef, useState} from 'react'
 import Title from '../Title'
-import { useSystemValues } from '@/contexts/ValueContext'
-import { Brands, Earnings, EmploymentStatus, STEP, ToastError } from '@qtc-repo/common/constants'
+import {useSystemValues} from '@/contexts/ValueContext'
+import {Brands, Earnings, EmploymentStatus, STEP, ToastError} from '@qtc-repo/common/constants'
 import {
   ACG_NEXT_BUTTON_TIMERS,
   NEXT_BUTTON_HELPERS,
@@ -9,12 +9,11 @@ import {
   QTC_NEXT_BUTTON_TIMERS,
 } from '@qtc-repo/common/doms'
 import NextButton from '@qtc-repo/ui/components/Button/NextButton'
-import { nanoid } from 'nanoid'
-import supabase from '@qtc-repo/common/client'
-import Utils, { toast } from '@qtc-repo/common/utils'
-import { isValid } from 'postcode'
+import {nanoid} from 'nanoid'
+import Utils, {toast} from '@qtc-repo/common/utils'
+import {isValid} from 'postcode'
 import dynamic from 'next/dynamic'
-import { upsertDetails } from '../../lib/utils'
+import {upsertDetails} from '../../lib/utils'
 
 type Props = {
   children: React.ReactNode
@@ -599,8 +598,8 @@ const ClaimStep = ({ children, step }: Props) => {
         })
         if (stepValid[STEP.SIGNATURE]) {
           const signatureUrlPrefix = 'https://zkfqakvzqywbqfuvgyzt.supabase.co/storage/v1/object/public/signatures/'
-
-          const { data: sigData } = await supabase.storage
+          const storage = (await import('@qtc-repo/common/client')).default.storage
+          const {data: sigData} = await storage
             .from('signatures')
             .upload(`claim-form/${+new Date()}.png`, await base64ToFile(userData.signatureData))
 

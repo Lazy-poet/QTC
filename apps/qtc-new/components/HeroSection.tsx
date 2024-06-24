@@ -1,10 +1,8 @@
-import React, { MouseEvent } from 'react'
-import { useSystemValues } from '@/contexts/ValueContext'
-import Utils, { toast as customToast } from '@qtc-repo/common/utils'
-import supabase from '@qtc-repo/common/client'
-import { Brands, STEP, ToastError } from '@qtc-repo/common/constants'
-import { nanoid } from 'nanoid'
-import BasicInfo from '@/components/BasicInfo/BasicInfo'
+import {MouseEvent} from 'react'
+import {useSystemValues} from '@/contexts/ValueContext'
+import Utils, {toast as customToast} from '@qtc-repo/common/utils'
+import {Brands, STEP, ToastError} from '@qtc-repo/common/constants'
+import {nanoid} from 'nanoid'
 import dynamic from 'next/dynamic'
 import Spinner from '@/components/BackdropSpinner'
 import NextButton from '@qtc-repo/ui/components/Button/NextButton'
@@ -12,7 +10,7 @@ import Feature1 from '@qtc-repo/assets/images/feature-1.png'
 import Feature2 from '@qtc-repo/assets/images/feature-2.png'
 import Feature3 from '@qtc-repo/assets/images/feature-3.png'
 import Feature4 from '@qtc-repo/assets/images/feature-4.png'
-import { upsertDetails } from '../lib/utils'
+import {upsertDetails} from '../lib/utils'
 
 export const _data = [
   {
@@ -43,6 +41,7 @@ const Features = dynamic(() => import('@qtc-repo/ui/components/Features/Features
 const TempDetails = dynamic(() => import('@/components/TempDetails'), {
   loading: () => <Spinner />,
 })
+const BasicInfo = dynamic(() => import('@/components/BasicInfo/BasicInfo'), {loading: () => <Spinner/>,});
 
 const HeroSection = () => {
   const {
@@ -129,6 +128,7 @@ const HeroSection = () => {
             4
           )
           if ((old_year >= 1993 && new_year < 1993) || (old_year < 1993 && new_year >= 1993)) {
+            const supabase = (await import('@qtc-repo/common/client')).default
             if (old_year >= 1993) {
               await supabase.from('PPI_Claim_Form_1993_2005').delete().match({ email: userData.email })
             }
