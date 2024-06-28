@@ -1,4 +1,5 @@
 import {KeyboardEvent, useRef} from "react";
+import {Button} from "../shadcn/button";
 
 type Props = {
     /**
@@ -83,13 +84,14 @@ const PostcodeInput = (props: Props) => {
                     onBlur={props.onBlur}
                     onKeyDown={handleKeyPress}
                 />
-                <button
-                    type="button"
-                    className={`${
-                        props.showPulse ? 'search-pulse' : ''
-                    } absolute bottom-2.5 right-2.5 inline-flex items-center gap-2 rounded-lg bg-slate-800 px-5 py-2.5 text-center text-sm font-medium text-white hover:bg-slate-900 focus:outline-none focus:ring-4 focus:ring-blue-300 dark:bg-slate-900 dark:hover:bg-slate-950 dark:focus:ring-blue-800`}
-                    onClick={props.onSearch}
+                <Button disabled={props.disabled} size="sm" variant="default" className={`${
+                    props.showPulse ? 'search-pulse' : ''
+                } absolute bottom-2.5 right-2.5 inline-flex gap-1 focus:outline-none focus:ring-4 focus:ring-gray-300 dark:border-gray-700 dark:focus:ring-gray-700`} onClick={event => {
+                    event.preventDefault();
+                    props.onSearch()
+                }}
                     ref={submitRef}
+
                 >
                     {props.loading ? (
                         <>
@@ -115,7 +117,7 @@ const PostcodeInput = (props: Props) => {
                     ) : (
                         'Search'
                     )}
-                </button>
+                </Button>
             </div>
             {props.helper}
         </div>
