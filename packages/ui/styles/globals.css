@@ -95,25 +95,6 @@
     display: inline-flex !important;
 }
 
-.checkbox-item.success {
-    background: #f3faf7;
-    border: 1px solid #0e9f6e;
-}
-
-.checkbox-item.error {
-    background: #fdf2f2;
-    border: 1px solid #f05252;
-}
-
-.dark .checkbox-item.success {
-    background: #374151;
-    border: 1px solid #0e9f6e;
-}
-
-.dark .checkbox-item.error {
-    background: #374151;
-    border: 1px solid #f05252;
-}
 
 /* Form Validation */
 .form-group:has(input:focus:not([type="radio"])) label,
@@ -123,10 +104,6 @@
 
 }
 
-input:not([type="checkbox"], [type="radio"]) {
-    -webkit-text-fill-color: #111928 !important;
-    -webkit-box-shadow: 0 0 0 40px #f9fafb inset !important;
-}
 
 /*WORKAROUND FOR MUI DATEFIELD PLACEHOLDER*/
 .empty input.MuiInputBase-input {
@@ -637,100 +614,6 @@ select:focus+.form-icon {
     border: none !important;
 }
 
-/* RADIO BUTTONS */
-
-.radio-wrapper.success {
-    background-color: #f3faf7 !important;
-    border: 1px solid #0e9f6e !important;
-    font-style: normal;
-    font-weight: 400;
-    color: #046c4e !important;
-    -webkit-text-fill-color: #046c4e !important;
-}
-
-.dark .radio-wrapper.success {
-    background: #374151 !important;
-    border: 1px solid #0e9f6e !important;
-    color: #0e9f6e !important;
-}
-
-.radio-wrapper.error input {
-    border: 1px solid #f05252 !important;
-    background: transparent !important;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.dark .radio-wrapper.error input {
-    background: transparent !important;
-}
-
-.radio-wrapper:has(.radio-hover):hover {
-    border: 1px solid #1c64f2 !important;
-    background: #f3f4f6 !important;
-}
-
-.dark .radio-wrapper:has(.radio-hover):hover {
-    background: #1f2937 !important;
-}
-
-.radio-wrapper .radio-hover:hover {
-    background: transparent !important;
-}
-
-/* .radio-wrapper input, */
-.radio-wrapper input:focus {
-    outline: 1px solid #fff;
-}
-
-.radio-wrapper:hover {
-    background: #f3f4f6;
-}
-
-.dark .radio-wrapper:hover {
-    background: #4b5563;
-}
-
-.dark .radio-wrapper input:focus {
-    outline: 1px solid #111;
-}
-
-.radio-wrapper.error input:focus {
-    outline: 1px solid #f05252;
-}
-
-.dark .radio-wrapper.error input:focus {
-    outline: 1px solid #f05252;
-}
-
-.radio-wrapper.success input:focus {
-    outline: 1px solid #1c64f2 !important;
-}
-
-.dark .radio-wrapper.success input:focus {
-    outline: 1px solid #1c64f2 !important;
-}
-
-.radio-wrapper.error {
-    background: #fdf2f2 !important;
-    border: 1px solid #f05252 !important;
-    box-shadow: none !important;
-    font-style: normal;
-    font-weight: 400;
-    color: #f05252 !important;
-    -webkit-text-fill-color: #f05252 !important;
-    -webkit-box-shadow: 0 0 0 40px #fdf2f2 inset !important;
-}
-
-.dark .radio-wrapper.error {
-    background: #374151 !important;
-    color: #f05252 !important;
-    -webkit-text-fill-color: #f05252 !important;
-    box-shadow: 0 0 0 40px #374151 inset !important;
-    -webkit-box-shadow: 0 0 0 40px #374151 inset !important;
-}
-
 @-webkit-keyframes flash {
 
     0%,
@@ -842,36 +725,6 @@ select:focus+.form-icon {
     }
 }
 
-.custom-spinner {
-    width: 75px;
-    height: 75px;
-    margin: 10px auto 0;
-    display: block;
-    clear: both;
-    position: relative;
-}
-
-.custom-spinner:before {
-    content: "";
-    box-sizing: border-box;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 75px;
-    height: 75px;
-    margin-top: 0;
-    margin-left: 0;
-    border-radius: 50%;
-    border: 5px solid #00a400;
-    border-top-color: transparent;
-    animation: custom-spinner 0.6s linear infinite;
-}
-
-@keyframes custom-spinner {
-    to {
-        transform: rotate(360deg);
-    }
-}
 
 /*WORKAROUND TO IMPLEMENT HORIZONTAL SLIDING OF SONNER TOAST*/
 [data-sonner-toast][data-y-position="top"] {
@@ -914,20 +767,6 @@ input#react-select-custom-select-input:active {
 .MuiFormControl-root .MuiInputBase-root input.MuiInputBase-input::placeholder {
     opacity: 0.1 !important;
     color: red !important;
-}
-
-input[type=checkbox].error {
-    outline: 2px solid transparent;
-    outline-offset: 2px;
-    --tw-ring-inset: var(--tw-empty,
-            /*!*/
-            /*!*/
-        );
-    --tw-ring-offset-width: 2px;
-    --tw-ring-color: #E02424 !important;
-    --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
-    --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
-    box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 }
 
 .highlight {

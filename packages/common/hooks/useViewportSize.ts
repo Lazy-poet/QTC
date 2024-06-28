@@ -5,14 +5,16 @@ const useViewportSize = () => {
     const [viewportHeight, setViewportHeight] = useState(0);
 
     useEffect(() => {
+        let vw = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0)
+        let vh = Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0)
         const handleResize = () => {
-            setViewportWidth(window.innerWidth);
-            setViewportHeight(window.innerHeight);
+            setViewportWidth(vw);
+            setViewportHeight(vh);
         };
 
         // Initial viewport width
-        setViewportWidth(window.innerWidth);
-        setViewportHeight(window.innerHeight);
+        setViewportWidth(vw);
+        setViewportHeight(vh);
 
         // Event listener for window resize
         window.addEventListener('resize', handleResize);

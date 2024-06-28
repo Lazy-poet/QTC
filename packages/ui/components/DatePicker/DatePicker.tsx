@@ -1,13 +1,12 @@
-import { useEffect, useState } from 'react'
+import {useEffect, useState} from 'react'
 import InputHelper from '@qtc-repo/ui/components/Form/InputHelper'
-import { SelectChangeEvent } from '@mui/material/Select'
-import { DatePickerProps } from './type'
+import {SelectChangeEvent} from '@mui/material/Select'
+import {DatePickerProps} from './type'
 import dynamic from 'next/dynamic'
-import useViewportSize from '@qtc-repo/common/hooks/useViewportSize'
 
-const MobileDatePicker = dynamic(() => import('./MobileDatePicker'), {})
+const MobileDatePicker = dynamic(() => import('./MobileDatePicker'), {ssr: true})
 
-const MuiSelect = dynamic(() => import('../Select/MuiSelect'), {})
+const MuiSelect = dynamic(() => import('../Select/MuiSelect'), {ssr: true})
 
 const DatePicker = ({
   handleFormChange,
@@ -39,7 +38,6 @@ const DatePicker = ({
     month: false,
     year: false,
   })
-  const isMobile = useViewportSize().width <= 480
   const handleMUISelectChange = (e: SelectChangeEvent) => {
     handleFormChange(e.target.name, e.target.value)
   }
@@ -78,8 +76,7 @@ const DatePicker = ({
           Date of birth
         </label>
       </div>
-      {isMobile ? (
-        <div className={'col-span-2 w-full'}>
+      <div className={'sm:hidden col-span-2 w-full'}>
           <MobileDatePicker
             firstEvents={firstEvents}
             handleFormChange={handleFormChange}
@@ -90,8 +87,7 @@ const DatePicker = ({
             readOnly={readOnly}
           />
         </div>
-      ) : (
-        <div id="birthday" className="grid gap-5 sm:grid-cols-3">
+      <div id="birthday" className="hidden sm:grid gap-5 sm:grid-cols-3">
           <div className="grid grid-cols-2 gap-5 sm:col-span-2">
             <div>
               <MuiSelect
@@ -152,7 +148,6 @@ const DatePicker = ({
             )}
           </div>
         </div>
-      )}
     </>
   )
 }

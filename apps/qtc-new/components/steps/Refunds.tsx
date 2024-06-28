@@ -7,12 +7,12 @@ import { toast } from 'sonner'
 import { getElementTop, scrollToTop, validateRefund } from '@qtc-repo/common/utils'
 import MuiSelect from '@qtc-repo/ui/components/Select/MuiSelect'
 import Chip from '@qtc-repo/ui/components/Chip/Chip'
-import Checkbox from '@qtc-repo/ui/components/Checkbox/Checkbox'
 import AddMore from '@qtc-repo/ui/components/AddMore/AddMore'
 import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
 import dynamic from 'next/dynamic'
 
 const CustomCurrencyField = dynamic(() => import('@qtc-repo/ui/components/CurrencyInput/CustomCurrencyField'), {})
+const Checkbox = dynamic(() => import('@qtc-repo/ui/components/Checkbox/Checkbox'))
 
 export enum TAX_YEARS {
   APR062018_APR052019 = '6 April 2018 and 5 April 2019',

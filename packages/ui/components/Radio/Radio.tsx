@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-
+import './radio.css'
 export type Props = {
   /**
    * onChange function triggered when radio is checked

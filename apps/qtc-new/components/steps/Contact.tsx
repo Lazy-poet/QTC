@@ -5,8 +5,10 @@ import { toast } from 'sonner'
 import BasicInfo from '@/components/BasicInfo/BasicInfo'
 import Address from './Address'
 import { Email, Phone } from '@/components/Contact'
-import Checkbox from '@qtc-repo/ui/components/Checkbox/Checkbox'
 import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
+import dynamic from 'next/dynamic'
+
+const Checkbox = dynamic(() => import('@qtc-repo/ui/components/Checkbox/Checkbox'), {})
 
 const Details = ({ offscreen }: { offscreen?: boolean }) => {
   const {
@@ -50,26 +52,28 @@ const Details = ({ offscreen }: { offscreen?: boolean }) => {
           </div>
         )}
 
-        <div id={SectionIds.CONTACT_CONFIRM} className="mt-5 sm:col-span-2">
-          <Checkbox
-            id="radio-confirm-1"
-            error={!firstEvents.details && !checked}
-            checked={checked}
-            onChange={checked => {
-              setChecked(checked)
-              localStorage.setItem('details_checked', JSON.stringify(checked))
-              if (checked) {
-                toast.dismiss(ToastError.DETAILS_CONFIRMATION)
+        {!offscreen && (
+          <div id={SectionIds.CONTACT_CONFIRM} className="mt-5 sm:col-span-2">
+            <Checkbox
+              id="radio-confirm-1"
+              error={!firstEvents.details && !checked}
+              checked={checked}
+              onChange={checked => {
+                setChecked(checked)
+                localStorage.setItem('details_checked', JSON.stringify(checked))
+                if (checked) {
+                  toast.dismiss(ToastError.DETAILS_CONFIRMATION)
+                }
+              }}
+              label={
+                <>
+                  By clicking continue, you confirm that you have read and agree to the{' '}
+                  <LinkText text={'Privacy Policy'} onClick={() => openPdf(PDFTYPE.PRIVACY_POLICY)} />
+                </>
               }
-            }}
-            label={
-              <>
-                By clicking continue, you confirm that you have read and agree to the{' '}
-                <LinkText text={'Privacy Policy'} onClick={() => openPdf(PDFTYPE.PRIVACY_POLICY)} />
-              </>
-            }
-          />
-        </div>
+            />
+          </div>
+        )}
       </div>
     </>
   )
