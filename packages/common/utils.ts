@@ -15,14 +15,14 @@ export const validatePAYE = (e: string) => {
   return /(\w|[0-9])+\/+\w|[0-9]+i/.test(e);
 };
 
-const hasObjectValueChanged = (
+export const hasObjectValueChanged = (
   newObj: Record<string, any>,
   baseObj: Record<string, any>
 ) => {
   return Object.keys(newObj).some((key) => newObj[key] !== baseObj[key]);
 };
 
-const isObjectFilled = (obj: Record<string, any>, fields?: string[]) => {
+export const isObjectFilled = (obj: Record<string, any>, fields?: string[]) => {
   return (
     !!Object.keys(obj).length &&
     [
@@ -31,7 +31,7 @@ const isObjectFilled = (obj: Record<string, any>, fields?: string[]) => {
   );
 };
 
-const getObjectDifference = (
+export const getObjectDifference = (
   base: Record<string, any>,
   comp: Record<string, any>
 ): Record<string, any> => {
@@ -44,7 +44,7 @@ const getObjectDifference = (
   return result;
 };
 
-const excludeEmptyFields = (obj: Record<string, any>) => {
+export const excludeEmptyFields = (obj: Record<string, any>) => {
   return Object.keys(obj).reduce(
     (result, item) => {
       if (obj[item] !== null && obj[item] !== "") {
@@ -56,7 +56,7 @@ const excludeEmptyFields = (obj: Record<string, any>) => {
   );
 };
 
-const formatUserDetails = (
+export const formatUserDetails = (
   details: Record<string, any>
 ): Record<string, any> & { birthdate_str: string } => {
   const { day, month, year, signatureData, amount, ...others } = details;
@@ -70,7 +70,7 @@ const formatUserDetails = (
  * Check for cookies enabled before doing localstorage
  * @returns boolean
  */
-function isCookieSupported() {
+export function isCookieSupported() {
   try {
     var cookieEnabled = navigator.cookieEnabled;
 
@@ -88,7 +88,7 @@ function isCookieSupported() {
   }
 }
 
-const getBase64Image = async (url: string): Promise<string> => {
+export const getBase64Image = async (url: string): Promise<string> => {
   return await new Promise((resolve) => {
     const img = document.createElement("img");
     img.src = url;
@@ -108,7 +108,7 @@ const getBase64Image = async (url: string): Promise<string> => {
   });
 };
 
-const disableScroll = () => {
+export const disableScroll = () => {
   // Get the current page scroll position
   const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
   const scrollLeft = window.pageXOffset || document.documentElement.scrollLeft;
@@ -119,16 +119,16 @@ const disableScroll = () => {
   };
 };
 
-const enableScroll = () => {
+export const enableScroll = () => {
   window.onscroll = function () {};
   document.body.style.overflow = "auto";
 };
 
-const scrollToTop = (top?: number) => {
+export const scrollToTop = (top?: number) => {
   setTimeout(() => window.scrollTo({ top: top ?? 0, behavior: 'smooth' }), 100)
 }
 
-const getElementTop = (id: string) => {
+export const getElementTop = (id: string) => {
   const element = document.getElementById(id)
   if (element) {
     const { top } = element.getBoundingClientRect()
@@ -137,7 +137,7 @@ const getElementTop = (id: string) => {
   return 0
 }
 
-const validateRefund = (refund: REFUNDS[string][number]) => {
+export const validateRefund = (refund: REFUNDS[string][number]) => {
   return (
     refund?.amount &&
     Number(refund.amount.replace(/,/g, "")) > 0 &&
@@ -215,21 +215,4 @@ export const toast = (
   SonnerToast.error(message, { duration: Infinity, id, dismissible: true });
 };
 
-const exports = {
-  validateEmail,
-  validateRefund,
-  validatePAYE,
-  hasObjectValueChanged,
-  isObjectFilled,
-  getObjectDifference,
-  formatUserDetails,
-  isCookieSupported,
-  getBase64Image,
-  excludeEmptyFields,
-  disableScroll,
-  scrollToTop,
-  enableScroll,
-  getElementTop
-};
 
-export default exports;

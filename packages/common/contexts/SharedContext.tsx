@@ -23,7 +23,7 @@ import React, {
   useRef,
   useState,
 } from 'react'
-import Utils from '../utils'
+import {getElementTop, scrollToTop, validateEmail, validateRefund} from '../utils'
 
 
 const useValue = () => {
@@ -161,8 +161,6 @@ const useValue = () => {
   }, [router.query, router])
 
   const scrollToIncompleteSection = () => {
-    const getElementTop = Utils.getElementTop;
-    const scrollToTop = Utils.scrollToTop;
     switch (step) {
       case STEP.EARNINGS:
         if (!userData.employment_status) {
@@ -176,7 +174,7 @@ const useValue = () => {
           const lender = lendersData.selectedLenders[i]
           for (let j = 0; j < refunds[lender].length; j++) {
             if (
-                !Utils.validateRefund(refunds[lender][j])
+                !validateRefund(refunds[lender][j])
             ) {
               scrollToTop(getElementTop(lender + '-' + j + '-' + SectionIds.REFUNDS))
               break parentLoop
@@ -257,7 +255,7 @@ const useValue = () => {
       case STEP.NAME:
         return userData && userData.firstName?.length > 1 && userData.lastName?.length > 1
       case STEP.EMAIL:
-        return Utils.validateEmail(userData.email) && emailValidation.isValid
+        return validateEmail(userData.email) && emailValidation.isValid
       case STEP.PHONE:
         return userData.phone?.length === 11 && userData.phone?.startsWith('07')
       case STEP.DOB:

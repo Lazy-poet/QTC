@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import {DBData, LendersData, PDFTYPE, REFUNDS, STEP, UserData} from '@qtc-repo/common/constants'
+import { DBData, LendersData, PDFTYPE, REFUNDS, STEP, UserData } from '@qtc-repo/common/constants'
 import { useSystemValues } from '@/contexts/ValueContext'
 import { GetServerSidePropsContext } from 'next'
 import dynamic from 'next/dynamic'
@@ -7,14 +7,12 @@ import { useRouter } from 'next/router'
 import Layout from '@/components/Layout'
 import { TAX_YEARS } from '@/components/steps/Refunds'
 import { parse } from 'postcode'
-import utils from '@qtc-repo/common/utils'
+import { disableScroll, enableScroll, getBase64Image } from '@qtc-repo/common/utils'
 import { isMobile, isTablet, mobileModel, mobileVendor } from 'react-device-detect'
-import { useEmailValidator } from '@/hooks/useEmailValidator'
-import { Toaster } from 'sonner'
-import Spinner from '@/components/BackdropSpinner'
 
 import { createClient as createServerClient } from '@qtc-repo/common/supabase/server-props'
 import { upsertDetails } from '../lib/utils'
+import { useEmailValidator } from '@qtc-repo/common/hooks/useEmailValidator'
 
 const deviceType = isMobile ? 'mobile' : isTablet ? 'tablet' : 'desktop'
 
@@ -44,12 +42,14 @@ const questions = [
     body: 'The amount of time it takes to receive your tax refund can vary, but in most cases, you should expect to receive your refund within a few weeks of submitting your claim to HMRC.',
   },
 ]
+const Spinner = dynamic(() => import('@/components/BackdropSpinner'))
 const Claim = dynamic(() => import('@/components/Claim/Claim'), {
   loading: () => (
     <div className="flex h-screen w-screen items-center justify-center bg-white text-gray-600 dark:bg-gray-800 dark:text-white ">
       <Spinner />
     </div>
   ),
+  ssr: false,
 })
 const Faq = dynamic(() => import('@qtc-repo/ui/components/Faq/Faq'), {
   loading: () => (
@@ -57,6 +57,7 @@ const Faq = dynamic(() => import('@qtc-repo/ui/components/Faq/Faq'), {
       <Spinner />
     </div>
   ),
+  ssr: false,
 })
 const Loading = dynamic(() => import('@/components/Loading'), {
   loading: () => (
@@ -64,6 +65,7 @@ const Loading = dynamic(() => import('@/components/Loading'), {
       <Spinner />
     </div>
   ),
+  ssr: false,
 })
 const HeroSection = dynamic(() => import('@/components/HeroSection'), {
   loading: () => (
@@ -71,11 +73,13 @@ const HeroSection = dynamic(() => import('@/components/HeroSection'), {
       <Spinner />
     </div>
   ),
+  ssr: false,
 })
-const TermsModal = dynamic(() => import('@/components/Modals/TermsModal'))
-const PrivacyModal = dynamic(() => import('@/components/Modals/PrivacyModal'))
-const R40Modal = dynamic(() => import('@/components/Modals/R40Modal'))
-const AuthorizeAgentModal = dynamic(() => import('@/components/Modals/648Modal'))
+const TermsModal = dynamic(() => import('@/components/Modals/TermsModal'), { ssr: false })
+const PrivacyModal = dynamic(() => import('@/components/Modals/PrivacyModal'), { ssr: false })
+const R40Modal = dynamic(() => import('@/components/Modals/R40Modal'), { ssr: false })
+const AuthorizeAgentModal = dynamic(() => import('@/components/Modals/648Modal'), { ssr: false })
+const Toaster = dynamic(() => import('sonner').then(mod => mod.Toaster))
 
 type HomeProps = {
   link_code: string
@@ -126,7 +130,7 @@ export default function Home(props: HomeProps) {
     }
     let signatureData = ''
     if (data?.signatureUrl) {
-      signatureData = await utils.getBase64Image(data.signatureUrl)
+      signatureData = await getBase64Image(data.signatureUrl)
     }
 
     if (data?.refunds_breakdown) {
@@ -272,7 +276,7 @@ export default function Home(props: HomeProps) {
       setShowBackdrop(false)
     }
     if (init) {
-      utils.disableScroll()
+      disableScroll()
       return
     }
     setTimeout(() => {
@@ -281,7 +285,7 @@ export default function Home(props: HomeProps) {
       setTimeout(
         () => {
           setShowBackdrop(false)
-          utils.enableScroll()
+          enableScroll()
         },
         nextStep === STEP.INIT ? 0 : 10
       )
@@ -299,12 +303,12 @@ export default function Home(props: HomeProps) {
 
   return (
     <Layout>
-        <>
-          {fileURL === PDFTYPE.TERMS_OF_ENGAGEMENT && <TermsModal/>}
-          {fileURL === PDFTYPE.PRIVACY_POLICY && <PrivacyModal />}
-          {fileURL === PDFTYPE.R40 && <R40Modal />}
-          {fileURL === PDFTYPE.AUTHORIZE_AGENT_648 && <AuthorizeAgentModal />}
-        </>
+      <>
+        {fileURL === PDFTYPE.TERMS_OF_ENGAGEMENT && <TermsModal />}
+        {fileURL === PDFTYPE.PRIVACY_POLICY && <PrivacyModal />}
+        {fileURL === PDFTYPE.R40 && <R40Modal />}
+        {fileURL === PDFTYPE.AUTHORIZE_AGENT_648 && <AuthorizeAgentModal />}
+      </>
       {showLoadingPage && <Loading />}
       <div>
         {step > STEP.INIT ? (

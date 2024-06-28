@@ -3,7 +3,7 @@ import Spinner from './Spinner'
 import { STEP } from '@qtc-repo/common/constants'
 import Logo from './Logo'
 import { useEffect } from 'react'
-import Utils from '@qtc-repo/common/utils'
+import { disableScroll, enableScroll } from '@qtc-repo/common/utils'
 import { THEME, useThemeContext } from '@qtc-repo/common/contexts/ThemeContext'
 
 const Loading = () => {
@@ -15,9 +15,9 @@ const Loading = () => {
   } = useSystemValues()
   useEffect(() => {
     if (showBackdrop) return
-    Utils.disableScroll()
+    disableScroll()
 
-    return Utils.enableScroll
+    return enableScroll
   }, [])
 
   const { theme } = useThemeContext()

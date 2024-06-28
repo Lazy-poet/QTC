@@ -1,5 +1,5 @@
 import {useContext, createContext, useEffect, useState} from "react";
-import util from "../utils";
+import {isCookieSupported} from "../utils";
 
 export const ThemeContext = createContext(
     {} as { theme: THEME; changeTheme: (t: THEME) => void }
@@ -15,7 +15,7 @@ export const ThemeProvider = ({children}: { children: React.ReactNode }) => {
     const changeTheme = (theme: THEME) => {
         setTheme(theme);
 
-        if (util.isCookieSupported()) {
+        if (isCookieSupported()) {
             if (theme === THEME.LIGHT) {
                 document.documentElement.classList.remove("dark");
                 localStorage.setItem("color-theme", "light");

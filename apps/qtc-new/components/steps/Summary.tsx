@@ -1,6 +1,6 @@
 import { useSystemValues } from '@/contexts/ValueContext'
 import { useEffect } from 'react'
-import Utils from '@qtc-repo/common/utils'
+import { isObjectFilled } from '@qtc-repo/common/utils'
 import { Brands, PDFTYPE, SectionIds, STEP, ToastError, UserData } from '@qtc-repo/common/constants'
 import { toast } from 'sonner'
 import UserDetailsTable from '@qtc-repo/ui/components/Tables/UserDetailsTable'
@@ -101,7 +101,7 @@ const Summary = () => {
           setStep(field.step)
         }}
       />
-      {Utils.isObjectFilled(refunds) && (
+      {isObjectFilled(refunds) && (
         <>
           <div className="hidden table:table">
             <ClaimTable

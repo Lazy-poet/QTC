@@ -1,11 +1,11 @@
-import React, { ChangeEvent, useEffect, useState } from 'react'
+import { ChangeEvent, useEffect, useState } from 'react'
 import { SectionIds, STEP, ToastError } from '@qtc-repo/common/constants'
 import TextInput from '@qtc-repo/ui/components/TextInput/TextInput'
 import InputHelper from '@qtc-repo/ui/components/Form/InputHelper'
 import { useSystemValues } from '@/contexts/ValueContext'
-import { useEmailValidator } from '@/hooks/useEmailValidator'
-import Utils from '@qtc-repo/common/utils'
+import { validateEmail } from '@qtc-repo/common/utils'
 import { toast } from 'sonner'
+import { useEmailValidator } from '@qtc-repo/common/hooks/useEmailValidator'
 
 const Email = ({ offscreen }: { offscreen?: boolean }) => {
   const {
@@ -24,7 +24,7 @@ const Email = ({ offscreen }: { offscreen?: boolean }) => {
   })
 
   const { insurance, signatureData, ...details } = data
-  const valid = !!details.email && Utils.validateEmail(details.email) && !!emailValidation.isValid
+  const valid = !!details.email && validateEmail(details.email) && !!emailValidation.isValid
 
   useEffect(() => {
     if (valid) {

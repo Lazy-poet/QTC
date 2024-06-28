@@ -1,6 +1,6 @@
 import {ReactNode, useEffect} from "react";
 import ModalPopover from "../ModalPopover";
-import Utils from "@qtc-repo/common/utils";
+import {disableScroll, enableScroll} from "@qtc-repo/common/utils";
 
 type Props = {
   /**
@@ -28,7 +28,7 @@ type Props = {
 
 const BaseModal = ({size = 'default', ...props}: Props) => {
   useEffect(() => {
-    if (props.show) Utils.disableScroll()
+    if (props.show) disableScroll()
   }, [props.show]);
 
   const sizes = {
@@ -61,7 +61,7 @@ const BaseModal = ({size = 'default', ...props}: Props) => {
                   className="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white"
                   data-modal-hide="default-modal"
                   onClick={() => {
-                    Utils.enableScroll();
+                    enableScroll();
                     props.onClose();
                   }}
               >
@@ -90,7 +90,7 @@ const BaseModal = ({size = 'default', ...props}: Props) => {
             </div>
             <div className="flex items-center p-4 md:p-5 border-t border-gray-200 rounded-b dark:border-gray-600">
               <button onClick={() => {
-                Utils.enableScroll();
+                enableScroll();
                 props.onClose();
               }} type="button"
                       className="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Close

@@ -4,7 +4,7 @@ import InputHelper from '@qtc-repo/ui/components/Form/InputHelper'
 import TaxDeductionModal from '../Modals/TaxDeductionModal'
 import { REFUNDS, SectionIds, STEP } from '@qtc-repo/common/constants'
 import { toast } from 'sonner'
-import Utils from '@qtc-repo/common/utils'
+import { getElementTop, scrollToTop, validateRefund } from '@qtc-repo/common/utils'
 import MuiSelect from '@qtc-repo/ui/components/Select/MuiSelect'
 import Chip from '@qtc-repo/ui/components/Chip/Chip'
 import Checkbox from '@qtc-repo/ui/components/Checkbox/Checkbox'
@@ -12,7 +12,9 @@ import AddMore from '@qtc-repo/ui/components/AddMore/AddMore'
 import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
 import dynamic from 'next/dynamic'
 
-const CustomCurrencyField = dynamic(() => import('@qtc-repo/ui/components/CurrencyInput/CustomCurrencyField'))
+const CustomCurrencyField = dynamic(() => import('@qtc-repo/ui/components/CurrencyInput/CustomCurrencyField'), {
+  ssr: false,
+})
 
 export enum TAX_YEARS {
   APR062018_APR052019 = '6 April 2018 and 5 April 2019',
@@ -35,7 +37,7 @@ const Refunds = () => {
   const can_proceed =
     lendersData.selectedLenders.length > 0 &&
     lendersData.selectedLenders.every(lender => {
-      return refunds[lender].every(refund => Utils.validateRefund(refund)) && payoutDone[lender]
+      return refunds[lender].every(refund => validateRefund(refund)) && payoutDone[lender]
     })
   useEffect(() => {
     setStepValid(prevState => ({
@@ -78,13 +80,13 @@ const Refunds = () => {
     let scroll_point_found = false
     for (const lender of lendersData.selectedLenders.slice(lender_index + 1)) {
       for (let j = 0; j < refunds[lender].length; j++) {
-        if (!Utils.validateRefund(refunds[lender][j])) {
-          Utils.scrollToTop(Utils.getElementTop(lender + '-' + j + '-' + SectionIds.REFUNDS))
+        if (!validateRefund(refunds[lender][j])) {
+          scrollToTop(getElementTop(lender + '-' + j + '-' + SectionIds.REFUNDS))
           scroll_point_found = true
           break
         }
         if (j === refunds[lender].length - 1 && !payoutDone[lender]) {
-          Utils.scrollToTop(Utils.getElementTop(lender + '-' + j + '-' + SectionIds.REFUNDS))
+          scrollToTop(getElementTop(lender + '-' + j + '-' + SectionIds.REFUNDS))
           scroll_point_found = true
           break
         }
@@ -92,7 +94,7 @@ const Refunds = () => {
     }
 
     if (!scroll_point_found) {
-      Utils.scrollToTop(Utils.getElementTop('btnNext-' + step))
+      scrollToTop(getElementTop('btnNext-' + step))
     }
   }
   return (

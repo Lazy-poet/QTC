@@ -1,10 +1,7 @@
 import getConfig from 'next/config'
 import Head from 'next/head'
 import { useRouter } from 'next/router'
-import Footer from '@qtc-repo/ui/components/Layout/Footer/Footer'
-import SmallFooter from '@qtc-repo/ui/components/Layout/Footer/SmallFooter'
 import dynamic from 'next/dynamic'
-import MarketingBanner from './MarketingBanner'
 import { useSystemValues } from '@/contexts/ValueContext'
 import { font, STEP } from '@qtc-repo/common/constants'
 import { createTheme, ThemeProvider } from '@mui/material'
@@ -18,6 +15,12 @@ const muiTheme = createTheme({
   },
 })
 const Header = dynamic(() => import('@qtc-repo/ui/components/Layout/Header/Header'), {
+  ssr: false,
+})
+const SmallFooter = dynamic(() => import('@qtc-repo/ui/components/Layout/Footer/SmallFooter'), {
+  ssr: false,
+})
+const Footer = dynamic(() => import('@qtc-repo/ui/components/Layout/Footer/Footer'), {
   ssr: false,
 })
 
@@ -84,10 +87,7 @@ const Layout = ({ children, ...customMeta }: LayoutProps) => {
             <Header theme={theme} />
           </>
         )}
-        <Main>
-          <MarketingBanner />
-          {children}
-        </Main>
+        <Main>{children}</Main>
         {step === STEP.INIT ? <Footer theme={theme} /> : <SmallFooter />}
       </ThemeProvider>
     </div>

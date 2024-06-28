@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import UserDetailsTable from "./UserDetailsTable";
-import DropdownMenu from "../Dropdown/Dropdown";
 
 const meta: Meta<typeof UserDetailsTable> = {
   title: "Components/Tables/Details Table",
@@ -28,7 +27,6 @@ export const Default: Story = {
   render: (args) => (
     <>
       <UserDetailsTable {...args} />
-      <DropdownMenu onEdit={() => {}} onDelete={() => {}} />
     </>
   ),
   args,

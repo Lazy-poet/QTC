@@ -1,7 +1,7 @@
-import {useEffect, useRef, useState} from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Title from '../Title'
-import {useSystemValues} from '@/contexts/ValueContext'
-import {Brands, Earnings, EmploymentStatus, STEP, ToastError} from '@qtc-repo/common/constants'
+import { useSystemValues } from '@/contexts/ValueContext'
+import { Brands, Earnings, EmploymentStatus, STEP, ToastError } from '@qtc-repo/common/constants'
 import {
   ACG_NEXT_BUTTON_TIMERS,
   NEXT_BUTTON_HELPERS,
@@ -9,18 +9,24 @@ import {
   QTC_NEXT_BUTTON_TIMERS,
 } from '@qtc-repo/common/doms'
 import NextButton from '@qtc-repo/ui/components/Button/NextButton'
-import {nanoid} from 'nanoid'
-import Utils, {toast} from '@qtc-repo/common/utils'
-import {isValid} from 'postcode'
+import { nanoid } from 'nanoid'
+import {
+  formatUserDetails,
+  getObjectDifference,
+  hasObjectValueChanged,
+  toast,
+  validateEmail,
+} from '@qtc-repo/common/utils'
+import { isValid } from 'postcode'
 import dynamic from 'next/dynamic'
-import {upsertDetails} from '../../lib/utils'
+import { upsertDetails } from '../../lib/utils'
 
 type Props = {
   children: React.ReactNode
   step: STEP
 }
 const TempDetails = dynamic(() => import('@/components/TempDetails'), {
-  loading: () => null,
+  ssr: false,
 })
 
 const ClaimStep = ({ children, step }: Props) => {
@@ -334,7 +340,7 @@ const ClaimStep = ({ children, step }: Props) => {
           setEmailValidation(v => ({ ...v, proceed: true }))
           return
         }
-        const emailValid = userData.email && Utils.validateEmail(userData.email) && !!emailValidation.isValid
+        const emailValid = userData.email && validateEmail(userData.email) && !!emailValidation.isValid
 
         if (
           stepValid[STEP.PHONE] &&
@@ -342,14 +348,14 @@ const ClaimStep = ({ children, step }: Props) => {
           detailsChecked &&
           ((brand !== Brands.QTC && stepValid[STEP.ADDRESS]) || (brand === Brands.QTC && basicInfoComplete))
         ) {
-          const formattedDetails = Utils.formatUserDetails(details)
-          if (Utils.hasObjectValueChanged(formattedDetails, dbData)) {
+          const formattedDetails = formatUserDetails(details)
+          if (hasObjectValueChanged(formattedDetails, dbData)) {
             // if email has changed, copy current data to new row, otherwise only update changed fields
             delete dbData.id
             const diff =
               details.email === userEmail
-                ? Utils.getObjectDifference(dbData, formattedDetails)
-                : Utils.getObjectDifference({}, { ...dbData, insurance: null, ...formattedDetails }) // strip out empty fields;
+                ? getObjectDifference(dbData, formattedDetails)
+                : getObjectDifference({}, { ...dbData, insurance: null, ...formattedDetails }) // strip out empty fields;
             // set a new link_code either if there isnt an existing one or when user email has changed
             const link_code = linkCode ? (details.email !== userEmail ? nanoid(9) : linkCode) : nanoid(9)
 
@@ -379,7 +385,7 @@ const ClaimStep = ({ children, step }: Props) => {
             if (brand === Brands.ACG) {
               address_toast()
             }
-            if (!(Utils.validateEmail(details.email) && !!emailValidation.isValid)) {
+            if (!(validateEmail(details.email) && !!emailValidation.isValid)) {
               toast(ToastError.EMAIL)
             }
             if (!(details.phone.length === 11 && details.phone.startsWith('07'))) {
@@ -425,7 +431,7 @@ const ClaimStep = ({ children, step }: Props) => {
           setEmailValidation(v => ({ ...v, proceed: true }))
           return
         }
-        if (userData.email && Utils.validateEmail(userData.email) && !!emailValidation.isValid) {
+        if (userData.email && validateEmail(userData.email) && !!emailValidation.isValid) {
           if (!emailValidation.loading) {
             proceed = true
           }
@@ -436,7 +442,7 @@ const ClaimStep = ({ children, step }: Props) => {
       case STEP.PHONE:
         setFirstEvents({ ...firstEvents, phone: false })
         if (stepValid[STEP.PHONE]) {
-          const formattedDetails = Utils.formatUserDetails(userData)
+          const formattedDetails = formatUserDetails(userData)
           const { firstName, lastName, phone, email, birthdate_str } = formattedDetails
           const link_code = linkCode || nanoid(9)
           const { data, error } = await upsertDetails({
@@ -568,7 +574,7 @@ const ClaimStep = ({ children, step }: Props) => {
               }))
             }
           }
-          if (Utils.hasObjectValueChanged(refund_data, dbData.refunds_summary || {})) {
+          if (hasObjectValueChanged(refund_data, dbData.refunds_summary || {})) {
             const { data, error } = await upsertDetails({
               refunds_summary: refund_data,
               refunds_breakdown,
@@ -599,7 +605,7 @@ const ClaimStep = ({ children, step }: Props) => {
         if (stepValid[STEP.SIGNATURE]) {
           const signatureUrlPrefix = 'https://zkfqakvzqywbqfuvgyzt.supabase.co/storage/v1/object/public/signatures/'
           const storage = (await import('@qtc-repo/common/client')).default.storage
-          const {data: sigData} = await storage
+          const { data: sigData } = await storage
             .from('signatures')
             .upload(`claim-form/${+new Date()}.png`, await base64ToFile(userData.signatureData))
 

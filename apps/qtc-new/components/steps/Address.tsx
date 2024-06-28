@@ -2,15 +2,17 @@ import { ChangeEvent, FocusEvent, useEffect, useRef, useState } from 'react'
 import { SelectChangeEvent } from '@mui/material/Select'
 import { useSystemValues } from '@/contexts/ValueContext'
 import { isValid, parse } from 'postcode'
-import InputHelper from '@qtc-repo/ui/components/Form/InputHelper'
 import { toast } from 'sonner'
 import { STEP, ToastError } from '@qtc-repo/common/constants'
-import Utils from '@qtc-repo/common/utils'
-import TextInput from '@qtc-repo/ui/components/TextInput/TextInput'
-import AddressCard from '@qtc-repo/ui/components/AddressCard/AddressCard'
-import PostcodeInput from '@qtc-repo/ui/components/TextInput/PostcodeInput'
-import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
-import MuiSelect from '@qtc-repo/ui/components/Select/MuiSelect'
+import { isObjectFilled, scrollToTop } from '@qtc-repo/common/utils'
+import dynamic from 'next/dynamic'
+
+const TextInput = dynamic(() => import('@qtc-repo/ui/components/TextInput/TextInput'), { ssr: false })
+const AddressCard = dynamic(() => import('@qtc-repo/ui/components/AddressCard/AddressCard'), { ssr: false })
+const PostcodeInput = dynamic(() => import('@qtc-repo/ui/components/TextInput/PostcodeInput'), { ssr: false })
+const LinkText = dynamic(() => import('@qtc-repo/ui/components/LinkText/LinkText'), { ssr: false })
+const MuiSelect = dynamic(() => import('@qtc-repo/ui/components/Select/MuiSelect'), { ssr: false })
+const InputHelper = dynamic(() => import('@qtc-repo/ui/components/Form/InputHelper'), { ssr: false })
 
 const Address = ({ offscreen = false }: { offscreen?: boolean }) => {
   const {
@@ -71,7 +73,7 @@ const Address = ({ offscreen = false }: { offscreen?: boolean }) => {
     !!selectedAddress ||
     (!!postCode &&
       isValid(postCode) &&
-      (useManualAddr ? Utils.isObjectFilled(manualAddr, ['postCode', 'addressLine1', 'townOrCity']) : !!data.address))
+      (useManualAddr ? isObjectFilled(manualAddr, ['postCode', 'addressLine1', 'townOrCity']) : !!data.address))
   useEffect(() => {
     setStepValid(prev => ({ ...prev, [STEP.ADDRESS]: step_valid }))
     // eslint-disable-next-line
@@ -127,7 +129,7 @@ const Address = ({ offscreen = false }: { offscreen?: boolean }) => {
   }, [])
 
   useEffect(() => {
-    Utils.scrollToTop()
+    scrollToTop()
     currentAddressListPostCode.current = data.postCode
     //eslint-disable-next-line
   }, [])

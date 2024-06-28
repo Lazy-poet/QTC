@@ -1,5 +1,3 @@
-import { type ClassValue, clsx } from 'clsx'
-import { twMerge } from 'tailwind-merge'
 import { DBData } from '@qtc-repo/common/constants'
 
 export const upsertDetails = async (details: Record<string, any>): Promise<{ data: DBData | null; error: any }> => {

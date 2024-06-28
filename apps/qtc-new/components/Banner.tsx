@@ -1,13 +1,13 @@
 import { useSystemValues } from '@/contexts/ValueContext'
 import React, { useEffect, useRef, useState } from 'react'
-import Utils from '@qtc-repo/common/utils'
+import { scrollToTop } from '@qtc-repo/common/utils'
 
 const Banner = () => {
   const [height, setHeight] = useState(50)
   const { showBanner, setShowBanner } = useSystemValues()
   const banner = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    Utils.scrollToTop()
+    scrollToTop()
   }, [])
 
   useEffect(() => {

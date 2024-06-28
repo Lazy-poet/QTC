@@ -8,49 +8,62 @@ import { useEffect } from 'react'
 import { toast } from 'sonner'
 import dynamic from 'next/dynamic'
 import ClaimSkeleton, { ClaimFormSkeleton } from './Claim.skeleton'
-import Utils from '@qtc-repo/common/utils'
+import { scrollToTop } from '@qtc-repo/common/utils'
 
 const Contact = dynamic(() => import('../steps/Contact'), {
   loading: () => <ClaimFormSkeleton />,
+  ssr: false,
 })
 const Address = dynamic(() => import('../steps/Address'), {
   loading: () => <ClaimFormSkeleton />,
+  ssr: false,
 })
 const Income = dynamic(() => import('../steps/Income'), {
   loading: () => <ClaimFormSkeleton />,
+  ssr: false,
 })
 const Name = dynamic(() => import('../BasicInfo/Name'), {
   loading: () => <ClaimFormSkeleton />,
+  ssr: false,
 })
 const DOB = dynamic(() => import('../BasicInfo').then(mod => mod.DOB), {
   loading: () => <ClaimFormSkeleton />,
+  ssr: false,
 })
 const Email = dynamic(() => import('../Contact').then(mod => mod.Email), {
   loading: () => <ClaimFormSkeleton />,
+  ssr: false,
 })
 const Phone = dynamic(() => import('../Contact').then(mod => mod.Phone), {
   loading: () => <ClaimFormSkeleton />,
+  ssr: false,
 })
 
 const Signature = dynamic(() => import('../steps/Signature'), {
   loading: () => <ClaimFormSkeleton />,
+  ssr: false,
 })
 
 const Insurance = dynamic(() => import('../steps/Insurance'), {
   loading: () => <ClaimFormSkeleton />,
+  ssr: false,
 })
 
 const Lenders = dynamic(() => import('../steps/Lenders'), {
   loading: () => <ClaimFormSkeleton />,
+  ssr: false,
 })
 const Refunds = dynamic(() => import('../steps/Refunds'), {
   loading: () => <ClaimFormSkeleton />,
+  ssr: false,
 })
 const Summary = dynamic(() => import('../steps/Summary'), {
   loading: () => <ClaimFormSkeleton />,
+  ssr: false,
 })
 const AllDone = dynamic(() => import('../steps/AllDone'), {
   loading: () => <ClaimFormSkeleton />,
+  ssr: false,
 })
 
 const Claim = () => {
@@ -59,7 +72,7 @@ const Claim = () => {
 
   useEffect(() => {
     // always scroll to top on step change
-    Utils.scrollToTop()
+    scrollToTop()
     // dismiss all toasts on step change
     toast.dismiss()
   }, [step])
