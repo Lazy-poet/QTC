@@ -14,15 +14,9 @@ const muiTheme = createTheme({
     fontFamily: font.style.fontFamily,
   },
 })
-const Header = dynamic(() => import('@qtc-repo/ui/components/Layout/Header/Header'), {
-  ssr: false,
-})
-const SmallFooter = dynamic(() => import('@qtc-repo/ui/components/Layout/Footer/SmallFooter'), {
-  ssr: false,
-})
-const Footer = dynamic(() => import('@qtc-repo/ui/components/Layout/Footer/Footer'), {
-  ssr: false,
-})
+const Header = dynamic(() => import('@qtc-repo/ui/components/Layout/Header/Header'), {})
+const SmallFooter = dynamic(() => import('@qtc-repo/ui/components/Layout/Footer/SmallFooter'), {})
+const Footer = dynamic(() => import('@qtc-repo/ui/components/Layout/Footer/Footer'), {})
 
 const { publicRuntimeConfig } = getConfig()
 

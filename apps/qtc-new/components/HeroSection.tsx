@@ -40,17 +40,14 @@ export const _data = [
 const Spinner = dynamic(() => import('@/components/BackdropSpinner'))
 const QtcHero = dynamic(() => import('@/components/QtcHero'), {
   loading: () => <Spinner />,
-  ssr: false,
 })
 const Features = dynamic(() => import('@qtc-repo/ui/components/Features/Features'), {
   loading: () => <Spinner />,
-  ssr: false,
 })
 const TempDetails = dynamic(() => import('@/components/TempDetails'), {
   loading: () => <Spinner />,
-  ssr: false,
 })
-const BasicInfo = dynamic(() => import('@/components/BasicInfo/BasicInfo'), { loading: () => <Spinner />, ssr: false })
+const BasicInfo = dynamic(() => import('@/components/BasicInfo/BasicInfo'), { loading: () => <Spinner /> })
 
 const HeroSection = () => {
   const {

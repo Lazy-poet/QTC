@@ -49,7 +49,6 @@ const Claim = dynamic(() => import('@/components/Claim/Claim'), {
       <Spinner />
     </div>
   ),
-  ssr: false,
 })
 const Faq = dynamic(() => import('@qtc-repo/ui/components/Faq/Faq'), {
   loading: () => (
@@ -57,7 +56,6 @@ const Faq = dynamic(() => import('@qtc-repo/ui/components/Faq/Faq'), {
       <Spinner />
     </div>
   ),
-  ssr: false,
 })
 const Loading = dynamic(() => import('@/components/Loading'), {
   loading: () => (
@@ -65,7 +63,6 @@ const Loading = dynamic(() => import('@/components/Loading'), {
       <Spinner />
     </div>
   ),
-  ssr: false,
 })
 const HeroSection = dynamic(() => import('@/components/HeroSection'), {
   loading: () => (
@@ -73,12 +70,11 @@ const HeroSection = dynamic(() => import('@/components/HeroSection'), {
       <Spinner />
     </div>
   ),
-  ssr: false,
 })
-const TermsModal = dynamic(() => import('@/components/Modals/TermsModal'), { ssr: false })
-const PrivacyModal = dynamic(() => import('@/components/Modals/PrivacyModal'), { ssr: false })
-const R40Modal = dynamic(() => import('@/components/Modals/R40Modal'), { ssr: false })
-const AuthorizeAgentModal = dynamic(() => import('@/components/Modals/648Modal'), { ssr: false })
+const TermsModal = dynamic(() => import('@/components/Modals/TermsModal'), {})
+const PrivacyModal = dynamic(() => import('@/components/Modals/PrivacyModal'), {})
+const R40Modal = dynamic(() => import('@/components/Modals/R40Modal'), {})
+const AuthorizeAgentModal = dynamic(() => import('@/components/Modals/648Modal'), {})
 const Toaster = dynamic(() => import('sonner').then(mod => mod.Toaster))
 
 type HomeProps = {

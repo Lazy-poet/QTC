@@ -25,9 +25,7 @@ type Props = {
   children: React.ReactNode
   step: STEP
 }
-const TempDetails = dynamic(() => import('@/components/TempDetails'), {
-  ssr: false,
-})
+const TempDetails = dynamic(() => import('@/components/TempDetails'), {})
 
 const ClaimStep = ({ children, step }: Props) => {
   const ref = useRef<HTMLDivElement>(null)

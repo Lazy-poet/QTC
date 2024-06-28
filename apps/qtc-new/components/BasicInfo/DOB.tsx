@@ -1,8 +1,10 @@
 import { SectionIds, STEP, ToastError } from '@qtc-repo/common/constants'
 import { useSystemValues } from '@/contexts/ValueContext'
 import { toast } from 'sonner'
-import DatePicker from '@qtc-repo/ui/components/DatePicker/DatePicker'
 import pick from 'lodash/pick'
+import dynamic from 'next/dynamic'
+
+const DatePicker = dynamic(() => import('@qtc-repo/ui/components/DatePicker/DatePicker'), {})
 
 const DOB = () => {
   const { userData, firstEvents, setStepValid, handleFormChange } = useSystemValues()

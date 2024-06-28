@@ -7,12 +7,12 @@ import { STEP, ToastError } from '@qtc-repo/common/constants'
 import { isObjectFilled, scrollToTop } from '@qtc-repo/common/utils'
 import dynamic from 'next/dynamic'
 
-const TextInput = dynamic(() => import('@qtc-repo/ui/components/TextInput/TextInput'), { ssr: false })
-const AddressCard = dynamic(() => import('@qtc-repo/ui/components/AddressCard/AddressCard'), { ssr: false })
-const PostcodeInput = dynamic(() => import('@qtc-repo/ui/components/TextInput/PostcodeInput'), { ssr: false })
-const LinkText = dynamic(() => import('@qtc-repo/ui/components/LinkText/LinkText'), { ssr: false })
-const MuiSelect = dynamic(() => import('@qtc-repo/ui/components/Select/MuiSelect'), { ssr: false })
-const InputHelper = dynamic(() => import('@qtc-repo/ui/components/Form/InputHelper'), { ssr: false })
+const TextInput = dynamic(() => import('@qtc-repo/ui/components/TextInput/TextInput'), {})
+const AddressCard = dynamic(() => import('@qtc-repo/ui/components/AddressCard/AddressCard'), {})
+const PostcodeInput = dynamic(() => import('@qtc-repo/ui/components/TextInput/PostcodeInput'), {})
+const LinkText = dynamic(() => import('@qtc-repo/ui/components/LinkText/LinkText'), {})
+const MuiSelect = dynamic(() => import('@qtc-repo/ui/components/Select/MuiSelect'), {})
+const InputHelper = dynamic(() => import('@qtc-repo/ui/components/Form/InputHelper'), {})
 
 const Address = ({ offscreen = false }: { offscreen?: boolean }) => {
   const {
