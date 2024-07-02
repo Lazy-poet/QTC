@@ -12,7 +12,7 @@ import {
   STEP,
   UserData,
 } from '../constants'
-import {useRouter} from 'next/router'
+import { useRouter } from 'next/router'
 import React, {
   createContext,
   Dispatch,
@@ -23,8 +23,8 @@ import React, {
   useRef,
   useState,
 } from 'react'
-import {getElementTop, scrollToTop, validateEmail, validateRefund} from '../utils'
-
+import { getElementTop as getTop, scrollToTop, validateEmail, validateRefund } from '../utils'
+import useViewportSize from '../hooks/useViewportSize'
 
 const useValue = () => {
   const router = useRouter()
@@ -159,8 +159,14 @@ const useValue = () => {
       })
     }
   }, [router.query, router])
+  
+    const isMobile = useViewportSize().width < 480
 
   const scrollToIncompleteSection = () => {
+
+    const getElementTop = (id: string) => {
+      return getTop(id) - (isMobile ? 120 : 0)
+    }
     switch (step) {
       case STEP.EARNINGS:
         if (!userData.employment_status) {
@@ -173,9 +179,7 @@ const useValue = () => {
         parentLoop: for (const i in [...lendersData.selectedLenders]) {
           const lender = lendersData.selectedLenders[i]
           for (let j = 0; j < refunds[lender].length; j++) {
-            if (
-                !validateRefund(refunds[lender][j])
-            ) {
+            if (!validateRefund(refunds[lender][j])) {
               scrollToTop(getElementTop(lender + '-' + j + '-' + SectionIds.REFUNDS))
               break parentLoop
             }
@@ -283,7 +287,6 @@ const useValue = () => {
     }
     return i
   }
-
 
   return {
     scrollToIncompleteSection,

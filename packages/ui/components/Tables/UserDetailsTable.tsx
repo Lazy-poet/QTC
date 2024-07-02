@@ -1,6 +1,7 @@
 import { STEP } from "@qtc-repo/common/constants";
 import {Card, CardContent, CardHeader, CardTitle} from "../shadcn/card";
 import {Table, TableBody, TableCell, TableHead, TableRow} from "../shadcn/table";
+import { Button } from '../shadcn/button'
 
 type Props = {
   /**
@@ -26,29 +27,29 @@ const UserDetailsTable = ({ rows, onEdit }: Props) => {
                     <TableBody>
                         {rows.map((row) => {
                             return (
-                                <TableRow
-                                    key={`${row.key}`}
-                                >
-                                    <TableHead
-                                        scope="row"
-                                        className="text-gray-900 dark:text-white "
+                              <TableRow key={`${row.key}`}>
+                                <TableHead scope="row" className="text-gray-900 dark:text-white ">
+                                  {row.key}
+                                </TableHead>
+                                <TableCell className="max-w-[30ch] truncate">{row.value}</TableCell>
+                                <TableCell className="text-center">
+                                  <Button
+                                    variant="ghost"
+                                    className="h-8"
+                                  >
+                                    <a
+                                      onClick={e => {
+                                        e.preventDefault()
+                                        onEdit(row)
+                                      }}
+                                      className="cursor-pointer font-medium text-blue-600 hover:underline dark:text-blue-500"
                                     >
-                                        {row.key}
-                                    </TableHead>
-                                    <TableCell className="truncate max-w-[30ch]">{row.value}</TableCell>
-                                    <TableCell className="text-center">
-                                        <a
-                                            onClick={(e) => {
-                                                e.preventDefault();
-                                                onEdit(row);
-                                            }}
-                                            className="cursor-pointer font-medium text-blue-600 dark:text-blue-500 hover:underline"
-                                        >
-                                            Edit
-                                        </a>
-                                    </TableCell>
-                                </TableRow>
-                            );
+                                      Edit
+                                    </a>
+                                  </Button>
+                                </TableCell>
+                              </TableRow>
+                            )
                         })}
                     </TableBody>
                 </Table>

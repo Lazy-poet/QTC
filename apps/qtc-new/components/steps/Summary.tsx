@@ -181,8 +181,8 @@ const Summary = () => {
                 <LinkText text={'representative'} /> as my nominee to request a recalculation of the entire tax year(s)
                 and claim any outstanding rebates. If my claim is successful, a commission of 48% will be charged on all
                 rebates. I have read and agree to the{' '}
-                <LinkText text={'Terms of Engagement'} onClick={() => openPdf(PDFTYPE.TERMS_OF_ENGAGEMENT)} /> and
-                understand I can remove my nomination at any time.
+                <LinkText text={'Terms of Engagement'} onClick={() => openPdf(PDFTYPE.TERMS_OF_ENGAGEMENT)} />. You can
+                cancel this agreement free of charge within the 14 day cooling off period.
               </p>
             </>
           }

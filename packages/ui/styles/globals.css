@@ -233,10 +233,6 @@ select:focus+.form-icon {
     opacity: 1 !important;
 }
 
-/*DISALLOW BLUE BORDER IN REACT SELECT INPUT*/
-.dark input[id^="react-select"]:focus {
-    border: none !important;
-}
 
 .dark .success input:not([type="checkbox"], [type="radio"]),
 .dark .success select,
@@ -756,12 +752,13 @@ select:focus+.form-icon {
     --y: translateY(calc(var(--lift) * var(--offset))) !important;
 }
 
-/*DISABLE BLUE BORDER IN DROPDOWN LIGHTMODE*/
+/*DISABLE BLUE BORDER IN REACT SELECT*/
 input#react-select-custom-select-input,
 input#react-select-custom-select-input:focus,
 input#react-select-custom-select-input:active {
     outline: none !important;
-    border: none !important
+    border: none !important;
+    box-shadow: none !important;
 }
 
 .MuiFormControl-root .MuiInputBase-root input.MuiInputBase-input::placeholder {

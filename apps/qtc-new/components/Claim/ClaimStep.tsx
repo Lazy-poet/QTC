@@ -684,7 +684,7 @@ const ClaimStep = ({ children, step }: Props) => {
               <div className={'h-16 w-full rounded-lg bg-gray-200 dark:bg-gray-700 md:h-20'} />
             ) : (
               <>
-                <div className="h-1 w-full text-lg"></div>
+                <div className="h-1 w-full text-lg" />
                 <NextButton
                   onClick={nextStep}
                   timer={brand === Brands.QTC ? QTC_NEXT_BUTTON_TIMERS[step] : ACG_NEXT_BUTTON_TIMERS[step]}

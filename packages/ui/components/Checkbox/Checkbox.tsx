@@ -33,11 +33,7 @@ const Checkbox = (props: Props) => {
   const [checked, setChecked] = useState<boolean>(props.checked);
   return (
     <div
-      className="flex items-start w-fit"
-      onClick={() => {
-        props.onChange(!checked);
-        setChecked(!checked);
-      }}
+      className="flex items-start"
     >
       <input
         id={props.id}
@@ -48,12 +44,13 @@ const Checkbox = (props: Props) => {
         } text-blue-600  dark:ring-offset-gray-800 cursor-pointer`}
         onChange={(e) => {
           setChecked(e.target.checked);
+          props.onChange(e.target.checked)
+
         }}
       />
       <label
         htmlFor={props.id}
-        className={`cursor-pointer ml-2 -my-0.5 text-sm font-medium  ${props.error ? "text-red-600 dark:text-red-500" : "text-gray-500 dark:text-gray-300"}`}
-        onClick={(e) => e.preventDefault()}
+        className={`w-fit cursor-pointer ml-2 -my-0.5 text-sm font-medium  ${props.error ? "text-red-600 dark:text-red-500" : "text-gray-500 dark:text-gray-300"}`}
       >
         {props.label}
       </label>

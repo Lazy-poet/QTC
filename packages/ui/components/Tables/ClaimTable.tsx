@@ -48,7 +48,7 @@ const ClaimTable = ({ rows, columns, onEdit, onDelete, onAdd }: Props) => {
               <CardContent>
                   <Table>
                       <TableHeader>
-                          <TableRow>
+                          <TableRow className={'bg-muted/50'}>
                               {columns.concat("").map((col) => (
                                   <TableHead scope="col" key={col}>
                                       {col}
@@ -73,15 +73,16 @@ const ClaimTable = ({ rows, columns, onEdit, onDelete, onAdd }: Props) => {
                                           )
                                       )}
 
-                                      <TableCell className={'text-right'}>
+                                      <TableCell className={'text-right w-5'}>
                                           <DropdownMenu modal={false}>
                                               <DropdownMenuTrigger asChild>
                                                   <Button
                                                       aria-haspopup="true"
                                                       size="icon"
                                                       variant="ghost"
+                                                      className="h-8"
                                                   >
-                                                      <MoreHorizontal className="h-4 w-4"/>
+                                                      <MoreHorizontal className="w-4"/>
                                                       <span className="sr-only">Toggle menu</span>
                                                   </Button>
                                               </DropdownMenuTrigger>
