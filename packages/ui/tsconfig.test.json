@@ -1,0 +1,8 @@
+{
+  "extends": "@qtc-repo/tsconfig/base",
+  "compilerOptions": {
+    "baseUrl": "."
+  },
+  "include": [".", ".eslintrc.js", "../../next-env.d.ts", "../../**/*.ts", "../../**/*.tsx", "../../babelconfig"],
+  "exclude": ["node_modules", ".next", ".turbo", "coverage", "dist", "compiled", "build", "build-storybook"]
+}
