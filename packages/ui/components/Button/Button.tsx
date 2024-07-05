@@ -1,0 +1,17 @@
+import { forwardRef } from 'react'
+import { Button as Btn, ButtonProps } from '..//shadcn/button'
+
+const Button = forwardRef<HTMLButtonElement, ButtonProps>(({ children, className, ...props }, ref) => {
+  return (
+    <Btn
+      ref={ref}
+      size="sm"
+      className={"gap-1 focus:outline-none focus:ring-4 focus:ring-gray-300 dark:border-gray-700 dark:focus:ring-gray-700 " + className}
+      {...props}
+    >
+      {children}
+    </Btn>
+  )
+})
+
+export default Button

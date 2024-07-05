@@ -86,7 +86,7 @@ const PostcodeInput = (props: Props) => {
                 />
                 <Button disabled={props.disabled} size="sm" variant="default" className={`${
                     props.showPulse ? 'search-pulse' : ''
-                } absolute bottom-2.5 right-2.5 inline-flex gap-1 focus:outline-none focus:ring-4 focus:ring-gray-300 dark:border-gray-700 dark:focus:ring-gray-700`} onClick={event => {
+                } absolute bottom-1/2 right-3 translate-y-1/2 inline-flex gap-1 focus:outline-none focus:ring-4 focus:ring-gray-300 dark:border-gray-700 dark:focus:ring-gray-700`} onClick={event => {
                     event.preventDefault();
                     props.onSearch()
                 }}

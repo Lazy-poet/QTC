@@ -1,6 +1,7 @@
 import {ReactNode, useEffect} from "react";
 import ModalPopover from "../ModalPopover";
 import {disableScroll, enableScroll} from "@qtc-repo/common/utils";
+import { Button } from "../Button";
 
 type Props = {
   /**
@@ -39,67 +40,66 @@ const BaseModal = ({size = 'default', ...props}: Props) => {
 
   }
   return (
-      <ModalPopover
-          show={props.show}
-          content={<div
-              tabIndex={-1}
-              className={`${
-                  props.show ? "flex" : "hidden"
-              } scroll-smooth overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full`}
-      >
-            <div
-                className="bg-gray-900/50 dark:bg-gray-900/60 fixed inset-0 h-screen w-screen top-0 left-0 backdrop-blur"/>
-            <div className={`relative w-full ${sizes[size]} p-4 max-h-full`}>
-          <div className="relative w-full bg-white rounded-lg shadow dark:bg-gray-900">
-            <div
-                className="flex items-center z-10 justify-between p-4 md:p-5 border-b rounded-t dark:border-gray-600 sticky top-0 left-0 bg-white dark:bg-gray-900">
-              <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
-                {props.title}
-              </h3>
-              <button
+    <ModalPopover
+      show={props.show}
+      content={
+        <div
+          tabIndex={-1}
+          className={`${
+            props.show ? 'flex' : 'hidden'
+          } fixed left-0 right-0 top-0 z-50 h-[calc(100%-1rem)] max-h-full w-full items-center justify-center overflow-y-auto overflow-x-hidden scroll-smooth md:inset-0`}
+        >
+          <div className="fixed inset-0 left-0 top-0 h-screen w-screen bg-gray-900/50 backdrop-blur dark:bg-gray-900/60" />
+          <div className={`relative w-full ${sizes[size]} max-h-full p-4`}>
+            <div className="relative w-full rounded-lg bg-white shadow dark:bg-gray-900">
+              <div className="sticky left-0 top-0 z-10 flex items-center justify-between rounded-t border-b bg-white p-4 dark:border-gray-600 dark:bg-gray-900 md:p-5">
+                <h3 className="text-xl font-semibold text-gray-900 dark:text-white">{props.title}</h3>
+                <button
                   type="button"
-                  className="text-gray-900 dark:text-white bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white"
+                  className="ms-auto inline-flex h-8 w-8 items-center justify-center rounded-lg bg-transparent text-sm text-gray-900 hover:bg-gray-200 hover:text-gray-900 dark:text-white dark:hover:bg-gray-600 dark:hover:text-white"
                   data-modal-hide="default-modal"
                   onClick={() => {
-                    enableScroll();
-                    props.onClose();
+                    enableScroll()
+                    props.onClose()
                   }}
-              >
-                <svg
-                    className="w-3 h-3"
+                >
+                  <svg
+                    className="h-3 w-3"
                     aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"
                     viewBox="0 0 14 14"
-                >
-                  <path
+                  >
+                    <path
                       stroke="currentColor"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       strokeWidth="2"
                       d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"
-                  />
-                </svg>
-                <span className="sr-only">Close modal</span>
-              </button>
-            </div>
-            <div className="p-4 md:p-5 space-y-4">
-              <p className="text-base leading-relaxed text-gray-500 dark:text-gray-400">
-                {props.body}
-              </p>
-            </div>
-            <div className="flex items-center p-4 md:p-5 border-t border-gray-200 rounded-b dark:border-gray-600">
-              <button onClick={() => {
-                enableScroll();
-                props.onClose();
-              }} type="button"
-                      className="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Close
-              </button>
+                    />
+                  </svg>
+                  <span className="sr-only">Close modal</span>
+                </button>
+              </div>
+              <div className="space-y-4 p-4 md:p-5">
+                <p className="text-base leading-relaxed text-gray-500 dark:text-gray-400">{props.body}</p>
+              </div>
+              <div className="flex items-center rounded-b border-t border-gray-200 p-4 dark:border-gray-600 md:p-5">
+                <Button
+                  onClick={() => {
+                    enableScroll()
+                    props.onClose()
+                  }}
+                >
+                  Close
+                </Button>
+              </div>
             </div>
           </div>
-            </div>
-          </div>}/>
-  );
+        </div>
+      }
+    />
+  )
 };
 
 export default BaseModal;

@@ -1,6 +1,7 @@
 import { ReactNode, useState, Dispatch, SetStateAction, FC } from 'react'
 import { font } from '@qtc-repo/common/constants'
 import TextInput from '@qtc-repo/ui/components/TextInput/TextInput'
+import { Button } from '@qtc-repo/ui/components/Button'
 
 const PasswordProtectionWrapper = ({ children }: { children: ReactNode }) => {
   const [authenticated, setAuthenticated] = useState(false)
@@ -36,7 +37,7 @@ const PasswordForm: FC<{
                   onChange={e => setInput(e.target.value)}
                 />
               </div>
-              <button
+              <Button
                 type="submit"
                 onClick={e => {
                   e.preventDefault()
@@ -49,7 +50,7 @@ const PasswordForm: FC<{
                     setLoading(false)
                   }, 1000)
                 }}
-                className="inline-flex w-full items-center justify-center rounded-lg bg-[#00A400] p-5 font-medium text-white ring-4 ring-[#00A400] hover:bg-[#00A100] focus:outline-none focus:ring-4 focus:ring-green-300 dark:bg-[#00A400] dark:hover:bg-[#00A100] dark:focus:ring-green-800"
+                className="w-full"
               >
                 {loading ? (
                   <svg
@@ -72,7 +73,7 @@ const PasswordForm: FC<{
                 ) : (
                   'Continue'
                 )}
-              </button>
+              </Button>
             </form>
           </div>
         </div>
