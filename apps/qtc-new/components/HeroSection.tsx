@@ -195,7 +195,7 @@ const HeroSection = () => {
                   secure
                 />
               </div>
-              {/*<TempDetails />*/}
+              <TempDetails />
             </form>
           </div>
         )}

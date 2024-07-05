@@ -154,7 +154,7 @@ export const toast = (
   switch (id) {
     case ToastError.SUMMARY_TERMS:
       message =
-        "Please confirm you accept the Terms of Engagement and Privacy Policy";
+        "Please confirm you accept the Terms of Engagement";
       break;
     case ToastError.LENDER:
       message = "Please select at least one lender";
