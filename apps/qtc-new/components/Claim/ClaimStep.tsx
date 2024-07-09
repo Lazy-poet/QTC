@@ -172,7 +172,7 @@ const ClaimStep = ({ children, step }: Props) => {
         if (!payoutDone[lender]) {
           toast(
             ToastError.CUSTOM,
-            `Please confirm you do not have another payout for "${lender}"`,
+            `Please confirm you did not receive another payout for "${lender}"`,
             `${lender}-payout-done-toast`
           )
         }

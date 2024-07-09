@@ -46,7 +46,7 @@ const Signature = () => {
       />
       <div className="mt-10 flex flex-col gap-2 border-gray-300 bg-gray-50 p-5 dark:border-gray-500 dark:bg-gray-800">
         <h2 className="text-lg font-semibold text-gray-900 dark:text-white">What are you signing;</h2>
-        <ul className="list-inside list-disc space-y-5 text-gray-500 dark:text-gray-400 text-lg">
+        <ul className="list-inside list-disc space-y-5 text-lg text-gray-500 dark:text-gray-400">
           <li>
             <span className="inline font-semibold">
               <span className="cursor-pointer hover:underline" onClick={() => openPdf(PDFTYPE.AUTHORIZE_AGENT_648)}>

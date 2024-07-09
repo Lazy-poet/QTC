@@ -152,7 +152,7 @@ const Refunds = () => {
               }}
               label={
                 <span className="text-base">
-                  I don&apos;t have another refund for <strong>{lender}</strong>
+                  I did not receive another refund from <strong>{lender}</strong>
                 </span>
               }
             />

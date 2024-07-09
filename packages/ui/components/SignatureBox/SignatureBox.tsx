@@ -1,6 +1,7 @@
 import {ReactNode, useEffect, useRef} from 'react'
 import SignatureCanvas from 'react-signature-canvas'
 import {THEME} from '@qtc-repo/common/contexts/ThemeContext'
+import {Button} from "../Button";
 
 type Props = {
     /**
@@ -117,12 +118,11 @@ const SignatureBox = (props: Props) => {
                     <p className="truncate text-gray-900 dark:text-gray-400">
                         <strong>Name:</strong> {props.username}
                     </p>
-                    <button
+                    <Button
                         onClick={e => {
                             e.preventDefault()
                             clear()
                         }}
-                        className="darkring-gray-700 inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-5 py-2.5 text-sm font-medium text-gray-900 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-400 "
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -140,8 +140,8 @@ const SignatureBox = (props: Props) => {
                             <path d="M20 6a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-11l-5 -5a1.5 1.5 0 0 1 0 -2l5 -5z"></path>
                             <path d="M12 10l4 4m0 -4l-4 4"></path>
                         </svg>
-                        CLEAR
-                    </button>
+                        Clear
+                    </Button>
                 </div>
             </div>
             {props.helper}
