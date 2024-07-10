@@ -318,7 +318,7 @@ export default function Home(props: HomeProps) {
       </div>
       <Toaster
         richColors
-        position="top-right"
+        position="bottom-right"
         visibleToasts={5}
         toastOptions={{
           classNames: {

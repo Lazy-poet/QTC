@@ -723,7 +723,7 @@ select:focus+.form-icon {
 
 
 /*WORKAROUND TO IMPLEMENT HORIZONTAL SLIDING OF SONNER TOAST*/
-[data-sonner-toast][data-y-position="top"] {
+[data-sonner-toast][data-y-position="bottom"] {
     --y: translateX(100%) !important;
 }
 
@@ -735,8 +735,9 @@ select:focus+.form-icon {
     --y: translateY(calc(var(--lift-amount) * var(--toasts-before))) scale(calc(-1 * var(--scale))) !important;
 }
 
+/*HORIZONTAL SWIPING*/
 [data-sonner-toast][data-removed="true"][data-front="true"][data-swipe-out="false"] {
-    --y: translateX(calc(var(--lift) * 100%)) !important;
+    --y: translateX(calc(var(--lift) * -100%)) !important;
 }
 
 [data-sonner-toast][data-removed="true"][data-front="false"][data-swipe-out="false"][data-expanded="true"] {
