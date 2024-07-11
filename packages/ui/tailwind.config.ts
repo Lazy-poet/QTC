@@ -1,12 +1,9 @@
-import type {Config} from "tailwindcss";
-import baseConfig from '@qtc-repo/tailwind-config/base'
+import baseConfig from '@qtc-repo/tailwind-config/base';
 
 const config = {
-    presets: [baseConfig as Partial<Config>],
-    content: [
-        "./components/**/*.{ts,tsx}",
-    ],
-    plugins: [require('tailwindcss-animate')],
-} satisfies Config;
+  presets: [baseConfig],
+  content: ['./components/**/*.{ts,tsx}'],
+  plugins: [require('tailwindcss-animate')],
+};
 
 export default config;
