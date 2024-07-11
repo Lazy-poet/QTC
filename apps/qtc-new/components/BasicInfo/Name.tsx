@@ -51,7 +51,7 @@ const Name = () => {
       <TextInput
         name="firstName"
         id="first-name"
-        sectionId={SectionIds.NAME}
+        sectionid={SectionIds.NAME}
         placeholder="e.g. Joe"
         onFocus={() => setInputFocused(prev => ({ ...prev, firstName: true }))}
         onBlur={handleInputBlur}
