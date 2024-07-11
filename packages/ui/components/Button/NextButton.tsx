@@ -1,53 +1,53 @@
-import InputHelper from '../Form/InputHelper'
-import SslSecure from '../Form/SslSecure'
-import {MouseEvent, MutableRefObject} from 'react'
+import InputHelper from '../Form/InputHelper';
+import SslSecure from '../Form/SslSecure';
+import { MouseEvent, MutableRefObject } from 'react';
 
-type Props = {
+export type Props = {
   /**
-   * Button Click handler 
+   * Button Click handler
    */
-  onClick: (e: MouseEvent<HTMLButtonElement>) => void
+  onClick: (e: MouseEvent<HTMLButtonElement>) => void;
   /**
-   * Value used for the timer displayed on the button 
+   * Value used for the timer displayed on the button
    */
-  timer?: string
+  timer?: string;
   /**
-   * The text shown on button 
+   * The text shown on button
    */
-  label: string
+  label: string;
   /**
-   * Optional helper text for button 
+   * Optional helper text for button
    */
-  helper?: string | any
+  helper?: string | any;
   /**
    * Ref object for button
    */
-  buttonRef?: MutableRefObject<HTMLButtonElement | null>
+  buttonRef?: MutableRefObject<HTMLButtonElement | null>;
   /**
    * Boolean value indicating if to show button in its loading state or not
    *
    */
-  loading?: boolean
+  loading?: boolean;
   /**
    * boolean value indicating if to show ssl secure logo at the bottom of the button
    */
-  secure?: boolean
+  secure?: boolean;
   /**
    * id to assign to button
    */
-  id?: string
-}
+  id?: string;
+};
 
 const NextButton = ({
-                      onClick,
-                      timer = '',
-                      label = 'Next',
-                      helper = '',
-                      buttonRef,
-                      loading,
-                      secure,
-                      id = 'btnNext'
-                    }: Props) => {
+  onClick,
+  timer = '',
+  label = 'Next',
+  helper = '',
+  buttonRef,
+  loading,
+  secure,
+  id = 'btnNext',
+}: Props) => {
   return (
     <div className="w-full text-gray-500">
       <ul className="grid w-full gap-6 md:grid-cols-2">
@@ -59,10 +59,9 @@ const NextButton = ({
               type={'submit'}
               className="inline-flex w-full items-center justify-between rounded-lg bg-[#00A400] p-5 font-medium text-white ring-[#00A400] hover:bg-[#00A100] focus:outline-none focus:ring-4 focus:ring-green-300 dark:bg-[#00A400] dark:hover:bg-[#00A100] dark:focus:ring-green-800"
               onClick={(e) => {
-                  e.preventDefault();
-                  onClick(e)
-              }
-              }
+                e.preventDefault();
+                onClick(e);
+              }}
             >
               <div className="flex-grow">
                 <div className="flex w-full flex-col items-center justify-center text-lg font-semibold">
@@ -131,7 +130,7 @@ const NextButton = ({
         </li>
       </ul>
     </div>
-  )
-}
+  );
+};
 
-export default NextButton
+export default NextButton;
