@@ -7,7 +7,8 @@
     "test:watch": "turbo run test:watch",
     "dev": "turbo dev --parallel",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "format:fix": "turbo format:fix"
   },
   "repository": {
     "type": "git",
