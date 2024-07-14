@@ -3,26 +3,41 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@/components/*": ["components/*"],
-      "@/public/*": ["public/*"],
-      "@/contexts/*": ["contexts/*"],
-      "@/hooks/*": ["hooks/*"],
-      "@/styles/*": ["styles/*"],
-      "@/libs/*": ["libs/*"],
-      "@/interfaces/*": ["interfaces/*"]
+      "@/components/*": [
+        "components/*"
+      ],
+      "@/public/*": [
+        "public/*"
+      ],
+      "@/contexts/*": [
+        "contexts/*"
+      ],
+      "@/hooks/*": [
+        "hooks/*"
+      ],
+      "@/styles/*": [
+        "styles/*"
+      ],
+      "@/libs/*": [
+        "libs/*"
+      ],
+      "@/interfaces/*": [
+        "interfaces/*"
+      ]
     },
     "plugins": [
       {
         "name": "next"
       }
     ],
-
+    "jsx": "preserve"
   },
   "include": [
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
-    "../../packages/**/*"],
+    "../../packages/**/*"
+  ],
   "exclude": [
     "node_modules"
   ]

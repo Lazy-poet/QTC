@@ -2,6 +2,11 @@
   "name": "@qtc-repo/ui",
   "version": "1.0.0",
   "private": true,
+  "scripts": {
+    "test": "jest --verbose",
+    "test:watch": "jest --verbose --watch",
+    "test:coverage": "jest --coverage --verbose"
+  },
   "sideEffects": [
     "*.css"
   ],
@@ -9,5 +14,8 @@
     "@qtc-repo/eslint-config-custom": "*",
     "@qtc-repo/tsconfig": "*",
     "@qtc-repo/assets": "*"
+  },
+  "devDependencies": {
+    "config-tsconfig": "*"
   }
 }

@@ -1,22 +1,22 @@
 import InputHelper from '../Form/InputHelper'
 import SslSecure from '../Form/SslSecure'
-import {MouseEvent, MutableRefObject} from 'react'
+import { MouseEvent, MutableRefObject } from 'react'
 
-type Props = {
+export type Props = {
   /**
-   * Button Click handler 
+   * Button Click handler
    */
   onClick: (e: MouseEvent<HTMLButtonElement>) => void
   /**
-   * Value used for the timer displayed on the button 
+   * Value used for the timer displayed on the button
    */
   timer?: string
   /**
-   * The text shown on button 
+   * The text shown on button
    */
   label: string
   /**
-   * Optional helper text for button 
+   * Optional helper text for button
    */
   helper?: string | any
   /**
@@ -39,15 +39,15 @@ type Props = {
 }
 
 const NextButton = ({
-                      onClick,
-                      timer = '',
-                      label = 'Next',
-                      helper = '',
-                      buttonRef,
-                      loading,
-                      secure,
-                      id = 'btnNext'
-                    }: Props) => {
+  onClick,
+  timer = '',
+  label = 'Next',
+  helper = '',
+  buttonRef,
+  loading,
+  secure,
+  id = 'btnNext',
+}: Props) => {
   return (
     <div className="w-full text-gray-500">
       <ul className="grid w-full gap-6 md:grid-cols-2">
@@ -58,11 +58,10 @@ const NextButton = ({
               id={id}
               type={'submit'}
               className="inline-flex w-full items-center justify-between rounded-lg bg-[#00A400] p-5 font-medium text-white ring-[#00A400] hover:bg-[#00A100] focus:outline-none focus:ring-4 focus:ring-green-300 dark:bg-[#00A400] dark:hover:bg-[#00A100] dark:focus:ring-green-800"
-              onClick={(e) => {
-                  e.preventDefault();
-                  onClick(e)
-              }
-              }
+              onClick={e => {
+                e.preventDefault()
+                onClick(e)
+              }}
             >
               <div className="flex-grow">
                 <div className="flex w-full flex-col items-center justify-center text-lg font-semibold">
