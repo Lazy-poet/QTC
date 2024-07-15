@@ -27,6 +27,9 @@ jobs:
 
       - name: Install dependencies
         run: npm install
-
+      - name: Lint check
+        run: yarn lint
+      - name: Format check
+        run: yarn prettier
       - name: Run turbo repo tests
         run: npm run test
