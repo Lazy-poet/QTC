@@ -1,61 +1,58 @@
-import { useState, ReactNode } from "react";
+import { useState, ReactNode } from 'react'
 import './checkbox.css'
 type Props = {
   /**
    *
-   * @param checked boolean value indicating checked status of the checkbox
+   * @param checked - boolean value indicating checked status of the checkbox
    * @returns void
    * onChange function triggered when checkbox state is changed
    */
-  onChange: (checked: boolean) => void;
+  onChange: (checked: boolean) => void
   /**
-   * @default false
+   * @defaultValue false
    * State value binded to the checkbox's `checked` attribute
    */
-  checked: boolean;
+  checked: boolean
 
   /**
    * id of checkbox input.
-   * @default ""
+   * @defaultValue ""
    */
-  id: string;
+  id: string
   /**
    * boolean value indicating whether the checkbox should error or not
    */
-  error: boolean;
+  error: boolean
   /**
    * Checkbox label
    */
-  label: ReactNode;
-};
+  label: ReactNode
+}
 
 const Checkbox = (props: Props) => {
-  const [checked, setChecked] = useState<boolean>(props.checked);
+  const [checked, setChecked] = useState<boolean>(props.checked)
   return (
-    <div
-      className="flex items-start"
-    >
+    <div className="flex items-start">
       <input
         id={props.id}
         type="checkbox"
         checked={props.checked}
-        className={`checkbox-item w-4 h-4 focus:ring-2 rounded dark:bg-gray-700 bg-gray-100 border-gray-300 dark:border-gray-600 ${
-          props.error ? "error" : "focus:ring-blue-500 dark:focus:ring-blue-600"
-        } text-blue-600  dark:ring-offset-gray-800 cursor-pointer`}
-        onChange={(e) => {
-          setChecked(e.target.checked);
+        className={`checkbox-item h-4 w-4 rounded border-gray-300 bg-gray-100 focus:ring-2 dark:border-gray-600 dark:bg-gray-700 ${
+          props.error ? 'error' : 'focus:ring-blue-500 dark:focus:ring-blue-600'
+        } cursor-pointer  text-blue-600 dark:ring-offset-gray-800`}
+        onChange={e => {
+          setChecked(e.target.checked)
           props.onChange(e.target.checked)
-
         }}
       />
       <label
         htmlFor={props.id}
-        className={`w-fit cursor-pointer ml-2 -my-0.5 text-sm font-medium  ${props.error ? "text-red-600 dark:text-red-500" : "text-gray-500 dark:text-gray-300"}`}
+        className={`-my-0.5 ml-2 w-fit cursor-pointer text-sm font-medium  ${props.error ? 'text-red-600 dark:text-red-500' : 'text-gray-500 dark:text-gray-300'}`}
       >
         {props.label}
       </label>
     </div>
-  );
-};
+  )
+}
 
-export default Checkbox;
+export default Checkbox

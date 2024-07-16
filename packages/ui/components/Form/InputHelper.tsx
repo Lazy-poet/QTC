@@ -1,43 +1,37 @@
-import React from "react";
+import React from 'react'
 
 type Props = {
-  children?: React.ReactNode;
+  children?: React.ReactNode
   /**
    * html string to be injected as children
    */
-  text?: string;
+  text?: string
   /**
    * show error state
    */
-  error?: boolean;
+  error?: boolean
   /**
    * show success state
    */
-  success?: boolean;
+  success?: boolean
   /**
    * Hide leading icon
    */
-  noIcon?: boolean;
-};
+  noIcon?: boolean
+}
 
-const InputHelper = ({
-  text,
-  error,
-  success,
-  children,
-  noIcon = false,
-}: Props) => {
-  if (!text && !children) return null;
+const InputHelper = ({ text, error, success, children, noIcon = false }: Props) => {
+  if (!text && !children) return null
 
   return (
     <p
       id="helper-text-explanation"
-      className={`mt-2 text-left mx-auto text-sm gap-1  ${
+      className={`mx-auto mt-2 gap-1 text-left text-sm  ${
         error
-          ? "text-red-600 dark:text-red-500"
+          ? 'text-red-600 dark:text-red-500'
           : success
-          ? "text-gray-500 dark:text-gray-400"
-          : "text-gray-500 dark:text-gray-400"
+            ? 'text-gray-500 dark:text-gray-400'
+            : 'text-gray-500 dark:text-gray-400'
       }`}
     >
       {!noIcon && (
@@ -48,7 +42,7 @@ const InputHelper = ({
           viewBox="0 0 24 24"
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
-          className="min-w-[20px] w-5 h-5 float-left mr-1"
+          className="float-left mr-1 h-5 w-5 min-w-[20px]"
         >
           <path
             strokeLinecap="round"
@@ -60,7 +54,7 @@ const InputHelper = ({
       {text && <span dangerouslySetInnerHTML={{ __html: text }} />}
       <span>{children && children}</span>
     </p>
-  );
-};
+  )
+}
 
-export default InputHelper;
+export default InputHelper

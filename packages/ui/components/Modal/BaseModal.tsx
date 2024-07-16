@@ -1,43 +1,42 @@
-import {ReactNode, useEffect} from "react";
-import ModalPopover from "../ModalPopover";
-import {disableScroll, enableScroll} from "@qtc-repo/common/utils";
-import { Button } from "../Button";
+import { ReactNode, useEffect } from 'react'
+import ModalPopover from '../ModalPopover'
+import { disableScroll, enableScroll } from '@qtc-repo/common/utils'
+import { Button } from '../Button'
 
 type Props = {
   /**
    * Show or hide the modal
    */
-  show: boolean;
+  show: boolean
   /**
    * Function to be called when the modal close button is clicked
    */
-  onClose: () => void;
+  onClose: () => void
   /**
    * Title / header of the modal
    */
-  title: string;
+  title: string
   /**
    * Body content of the modal
    */
-  body: ReactNode;
+  body: ReactNode
   /**
    * size of the modal
-   * @default default
+   * @defaultValue default
    */
   size?: 'sm' | 'default' | 'lg' | 'xl'
-};
+}
 
-const BaseModal = ({size = 'default', ...props}: Props) => {
+const BaseModal = ({ size = 'default', ...props }: Props) => {
   useEffect(() => {
     if (props.show) disableScroll()
-  }, [props.show]);
+  }, [props.show])
 
   const sizes = {
     sm: 'max-w-md',
     default: 'max-w-2xl',
     lg: 'max-w-4xl',
-    xl: 'max-w-7xl'
-
+    xl: 'max-w-7xl',
   }
   return (
     <ModalPopover
@@ -100,6 +99,6 @@ const BaseModal = ({size = 'default', ...props}: Props) => {
       }
     />
   )
-};
+}
 
-export default BaseModal;
+export default BaseModal

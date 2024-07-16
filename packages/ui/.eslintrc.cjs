@@ -7,5 +7,5 @@ module.exports = {
     tsconfigRootDir: __dirname,
   },
 
-  extends: ['eslint-config-base'],
-};
+  extends: ['@qtc-repo/eslint-config-custom/react'],
+}

@@ -143,7 +143,7 @@ const useValue = () => {
   const [submittingClaims, setSubmittingClaims] = useState(false)
 
   useEffect(() => {
-    if (!!router.query) {
+    if (router.query) {
       let utmParams: any = {}
       Object.keys(router.query).forEach(key => {
         if (key.startsWith('utm_')) {
@@ -159,11 +159,10 @@ const useValue = () => {
       })
     }
   }, [router.query, router])
-  
-    const isMobile = useViewportSize().width < 480
+
+  const isMobile = useViewportSize().width < 480
 
   const scrollToIncompleteSection = () => {
-
     const getElementTop = (id: string) => {
       return getTop(id) - (isMobile ? 120 : 0)
     }
@@ -176,8 +175,7 @@ const useValue = () => {
         }
         break
       case STEP.REFUNDS:
-        parentLoop: for (const i in [...lendersData.selectedLenders]) {
-          const lender = lendersData.selectedLenders[i]
+        parentLoop: for (const lender of [...lendersData.selectedLenders]) {
           for (let j = 0; j < refunds[lender].length; j++) {
             if (!validateRefund(refunds[lender][j])) {
               scrollToTop(getElementTop(lender + '-' + j + '-' + SectionIds.REFUNDS))

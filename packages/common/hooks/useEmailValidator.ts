@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import {useSystemValues} from "../contexts/SharedContext";
-import {validateEmail} from "../utils";
-import {DATA8_TOKEN} from "../constants";
+import { useSystemValues } from '../contexts/SharedContext'
+import { validateEmail } from '../utils'
+import { DATA8_TOKEN } from '../constants'
 
 enum RESULT {
   VALID = 'Valid',
@@ -19,7 +19,7 @@ export const useEmailValidator = () => {
   } | null>(null)
 
   const ValidateEmail = async (email: string): Promise<boolean> => {
-    return await new Promise(resolve => {
+    return new Promise(resolve => {
       const storage_data = localStorage.getItem('email_validation')
       if (storage_data) {
         const data = JSON.parse(storage_data) as typeof emailValidation & { email: string }
@@ -27,20 +27,23 @@ export const useEmailValidator = () => {
           setEmailValidation(prevState => ({ ...prevState, isValid: data.isValid }))
           setLastResult({ email, isValid: data.isValid })
           resolve(data.isValid)
+          return
         }
       }
       setEmailValidation(prev => ({ ...prev, loading: true }))
 
       if (lastResult?.email === email) {
         setEmailValidation(prev => ({ ...prev, loading: false }))
-        return resolve(lastResult.isValid)
+        resolve(lastResult.isValid)
+        return
       }
 
       if (!validateEmail(email)) {
         setEmailValidation(prev => ({ ...prev, loading: false, isValid: false }))
         setLastResult({ email, isValid: false })
         setEmailValidation(prev => ({ ...prev, loading: false }))
-        return resolve(false)
+        resolve(false)
+        return
       }
 
       fetch('https://webservices.data-8.co.uk/EmailValidation/IsValid.json', {

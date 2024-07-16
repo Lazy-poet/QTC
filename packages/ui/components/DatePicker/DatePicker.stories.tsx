@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import DatePicker from "./DatePicker";
-import {withMaxWidthDecorator} from "../../../../.storybook/decorators";
+import type { Meta, StoryObj } from '@storybook/react'
+import DatePicker from './DatePicker'
+import { withMaxWidthDecorator } from '../../../../.storybook/decorators'
 
 const meta: Meta<typeof DatePicker> = {
-  title: "Form/Date Picker",
+  title: 'Form/Date Picker',
   component: DatePicker,
-  tags: ["autodocs"],
+  tags: ['autodocs'],
   args: {
     firstEvents: {
       day: true,
@@ -20,7 +20,7 @@ const meta: Meta<typeof DatePicker> = {
   argTypes: {
     firstEvents: {
       control: {
-        type: "select",
+        type: 'select',
       },
     },
     readOnly: {
@@ -35,17 +35,16 @@ const meta: Meta<typeof DatePicker> = {
     },
   },
   decorators: [withMaxWidthDecorator],
+}
 
-};
-
-type Story = StoryObj<typeof DatePicker>;
+type Story = StoryObj<typeof DatePicker>
 
 export const Default: Story = {
-  render: (args) => <DatePicker {...args} />,
-};
+  render: args => <DatePicker {...args} />,
+}
 
 export const Invalid: Story = {
-  render: (args) => <DatePicker {...args} />,
+  render: args => <DatePicker {...args} />,
   args: {
     firstEvents: {
       day: false,
@@ -53,9 +52,9 @@ export const Invalid: Story = {
       year: false,
     },
     value: {
-      day: "",
-      month: "",
-      year: "",
+      day: '',
+      month: '',
+      year: '',
     },
     readOnly: true,
   },
@@ -71,9 +70,9 @@ export const Invalid: Story = {
       },
     },
   },
-};
+}
 export const Valid: Story = {
-  render: (args) => <DatePicker {...args} />,
+  render: args => <DatePicker {...args} />,
   args: {
     firstEvents: {
       day: false,
@@ -81,9 +80,9 @@ export const Valid: Story = {
       year: false,
     },
     value: {
-      day: "20",
-      month: "May",
-      year: "1995",
+      day: '20',
+      month: 'May',
+      year: '1995',
     },
     readOnly: true,
   },
@@ -99,6 +98,6 @@ export const Valid: Story = {
       },
     },
   },
-};
+}
 
-export default meta;
+export default meta

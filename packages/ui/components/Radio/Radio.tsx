@@ -1,40 +1,40 @@
-import { ReactNode } from "react";
+import { ReactNode } from 'react'
 import './radio.css'
 export type Props = {
   /**
    * onChange function triggered when radio is checked
    */
-  onChange: () => void;
+  onChange: () => void
   /**
-   * @default false
+   * @defaultValue false
    * State value binded to the radio's `checked` attribute
    */
-  checked: boolean;
+  checked: boolean
   /**
    * id of radio input.
-   * @default ""
+   * @defaultValue ""
    */
-  id: string;
+  id: string
   /**
    * boolean value indicating error state of radio input
    */
-  error: boolean;
+  error: boolean
   /**
    * Radio input label
    */
-  label: ReactNode;
+  label: ReactNode
   /**
    * Radio input name
    */
-  name: string;
-};
+  name: string
+}
 
 const Radio = (props: Props) => {
   return (
     <label
       htmlFor={props.id}
-      className={`radio-wrapper icon-input cursor-pointer flex items-center p-5 pr-10 border border-gray-200 rounded-lg dark:border-gray-700 ${
-        props.error ? "error" : props.checked ? "success" : ""
+      className={`radio-wrapper icon-input flex cursor-pointer items-center rounded-lg border border-gray-200 p-5 pr-10 dark:border-gray-700 ${
+        props.error ? 'error' : props.checked ? 'success' : ''
       }`}
     >
       <span className="form-icon"></span>
@@ -42,17 +42,16 @@ const Radio = (props: Props) => {
         id={props.id}
         type="radio"
         name={props.name}
-        className={`w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 dark:ring-offset-gray-800 dark:bg-gray-700 dark:border-gray-600 ${props.checked ? "" : "radio-hover"}`}
+        className={`h-4 w-4 border-gray-300 bg-gray-100 text-blue-600 dark:border-gray-600 dark:bg-gray-700 dark:ring-offset-gray-800 ${props.checked ? '' : 'radio-hover'}`}
         checked={props.checked}
-        onChange={(e) => {
-          if (!e.target.checked) return;
-          props.onChange();
+        onChange={e => {
+          if (!e.target.checked) return
+          props.onChange()
         }}
       />
       <span className="ml-4 w-full text-lg font-medium">{props.label}</span>
     </label>
-  );
-};
+  )
+}
 
-
-export default Radio;
+export default Radio

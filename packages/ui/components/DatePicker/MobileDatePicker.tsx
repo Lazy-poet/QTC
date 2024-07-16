@@ -1,8 +1,8 @@
-import {useEffect, useRef, useState} from 'react';
-import {THEME, useThemeContext} from "@qtc-repo/common/contexts/ThemeContext";
-import dayjs from "dayjs";
-import {LocalizationProvider, DateField} from "@mui/x-date-pickers";
-import {AdapterDayjs} from "@mui/x-date-pickers/AdapterDayjs";
+import { useEffect, useRef, useState } from 'react'
+import { THEME, useThemeContext } from '@qtc-repo/common/contexts/ThemeContext'
+import dayjs from 'dayjs'
+import { LocalizationProvider, DateField } from '@mui/x-date-pickers'
+import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
 import { DatePickerProps } from './type'
 const MobileDatePicker = (props: DatePickerProps) => {
   const { theme } = useThemeContext()
@@ -119,4 +119,4 @@ const MobileDatePicker = (props: DatePickerProps) => {
   )
 }
 
-export default MobileDatePicker;
+export default MobileDatePicker

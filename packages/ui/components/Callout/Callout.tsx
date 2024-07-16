@@ -1,17 +1,14 @@
-import React, {ReactNode} from 'react';
-type Props ={
-    content: ReactNode
+import React, { ReactNode } from 'react'
+type Props = {
+  content: ReactNode
 }
-const Callout = ({content}: Props) => {
-    return (
+const Callout = ({ content }: Props) => {
+  return (
+    <div className=" relative my-10 w-full max-w-[calc(100vw-40px)] bg-[#FFEC51] p-[30px] text-center text-gray-900 sm:ml-[30px] sm:w-[350px]">
+      <div className="absolute -bottom-[14px] left-[60px] h-0 w-0 border-x-[15px] border-b-0 border-t-[15px] border-x-transparent border-b-transparent border-t-[#FFEC51] sm:left-0 sm:top-1/2  sm:-translate-x-full sm:-translate-y-1/2 sm:border-y-[30px] sm:border-l-0 sm:border-r-[30px] sm:border-y-transparent sm:border-l-transparent sm:border-r-[#FFEC51]" />
+      {content}
+    </div>
+  )
+}
 
-        <div
-            className=" bg-[#FFEC51] p-[30px] text-gray-900 text-center w-full sm:w-[350px] max-w-[calc(100vw-40px)] my-10 relative sm:ml-[30px]">
-            <div
-                className="absolute left-[60px] -bottom-[14px] sm:left-0 sm:-translate-x-full sm:top-1/2 sm:-translate-y-1/2 h-0 w-0 border-t-[#FFEC51] border-x-transparent border-b-transparent sm:border-y-transparent  sm:border-r-[#FFEC51] sm:border-l-transparent border-x-[15px] border-b-0 border-t-[15px] sm:border-y-[30px] sm:border-l-0 sm:border-r-[30px]"/>
-            {content}
-        </div>
-    );
-};
-
-export default Callout;
+export default Callout

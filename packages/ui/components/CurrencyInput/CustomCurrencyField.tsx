@@ -6,7 +6,7 @@ import TextInput, { InputProps } from '@qtc-repo/ui/components/TextInput/TextInp
 type Props = {
   /**
    * Currency symbol to be appended at the start of input component
-   * @default ￡
+   * @defaultValue ￡
    * */
   currencySymbol: string
   //  * below props added to exclude icon prop in InputProps from storybook propsTable

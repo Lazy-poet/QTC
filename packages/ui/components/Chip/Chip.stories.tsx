@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import Chip from "./Chip";
+import type { Meta, StoryObj } from '@storybook/react'
+import Chip from './Chip'
 
 const meta: Meta<typeof Chip> = {
-  title: "Components/Chip",
+  title: 'Components/Chip',
   component: Chip,
-  tags: ["autodocs"],
+  tags: ['autodocs'],
   args: {
     onClear: () => {},
   },
@@ -16,21 +16,21 @@ const meta: Meta<typeof Chip> = {
       control: false,
     },
   },
-};
+}
 
-type Story = StoryObj<typeof Chip>;
+type Story = StoryObj<typeof Chip>
 
 export const Chips: Story = {
-  render: (args) => {
+  render: args => {
     return (
-      <div className="flex gap-5 flex-wrap">
+      <div className="flex flex-wrap gap-5">
         <Chip {...args} color="blue" label="Default Chip" />
         <Chip {...args} color="red" label="Red Chip" />
         <Chip {...args} color="green" label="Green Chip" />
         <Chip {...args} color="yellow" label="Yellow Chip" />
       </div>
-    );
+    )
   },
-};
+}
 
-export default meta;
+export default meta
