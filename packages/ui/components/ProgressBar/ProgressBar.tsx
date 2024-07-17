@@ -1,4 +1,4 @@
-type Props = {
+export type Props = {
   /**
    * Integer value indicating progress of the bar (in percent)
    */
@@ -18,7 +18,7 @@ const ProgressBar = ({ hide, value, goToPrevStep }: Props) => {
     return Math.min(100, Math.max(0, value))
   }
   return (
-    <div className="mx-auto mt-5 w-full text-center lg:mt-10">
+    <div className="mx-auto mt-5 w-full text-center lg:mt-10" data-testid="progress-bar">
       {!hide && (
         <>
           <div className="mb-1 flex items-center justify-between">
