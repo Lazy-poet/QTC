@@ -1,12 +1,12 @@
-import React, { useState } from "react";
+import React, { useState } from 'react'
 
 type Props = {
-  title: string;
-  body: string;
-  open: boolean;
-  onClick: () => void;
-  index: number;
-};
+  title: string
+  body: string
+  open: boolean
+  onClick: () => void
+  index: number
+}
 
 export const Accordion = ({ title, body, open, onClick, index }: Props) => {
   return (
@@ -14,10 +14,10 @@ export const Accordion = ({ title, body, open, onClick, index }: Props) => {
       <h2 id={`accordion-flush-heading-${index}`} onClick={onClick}>
         <button
           type="button"
-          className={`flex justify-between items-center py-5 w-full font-medium text-left text-gray-${
-            open ? "900" : "500"
-          } bg-white border-b border-gray-200 dark:border-gray-700 dark:bg-gray-900 dark:text-${
-            open ? "white" : "gray-400"
+          className={`flex w-full items-center justify-between py-5 text-left font-medium text-gray-${
+            open ? '900' : '500'
+          } border-b border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900 dark:text-${
+            open ? 'white' : 'gray-400'
           }`}
           data-accordion-target={`accordion-flush-body-${index}`}
           aria-expanded="true"
@@ -26,7 +26,7 @@ export const Accordion = ({ title, body, open, onClick, index }: Props) => {
           <span>{title}</span>
           <svg
             data-accordion-icon=""
-            className={`w-6 h-6 rotate-${open ? "180" : 0} shrink-0`}
+            className={`h-6 w-6 rotate-${open ? '180' : 0} shrink-0`}
             fill="currentColor"
             viewBox="0 0 20 20"
             xmlns="http://www.w3.org/2000/svg"
@@ -41,27 +41,23 @@ export const Accordion = ({ title, body, open, onClick, index }: Props) => {
       </h2>
       <div
         id={`accordion-flush-body-${index}`}
-        className={open ? "" : "hidden"}
+        className={open ? '' : 'hidden'}
         aria-labelledby={`accordion-flush-heading-${index}`}
       >
-        <div className="py-5 border-b border-gray-200 dark:border-gray-700">
+        <div className="border-b border-gray-200 py-5 dark:border-gray-700">
           <p className="mb-2 text-gray-500 dark:text-gray-400">{body}</p>
         </div>
       </div>
     </>
-  );
-};
+  )
+}
 
-const Faq = ({
-  questions = [],
-}: {
-  questions: Record<"title" | "body", string>[];
-}) => {
-  const [open, setOpen] = useState<number>(0);
+const Faq = ({ questions = [] }: { questions: Record<'title' | 'body', string>[] }) => {
+  const [open, setOpen] = useState<number>(0)
   return (
-    <section className="bg-white dark:bg-gray-900 relative z-20">
-      <div className="py-8 px-4 mx-auto max-w-screen-xl sm:py-16 lg:px-6 ">
-        <h2 className="mb-6 lg:mb-8 text-4xl tracking-tight font-extrabold text-center text-gray-900 dark:text-white">
+    <section className="relative z-20 bg-white dark:bg-gray-900">
+      <div className="mx-auto max-w-screen-xl px-4 py-8 sm:py-16 lg:px-6 ">
+        <h2 className="mb-6 text-center text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white lg:mb-8">
           Frequently asked questions
         </h2>
         <div className="mx-auto max-w-screen-md">
@@ -85,7 +81,7 @@ const Faq = ({
         </div>
       </div>
     </section>
-  );
-};
+  )
+}
 
-export default Faq;
+export default Faq

@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { useArgs } from "@storybook/preview-api";
-import ProgressBar from "./ProgressBar";
+import type { Meta, StoryObj } from '@storybook/react'
+import { useArgs } from '@storybook/preview-api'
+import ProgressBar from './ProgressBar'
 
 const meta: Meta<typeof ProgressBar> = {
-  title: "Components/ProgressBar",
+  title: 'Components/ProgressBar',
   component: ProgressBar,
-  tags: ["autodocs"],
+  tags: ['autodocs'],
   args: {
     value: 50,
     goToPrevStep: () => {},
@@ -14,23 +14,23 @@ const meta: Meta<typeof ProgressBar> = {
   argTypes: {
     value: {
       control: {
-        type: "number",
+        type: 'number',
         max: 100,
         min: 0,
       },
     },
   },
-};
+}
 
-type Story = StoryObj<typeof ProgressBar>;
+type Story = StoryObj<typeof ProgressBar>
 export const Default: Story = {
-  render: (args) => {
-    const [_, updateArgs] = useArgs();
+  render: args => {
+    const [_, updateArgs] = useArgs()
     const goToPrevStep = () => {
-      updateArgs({ value: Math.max(0, _.value - 10) });
-    };
-    return <ProgressBar {...args} goToPrevStep={goToPrevStep} />;
+      updateArgs({ value: Math.max(0, _.value - 10) })
+    }
+    return <ProgressBar {...args} goToPrevStep={goToPrevStep} />
   },
-};
+}
 
-export default meta;
+export default meta

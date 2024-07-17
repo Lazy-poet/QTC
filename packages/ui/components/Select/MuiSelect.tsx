@@ -46,7 +46,7 @@ type Props = {
 
   /**
    * Default disabled option to be displayed at the top of the menu list.
-   * @default Select...
+   * @defaultValue Select...
    */
   defaultOption?: string
 }

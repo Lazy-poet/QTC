@@ -5,7 +5,11 @@
   "scripts": {
     "test": "jest --verbose",
     "test:watch": "jest --verbose --watch",
-    "test:coverage": "jest --coverage --verbose"
+    "test:coverage": "jest --coverage --verbose",
+    "lint": "npx eslint --ext .jsx,.js,.ts,.tsx ./",
+    "lint:fix": "next lint --fix",
+    "format": "prettier --check \"**/*.{js,jsx,ts,tsx}\"",
+    "format:fix": "prettier --write --list-different \"**/*.{js,jsx,ts,tsx}\" "
   },
   "sideEffects": [
     "*.css"

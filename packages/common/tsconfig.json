@@ -5,7 +5,7 @@
   },
   "include": [
     ".",
-    ".eslintrc.js"
+    ".eslintrc.cjs"
   ],
   "exclude": ["dist", "build", "node_modules"]
 }

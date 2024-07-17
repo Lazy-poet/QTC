@@ -1,51 +1,49 @@
-import { font } from "@qtc-repo/common/constants";
-import { useState, useLayoutEffect } from "react";
-import { createPortal } from "react-dom";
+import { font } from '@qtc-repo/common/constants'
+import { useState, useLayoutEffect } from 'react'
+import { createPortal } from 'react-dom'
 
 const createWrapperAndAppendToBody = (wrapperId: string) => {
-  const wrapperElement = document.createElement("div");
-  wrapperElement.setAttribute("id", wrapperId);
-  document.body.appendChild(wrapperElement);
-  return wrapperElement;
-};
+  const wrapperElement = document.createElement('div')
+  wrapperElement.setAttribute('id', wrapperId)
+  document.body.appendChild(wrapperElement)
+  return wrapperElement
+}
 
 const ReactPortal = ({
   children,
-  wrapperId = "react-portal-wrapper",
+  wrapperId = 'react-portal-wrapper',
 }: {
-  children: React.ReactNode;
-  wrapperId?: string;
+  children: React.ReactNode
+  wrapperId?: string
 }) => {
-  const [wrapperElement, setWrapperElement] = useState<HTMLElement | null>(
-    null
-  );
+  const [wrapperElement, setWrapperElement] = useState<HTMLElement | null>(null)
 
   useLayoutEffect(() => {
-    let element = document.getElementById(wrapperId);
-    let systemCreated = false;
+    let element = document.getElementById(wrapperId)
+    let systemCreated = false
     // if element is not found with wrapperId or wrapperId is not provided,
     // create and append to body
     if (!element) {
-      systemCreated = true;
-      element = createWrapperAndAppendToBody(wrapperId);
+      systemCreated = true
+      element = createWrapperAndAppendToBody(wrapperId)
     }
-    setWrapperElement(element);
+    setWrapperElement(element)
 
     return () => {
       // delete the programatically created element
       if (systemCreated && element?.parentNode) {
-        element.parentNode.removeChild(element);
+        element.parentNode.removeChild(element)
       }
-    };
-  }, [wrapperId]);
+    }
+  }, [wrapperId])
 
   // wrapperElement state will be null on the very first render.
-  if (wrapperElement === null) return null;
+  if (wrapperElement === null) return null
 
   // set font here due to next/font implementation
-  wrapperElement.classList.add(font.variable, 'font-sans') 
+  wrapperElement.classList.add(font.variable, 'font-sans')
 
-  return createPortal(children, wrapperElement);
-};
+  return createPortal(children, wrapperElement)
+}
 
-export default ReactPortal;
+export default ReactPortal

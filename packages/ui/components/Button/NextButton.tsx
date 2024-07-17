@@ -18,7 +18,7 @@ export type Props = {
   /**
    * Optional helper text for button
    */
-  helper?: string | any
+  helper?: string
   /**
    * Ref object for button
    */

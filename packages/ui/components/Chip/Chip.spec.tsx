@@ -1,8 +1,6 @@
-import React from 'react'
 import { render, fireEvent } from '@testing-library/react'
 import '@testing-library/jest-dom/'
 import Chip from './Chip'
-import exp from 'constants'
 
 describe('Chip Component Testing', () => {
   const onClearMock = jest.fn()

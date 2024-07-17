@@ -7,19 +7,18 @@ type Props = {
 const ReusablePopover = ({ content, show }: Props) => {
   const popoverRef = useRef<HTMLDivElement>(null)
 
-
-    useEffect(() => {
-        if (!popoverRef.current) return;
-        if (!show) {
-            popoverRef.current.removeAttribute('popover-open');
-        } else {
-            popoverRef.current.setAttribute('popover-open', '');
-        }
-    }, [show, popoverRef.current]);
-    if (!show) return null
+  useEffect(() => {
+    if (!popoverRef.current) return
+    if (!show) {
+      popoverRef.current.removeAttribute('popover-open')
+    } else {
+      popoverRef.current.setAttribute('popover-open', '')
+    }
+  }, [show, popoverRef.current])
+  if (!show) return null
   return (
     <>
-            <div ref={popoverRef} data-popover={'true'}>
+      <div ref={popoverRef} data-popover={'true'}>
         {content}
       </div>
       <style jsx>{`
@@ -32,7 +31,7 @@ const ReusablePopover = ({ content, show }: Props) => {
         }
       `}</style>
     </>
-    );
-};
+  )
+}
 
-export default ReusablePopover;
+export default ReusablePopover

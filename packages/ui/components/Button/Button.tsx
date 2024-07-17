@@ -1,5 +1,5 @@
 import { forwardRef } from 'react'
-import { Button as Btn, ButtonProps } from '..//shadcn/button'
+import { Button as Btn, ButtonProps } from '../shadcn/button'
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(({ children, className, ...props }, ref) => {
   return (

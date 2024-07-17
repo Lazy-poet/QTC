@@ -1,12 +1,12 @@
-import {useEffect, useState} from 'react'
+import { useEffect, useState } from 'react'
 import InputHelper from '@qtc-repo/ui/components/Form/InputHelper'
-import {SelectChangeEvent} from '@mui/material/Select'
-import {DatePickerProps} from './type'
+import { SelectChangeEvent } from '@mui/material/Select'
+import { DatePickerProps } from './type'
 import dynamic from 'next/dynamic'
 
-const MobileDatePicker = dynamic(() => import('./MobileDatePicker'), {ssr: true})
+const MobileDatePicker = dynamic(() => import('./MobileDatePicker'), { ssr: true })
 
-const MuiSelect = dynamic(() => import('../Select/MuiSelect'), {ssr: true})
+const MuiSelect = dynamic(() => import('../Select/MuiSelect'), { ssr: true })
 
 const DatePicker = ({
   handleFormChange,
@@ -17,7 +17,7 @@ const DatePicker = ({
   handleFieldError,
   readOnly,
 }: DatePickerProps) => {
-  const [Dates, setDates] = useState<string[]>([])
+  const [dates, setDates] = useState<string[]>([])
   const Months = [
     'January',
     'February',
@@ -32,7 +32,7 @@ const DatePicker = ({
     'November',
     'December',
   ]
-  const [Years, setYears] = useState<string[]>([])
+  const [years, setYears] = useState<string[]>([])
   const [inputFocused, setInputFocused] = useState({
     day: false,
     month: false,
@@ -76,78 +76,78 @@ const DatePicker = ({
           Date of birth
         </label>
       </div>
-      <div className={'sm:hidden col-span-2 w-full'}>
-          <MobileDatePicker
-            firstEvents={firstEvents}
-            handleFormChange={handleFormChange}
-            maxYear={maxYear}
-            minYear={minYear}
-            handleFieldError={handleFieldError}
-            value={value}
-            readOnly={readOnly}
-          />
-        </div>
-      <div id="birthday" className="hidden sm:grid gap-5 sm:grid-cols-3">
-          <div className="grid grid-cols-2 gap-5 sm:col-span-2">
-            <div>
-              <MuiSelect
-                id="day"
-                name="day"
-                value={value?.day}
-                onChange={handleMUISelectChange}
-                onFocus={() => setInputFocused(prev => ({ ...prev, day: true }))}
-                onBlur={() => setInputFocused({ ...inputFocused, day: false })}
-                readOnly={readOnly}
-                error={!firstEvents.day && !inputFocused.day && !value?.day}
-                success={!inputFocused.day && !!value?.day}
-                options={Dates.map(date => ({ label: date, value: date }))}
-              />
-              {!value?.day && !firstEvents?.day && !inputFocused?.day ? (
-                <InputHelper text="Select day" error />
-              ) : (
-                <InputHelper text="Day" />
-              )}
-            </div>
-            <div>
-              <MuiSelect
-                id="month"
-                name="month"
-                value={value?.month}
-                onChange={handleMUISelectChange}
-                onFocus={() => setInputFocused(prev => ({ ...prev, month: true }))}
-                onBlur={() => setInputFocused({ ...inputFocused, month: false })}
-                readOnly={readOnly}
-                error={!firstEvents.month && !inputFocused.month && !value?.month}
-                success={!inputFocused.month && !!value?.month}
-                options={Months.map((month, index) => ({ label: month, value: ('0' + (index + 1)).slice(-2) }))}
-              />
-              {!value?.month && !firstEvents?.month && !inputFocused?.month ? (
-                <InputHelper text="Select month" error />
-              ) : (
-                <InputHelper text="Month" />
-              )}
-            </div>
+      <div className={'col-span-2 w-full sm:hidden'}>
+        <MobileDatePicker
+          firstEvents={firstEvents}
+          handleFormChange={handleFormChange}
+          maxYear={maxYear}
+          minYear={minYear}
+          handleFieldError={handleFieldError}
+          value={value}
+          readOnly={readOnly}
+        />
+      </div>
+      <div id="birthday" className="hidden gap-5 sm:grid sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-5 sm:col-span-2">
+          <div>
+            <MuiSelect
+              id="day"
+              name="day"
+              value={value?.day}
+              onChange={handleMUISelectChange}
+              onFocus={() => setInputFocused(prev => ({ ...prev, day: true }))}
+              onBlur={() => setInputFocused({ ...inputFocused, day: false })}
+              readOnly={readOnly}
+              error={!firstEvents.day && !inputFocused.day && !value?.day}
+              success={!inputFocused.day && !!value?.day}
+              options={dates.map(date => ({ label: date, value: date }))}
+            />
+            {!value?.day && !firstEvents?.day && !inputFocused?.day ? (
+              <InputHelper text="Select day" error />
+            ) : (
+              <InputHelper text="Day" />
+            )}
           </div>
           <div>
             <MuiSelect
-              id="year"
-              name="year"
-              value={+value?.year < minYear || +value?.year > maxYear ? '' : value?.year}
+              id="month"
+              name="month"
+              value={value?.month}
               onChange={handleMUISelectChange}
-              onFocus={() => setInputFocused(prev => ({ ...prev, year: true }))}
-              onBlur={() => setInputFocused({ ...inputFocused, year: false })}
+              onFocus={() => setInputFocused(prev => ({ ...prev, month: true }))}
+              onBlur={() => setInputFocused({ ...inputFocused, month: false })}
               readOnly={readOnly}
-              error={!firstEvents.year && !inputFocused.year && !value?.year}
-              success={!inputFocused.year && !!value?.year}
-              options={Years.map(year => ({ label: year, value: year }))}
+              error={!firstEvents.month && !inputFocused.month && !value?.month}
+              success={!inputFocused.month && !!value?.month}
+              options={Months.map((month, index) => ({ label: month, value: ('0' + (index + 1)).slice(-2) }))}
             />
-            {!value?.year && !firstEvents?.year && !inputFocused?.year ? (
-              <InputHelper text="Select year" error />
+            {!value?.month && !firstEvents?.month && !inputFocused?.month ? (
+              <InputHelper text="Select month" error />
             ) : (
-              <InputHelper text="Year" />
+              <InputHelper text="Month" />
             )}
           </div>
         </div>
+        <div>
+          <MuiSelect
+            id="year"
+            name="year"
+            value={+value?.year < minYear || +value?.year > maxYear ? '' : value?.year}
+            onChange={handleMUISelectChange}
+            onFocus={() => setInputFocused(prev => ({ ...prev, year: true }))}
+            onBlur={() => setInputFocused({ ...inputFocused, year: false })}
+            readOnly={readOnly}
+            error={!firstEvents.year && !inputFocused.year && !value?.year}
+            success={!inputFocused.year && !!value?.year}
+            options={years.map(year => ({ label: year, value: year }))}
+          />
+          {!value?.year && !firstEvents?.year && !inputFocused?.year ? (
+            <InputHelper text="Select year" error />
+          ) : (
+            <InputHelper text="Year" />
+          )}
+        </div>
+      </div>
     </>
   )
 }

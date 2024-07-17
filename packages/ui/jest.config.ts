@@ -1,6 +1,6 @@
-import { Config } from 'jest';
+import { Config } from 'jest'
 
-import { jestConfigJsdom } from '../config-jest';
+import { jestConfigJsdom } from '../config-jest'
 
 const jestConfig: Config = {
   ...jestConfigJsdom,
@@ -13,6 +13,6 @@ const jestConfig: Config = {
       statements: 90,
     },
   },
-};
+}
 
-module.exports = jestConfig;
+module.exports = jestConfig

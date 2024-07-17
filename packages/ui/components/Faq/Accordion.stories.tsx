@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { Accordion } from "./Faq";
-import { useArgs } from "@storybook/preview-api";
+import type { Meta, StoryObj } from '@storybook/react'
+import { Accordion } from './Faq'
+import { useArgs } from '@storybook/preview-api'
 const meta: Meta<typeof Accordion> = {
-  title: "Components/Accordion",
+  title: 'Components/Accordion',
   component: Accordion,
-  tags: ["autodocs"],
+  tags: ['autodocs'],
   args: {
     open: true,
-    title: "Accordion title",
-    body: "Lorem ipsum dolor sit amet, consectetur adip incididunt ut labore et",
+    title: 'Accordion title',
+    body: 'Lorem ipsum dolor sit amet, consectetur adip incididunt ut labore et',
   },
   argTypes: {
     index: {
@@ -17,18 +17,18 @@ const meta: Meta<typeof Accordion> = {
       },
     },
   },
-};
+}
 
-type Story = StoryObj<typeof Accordion>;
+type Story = StoryObj<typeof Accordion>
 
 export const Default: Story = {
-  render: (args) => {
-    const [_, updateArgs] = useArgs();
+  render: args => {
+    const [_, updateArgs] = useArgs()
     const onClick = () => {
-      updateArgs({ open: !args.open });
-    };
-    return <Accordion {...args} onClick={onClick} />;
+      updateArgs({ open: !args.open })
+    }
+    return <Accordion {...args} onClick={onClick} />
   },
-};
+}
 
-export default meta;
+export default meta
