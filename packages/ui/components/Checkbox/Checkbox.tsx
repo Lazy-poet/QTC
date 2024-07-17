@@ -1,6 +1,6 @@
 import { useState, ReactNode } from 'react'
 import './checkbox.css'
-type Props = {
+export type Props = {
   /**
    *
    * @param checked - boolean value indicating checked status of the checkbox

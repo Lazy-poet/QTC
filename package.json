@@ -4,6 +4,7 @@
   "description": "",
   "scripts": {
     "test": "turbo run test",
+    "build": "turbo run build",
     "test:watch": "turbo run test:watch",
     "dev": "turbo dev --parallel",
     "storybook": "storybook dev -p 6006",

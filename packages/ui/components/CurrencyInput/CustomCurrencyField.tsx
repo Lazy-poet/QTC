@@ -3,7 +3,7 @@ import AutoNumeric from 'autonumeric'
 import InputHelper from '@qtc-repo/ui/components/Form/InputHelper'
 import TextInput, { InputProps } from '@qtc-repo/ui/components/TextInput/TextInput'
 
-type Props = {
+export type Props = {
   /**
    * Currency symbol to be appended at the start of input component
    * @defaultValue ￡
