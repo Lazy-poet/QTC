@@ -7,7 +7,8 @@ import dynamic from 'next/dynamic'
 const DatePicker = dynamic(() => import('@qtc-repo/ui/components/DatePicker/DatePicker'), {})
 
 const DOB = () => {
-  const { userData, firstEvents, setStepValid, handleFormChange } = useSystemValues()
+  const { userData, firstEvents, setStepValid, stepValid, handleFormChange } = useSystemValues()
+
   return (
     <div className=" form-group w-full sm:col-span-2" id={SectionIds?.DOB}>
       <DatePicker
