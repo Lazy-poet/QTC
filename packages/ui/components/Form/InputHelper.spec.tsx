@@ -25,7 +25,11 @@ describe('InputHelper Component', () => {
   })
 
   it('Should render text and children correctly when both are provided', () => {
-    render(<InputHelper text="Helper text" children={<span>Child element</span>} />)
+    render(
+      <InputHelper text="Helper text">
+        <span>Child element</span>
+      </InputHelper>
+    )
     expect(screen.getByText('Helper text')).toBeInTheDocument()
     expect(screen.getByText('Child element')).toBeInTheDocument()
   })
