@@ -28,12 +28,12 @@ const DOB = () => {
             toast.dismiss(ToastError.DOB)
 
             // In case of no error step valid should be true..
-            if (stepValid[STEP?.DOB] === false) {
+            if (!stepValid[STEP?.DOB]) {
               handleUpdateStepValid(!error)
             }
           }
           // In case of any error step valid should be false.
-          if (stepValid[STEP?.DOB] === true && error) {
+          if (stepValid[STEP?.DOB] && error) {
             handleUpdateStepValid(!error)
           }
         }}
