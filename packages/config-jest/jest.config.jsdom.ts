@@ -1,4 +1,4 @@
-import { Config } from 'jest';
+import { Config } from 'jest'
 
 export const jestConfigJsdom: Config = {
   testEnvironment: 'jsdom',
@@ -11,4 +11,7 @@ export const jestConfigJsdom: Config = {
     '^.+\\.tsx?$': ['ts-jest', { tsconfig: '<rootDir>/tsconfig.json' }],
     '^.+\\.svg$': 'jest-transformer-svg',
   },
-};
+  moduleNameMapper: {
+    '\\.(css|less)$': '<rootDir>/__mocks__/styleMock.js',
+  },
+}
