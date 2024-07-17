@@ -39,11 +39,10 @@ const MobileDatePicker = (props: DatePickerProps) => {
   }, [hasError])
 
   useEffect(() => {
-    const { day, month, year } = props.value || {}
     const error = !day || !month || !year || +year < props.minYear || +year > props.maxYear
     setHasError(error)
     props.handleFieldError(error)
-  }, [props.value])
+  }, [day, month, year])
   const inputRef = useRef<HTMLInputElement>(null)
 
   // WORKAROUND TO ENFORCE NUMERIC INPUT IN ALL FIELDS

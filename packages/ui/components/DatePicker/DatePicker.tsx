@@ -55,11 +55,10 @@ const DatePicker = ({
   }, [maxYear, minYear])
 
   const valid_year = value?.year && +value?.year >= minYear && +value?.year <= maxYear
-
+  const valid = value?.day && value?.month && valid_year
   useEffect(() => {
-    const valid = value?.day && value?.month && valid_year
     handleFieldError(!valid)
-  }, [value])
+  }, [valid])
 
   return (
     <>

@@ -9,13 +9,6 @@ const DatePicker = dynamic(() => import('@qtc-repo/ui/components/DatePicker/Date
 const DOB = () => {
   const { userData, firstEvents, setStepValid, stepValid, handleFormChange } = useSystemValues()
 
-  const handleUpdateStepValid = (isValid: boolean) => {
-    setStepValid(s => ({
-      ...s,
-      [STEP?.DOB]: isValid,
-    }))
-  }
-
   return (
     <div className=" form-group w-full sm:col-span-2" id={SectionIds?.DOB}>
       <DatePicker
@@ -26,16 +19,11 @@ const DOB = () => {
         handleFieldError={error => {
           if (!error) {
             toast.dismiss(ToastError.DOB)
-
-            // In case of no error step valid should be true..
-            if (!stepValid[STEP?.DOB]) {
-              handleUpdateStepValid(!error)
-            }
           }
-          // In case of any error step valid should be false.
-          if (stepValid[STEP?.DOB] && error) {
-            handleUpdateStepValid(!error)
-          }
+          setStepValid(s => ({
+            ...s,
+            [STEP?.DOB]: !error,
+          }))
         }}
         value={pick(userData, ['day', 'month', 'year'])}
       />
