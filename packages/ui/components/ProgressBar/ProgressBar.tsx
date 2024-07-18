@@ -38,7 +38,7 @@ const ProgressBar = ({ hide, value, goToPrevStep }: Props) => {
 
             <span className="ml-auto text-sm font-medium text-gray-900 dark:text-white">{clampValue()}% completed</span>
           </div>
-          <div className="my-4 h-2.5 w-full rounded-full bg-gray-200 dark:bg-gray-700 md:my-5">
+          <div className="my-4 h-2.5 w-full rounded-full bg-gray-200 dark:bg-gray-700 md:my-5" role="progressbar">
             <div
               className="h-2.5 rounded-full bg-green-500 transition-all duration-500"
               style={{ width: `${clampValue()}%` }}

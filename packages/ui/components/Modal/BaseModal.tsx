@@ -29,7 +29,10 @@ type Props = {
 
 const BaseModal = ({ size = 'default', ...props }: Props) => {
   useEffect(() => {
-    if (props.show) disableScroll()
+    if (props.show) {
+      if (document.body.classList.value?.includes('sb-main')) return // dont disable scroll in storybook
+      disableScroll()
+    }
   }, [props.show])
 
   const sizes = {

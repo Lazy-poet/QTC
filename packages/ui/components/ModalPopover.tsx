@@ -18,7 +18,7 @@ const ReusablePopover = ({ content, show }: Props) => {
   if (!show) return null
   return (
     <>
-      <div ref={popoverRef} data-popover={'true'}>
+      <div ref={popoverRef} data-popover={'true'} className="min-h-screen">
         {content}
       </div>
       <style jsx>{`
