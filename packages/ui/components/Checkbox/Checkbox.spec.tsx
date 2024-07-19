@@ -83,4 +83,18 @@ describe('Checkbox Component Testing', () => {
 
     expect(checkboxElement.checked).toBe(true)
   })
+  it('Should display a checkbox with the provided label', () => {
+    const props: Props = {
+      onChange: jest.fn(),
+      checked: false,
+      id: 'checkbox2',
+      error: false,
+      label: 'Custom Checkbox Label',
+    }
+
+    render(<Checkbox {...props} />)
+    const checkboxElement = screen.getByLabelText('Custom Checkbox Label') as HTMLInputElement
+
+    expect(checkboxElement).toBeInTheDocument()
+  })
 })

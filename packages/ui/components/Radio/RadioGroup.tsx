@@ -1,6 +1,6 @@
 import { ReactNode, forwardRef, ForwardedRef } from 'react'
 
-type RadioGroupProps = {
+export type RadioGroupProps = {
   /**
    * Radio group label
    */

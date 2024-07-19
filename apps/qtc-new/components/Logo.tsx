@@ -26,7 +26,7 @@ const Logo = ({ dark, preventDefault }: Props) => {
       }}
       className=" flex items-center justify-start gap-1 text-2xl font-semibold text-gray-900 dark:text-white   sm:gap-2"
     >
-      <Image src={dark ? ImgDark : Img} priority={true} className="w-[220px] sm:w-[300px] " alt="Logo" />
+      <Image src={dark ? ImgDark : Img} priority className="w-[220px] sm:w-[300px] " alt="Logo" />
     </Link>
   )
 }

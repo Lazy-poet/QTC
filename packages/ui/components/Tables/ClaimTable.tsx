@@ -12,7 +12,7 @@ import {
 import { Button } from '../shadcn/button'
 import AddMore from '../AddMore/AddMore'
 
-type Props = {
+export type Props = {
   /**
    * An array of values to be used in the header cell for each column in the table
    */

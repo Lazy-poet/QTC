@@ -6,7 +6,7 @@ const FormControl = dynamic(() => import('@mui/material/FormControl'), {})
 const MenuItem = dynamic(() => import('@mui/material/MenuItem'), {})
 const Select = dynamic(() => import('@mui/material/Select'), {})
 
-type Props = {
+export type Props = {
   /**
    * The field name
    */

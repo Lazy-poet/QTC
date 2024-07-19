@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '../shadcn/card'
 import { Table, TableBody, TableCell, TableHead, TableRow } from '../shadcn/table'
 import { Button } from '../shadcn/button'
 
-type Props = {
+export type Props = {
   /**
    * An array of objects, each object which properties `key`, which is the row's label, and `value`, which is the value of the row. The step property specifies which page to jump to on click of the edit button
    */
@@ -56,7 +56,7 @@ const UserDetailsTable = ({ rows, onEdit }: Props) => {
   )
 }
 
-const MobileUserDetails = ({ rows, onEdit }: Props) => {
+export const MobileUserDetails = ({ rows, onEdit }: Props) => {
   return (
     <Table className={'table:hidden'}>
       <TableBody>
