@@ -8,21 +8,21 @@ jest.mock('@qtc-repo/common/utils', () => ({
   cn: (...classNames: string[]) => classNames.join(' '),
 }))
 
-describe('Card', () => {
-  it('should render with default styles', () => {
+describe('Card Component Testing', () => {
+  it('Should render with default styles', () => {
     render(<Card>Card Content</Card>)
     const card = screen.getByText('Card Content')
     expect(card).toBeInTheDocument()
     expect(card).toHaveClass('rounded-xl border bg-card text-card-foreground shadow')
   })
 
-  it('should apply custom className', () => {
+  it('Should apply custom className', () => {
     render(<Card className="custom-class">Card Content</Card>)
     const card = screen.getByText('Card Content')
     expect(card).toHaveClass('custom-class')
   })
 
-  it('should forward refs', () => {
+  it('Should forward refs', () => {
     const ref = React.createRef<HTMLDivElement>()
     render(<Card ref={ref}>Card Content</Card>)
     const card = screen.getByText('Card Content')
@@ -31,21 +31,21 @@ describe('Card', () => {
 })
 
 // Tests for CardHeader component
-describe('CardHeader', () => {
-  it('should render with default styles', () => {
+describe('CardHeader Component Testing', () => {
+  it('Should render with default styles', () => {
     render(<CardHeader>Header Content</CardHeader>)
     const header = screen.getByText('Header Content')
     expect(header).toBeInTheDocument()
     expect(header).toHaveClass('flex flex-col space-y-1.5 p-6')
   })
 
-  it('should apply custom className', () => {
+  it('Should apply custom className', () => {
     render(<CardHeader className="custom-header">Header Content</CardHeader>)
     const header = screen.getByText('Header Content')
     expect(header).toHaveClass('custom-header')
   })
 
-  it('should forward refs', () => {
+  it('Should forward refs', () => {
     const ref = React.createRef<HTMLDivElement>()
     render(<CardHeader ref={ref}>Header Content</CardHeader>)
     const header = screen.getByText('Header Content')
@@ -54,21 +54,21 @@ describe('CardHeader', () => {
 })
 
 // Tests for CardTitle component
-describe('CardTitle', () => {
-  it('should render with default styles', () => {
+describe('CardTitle Component Testing', () => {
+  it('Should render with default styles', () => {
     render(<CardTitle>Title Content</CardTitle>)
     const title = screen.getByText('Title Content')
     expect(title).toBeInTheDocument()
     expect(title).toHaveClass('font-semibold leading-none tracking-tight')
   })
 
-  it('should apply custom className', () => {
+  it('Should apply custom className', () => {
     render(<CardTitle className="custom-title">Title Content</CardTitle>)
     const title = screen.getByText('Title Content')
     expect(title).toHaveClass('custom-title')
   })
 
-  it('should forward refs', () => {
+  it('Should forward refs', () => {
     const ref = React.createRef<HTMLParagraphElement>()
     render(<CardTitle ref={ref}>Title Content</CardTitle>)
     const title = screen.getByText('Title Content')
@@ -77,8 +77,8 @@ describe('CardTitle', () => {
 })
 
 // Tests for CardDescription component
-describe('CardDescription', () => {
-  it('should render with default styles', () => {
+describe('CardDescription Component Testing', () => {
+  it('Should render with default styles', () => {
     render(<CardDescription>Description Content</CardDescription>)
     const description = screen.getByText('Description Content')
     expect(description).toBeInTheDocument()
@@ -100,7 +100,7 @@ describe('CardDescription', () => {
 })
 
 // Tests for CardContent component
-describe('CardContent', () => {
+describe('CardContent Component Testing', () => {
   it('should render with default styles', () => {
     render(<CardContent>Content Content</CardContent>)
     const content = screen.getByText('Content Content')
@@ -123,7 +123,7 @@ describe('CardContent', () => {
 })
 
 // Tests for CardFooter component
-describe('CardFooter', () => {
+describe('CardFooter Component Testing', () => {
   it('should render with default styles', () => {
     render(<CardFooter>Footer Content</CardFooter>)
     const footer = screen.getByText('Footer Content')

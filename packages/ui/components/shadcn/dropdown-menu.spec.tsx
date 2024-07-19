@@ -20,7 +20,7 @@ jest.mock('@qtc-repo/common/utils', () => ({
 }))
 
 describe('DropdownMenu Component Testing', () => {
-  it('renders correctly', () => {
+  it('Should renders correctly', () => {
     render(<DropdownMenu>Menu Content</DropdownMenu>)
     const menu = screen.getByText('Menu Content')
     expect(menu).toBeInTheDocument()
@@ -28,7 +28,7 @@ describe('DropdownMenu Component Testing', () => {
 })
 
 describe('DropdownMenuLabel', () => {
-  it('renders with default styles', () => {
+  it('Should renders with default styles', () => {
     render(
       <DropdownMenu>
         <DropdownMenuLabel>Label</DropdownMenuLabel>
@@ -39,7 +39,7 @@ describe('DropdownMenuLabel', () => {
     expect(label).toHaveClass('px-2 py-1.5 text-sm font-semibold')
   })
 
-  it('applies custom className', () => {
+  it('Should applies custom className', () => {
     render(
       <DropdownMenu>
         <DropdownMenuLabel className="custom-label">Label</DropdownMenuLabel>
@@ -51,7 +51,7 @@ describe('DropdownMenuLabel', () => {
 })
 
 describe('DropdownMenuSeparator', () => {
-  it('renders with default styles', () => {
+  it('Should renders with default styles', () => {
     render(
       <DropdownMenu>
         <DropdownMenuSeparator />
@@ -64,28 +64,26 @@ describe('DropdownMenuSeparator', () => {
 })
 
 describe('DropdownMenuShortcut', () => {
-  it('renders with default styles', () => {
+  it('Should renders with default styles', () => {
     render(<DropdownMenuShortcut>Shortcut</DropdownMenuShortcut>)
     const shortcut = screen.getByText('Shortcut')
     expect(shortcut).toBeInTheDocument()
     expect(shortcut).toHaveClass('ml-auto text-xs tracking-widest opacity-60')
   })
 
-  it('applies custom className', () => {
+  it('Should applies custom className', () => {
     render(<DropdownMenuShortcut className="custom-shortcut">Shortcut</DropdownMenuShortcut>)
     const shortcut = screen.getByText('Shortcut')
     expect(shortcut).toHaveClass('custom-shortcut')
   })
 
-  describe('DropdownMenuTrigger', () => {
-    it('renders correctly', () => {
-      render(
-        <DropdownMenu>
-          <DropdownMenuTrigger>Trigger</DropdownMenuTrigger>
-        </DropdownMenu>
-      )
-      const trigger = screen.getByText('Trigger')
-      expect(trigger).toBeInTheDocument()
-    })
+  it('Should display dropdown menu trigger correctly', () => {
+    render(
+      <DropdownMenu>
+        <DropdownMenuTrigger>Trigger</DropdownMenuTrigger>
+      </DropdownMenu>
+    )
+    const trigger = screen.getByText('Trigger')
+    expect(trigger).toBeInTheDocument()
   })
 })

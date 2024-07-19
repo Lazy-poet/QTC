@@ -18,20 +18,20 @@ describe('RadioGroup Component Testing', () => {
     helper: 'Helper text for the radio group',
   }
 
-  it('renders label correctly', () => {
+  it('Should renders label correctly', () => {
     render(<RadioGroup {...radioProps} />)
 
     expect(screen.getByText('Radio Group Label')).toBeInTheDocument()
   })
 
-  it('renders children correctly', () => {
+  it('Should render multiple radio elements together', () => {
     render(<RadioGroup {...radioProps} />)
 
     expect(screen.getByLabelText('Option 1')).toBeInTheDocument()
     expect(screen.getByLabelText('Option 2')).toBeInTheDocument()
   })
 
-  it('applies success class when success prop is true', () => {
+  it('Should applies success class when success prop is true', () => {
     const successProps: RadioGroupProps = {
       ...radioProps,
       success: true,
@@ -44,7 +44,7 @@ describe('RadioGroup Component Testing', () => {
     expect(labelElement).toHaveClass('text-green-700')
   })
 
-  it('applies error class when error prop is true', () => {
+  it('Should applies error class when error prop is true', () => {
     const errorProps: RadioGroupProps = {
       ...radioProps,
       error: true,
@@ -57,7 +57,7 @@ describe('RadioGroup Component Testing', () => {
     expect(labelElement).toHaveClass('error')
   })
 
-  it('renders helper text correctly', () => {
+  it('Should renders helper text correctly', () => {
     render(<RadioGroup {...radioProps} />)
 
     expect(screen.getByText('Helper text for the radio group')).toBeInTheDocument()
