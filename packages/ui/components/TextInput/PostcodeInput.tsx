@@ -30,7 +30,7 @@ type Props = {
   helper?: React.ReactNode
 } & Omit<React.HTMLProps<HTMLInputElement>, 'className'>
 const PostcodeInput = (props: Props) => {
-  const submitRef = useRef<HTMLButtonElement|null>(null)
+  const submitRef = useRef<HTMLButtonElement | null>(null)
   const handleKeyPress = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       e.preventDefault()
