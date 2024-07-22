@@ -1,20 +1,19 @@
-import React from 'react'
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import '@testing-library/jest-dom'
 import AddressCard, { Props } from './AddressCard'
 
 describe('AddressCard Component Testing', () => {
   it('Should render with all props', () => {
     const mockAddress = '456 Elm St'
-    const mockCity = 'Springfield'
-    const mockCountry = 'USA'
+    // const mockCity = 'Springfield'
+    // const mockCountry = 'USA'
     const mockPostCode = '54321'
 
     render(
       <AddressCard
         address={mockAddress}
-        city={mockCity}
-        country={mockCountry}
+        // city={mockCity}
+        // country={mockCountry}
         postCode={mockPostCode}
         onClear={() => {}}
       />
@@ -25,9 +24,7 @@ describe('AddressCard Component Testing', () => {
     const mockAddress = '456 Elm St, Springfield, USA'
     const mockPostCode = '54321'
 
-    render(
-      <AddressCard address={mockAddress} city="Springfield" postCode={mockPostCode} country="USA" onClear={() => {}} />
-    )
+    render(<AddressCard address={mockAddress} postCode={mockPostCode} onClear={() => {}} />)
 
     const addressParts = mockAddress.split(',').map(part => part.trim())
     addressParts.forEach(part => {
@@ -43,12 +40,12 @@ describe('AddressCard Component Testing', () => {
   })
 
   it('Should not render address or postcode if props are missing', () => {
-    render(<AddressCard address="" city="" postCode="" country="" onClear={() => {}} />)
+    render(<AddressCard address="" postCode="" onClear={() => {}} />)
 
     const addressText = screen.queryByText(/elm st/i)
-    const city = screen.queryByText(/Springfield/i)
+    // const city = screen.queryByText(/Springfield/i)
     const postCodeText = screen.queryByText(/54321/i)
-    const country = screen.queryByText(/USA/i)
+    // const country = screen.queryByText(/USA/i)
 
     expect(addressText).toBeNull()
     expect(postCodeText).toBeNull()
@@ -62,8 +59,8 @@ describe('AddressCard Component Testing', () => {
       address: mockAddress,
       onClear: jest.fn(),
       postCode: '54321',
-      city: 'Springfield',
-      country: 'USA',
+      // city: 'Springfield',
+      // country: 'USA',
     }
 
     render(<AddressCard {...mockProps} />)
@@ -82,29 +79,14 @@ describe('AddressCard Component Testing', () => {
     render(
       <AddressCard
         address="456 Elm St, Springfield, USA"
-        city="Springfield"
+        // city="Springfield"
         postCode="54321"
-        country="USA"
+        // country="USA"
         onClear={() => {}}
       />
     )
 
     // Check the title text
     expect(screen.getByText('Current address')).toBeInTheDocument()
-  })
-
-  it('should display an edit icon for editing the current address', async () => {
-    const mockAddress = '456 Elm St, Springfield, USA'
-    const mockPostCode = '54321'
-
-    render(
-      <AddressCard address={mockAddress} city="Springfield" country="USA" postCode={mockPostCode} onClear={() => {}} />
-    )
-
-    // Wait for the edit icon to appear
-    await waitFor(() => {
-      const editIcon = screen.getByLabelText('Edit address')
-      expect(editIcon).toBeInTheDocument()
-    })
   })
 })

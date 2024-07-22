@@ -1,9 +1,17 @@
-import React from 'react'
 import { HTMLProps } from 'react'
 
 type Props = {
+  /**
+   * Label to be displayed in chip
+   */
   label: string
+  /**
+   * Function to be called when clear icon is clicked
+   */
   onClear: () => void
+  /**
+   * Color variant to be applied to chip
+   */
   color?: 'blue' | 'red' | 'yellow' | 'green'
 } & HTMLProps<HTMLSpanElement>
 
@@ -29,10 +37,9 @@ const Chip = ({ color = 'blue', onClear, ...props }: Props) => {
         role="button"
         className={`inline-flex  h-5 w-5 items-center justify-center rounded-full hover:bg-[#FFBDAD] hover:text-[#DE350B] dark:bg-gray-800 ${clearBtnColorVariants[color]}`}
         onClick={onClear}
-        data-testid="delete-icon" // Added data-testid for delete icon
         {...props}
       >
-        <svg height="14" width="14" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <svg data-testid="delete-icon" height="14" width="14" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
           <path
             fill={'currentColor'}
             d="M14.348 14.849c-0.469 0.469-1.229 0.469-1.697 0l-2.651-3.030-2.651 3.029c-0.469 0.469-1.229 0.469-1.697 0-0.469-0.469-0.469-1.229 0-1.697l2.758-3.15-2.759-3.152c-0.469-0.469-0.469-1.228 0-1.697s1.228-0.469 1.697 0l2.652 3.031 2.651-3.031c0.469-0.469 1.228-0.469 1.697 0s0.469 1.229 0 1.697l-2.758 3.152 2.758 3.15c0.469 0.469 0.469 1.229 0 1.698z"
