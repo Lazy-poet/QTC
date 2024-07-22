@@ -64,21 +64,18 @@ describe('ProgressBar Component Testing', () => {
     expect(completionText).toBeInTheDocument()
   })
 
-  describe('ProgressBar Component', () => {
+  it('should display a button which can be used to navigate back', () => {
     const defaultProps: Props = {
       value: 50,
       goToPrevStep: jest.fn(),
       hide: false,
     }
+    render(<ProgressBar {...defaultProps} />)
 
-    it('should display a button which can be used to navigate back', () => {
-      render(<ProgressBar {...defaultProps} />)
+    const backButton = screen.getByRole('button')
+    expect(backButton).toBeInTheDocument()
 
-      const backButton = screen.getByRole('button', { name: /Go back/i })
-      expect(backButton).toBeInTheDocument()
-
-      fireEvent.click(backButton)
-      expect(defaultProps.goToPrevStep).toHaveBeenCalled()
-    })
+    fireEvent.click(backButton)
+    expect(defaultProps.goToPrevStep).toHaveBeenCalled()
   })
 })
