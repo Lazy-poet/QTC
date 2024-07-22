@@ -1,11 +1,11 @@
-import React from 'react';
-import { HTMLProps } from 'react';
+import React from 'react'
+import { HTMLProps } from 'react'
 
 type Props = {
-  label: string;
-  onClear: () => void;
-  color?: 'blue' | 'red' | 'yellow' | 'green';
-} & HTMLProps<HTMLSpanElement>;
+  label: string
+  onClear: () => void
+  color?: 'blue' | 'red' | 'yellow' | 'green'
+} & HTMLProps<HTMLSpanElement>
 
 const Chip = ({ color = 'blue', onClear, ...props }: Props) => {
   const chipColorVariants = {
@@ -13,13 +13,13 @@ const Chip = ({ color = 'blue', onClear, ...props }: Props) => {
     blue: `bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300`,
     green: `bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300`,
     yellow: `bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300`,
-  };
+  }
   const clearBtnColorVariants = {
     red: `bg-red-300 hover:bg-red-200 hover:text-red-900 dark:hover:bg-red-600 dark:hover:text-red-300`,
     blue: `bg-blue-300 hover:bg-blue-200 hover:text-blue-900 dark:hover:bg-blue-600 dark:hover:text-blue-300`,
     green: `bg-green-300 hover:bg-green-200 hover:text-green-900 dark:hover:bg-green-600 dark:hover:text-green-300`,
     yellow: `bg-yellow-300 hover:bg-yellow-200 hover:text-yellow-900 dark:hover:bg-yellow-600 dark:hover:text-yellow-300`,
-  };
+  }
   return (
     <span
       className={`flex w-fit items-center justify-between gap-2 rounded-full px-3  py-1.5 text-sm font-bold ${chipColorVariants[color]}`}
@@ -40,7 +40,7 @@ const Chip = ({ color = 'blue', onClear, ...props }: Props) => {
         </svg>
       </span>
     </span>
-  );
-};
+  )
+}
 
-export default Chip;
+export default Chip

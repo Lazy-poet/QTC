@@ -1,6 +1,6 @@
 import React from 'react'
 import { render, screen, within } from '@testing-library/react'
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom'
 import TypographyTable from './TypographyTable'
 
 describe('TypographyTable Component Testing', () => {
@@ -19,5 +19,3 @@ describe('TypographyTable Component Testing', () => {
     expect(headers[6]).toHaveTextContent('Font weight')
   })
 })
-
-  

@@ -1,5 +1,4 @@
-import React from 'react'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import RadioGroup, { RadioGroupProps } from './RadioGroup'
 
 describe('RadioGroup Component Testing', () => {
@@ -61,5 +60,56 @@ describe('RadioGroup Component Testing', () => {
     render(<RadioGroup {...radioProps} />)
 
     expect(screen.getByText('Helper text for the radio group')).toBeInTheDocument()
+  })
+
+  describe('RadioGroup Component', () => {
+    const defaultProps: RadioGroupProps = {
+      label: 'Choose an option',
+      children: (
+        <>
+          <input type="radio" id="option1" name="options" value="option1" />
+          <label htmlFor="option1">Option 1</label>
+          <input type="radio" id="option2" name="options" value="option2" />
+          <label htmlFor="option2">Option 2</label>
+          <input type="radio" id="option3" name="options" value="option3" />
+          <label htmlFor="option3">Option 3</label>
+        </>
+      ),
+      id: 'radioGroup1',
+      success: false,
+      error: false,
+      helper: 'Please select one option',
+    }
+
+    it('should check that only one radio button can be selected at once in the group', () => {
+      render(<RadioGroup {...defaultProps} />)
+
+      const option1 = screen.getByLabelText('Option 1') as HTMLInputElement
+      const option2 = screen.getByLabelText('Option 2') as HTMLInputElement
+      const option3 = screen.getByLabelText('Option 3') as HTMLInputElement
+
+      // Initially, no radio button should be checked
+      expect(option1.checked).toBeFalsy()
+      expect(option2.checked).toBeFalsy()
+      expect(option3.checked).toBeFalsy()
+
+      // Select the first radio button
+      fireEvent.click(option1)
+      expect(option1.checked).toBeTruthy()
+      expect(option2.checked).toBeFalsy()
+      expect(option3.checked).toBeFalsy()
+
+      // Select another radio button (simulate selecting a different option)
+      fireEvent.click(option2)
+      expect(option1.checked).toBeFalsy()
+      expect(option2.checked).toBeTruthy()
+      expect(option3.checked).toBeFalsy()
+
+      // Select another radio button (simulate selecting a different option)
+      fireEvent.click(option3)
+      expect(option1.checked).toBeFalsy()
+      expect(option2.checked).toBeFalsy()
+      expect(option3.checked).toBeTruthy()
+    })
   })
 })

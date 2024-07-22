@@ -1,4 +1,4 @@
-import { render, fireEvent } from '@testing-library/react'
+import { render, screen, fireEvent } from '@testing-library/react'
 import '@testing-library/jest-dom/'
 import ProgressBar, { Props } from './ProgressBar'
 
@@ -62,5 +62,23 @@ describe('ProgressBar Component Testing', () => {
 
     const completionText = getByText('0% completed')
     expect(completionText).toBeInTheDocument()
+  })
+
+  describe('ProgressBar Component', () => {
+    const defaultProps: Props = {
+      value: 50,
+      goToPrevStep: jest.fn(),
+      hide: false,
+    }
+
+    it('should display a button which can be used to navigate back', () => {
+      render(<ProgressBar {...defaultProps} />)
+
+      const backButton = screen.getByRole('button', { name: /Go back/i })
+      expect(backButton).toBeInTheDocument()
+
+      fireEvent.click(backButton)
+      expect(defaultProps.goToPrevStep).toHaveBeenCalled()
+    })
   })
 })

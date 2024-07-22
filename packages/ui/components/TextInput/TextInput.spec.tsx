@@ -1,8 +1,7 @@
 import React from 'react'
 import { render, screen, fireEvent } from '@testing-library/react'
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom'
 import TextInput, { InputProps } from './TextInput'
-
 
 describe('TextInput Component Testing', () => {
   const onChangeMock = jest.fn()
@@ -44,7 +43,7 @@ describe('TextInput Component Testing', () => {
 
     expect(helperElement).toBeInTheDocument()
   })
-  
+
   it('Should render without icon if icon prop is not provided', () => {
     render(<TextInput {...baseProps} />)
 
@@ -60,5 +59,4 @@ describe('TextInput Component Testing', () => {
 
     expect(helperElement).not.toBeInTheDocument()
   })
-
 })

@@ -1,12 +1,12 @@
-import React from 'react';
+import React from 'react'
 
 export type Props = {
-  onClear: VoidFunction;
-  address: string;
-  postCode: string;
-  city: string; 
-  country: string;      
-};
+  onClear: VoidFunction
+  address: string
+  postCode: string
+  city: string
+  country: string
+}
 
 const AddressCard = (props: Props) => {
   return (
@@ -35,11 +35,11 @@ const AddressCard = (props: Props) => {
           </p>
         ))}
         <p className="text-lg leading-relaxed">{props.postCode}</p>
-        <p className="text-lg leading-relaxed">{props.city}</p>       {/* Render city */}
-        <p className="text-lg leading-relaxed">{props.country}</p>    {/* Render country */}
+        <p className="text-lg leading-relaxed">{props.city}</p> {/* Render city */}
+        <p className="text-lg leading-relaxed">{props.country}</p> {/* Render country */}
       </blockquote>
     </div>
-  );
-};
+  )
+}
 
-export default AddressCard;
+export default AddressCard
