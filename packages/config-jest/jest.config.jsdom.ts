@@ -6,7 +6,7 @@ export const jestConfigJsdom: Config = {
   roots: ['<rootDir>/components/'],
   modulePaths: ['<rootDir>/components/'],
   moduleDirectories: ['node_modules'],
-  setupFilesAfterEnv: ['@testing-library/jest-dom'],
+  setupFilesAfterEnv: ['<rootDir>/setupTest.ts'],
   transform: {
     '^.+\\.tsx?$': ['ts-jest', { tsconfig: '<rootDir>/tsconfig.json' }],
     '^.+\\.svg$': 'jest-transformer-svg',

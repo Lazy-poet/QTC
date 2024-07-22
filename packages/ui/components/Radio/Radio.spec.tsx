@@ -3,58 +3,56 @@ import { render, fireEvent, screen } from '@testing-library/react'
 import '@testing-library/jest-dom'
 import Radio, { Props } from './Radio'
 
-describe('packages', () => {
-  describe('ui', () => {
-    const handleChangeMock = jest.fn()
-    const defaultProps: Props = {
-      onChange: handleChangeMock,
-      checked: false,
-      id: 'radio-id',
-      error: false,
-      label: 'Option 1',
-      name: 'radio-group',
+describe('Radio Component Testing', () => {
+  const handleChangeMock = jest.fn()
+  const defaultProps: Props = {
+    onChange: handleChangeMock,
+    checked: false,
+    id: 'radio-id',
+    error: false,
+    label: 'Option 1',
+    name: 'radio-group',
+  }
+
+  it('Should renders label correctly', () => {
+    render(<Radio {...defaultProps} />)
+
+    expect(screen.getByText('Option 1')).toBeInTheDocument()
+  })
+
+  it('Should render an input of type radio', () => {
+    render(<Radio {...defaultProps} />)
+
+    const radioInput = screen.getByRole('radio')
+
+    fireEvent.click(radioInput)
+
+    expect(handleChangeMock).toHaveBeenCalled()
+  })
+
+  it('Should applies success class when checked', () => {
+    const checkedProps: Props = {
+      ...defaultProps,
+      checked: true,
     }
 
-    it('renders label correctly', () => {
-      render(<Radio {...defaultProps} />)
+    render(<Radio {...checkedProps} />)
 
-      expect(screen.getByText('Option 1')).toBeInTheDocument()
-    })
+    const radioWrapper = screen.getByLabelText('Option 1').closest('label')
 
-    it('calls onChange handler when radio is checked', () => {
-      render(<Radio {...defaultProps} />)
+    expect(radioWrapper).toHaveClass('success')
+  })
 
-      const radioInput = screen.getByRole('radio')
+  it('Should applies error class when error is true', () => {
+    const errorProps: Props = {
+      ...defaultProps,
+      error: true,
+    }
 
-      fireEvent.click(radioInput)
+    render(<Radio {...errorProps} />)
 
-      expect(handleChangeMock).toHaveBeenCalled()
-    })
+    const radioWrapper = screen.getByLabelText('Option 1').closest('label')
 
-    it('applies success class when checked', () => {
-      const checkedProps: Props = {
-        ...defaultProps,
-        checked: true,
-      }
-
-      render(<Radio {...checkedProps} />)
-
-      const radioWrapper = screen.getByLabelText('Option 1').closest('label')
-
-      expect(radioWrapper).toHaveClass('success')
-    })
-
-    it('applies error class when error is true', () => {
-      const errorProps: Props = {
-        ...defaultProps,
-        error: true,
-      }
-
-      render(<Radio {...errorProps} />)
-
-      const radioWrapper = screen.getByLabelText('Option 1').closest('label')
-
-      expect(radioWrapper).toHaveClass('error')
-    })
+    expect(radioWrapper).toHaveClass('error')
   })
 })

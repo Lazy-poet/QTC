@@ -27,7 +27,7 @@ const PdfDownload = (props: Props) => {
     >
       <div className="me-2">
         <span className="flex items-center gap-2 pb-2 pr-2 text-sm font-medium text-gray-900 dark:text-white">
-          <svg fill="none" aria-hidden="true" className="h-5 w-5 flex-shrink-0" viewBox="0 0 20 21">
+          <svg fill="none" aria-hidden="true" className="h-5 w-5 flex-shrink-0" viewBox="0 0 20 21" role="img">
             <g clipPath="url(#clip0_3173_1381)">
               <path
                 fill="#E2E5E7"
