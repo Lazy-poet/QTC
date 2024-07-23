@@ -17,7 +17,7 @@ describe('ProgressBar Component Testing', () => {
     const progressBarElement = getByTestId('progress-bar')
     expect(progressBarElement).toBeInTheDocument()
 
-    const backButton = getByText('back')
+    const backButton = getByText('Back')
     expect(backButton).toBeInTheDocument()
 
     fireEvent.click(backButton)
