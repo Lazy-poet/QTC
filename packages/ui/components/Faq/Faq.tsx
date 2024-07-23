@@ -40,6 +40,7 @@ export const Accordion = ({ title, body, open, onClick, index }: Props) => {
         </button>
       </h2>
       <div
+        data-testid="accordion-body"
         id={`accordion-flush-body-${index}`}
         className={open ? '' : 'hidden'}
         aria-labelledby={`accordion-flush-heading-${index}`}

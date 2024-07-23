@@ -10,11 +10,15 @@ describe('Chip Component Testing', () => {
     onClear: onClearMock,
   }
 
-  it('Renders chip with default blue color', () => {
+  it('Should show the provided label', () => {
     const { getByText, getByRole } = render(<Chip {...defaultProps} />)
 
     const chipElement = getByText('Example Chip')
     expect(chipElement).toBeInTheDocument()
+  })
+
+  it('Renders chip with default blue color', () => {
+    const { getByText, getByRole } = render(<Chip {...defaultProps} />)
 
     const clearIcon = getByRole('button')
     expect(clearIcon).toBeInTheDocument()
