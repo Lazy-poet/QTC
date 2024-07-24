@@ -56,8 +56,11 @@ const PdfDownload = (props: Props) => {
           </svg>
           {props.filename}
         </span>
-        <span className="flex gap-2 text-xs font-normal text-gray-500 dark:text-gray-400">
-          {props.pages} Pages
+        <span
+          data-testid="pages-size-section"
+          className="flex gap-2 text-xs font-normal text-gray-500 dark:text-gray-400"
+        >
+          <span>{props.pages} Pages</span>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"
@@ -69,7 +72,7 @@ const PdfDownload = (props: Props) => {
           >
             <circle cx="1.5" cy="2" r="1.5" fill="#6B7280" />
           </svg>
-          {props.size}
+          <span>{props.size}</span>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"
@@ -81,7 +84,7 @@ const PdfDownload = (props: Props) => {
           >
             <circle cx="1.5" cy="2" r="1.5" fill="#6B7280" />
           </svg>
-          PDF
+          <span>PDF</span>
         </span>
       </div>
       <div className="inline-flex items-center self-center">
