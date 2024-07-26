@@ -11,6 +11,9 @@ enum RESULT {
   GREYLISTED = 'GreyListed',
 }
 
+const updateLocalStorage = (value: Record<string, boolean>) => {
+  localStorage.setItem('email_validation', JSON.stringify(value))
+}
 export const useEmailValidator = () => {
   const { setEmailValidation, emailValidation } = useSystemValues()
   const [lastResult, setLastResult] = useState<{
@@ -19,7 +22,7 @@ export const useEmailValidator = () => {
   } | null>(null)
 
   const ValidateEmail = async (email: string): Promise<boolean> => {
-    return new Promise(resolve => {
+    return new Promise<boolean>(resolve => {
       const storage_data = localStorage.getItem('email_validation')
       if (storage_data) {
         const data = JSON.parse(storage_data) as typeof emailValidation & { email: string }
@@ -39,9 +42,12 @@ export const useEmailValidator = () => {
       }
 
       if (!validateEmail(email)) {
-        setEmailValidation(prev => ({ ...prev, loading: false, isValid: false }))
+        setEmailValidation(prev => {
+          const val = { ...prev, loading: false, isValid: false }
+          updateLocalStorage(val)
+          return val
+        })
         setLastResult({ email, isValid: false })
-        setEmailValidation(prev => ({ ...prev, loading: false }))
         resolve(false)
         return
       }
@@ -56,9 +62,12 @@ export const useEmailValidator = () => {
         .then(res => res.json())
         .then(data => {
           const isValid = data.Result === RESULT.VALID
-
           setLastResult({ email, isValid })
-          setEmailValidation(prev => ({ ...prev, isValid }))
+          setEmailValidation(prev => {
+            const val = { ...prev, isValid }
+            updateLocalStorage(val)
+            return val
+          })
           resolve(isValid)
         })
         .catch(() => {
@@ -66,6 +75,8 @@ export const useEmailValidator = () => {
         })
         .finally(() => {
           setEmailValidation(prev => ({ ...prev, loading: false }))
+          updateLocalStorage({ ...emailValidation, loading: false })
+          resolve(emailValidation.isValid)
         })
     })
   }
