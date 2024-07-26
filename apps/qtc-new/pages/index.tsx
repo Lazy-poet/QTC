@@ -262,12 +262,6 @@ export default function Home(props: HomeProps) {
   }, [])
 
   useEffect(() => {
-    if (userData.email) {
-      localStorage.setItem('email_validation', JSON.stringify({ ...emailValidation, email: userData.email }))
-    }
-  }, [emailValidation, userData.email])
-
-  useEffect(() => {
     if (!localStorage.getItem('usr_data')) {
       setShowBackdrop(false)
     }

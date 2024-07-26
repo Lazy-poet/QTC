@@ -443,8 +443,8 @@ export interface SharedValue {
   setStepLoading: Dispatch<SetStateAction<boolean>>
   currentStepHeight: number
   setCurrentStepHeight: Dispatch<SetStateAction<number>>
-  emailValidation: Record<'loading' | 'isValid' | 'proceed', any>
-  setEmailValidation: Dispatch<SetStateAction<Record<string, any>>>
+  emailValidation: Record<'loading' | 'isValid' | 'proceed', boolean>
+  setEmailValidation: Dispatch<SetStateAction<Record<string, boolean>>>
   refunds: REFUNDS
   setRefunds: Dispatch<SetStateAction<REFUNDS>>
   lendersData: LendersData
