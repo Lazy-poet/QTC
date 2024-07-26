@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useSystemValues } from '../contexts/SharedContext'
 import { validateEmail } from '../utils'
 import { DATA8_TOKEN } from '../constants'
@@ -11,7 +11,7 @@ enum RESULT {
   GREYLISTED = 'GreyListed',
 }
 
-const updateLocalStorage = (value: Record<string, boolean>) => {
+const updateLocalStorage = (value: Record<string, boolean | string>) => {
   localStorage.setItem('email_validation', JSON.stringify(value))
 }
 export const useEmailValidator = () => {
@@ -21,10 +21,20 @@ export const useEmailValidator = () => {
     isValid: boolean
   } | null>(null)
 
-  const ValidateEmail = async (email: string): Promise<boolean> => {
+  // validate email in localstorage on first load
+  useEffect(() => {
+    const storage_data = localStorage.getItem('email_validation')
+    if (storage_data) {
+      const data = JSON.parse(storage_data) as typeof emailValidation & { email: string }
+      ValidateEmail(data.email, true)
+    }
+  }, [])
+
+  const ValidateEmail = async (email: string, init?: boolean): Promise<boolean> => {
+    if (!email) return Promise.resolve(false)
     return new Promise<boolean>(resolve => {
       const storage_data = localStorage.getItem('email_validation')
-      if (storage_data) {
+      if (!init && storage_data) {
         const data = JSON.parse(storage_data) as typeof emailValidation & { email: string }
         if (data.email === email) {
           setEmailValidation(prevState => ({ ...prevState, isValid: data.isValid }))
@@ -44,7 +54,7 @@ export const useEmailValidator = () => {
       if (!validateEmail(email)) {
         setEmailValidation(prev => {
           const val = { ...prev, loading: false, isValid: false }
-          updateLocalStorage(val)
+          updateLocalStorage({ ...val, email })
           return val
         })
         setLastResult({ email, isValid: false })
@@ -65,7 +75,7 @@ export const useEmailValidator = () => {
           setLastResult({ email, isValid })
           setEmailValidation(prev => {
             const val = { ...prev, isValid }
-            updateLocalStorage(val)
+            updateLocalStorage({ ...val, email })
             return val
           })
           resolve(isValid)
@@ -75,7 +85,7 @@ export const useEmailValidator = () => {
         })
         .finally(() => {
           setEmailValidation(prev => ({ ...prev, loading: false }))
-          updateLocalStorage({ ...emailValidation, loading: false })
+          updateLocalStorage({ ...emailValidation, loading: false, email })
           resolve(emailValidation.isValid)
         })
     })
