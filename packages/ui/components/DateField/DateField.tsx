@@ -39,7 +39,7 @@ const DatePicker = ({
     year: false,
   })
   const handleMUISelectChange = (e: SelectChangeEvent) => {
-    onChange(e.target.name, e.target.value)
+    onChange(e.target.name as 'day' | 'year' | 'month', e.target.value)
   }
   useEffect(() => {
     const _dates = []
@@ -111,7 +111,7 @@ const DatePicker = ({
             <MuiSelect
               id="month"
               name="month"
-              value={value?.month}
+              value={value.month}
               onChange={handleMUISelectChange}
               onFocus={() => setInputFocused(prev => ({ ...prev, month: true }))}
               onBlur={() => setInputFocused({ ...inputFocused, month: false })}

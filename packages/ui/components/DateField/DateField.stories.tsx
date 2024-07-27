@@ -12,6 +12,11 @@ const meta: Meta<typeof DatePicker> = {
       month: true,
       year: true,
     },
+    value: {
+      day: '',
+      month: '',
+      year: '',
+    },
     handleFieldError: () => {},
     onChange: () => {},
     maxYear: 2005,

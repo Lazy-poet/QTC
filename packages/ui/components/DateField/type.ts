@@ -19,7 +19,7 @@ export type DatePickerProps = {
   /**
    * Value binded to component input
    */
-  value?: Record<'day' | 'month' | 'year', string>
+  value: Record<'day' | 'month' | 'year', string>
 
   /**
    * object indicating whether fields have been interacted with or not

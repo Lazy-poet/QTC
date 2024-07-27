@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import DatePicker from './DateField'
 import { DatePickerProps } from './type'
 
-jest.mock('./MobileDatePicker', () => () => <div>MobileDatePicker</div>)
+jest.mock('./MobileDateField', () => () => <div>MobileDateField</div>)
 jest.mock(
   '../Select/MuiSelect',
   () =>
