@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react'
-import DatePicker from './DatePicker'
+import DatePicker from './DateField'
 import { withMaxWidthDecorator } from '../../../../.storybook/decorators'
 
 const meta: Meta<typeof DatePicker> = {
-  title: 'Form/Date Picker',
+  title: 'Form/DateField',
   component: DatePicker,
   tags: ['autodocs'],
   args: {
@@ -13,7 +13,7 @@ const meta: Meta<typeof DatePicker> = {
       year: true,
     },
     handleFieldError: () => {},
-    handleFormChange: () => {},
+    onChange: () => {},
     maxYear: 2005,
     minYear: 1923,
   },
@@ -81,7 +81,7 @@ export const Valid: Story = {
     },
     value: {
       day: '20',
-      month: 'May',
+      month: '02',
       year: '1995',
     },
     readOnly: true,

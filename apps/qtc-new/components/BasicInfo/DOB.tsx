@@ -4,17 +4,17 @@ import { toast } from 'sonner'
 import pick from 'lodash/pick'
 import dynamic from 'next/dynamic'
 
-const DatePicker = dynamic(() => import('@qtc-repo/ui/components/DatePicker/DatePicker'), {})
+const DateField = dynamic(() => import('@qtc-repo/ui/components/DateField/DateField'), {})
 
 const DOB = () => {
   const { userData, firstEvents, setStepValid, stepValid, handleFormChange } = useSystemValues()
 
   return (
     <div className=" form-group w-full sm:col-span-2" id={SectionIds?.DOB}>
-      <DatePicker
+      <DateField
         firstEvents={pick(firstEvents, ['day', 'month', 'year'])}
-        handleFormChange={handleFormChange}
-        maxYear={2010}
+        onChange={handleFormChange}
+        maxYear={2005}
         minYear={1923}
         handleFieldError={error => {
           if (!error) {

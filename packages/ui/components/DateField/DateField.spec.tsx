@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import DatePicker from './DatePicker'
+import DatePicker from './DateField'
 import { DatePickerProps } from './type'
 
 jest.mock('./MobileDatePicker', () => () => <div>MobileDatePicker</div>)
@@ -33,7 +33,7 @@ jest.mock('@qtc-repo/ui/components/Form/InputHelper', () => ({ text, error }: { 
 
 describe('DatePicker Component Testing', () => {
   const mockProps: DatePickerProps = {
-    handleFormChange: jest.fn(),
+    onChange: jest.fn(),
     handleFieldError: jest.fn(),
     minYear: 2000,
     maxYear: 2024,

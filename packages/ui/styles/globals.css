@@ -136,7 +136,7 @@ select:focus,
 .success .mui-select .MuiInputBase-root:focus,
 .error input:focus:not([type="checkbox"], [type="radio"]),
 .error select:focus,
-.error .mui-select .MuiInputBase-root:focus {
+.error .mui-select .MuiInputBase-root:focus, .custom-datefield-focused {
     background: #f9fafb !important;
     border: 1px solid transparent !important;
     outline: 2px solid #1c64f2 !important;
@@ -222,7 +222,7 @@ select:focus+.form-icon {
 .dark .error input:focus:not([type="checkbox"], [type="radio"]),
 .dark .error input:active:not([type="checkbox"], [type="radio"]),
 .dark .error select:focus,
-.dark .error .mui-select .MuiInputBase-root {
+.dark .error .mui-select .MuiInputBase-root, .dark .custom-datefield-focused {
     background: #374151 !important;
     border: 1px solid transparent !important;
     outline: 2px solid #3f83f8 !important;
