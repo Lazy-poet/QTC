@@ -19,10 +19,14 @@ type Props = {
 const DateSubField = (props: Props) => {
   const [currValue, setCurrValue] = useState('')
   const ref = useRef<HTMLSpanElement | null>(null)
-
+  const inputRef = useRef<HTMLInputElement | null>(null)
   useEffect(() => {
     setCurrValue(props.value || '')
   }, [props.value])
+
+  useEffect(() => {
+    props.highlight ? inputRef.current?.focus() : inputRef.current?.blur()
+  }, [props.highlight])
 
   useEffect(() => {
     if (props.readOnly) return
@@ -96,8 +100,10 @@ const DateSubField = (props: Props) => {
       const nextValue = +value - 1 >= min ? +value - 1 : max
       value = padValue(nextValue, max, 'start')
     } else if (key === 'Backspace') {
+      if (value === props.placeholder) {
+        props.highlightPrev()
+      }
       value = props.placeholder
-      props.highlightPrev()
     } else if (isNaN(Number(key))) {
       return
     } else {
@@ -108,14 +114,17 @@ const DateSubField = (props: Props) => {
   }
 
   return (
-    <span
-      ref={ref}
-      className={`${props.highlight ? 'bg-blue-300 text-gray-700' : ''}`}
-      style={{ WebkitTextFillColor: props.highlight ? '#374151' : 'inherit' }}
-      onClick={e => props.handleClick(e, props.field)}
-    >
-      {currValue ? currValue : props.placeholder}
-    </span>
+    <div className="relative">
+      <span
+        ref={ref}
+        className={`${props.highlight ? 'bg-blue-300 text-gray-700' : ''}`}
+        style={{ WebkitTextFillColor: props.highlight ? '#374151' : 'inherit' }}
+        onClick={e => props.handleClick(e, props.field)}
+      >
+        {currValue ? currValue : props.placeholder}
+      </span>
+      <input type="tel" className="absolute top-0 -z-[999] h-full w-24 w-full" ref={inputRef} value="" />
+    </div>
   )
 }
 
