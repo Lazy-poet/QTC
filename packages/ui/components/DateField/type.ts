@@ -6,7 +6,7 @@ export type DatePickerProps = {
    * @returns void
    * Function called to update state value binded to component
    */
-  handleFormChange: (name: 'day' | 'month' | 'year' | string, value: string) => void
+  onChange: (name: 'day' | 'month' | 'year', value: string) => void
   /**
    * Minimum allowed year
    */
@@ -38,3 +38,11 @@ export type DatePickerProps = {
    */
   readOnly?: boolean
 }
+
+export enum SUBFIELD {
+  DAY,
+  MONTH,
+  YEAR,
+}
+
+export type Value = { day: string; month: string; year: string }

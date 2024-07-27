@@ -200,3 +200,12 @@ export const toast = (id: ToastError, customMessage?: string, customId?: string)
   }
   SonnerToast.error(message, { duration: Infinity, id, dismissible: true })
 }
+
+export const padValue = (value: number, max: number, position?: 'start' | 'end') => {
+  const padding = '0'.repeat(Math.max((max + '').length - (value + '').length, 0))
+  return position === 'start' ? padding + value : value + padding
+}
+
+export const isWithinRange = (value: number, min: number, max: number) => {
+  return value >= min && value <= max
+}

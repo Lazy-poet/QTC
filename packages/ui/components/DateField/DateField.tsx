@@ -4,12 +4,12 @@ import { SelectChangeEvent } from '@mui/material/Select'
 import { DatePickerProps } from './type'
 import dynamic from 'next/dynamic'
 
-const MobileDatePicker = dynamic(() => import('./MobileDatePicker'), { ssr: true })
+const MobileDateField = dynamic(() => import('./MobileDateField'), { ssr: true })
 
 const MuiSelect = dynamic(() => import('../Select/MuiSelect'), { ssr: true })
 
 const DatePicker = ({
-  handleFormChange,
+  onChange,
   minYear,
   maxYear,
   value,
@@ -39,7 +39,7 @@ const DatePicker = ({
     year: false,
   })
   const handleMUISelectChange = (e: SelectChangeEvent) => {
-    handleFormChange(e.target.name, e.target.value)
+    onChange(e.target.name as 'day' | 'year' | 'month', e.target.value)
   }
   useEffect(() => {
     const _dates = []
@@ -76,9 +76,9 @@ const DatePicker = ({
         </label>
       </div>
       <div className={'col-span-2 w-full sm:hidden'}>
-        <MobileDatePicker
+        <MobileDateField
           firstEvents={firstEvents}
-          handleFormChange={handleFormChange}
+          onChange={onChange}
           maxYear={maxYear}
           minYear={minYear}
           handleFieldError={handleFieldError}
