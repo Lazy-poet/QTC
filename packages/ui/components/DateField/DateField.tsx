@@ -111,7 +111,7 @@ const DatePicker = ({
             <MuiSelect
               id="month"
               name="month"
-              value={value.month}
+              value={value?.month}
               onChange={handleMUISelectChange}
               onFocus={() => setInputFocused(prev => ({ ...prev, month: true }))}
               onBlur={() => setInputFocused({ ...inputFocused, month: false })}

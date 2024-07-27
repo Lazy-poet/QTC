@@ -97,6 +97,7 @@ const DateSubField = (props: Props) => {
       value = padValue(nextValue, max, 'start')
     } else if (key === 'Backspace') {
       value = props.placeholder
+      props.highlightPrev()
     } else if (isNaN(Number(key))) {
       return
     } else {
