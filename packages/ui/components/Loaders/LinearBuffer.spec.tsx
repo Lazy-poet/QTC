@@ -1,8 +1,6 @@
-import { render, screen, act } from '@testing-library/react'
+import { render, screen, act, waitFor } from '@testing-library/react'
 import '@testing-library/jest-dom/'
 import LinearBuffer from './LinearBuffer'
-import { waitFor } from '@testing-library/react'
-
 jest.mock('@mui/material/LinearProgress', () => (props: any) => <div data-testid="linear-progress" {...props} />)
 
 describe('LinearBuffer Component Testing', () => {

@@ -1,23 +1,13 @@
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import '@testing-library/jest-dom'
 import AddressCard, { Props } from './AddressCard'
 
 describe('AddressCard Component Testing', () => {
   it('Should render with all props', () => {
     const mockAddress = '456 Elm St'
-    // const mockCity = 'Springfield'
-    // const mockCountry = 'USA'
     const mockPostCode = '54321'
 
-    render(
-      <AddressCard
-        address={mockAddress}
-        // city={mockCity}
-        // country={mockCountry}
-        postCode={mockPostCode}
-        onClear={() => {}}
-      />
-    )
+    render(<AddressCard address={mockAddress} postCode={mockPostCode} onClear={() => {}} />)
   })
 
   it('Should render the correct address and postcode', () => {
@@ -43,9 +33,7 @@ describe('AddressCard Component Testing', () => {
     render(<AddressCard address="" postCode="" onClear={() => {}} />)
 
     const addressText = screen.queryByText(/elm st/i)
-    // const city = screen.queryByText(/Springfield/i)
     const postCodeText = screen.queryByText(/54321/i)
-    // const country = screen.queryByText(/USA/i)
 
     expect(addressText).toBeNull()
     expect(postCodeText).toBeNull()
@@ -59,8 +47,6 @@ describe('AddressCard Component Testing', () => {
       address: mockAddress,
       onClear: jest.fn(),
       postCode: '54321',
-      // city: 'Springfield',
-      // country: 'USA',
     }
 
     render(<AddressCard {...mockProps} />)
@@ -76,15 +62,7 @@ describe('AddressCard Component Testing', () => {
   })
 
   it('Should display the correct title "Current address"', () => {
-    render(
-      <AddressCard
-        address="456 Elm St, Springfield, USA"
-        // city="Springfield"
-        postCode="54321"
-        // country="USA"
-        onClear={() => {}}
-      />
-    )
+    render(<AddressCard address="456 Elm St, Springfield, USA" postCode="54321" onClear={() => {}} />)
 
     // Check the title text
     expect(screen.getByText('Current address')).toBeInTheDocument()

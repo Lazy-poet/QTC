@@ -56,7 +56,7 @@ describe('RadioGroup Component Testing', () => {
     expect(labelElement).toHaveClass('error')
   })
 
-  it('Should renders helper text correctly', () => {
+  it('Should render helper text correctly', () => {
     render(<RadioGroup {...radioProps} />)
 
     expect(screen.getByText('Helper text for the radio group')).toBeInTheDocument()
