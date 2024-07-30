@@ -43,7 +43,7 @@ describe('RadioGroup Component Testing', () => {
     expect(labelElement).toHaveClass('text-green-700')
   })
 
-  it('Should applies error class when error prop is true', () => {
+  it('Should apply error class when error prop is true', () => {
     const errorProps: RadioGroupProps = {
       ...radioProps,
       error: true,
