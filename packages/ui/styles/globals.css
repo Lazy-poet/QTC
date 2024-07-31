@@ -362,6 +362,7 @@ select:focus+.form-icon {
 .MuiPopover-root .MuiMenu-list {
     background: #F9FAFB;
     padding: 8px 0;
+    max-height: 19rem;
 }
 
 .dark .MuiPopover-root .MuiMenu-list {
