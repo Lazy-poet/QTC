@@ -1,5 +1,4 @@
 import { MouseEvent, useEffect, useRef, useState } from 'react'
-import { ClickAwayListener } from '@mui/base/ClickAwayListener'
 import DateSubField from './MobileDateSubField'
 import { DatePickerProps, SUBFIELD, Value } from './type'
 
@@ -10,6 +9,7 @@ const DateField = (props: DatePickerProps) => {
   const [activeSubField, setActiveSubField] = useState<SUBFIELD | null>(null)
 
   const wrapperRef = useRef<HTMLDivElement | null>(null)
+  const inputRef = useRef<HTMLInputElement | null>(null)
 
   useEffect(() => {
     setIsEmpty(!day && !month && !year)
@@ -18,6 +18,10 @@ const DateField = (props: DatePickerProps) => {
   useEffect(() => {
     props.handleFieldError(hasError)
   }, [hasError])
+
+  useEffect(() => {
+    activeSubField !== null ? inputRef.current?.focus() : inputRef.current?.blur()
+  }, [activeSubField])
 
   useEffect(() => {
     const error =
@@ -33,7 +37,9 @@ const DateField = (props: DatePickerProps) => {
     e.stopPropagation()
     setActiveSubField(field)
     wrapperRef.current?.focus()
+    inputRef.current?.focus()
   }
+
   const handleChange = (key: keyof Value, value: string) => {
     props.onChange(key, value)
   }
@@ -60,62 +66,69 @@ const DateField = (props: DatePickerProps) => {
         : 'success bg-green-50 text-green-700 dark:bg-gray-700 dark:text-green-500 border-green-500'
 
   return (
-    <ClickAwayListener onClickAway={() => setActiveSubField(null)}>
-      <div
-        ref={wrapperRef}
-        className={`icon-input flex ${className} relative mt-2 w-full rounded-lg border`}
-        onClick={() => {
-          if (!activeSubField) {
-            setActiveSubField(SUBFIELD.DAY)
-          }
-        }}
-      >
-        <div className={`inline-flex h-full w-fit p-4 text-lg`}>
-          <DateSubField
-            highlightNext={highlightNext}
-            highlightPrev={highlightPrev}
-            handleClick={handleSubFieldClick}
-            placeholder={'DD'}
-            field={SUBFIELD.DAY}
-            highlight={activeSubField === SUBFIELD.DAY}
-            value={day}
-            onChange={val => handleChange('day', val)}
-            minYear={props.minYear}
-            maxYear={props.maxYear}
-            readOnly={props.readOnly}
-          />
-          /
-          <DateSubField
-            highlightNext={highlightNext}
-            highlightPrev={highlightPrev}
-            handleClick={handleSubFieldClick}
-            placeholder={'MM'}
-            field={SUBFIELD.MONTH}
-            highlight={activeSubField === SUBFIELD.MONTH}
-            value={month}
-            onChange={val => handleChange('month', val)}
-            minYear={props.minYear}
-            maxYear={props.maxYear}
-            readOnly={props.readOnly}
-          />
-          /
-          <DateSubField
-            highlightNext={highlightNext}
-            highlightPrev={highlightPrev}
-            handleClick={handleSubFieldClick}
-            placeholder={'YYYY'}
-            field={SUBFIELD.YEAR}
-            highlight={activeSubField === SUBFIELD.YEAR}
-            value={year}
-            onChange={val => handleChange('year', val)}
-            minYear={props.minYear}
-            maxYear={props.maxYear}
-            readOnly={props.readOnly}
-          />
-        </div>
-        {<span className="form-icon"></span>}
+    <div
+      ref={wrapperRef}
+      className={`icon-input flex ${className} relative mt-2 w-full rounded-lg border`}
+      onClick={() => {
+        if (!activeSubField) {
+          setActiveSubField(SUBFIELD.DAY)
+        }
+      }}
+    >
+      <div className={`inline-flex h-full w-fit p-4 text-lg`}>
+        <DateSubField
+          highlightNext={highlightNext}
+          highlightPrev={highlightPrev}
+          handleClick={handleSubFieldClick}
+          placeholder={'DD'}
+          field={SUBFIELD.DAY}
+          value={day}
+          onChange={val => handleChange('day', val)}
+          minYear={props.minYear}
+          maxYear={props.maxYear}
+          readOnly={props.readOnly}
+          {...{ setActiveSubField, activeSubField }}
+        />
+        /
+        <DateSubField
+          highlightNext={highlightNext}
+          highlightPrev={highlightPrev}
+          handleClick={handleSubFieldClick}
+          placeholder={'MM'}
+          field={SUBFIELD.MONTH}
+          value={month}
+          onChange={val => handleChange('month', val)}
+          minYear={props.minYear}
+          maxYear={props.maxYear}
+          readOnly={props.readOnly}
+          {...{ setActiveSubField, activeSubField }}
+        />
+        /
+        <DateSubField
+          highlightNext={highlightNext}
+          highlightPrev={highlightPrev}
+          handleClick={handleSubFieldClick}
+          placeholder={'YYYY'}
+          field={SUBFIELD.YEAR}
+          value={year}
+          onChange={val => handleChange('year', val)}
+          minYear={props.minYear}
+          maxYear={props.maxYear}
+          readOnly={props.readOnly}
+          {...{ setActiveSubField, activeSubField }}
+        />
+        <input
+          type="tel"
+          className="absolute left-0 top-0 -z-[999] h-full w-full caret-transparent"
+          ref={inputRef}
+          value=""
+          onBlur={() => {
+            setActiveSubField(null)
+          }}
+        />
       </div>
-    </ClickAwayListener>
+      {<span className="form-icon"></span>}
+    </div>
   )
 }
 

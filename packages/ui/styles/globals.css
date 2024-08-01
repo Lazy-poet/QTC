@@ -50,7 +50,7 @@
         --background: 224 71.4% 4.1%;
         --foreground: 210 20% 98%;
 
-        --card:215 28% 17%;
+        --card: 215 28% 17%;
         --card-foreground: 210 20% 98%;
 
         --popover: 215 28% 17%;
@@ -81,10 +81,12 @@
     * {
         @apply border-border;
     }
+
     body {
         @apply bg-background text-foreground;
     }
 }
+
 .dark body {
     background: #111827;
     max-width: 100vw;
@@ -101,7 +103,6 @@
 .form-group:has(select:focus) label {
     /*color: #111928;*/
     color: #1F2937
-
 }
 
 
@@ -136,7 +137,8 @@ select:focus,
 .success .mui-select .MuiInputBase-root:focus,
 .error input:focus:not([type="checkbox"], [type="radio"]),
 .error select:focus,
-.error .mui-select .MuiInputBase-root:focus, .custom-datefield-focused {
+.error .mui-select .MuiInputBase-root:focus,
+.custom-datefield-focused {
     background: #f9fafb !important;
     border: 1px solid transparent !important;
     outline: 2px solid #1c64f2 !important;
@@ -155,7 +157,7 @@ input::placeholder,
 }
 
 .Mui-focused .MuiSelect-select {
-opacity: 1 !important
+    opacity: 1 !important
 }
 
 .mui-select.editable .MuiSelect-select {
@@ -222,7 +224,8 @@ select:focus+.form-icon {
 .dark .error input:focus:not([type="checkbox"], [type="radio"]),
 .dark .error input:active:not([type="checkbox"], [type="radio"]),
 .dark .error select:focus,
-.dark .error .mui-select .MuiInputBase-root, .dark .custom-datefield-focused {
+.dark .error .mui-select .MuiInputBase-root,
+.dark .custom-datefield-focused {
     background: #374151 !important;
     border: 1px solid transparent !important;
     outline: 2px solid #3f83f8 !important;
@@ -419,7 +422,8 @@ select:focus+.form-icon {
 }
 
 
-.MuiPopover-root .MuiMenu-list .MuiMenuItem-root.Mui-selected:hover, .MuiPopover-root .MuiMenu-list .MuiMenuItem-root.Mui-selected.Mui-focusVisible {
+.MuiPopover-root .MuiMenu-list .MuiMenuItem-root.Mui-selected:hover,
+.MuiPopover-root .MuiMenu-list .MuiMenuItem-root.Mui-selected.Mui-focusVisible {
     background-color: rgba(144, 202, 249, 0.24)
 }
 
@@ -784,6 +788,7 @@ input#react-select-custom-select-input:active {
     --tw-highlight-color: #1c64f2;
 
 }
+
 .highlight::after {
     --tw-highlight-z-index: -1;
     content: var(--tw-content);
@@ -800,4 +805,9 @@ input#react-select-custom-select-input:active {
     -webkit-mask-repeat: no-repeat;
     mask-size: 100% 100%;
     -webkit-mask-size: 100% 100%;
+}
+
+.caret-transparent {
+    caret-color: transparent !important;
+
 }

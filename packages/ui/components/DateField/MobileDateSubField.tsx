@@ -1,4 +1,4 @@
-import { useRef, useEffect, MouseEvent, useState } from 'react'
+import { useRef, useEffect, MouseEvent, useState, SetStateAction, Dispatch } from 'react'
 import { SUBFIELD } from './type'
 import { padValue, isWithinRange } from '@qtc-repo/common/utils'
 
@@ -13,28 +13,25 @@ type Props = {
   maxYear: number
   readOnly?: boolean
   value?: string
-  highlight?: boolean
+  activeSubField: SUBFIELD | null
+  setActiveSubField: Dispatch<SetStateAction<SUBFIELD | null>>
 }
 
 const DateSubField = (props: Props) => {
+  const active = props.activeSubField === props.field
   const [currValue, setCurrValue] = useState('')
   const ref = useRef<HTMLSpanElement | null>(null)
-  const inputRef = useRef<HTMLInputElement | null>(null)
   useEffect(() => {
     setCurrValue(props.value || '')
   }, [props.value])
 
   useEffect(() => {
-    props.highlight ? inputRef.current?.focus() : inputRef.current?.blur()
-  }, [props.highlight])
-
-  useEffect(() => {
     if (props.readOnly) return
-    props.highlight
+    active
       ? window.addEventListener('keydown', keydownListener)
       : window.removeEventListener('keydown', keydownListener)
     return () => window.removeEventListener('keydown', keydownListener)
-  }, [props.highlight, props.readOnly])
+  }, [active, props.readOnly])
 
   useEffect(() => {
     // THIS IS ADDED TO DISABLE STORYBOOK'S DEFAULT KEYBOARD BEHAVIORS
@@ -110,13 +107,14 @@ const DateSubField = (props: Props) => {
     <div className="relative">
       <span
         ref={ref}
-        className={`${props.highlight ? 'bg-blue-300 text-gray-700' : ''}`}
-        style={{ WebkitTextFillColor: props.highlight ? '#374151' : 'inherit' }}
-        onClick={e => props.handleClick(e, props.field)}
+        className={`${active ? 'bg-blue-300 text-gray-700' : ''}`}
+        style={{ WebkitTextFillColor: active ? '#374151' : 'inherit' }}
+        onClick={e => {
+          props.handleClick(e, props.field)
+        }}
       >
         {currValue ? currValue : props.placeholder}
       </span>
-      <input type="tel" className="absolute -left-[100vw] -top-[100vh] -z-[999]" ref={inputRef} value="" />
     </div>
   )
 }
