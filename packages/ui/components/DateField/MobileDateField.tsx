@@ -20,7 +20,12 @@ const DateField = (props: DatePickerProps) => {
   }, [hasError])
 
   useEffect(() => {
-    const error = !day || !month || !year || +year < props.minYear || +year > props.maxYear
+    const error =
+      isNaN(Number(day)) ||
+      isNaN(Number(month)) ||
+      isNaN(Number(year)) ||
+      +year < props.minYear ||
+      +year > props.maxYear
     setHasError(error)
   }, [day, month, props.maxYear, props.minYear, year])
 
