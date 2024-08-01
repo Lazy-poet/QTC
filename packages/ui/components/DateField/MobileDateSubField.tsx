@@ -42,37 +42,30 @@ const DateSubField = (props: Props) => {
     window.onkeydown = null
   }, [])
   const validateInput = (value: string, key: string, min: number, max: number, allowLeadingZeroes = true) => {
-    if (value === props.placeholder || !value.startsWith('0')) {
-      if (key === '0') return // no need to track leading zeros since they get added by default
-      const projectedValue = allowLeadingZeroes ? key : padValue(+key, max, 'end')
+    const filledRegex = new RegExp(`\\d{${props.placeholder.length}}`)
+    if (value === props.placeholder) {
+      const projectedValue = padValue(+key, max, 'end')
       if (+projectedValue > max) return
-      value = padValue(+key, max, 'start')
+      if (!allowLeadingZeroes && key === '0') return
+      value = padValue(+key, max, 'end', props.placeholder[0])
+    } else if (Number(value.replace(/\D+/gi, '')) === 0) {
+      value = key === '0' ? value : padValue(+key, max, 'start')
     } else {
+      if (filledRegex.exec(value)) {
+        value = props.placeholder
+      }
+      value = value.replace(/\D+/gi, '')
       // we determine the highest and lowest possible whole values user could enter and see if either is within range
       const minProjectedValue = +padValue(+(+value + key), max, 'end')
       const maxProjectedValue = +padValue(+(+value + key) + 1, max, 'end') - 1
       const minValWithinRange = isWithinRange(allowLeadingZeroes ? +(+value + key) : minProjectedValue, +min, max)
       const maxValWithinRange = isWithinRange(maxProjectedValue, +min, max)
       if (minValWithinRange || maxValWithinRange) {
-        value = padValue(+(+value + key), max, 'start')
-      } else {
-        //otherwise we start a new input for the user using the last key they entered, provided the value is valid in the start position, else we reset to display the placeholder
-        const minSuggestedValue = allowLeadingZeroes ? +key : +padValue(+key, max, 'end')
-        const maxSuggestedValue = +padValue(+key + 1, max, 'end') - 1
-        if (
-          +minSuggestedValue === 0 ||
-          !(isWithinRange(minSuggestedValue, +min, max) || isWithinRange(maxSuggestedValue, min, max))
-        ) {
-          value = props.placeholder
-        } else {
-          value = padValue(+key, max, 'start')
-        }
-      }
-      if (value === padValue(0, max)) return // if the key entered could lead to us having zeroes, we discard
+        value = padValue(+(+value + key), max, 'end', props.placeholder[0])
+      } else return
     }
-    let paddedValue = padValue(+value, max, 'end')
     // automatically jump to next field once a valid value is received for a field
-    if (!isNaN(+value) && (+paddedValue > max || +paddedValue === +value)) {
+    if (!isNaN(+value) && filledRegex.exec(value)) {
       props.highlightNext()
     }
     return value
@@ -103,7 +96,7 @@ const DateSubField = (props: Props) => {
       if (value === props.placeholder) {
         props.highlightPrev()
       }
-      value = props.placeholder
+      value = value.replace(/\D+/g, '').slice(0, -1).padEnd(value.length, props.placeholder[0])
     } else if (isNaN(Number(key))) {
       return
     } else {
@@ -123,7 +116,7 @@ const DateSubField = (props: Props) => {
       >
         {currValue ? currValue : props.placeholder}
       </span>
-      <input type="tel" className="absolute top-0 -z-[999] h-full w-24 w-full" ref={inputRef} value="" />
+      <input type="tel" className="absolute -left-[100vw] -top-[100vh] -z-[999]" ref={inputRef} value="" />
     </div>
   )
 }
