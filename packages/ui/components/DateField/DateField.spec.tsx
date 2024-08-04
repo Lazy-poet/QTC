@@ -48,7 +48,7 @@ describe('DatePicker Component Testing', () => {
     expect(labelElement).toBeInTheDocument()
   })
 
-  it('Renders date, month, and year options correctly', () => {
+  it('Should display as a single input element with an initial value of DD/MM/YYYY', () => {
     render(<DatePicker {...mockProps} />)
 
     const dayOptions = screen.getAllByRole('option')

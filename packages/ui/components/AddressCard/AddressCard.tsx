@@ -1,4 +1,4 @@
-type Props = {
+export type Props = {
   /**
    * Function called when `clear` icon is clicked
    */

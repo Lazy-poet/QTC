@@ -1,7 +1,7 @@
 import { KeyboardEvent, useRef } from 'react'
 import { Button } from '../shadcn/button'
 
-type Props = {
+export type Props = {
   /**
    * function called when a valid postcode is entered and search button is clicked
    */

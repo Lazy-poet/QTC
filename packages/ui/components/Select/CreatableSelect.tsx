@@ -4,7 +4,7 @@ import InputHelper from '@qtc-repo/ui/components/Form/InputHelper'
 import { THEME } from '@qtc-repo/common/contexts/ThemeContext'
 import Chip from '../Chip/Chip'
 
-type Props = {
+export type Props = {
   /**
    * Field label
    */
