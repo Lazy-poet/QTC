@@ -12,7 +12,7 @@ import {
 import { Button } from '../shadcn/button'
 import AddMore from '../AddMore/AddMore'
 
-export type Props = {
+type Props = {
   /**
    * An array of values to be used in the header cell for each column in the table
    */
@@ -78,13 +78,7 @@ const ClaimTable = ({ rows, columns, onEdit, onDelete, onAdd }: Props) => {
                     <TableCell className={'w-5 text-right'}>
                       <DropdownMenu modal={false}>
                         <DropdownMenuTrigger asChild>
-                          <Button
-                            data-testid="menu-toggle-button"
-                            aria-haspopup="true"
-                            size="icon"
-                            variant="ghost"
-                            className="h-8"
-                          >
+                          <Button data-testid="menu-toggle-button" aria-haspopup="true" variant="ghost" className="h-8 pr-2">
                             <MoreHorizontal className="w-4" />
                             <span className="sr-only">Toggle menu</span>
                           </Button>

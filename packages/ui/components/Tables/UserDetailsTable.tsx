@@ -32,8 +32,8 @@ const UserDetailsTable = ({ rows, onEdit }: Props) => {
                     {row.key}
                   </TableHead>
                   <TableCell className="max-w-[30ch] truncate">{row.value}</TableCell>
-                  <TableCell className="text-center">
-                    <Button variant="ghost" className="h-8">
+                  <TableCell className="p-0 text-center">
+                    <Button variant="ghost" className="h-8 p-0">
                       <a
                         onClick={e => {
                           e.preventDefault()
