@@ -75,15 +75,10 @@ const ClaimTable = ({ rows, columns, onEdit, onDelete, onAdd }: Props) => {
                       </TableCell>
                     ))}
 
-                    <TableCell className={'w-5 text-right'}>
+                    <TableCell className={'w-5 p-0 px-2'}>
                       <DropdownMenu modal={false}>
                         <DropdownMenuTrigger asChild>
-                          <Button
-                            data-testid="menu-toggle-button"
-                            aria-haspopup="true"
-                            variant="ghost"
-                            className="h-8 pr-2"
-                          >
+                          <Button data-testid="menu-toggle-button" aria-haspopup="true" variant="ghost" className="h-8">
                             <MoreHorizontal className="w-4" />
                             <span className="sr-only">Toggle menu</span>
                           </Button>
