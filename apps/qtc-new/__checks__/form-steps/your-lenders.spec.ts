@@ -72,9 +72,5 @@ test('QTC Form Step - Your Lenders', async ({ page }) => {
 
   // Click the button again
   await Button.click()
-
-  // Verify the transition to the next screen with updated heading text
-  // await expect(page.locator('h1:has-text("Your PPI refund(s)")')).toBeVisible()
-
   // ############################################################
 })
