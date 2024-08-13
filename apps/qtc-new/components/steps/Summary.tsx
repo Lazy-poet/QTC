@@ -113,7 +113,7 @@ const Summary = () => {
                       Payout: `£${amount}`,
                       Year: year,
                       Tax: `£${tax_deduction}`,
-                      id,
+                      id: id!,
                     })
                   }
                   return result
@@ -142,7 +142,7 @@ const Summary = () => {
                       Lender: key,
                       Tax: `￡${tax_deduction}`,
                       Year: year,
-                      id,
+                      id: id!,
                     })
                   }
                   return result
