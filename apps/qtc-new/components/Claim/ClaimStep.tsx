@@ -664,6 +664,7 @@ const ClaimStep = ({ children, step }: Props) => {
   return (
     <div
       ref={ref}
+      data-testid={`claim_step_${step}`}
       className={`[&_*]:linear absolute w-full px-1 transition-[visibility,left]  ease-in  [&_*]:transition-[visibility] delay-${Math.abs(
         50 * (currStep - step) || 50
       )} duration-500 ${

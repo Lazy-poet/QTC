@@ -65,7 +65,7 @@ const Claim = () => {
   }, [step])
   return (
     <ClaimWrapper>
-      <div className="relative w-full">
+      <div data-testid="claim_steps_container" className="relative w-full">
         <ProgressBar
           value={+PERCENTS[step]}
           goToPrevStep={() =>
@@ -86,6 +86,7 @@ const Claim = () => {
               height: currentStepHeight,
             }}
             className="relative flex w-full overflow-hidden"
+            data-testid="claim_steps"
           >
             {brand === Brands.ACG ? (
               <ClaimStep step={STEP.CONTACT}>

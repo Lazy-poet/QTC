@@ -7,7 +7,7 @@ interface WrapperProps {
 
 const Wrapper = ({ children }: WrapperProps) => {
   return (
-    <section>
+    <section data-testid="claim_wrapper">
       <div className="justify-start lg:flex">
         <div className="mx-auto flex min-h-screen flex-col items-start justify-start px-4 sm:px-8 lg:w-[45rem] xl:px-0">
           {children}
