@@ -224,7 +224,7 @@ select:focus+.form-icon {
 .dark .error input:focus:not([type="checkbox"], [type="radio"]),
 .dark .error input:active:not([type="checkbox"], [type="radio"]),
 .dark .error select:focus,
-.dark .error .mui-select .MuiInputBase-root,
+.dark .error .mui-select .MuiInputBase-root:focus,
 .dark .custom-datefield-focused {
     background: #374151 !important;
     border: 1px solid transparent !important;
