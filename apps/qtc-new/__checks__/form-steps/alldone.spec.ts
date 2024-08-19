@@ -1,13 +1,13 @@
 import { test, expect } from '@playwright/test'
 import {
-  fillGreatNews,
+  fillContact,
   fillHomePageForm,
   fillInsurance,
   fillSignature,
   fillSummary,
-  fillYourIncomeForm,
-  fillYourLenders,
-  fillYourPPIRefunds,
+  fillIncomeForm,
+  fillLenders,
+  fillRefunds,
 } from '../shared/procedures'
 import { APP_URL, FORM_DATA } from '../shared/data/configuration'
 
@@ -31,13 +31,13 @@ test('QTC Form Step - All Done', async ({ page }) => {
 
   await fillHomePageForm({ page })
 
-  await fillYourIncomeForm({ page })
+  await fillIncomeForm({ page })
 
-  await fillYourLenders({ page })
+  await fillLenders({ page })
 
-  await fillYourPPIRefunds({ page })
+  await fillRefunds({ page })
 
-  await fillGreatNews({ page })
+  await fillContact({ page })
 
   await fillInsurance({ page })
 

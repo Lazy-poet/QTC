@@ -1,7 +1,8 @@
 import { test, expect, Page } from '@playwright/test'
-import { fillHomePageForm, fillYourIncomeForm, fillYourLenders, fillYourPPIRefunds } from '../shared/procedures'
+import { fillHomePageForm, fillIncomeForm, fillLenders, fillRefunds } from '../shared/procedures'
 import { APP_URL, FORM_DATA } from '../shared/data/configuration'
 import { inputTestCase } from '../shared/generic/genericInput'
+import { locatorTextToBeVisible } from '../shared/generic/common'
 test.use({
   extraHTTPHeaders: {
     'x-vercel-protection-bypass': process.env.VERCEL_AUTOMATION_BYPASS_SECRET || '',
@@ -20,7 +21,6 @@ async function scrollToBottom(page: Page) {
 
 test('QTC Form Step - Great News Muhammad !', async ({ page }) => {
   const targetUrl = process.env.ENVIRONMENT_URL || APP_URL
-
   // Navigate to the target URL
   const response = await page.goto(targetUrl)
 
@@ -32,11 +32,11 @@ test('QTC Form Step - Great News Muhammad !', async ({ page }) => {
 
   await fillHomePageForm({ page })
 
-  await fillYourIncomeForm({ page })
+  await fillIncomeForm({ page })
 
-  await fillYourLenders({ page })
+  await fillLenders({ page })
 
-  await fillYourPPIRefunds({ page })
+  await fillRefunds({ page })
 
   // Great news page node..
   const currentPage = page.getByTestId('claim_step_3')
@@ -113,16 +113,25 @@ test('QTC Form Step - Great News Muhammad !', async ({ page }) => {
   const contact_confirm_label = await contact_confirm.locator('label')
   expect(contact_confirm_label).toContainText('By clicking continue, you confirm that you have read and agree to the')
 
-  const checkbox1 = currentPage.locator('#radio-confirm-1')
-  await expect(checkbox1).toBeVisible()
-  await checkbox1.click()
+  const continueButton = await currentPage.locator('#btnNext-3')
+  await expect(continueButton).toHaveText('Continue24 seconds remaining...')
 
-  // // Locate the button
-  const Button2 = await currentPage.locator('#btnNext-3')
+  /**
+   * Ensure that the page doesnt navigate forward if checkbox is unchecked
+   */
+  await continueButton.click()
 
-  // // Validate the button text
-  await expect(Button2).toHaveText('Continue24 seconds remaining...')
+  await locatorTextToBeVisible({
+    locator: page,
+    text: 'Please confirm that you have read and understood the Privacy Policy',
+  })
 
-  // // Click the button again
-  await Button2.click()
+  /**
+   * Click on Privacy policy checkbox..
+   */
+  const privacyPolicyCheckbox = currentPage.locator('#radio-confirm-1')
+  await expect(privacyPolicyCheckbox).toBeVisible()
+  await privacyPolicyCheckbox.click()
+
+  await continueButton.click()
 })

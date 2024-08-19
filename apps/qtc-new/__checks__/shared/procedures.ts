@@ -22,7 +22,7 @@ export async function fillHomePageForm({ page }: { page: Page }) {
   await startButton.click()
 }
 
-export async function fillYourIncomeForm({ page }: { page: Page }) {
+export async function fillIncomeForm({ page }: { page: Page }) {
   const radioButtons = await page.locator('#employment-status-section .radio-wrapper')
   await radioButtons.nth(0).click()
 
@@ -31,7 +31,13 @@ export async function fillYourIncomeForm({ page }: { page: Page }) {
   await earningsRadioButtons.nth(0).click()
 }
 
-export async function fillYourLenders({ page }: { page: Page }) {
+export async function fillLenders({
+  page,
+  moreThanOneSelection = false,
+}: {
+  page: Page
+  moreThanOneSelection?: boolean
+}) {
   // Locate the multi-select component
   const selectChips = page.locator('.custom-react-select__control')
 
@@ -47,6 +53,23 @@ export async function fillYourLenders({ page }: { page: Page }) {
     await optionToSelect.click()
   }
 
+  if (moreThanOneSelection) {
+    // Open the dropdown
+    await selectChips.click()
+
+    const optionToSelect_Alliance = await options.locator('text=Alliance & Leicester')
+
+    await optionToSelect_Alliance.click()
+
+    const chipInput = await selectChips.locator('.custom-react-select__input')
+
+    await chipInput.fill('Dominion Market')
+
+    const optionToSelect_Custom = await options.locator('text=create new “Dominion Market”')
+
+    await optionToSelect_Custom.click()
+  }
+
   // Locate the button
   const Button = page.locator('#btnNext-1')
 
@@ -54,7 +77,7 @@ export async function fillYourLenders({ page }: { page: Page }) {
   await Button.click()
 }
 
-export async function fillYourPPIRefunds({ page }: { page: Page }) {
+export async function fillRefunds({ page }: { page: Page }) {
   // Locate the "Select year" dropdown and open it
   const dropdownContainer = page.getByLabel('Abbey National-0-refund-year')
 
@@ -84,7 +107,7 @@ export async function fillYourPPIRefunds({ page }: { page: Page }) {
   await Button1.click()
 }
 
-export async function fillGreatNews({ page }: { page: Page }) {
+export async function fillContact({ page }: { page: Page }) {
   const currentPage = page.getByTestId('claim_step_3')
 
   // Form test case..

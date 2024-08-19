@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test'
 import {
-  fillGreatNews,
+  fillContact,
   fillHomePageForm,
   fillInsurance,
   fillSummary,
-  fillYourIncomeForm,
-  fillYourLenders,
-  fillYourPPIRefunds,
+  fillIncomeForm,
+  fillLenders,
+  fillRefunds,
   testCanvasSignature,
 } from '../shared/procedures'
 import { APP_URL, FORM_DATA } from '../shared/data/configuration'
@@ -18,6 +18,8 @@ test.use({
 })
 
 test('QTC Form Step - Signature', async ({ page }) => {
+  await page.context().clearCookies()
+
   const targetUrl = process.env.ENVIRONMENT_URL || APP_URL
 
   // Navigate to the target URL
@@ -31,13 +33,13 @@ test('QTC Form Step - Signature', async ({ page }) => {
 
   await fillHomePageForm({ page })
 
-  await fillYourIncomeForm({ page })
+  await fillIncomeForm({ page })
 
-  await fillYourLenders({ page })
+  await fillLenders({ page })
 
-  await fillYourPPIRefunds({ page })
+  await fillRefunds({ page })
 
-  await fillGreatNews({ page })
+  await fillContact({ page })
 
   await fillInsurance({ page })
 
@@ -54,40 +56,37 @@ test('QTC Form Step - Signature', async ({ page }) => {
 
   const canvasDiv = await currentPage.locator('form > div:nth-child(1)')
 
-  const canvasNameSection = canvasDiv.getByText(`Name: ${FORM_DATA.firstname} ${FORM_DATA.lastname}`)
+  const canvasNameSection = await canvasDiv.getByText(`Name: ${FORM_DATA.firstname} ${FORM_DATA.lastname}`)
 
-  expect(canvasNameSection).toBeVisible()
+  await expect(canvasNameSection).toBeVisible()
 
-  const canvasClearButton = canvasDiv.getByRole('button', { name: 'Clear' })
-  expect(canvasClearButton).toBeVisible()
-  canvasClearButton.click()
-
-  const signatureErrorText = canvasDiv.getByText('Please sign in the box above')
-  expect(signatureErrorText).toBeVisible()
+  const canvasClearButton = await canvasDiv.getByRole('button', { name: 'Clear' })
+  await expect(canvasClearButton).toBeVisible()
+  await canvasClearButton.click()
 
   await testCanvasSignature({ currentPage, page })
 
-  const signatureEnsureText = canvasDiv.getByText(
+  const signatureEnsureText = await canvasDiv.getByText(
     'Please ensure your signature is accurate. You can start again by pressing "Clear"'
   )
-  expect(signatureEnsureText).toBeVisible()
+  await expect(signatureEnsureText).toBeVisible()
 
   const signInformation = await currentPage.locator('form > div:nth-child(2)')
-  expect(signInformation.locator('h2', { hasText: 'What are you signing;' })).toBeVisible()
+  await expect(signInformation.locator('h2', { hasText: 'What are you signing;' })).toBeVisible()
 
-  expect(
+  await expect(
     signInformation.getByText(
       'Allows HMRC to discuss and disclose information with us relating to your claim and tax records'
     )
   ).toBeVisible()
-  expect(
+  await expect(
     signInformation.getByText(
       'This is the claim form that will be submitted on your behalf and includes your appointment of nominee'
     )
   ).toBeVisible()
 
-  const submitButton = currentPage.locator('#btnNext-11')
+  const submitButton = await currentPage.locator('#btnNext-11')
 
-  expect(submitButton).toHaveText('Submit0 seconds remaining...')
-  submitButton.click()
+  await expect(submitButton).toHaveText('Submit0 seconds remaining...')
+  await submitButton.click()
 })

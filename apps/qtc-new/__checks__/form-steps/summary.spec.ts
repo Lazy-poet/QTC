@@ -1,11 +1,11 @@
 import { test, expect } from '@playwright/test'
 import {
-  fillGreatNews,
+  fillContact,
   fillHomePageForm,
   fillInsurance,
-  fillYourIncomeForm,
-  fillYourLenders,
-  fillYourPPIRefunds,
+  fillIncomeForm,
+  fillLenders,
+  fillRefunds,
 } from '../shared/procedures'
 import { APP_URL, FORM_DATA } from '../shared/data/configuration'
 
@@ -29,13 +29,13 @@ test('QTC Form Step - Summary', async ({ page }) => {
 
   await fillHomePageForm({ page })
 
-  await fillYourIncomeForm({ page })
+  await fillIncomeForm({ page })
 
-  await fillYourLenders({ page })
+  await fillLenders({ page })
 
-  await fillYourPPIRefunds({ page })
+  await fillRefunds({ page })
 
-  await fillGreatNews({ page })
+  await fillContact({ page })
 
   await fillInsurance({ page })
 
@@ -84,7 +84,6 @@ test('QTC Form Step - Summary', async ({ page }) => {
   const allRows = await tableTr.all()
   allRows.forEach((row, index) => {
     if (rowData?.[index]) {
-      console.log('index is => ', index)
       const rowHeading = row.locator('th')
       expect(rowHeading).toHaveText(rowData[index].heading)
 

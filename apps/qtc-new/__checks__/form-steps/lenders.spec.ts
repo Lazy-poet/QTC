@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { fillHomePageForm, fillYourIncomeForm } from '../shared/procedures'
+import { fillHomePageForm, fillIncomeForm } from '../shared/procedures'
 import { APP_URL } from '../shared/data/configuration'
 
 test.use({
@@ -22,37 +22,59 @@ test('QTC Form Step - Your Lenders', async ({ page }) => {
 
   await fillHomePageForm({ page })
 
-  await fillYourIncomeForm({ page })
+  await fillIncomeForm({ page })
+
+  const currentPage = page.getByTestId('claim_step_1')
 
   // Verify the transition to the next screen with updated heading text
-  await expect(page.locator('h1:has-text("Your lenders")')).toBeVisible({ timeout: 10000 })
+  await expect(currentPage.locator('h1:has-text("Your lenders")')).toBeVisible({ timeout: 10000 })
 
   // Form test case..
-  await expect(page.locator('form p:has-text("Select lenders")')).toBeVisible({
+  await expect(currentPage.locator('form p:has-text("Select lenders")')).toBeVisible({
     timeout: 10000,
   })
 
   // // Locate the multi-select component
-  const selectChips = page.locator('.custom-react-select__control')
+  const selectChips = currentPage.locator('.custom-react-select__control')
 
-  // Wait for the dropdown options to appear
-  const dropdownOptions = page.locator('.custom-react-select__menu')
+  // Open the dropdown
+  await selectChips.click()
 
   // Locate all options in the dropdown
-  const options = page.locator('.custom-react-select__option')
+  const options = currentPage.locator('.custom-react-select__option')
 
   // Select the option with the text "Abbey National"
-  const optionToSelect = options.locator('text=Abbey National')
-  if ((await optionToSelect.count()) > 0) {
-    await optionToSelect.click()
-  }
+  const optionToSelect = await options.locator('text=Abbey National')
+
+  await optionToSelect.click()
+
+  // Open the dropdown
+  await selectChips.click()
+
+  const optionToSelect_Alliance = await options.locator('text=Alliance & Leicester')
+
+  await optionToSelect_Alliance.click()
+
+  const chipInput = await selectChips.locator('.custom-react-select__input')
+
+  await chipInput.fill('Dominion Market')
+
+  const optionToSelect_Custom = await options.locator('text=create new “Dominion Market”')
+
+  optionToSelect_Custom.click()
 
   // Wait for the selected option to appear in the value container
-  const selectedChips = page.locator('.custom-react-select__value-container span')
+  const selectedChips = await currentPage.locator('.custom-react-select__value-container .mr-1')
 
-  // Debugging: Print out the text content
-  const selectedText = await selectChips.textContent()
-  console.log('Selected text content:', selectedText)
+  await expect(selectedChips).toHaveCount(3)
+
+  expect(
+    await currentPage
+      .locator('#helper-text-explanation')
+      .getByText(
+        "Select an option from the dropdown or type to search. You can also create a new option by typing and selecting 'Create new'"
+      )
+  ).toBeVisible()
 
   // Locate the button
   const Button = await page.locator('#btnNext-1')

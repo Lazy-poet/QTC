@@ -1,11 +1,5 @@
 import { test, expect, Page } from '@playwright/test'
-import {
-  fillGreatNews,
-  fillHomePageForm,
-  fillYourIncomeForm,
-  fillYourLenders,
-  fillYourPPIRefunds,
-} from '../shared/procedures'
+import { fillContact, fillHomePageForm, fillIncomeForm, fillLenders, fillRefunds } from '../shared/procedures'
 import { APP_URL, FORM_DATA } from '../shared/data/configuration'
 import { inputTestCase } from '../shared/generic/genericInput'
 test.use({
@@ -28,13 +22,13 @@ test('QTC Form Step - Insurance - Confirm your identity', async ({ page }) => {
 
   await fillHomePageForm({ page })
 
-  await fillYourIncomeForm({ page })
+  await fillIncomeForm({ page })
 
-  await fillYourLenders({ page })
+  await fillLenders({ page })
 
-  await fillYourPPIRefunds({ page })
+  await fillRefunds({ page })
 
-  await fillGreatNews({ page })
+  await fillContact({ page })
 
   // Page node
   const currentPage = page.getByTestId('claim_step_9')
