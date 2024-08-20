@@ -1,6 +1,8 @@
 import { Locator, Page } from '@playwright/test'
 import { FORM_DATA } from './data/configuration'
 import { inputTestCase } from './generic/genericInput'
+import { fillTheRefundLenderItem } from '../utilities/refund.util'
+import { LENDERS_DATA } from './data/lenders.data'
 
 export async function fillHomePageForm({ page }: { page: Page }) {
   // Locate and verify the form fields and button
@@ -77,28 +79,20 @@ export async function fillLenders({
   await Button.click()
 }
 
-export async function fillRefunds({ page }: { page: Page }) {
-  // Locate the "Select year" dropdown and open it
-  const dropdownContainer = page.getByLabel('Abbey National-0-refund-year')
+export async function fillRefunds({ page, moreThanOneLenders = false }: { page: Page; moreThanOneLenders?: boolean }) {
+  const currentPage = page.getByTestId('claim_step_2')
 
-  await dropdownContainer.click()
+  const lenderElements = await currentPage.locator('form > div:nth-child(1) > div')
 
-  // Wait for and select the "2022" option
-  const yearDropdown = page.getByRole('listbox')
-  const yearOption = yearDropdown.locator('li:has-text("2022")')
-  await yearOption.click()
+  if (moreThanOneLenders) {
+    await fillTheRefundLenderItem({ lenderItem: await lenderElements.nth(0), page: page, item: LENDERS_DATA[0] })
 
-  // Fill in the form values
-  const input = await page.locator('input[name="currency"]')
+    await fillTheRefundLenderItem({ lenderItem: await lenderElements.nth(1), page: page, item: LENDERS_DATA[1] })
 
-  // Clear and fill the input fields
-  await input.first().fill('5000')
-  await input.nth(1).clear()
-  await input.nth(1).fill('500')
-
-  // Check "I did not receive another refund" checkbox
-  const noRefundCheckbox = page.getByRole('checkbox')
-  await noRefundCheckbox.click()
+    await fillTheRefundLenderItem({ lenderItem: await lenderElements.nth(2), page: page, item: LENDERS_DATA[2] })
+  } else {
+    await fillTheRefundLenderItem({ lenderItem: await lenderElements.nth(0), page: page, item: LENDERS_DATA[0] })
+  }
 
   // Locate the button
   const Button1 = await page.locator('#btnNext-2')

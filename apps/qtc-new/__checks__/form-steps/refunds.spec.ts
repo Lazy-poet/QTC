@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test'
 import { fillHomePageForm, fillIncomeForm, fillLenders } from '../shared/procedures'
 import { APP_URL } from '../shared/data/configuration'
 import { fillTheRefundLenderItem, refundLenderItemValidation } from '../utilities/refund.util'
+import { LENDERS_DATA } from '../shared/data/lenders.data'
 test.use({
   extraHTTPHeaders: {
     'x-vercel-protection-bypass': process.env.VERCEL_AUTOMATION_BYPASS_SECRET || '',
@@ -53,9 +54,11 @@ test('QTC Form Step - Your PPI Refund(s)', async ({ page }) => {
    */
   await expect(lenderElements).toHaveCount(2)
 
-  await fillTheRefundLenderItem({ lenderItem: await lenderElements.nth(0), page: page })
+  const lenderItems = LENDERS_DATA.filter(e => e.name !== 'Abbey National')
 
-  await fillTheRefundLenderItem({ lenderItem: await lenderElements.nth(1), page: page })
+  await fillTheRefundLenderItem({ lenderItem: await lenderElements.nth(0), page: page, item: lenderItems[0] })
+
+  await fillTheRefundLenderItem({ lenderItem: await lenderElements.nth(1), page: page, item: lenderItems[1] })
 
   // Locate the button
   const Button1 = await currentPage.locator('#btnNext-2')

@@ -1,5 +1,6 @@
 import { expect, Locator, Page } from '@playwright/test'
 import { locatorTextToBeVisible } from '../shared/generic/common'
+import { TLenderItem } from '../shared/data/lenders.data'
 
 export async function refundLenderItemValidation({
   lenderItem,
@@ -40,29 +41,37 @@ export async function refundLenderItemValidation({
   }
 }
 
-export async function fillTheRefundLenderItem({ lenderItem, page }: { lenderItem: Locator; page: Page }) {
+export async function fillTheRefundLenderItem({
+  lenderItem,
+  page,
+  item,
+}: {
+  lenderItem: Locator
+  page: Page
+  item: TLenderItem
+}) {
   const dropdownContainer = lenderItem.getByRole('combobox')
   await dropdownContainer.click()
 
   // Wait for and select the "2022" option
   const yearDropdown = page.getByRole('listbox')
-  const yearOption = yearDropdown.locator('li:has-text("2022")')
+  const yearOption = yearDropdown.locator(`li:has-text("${item.year}")`)
   await yearOption.click()
 
   // Verify the selected year
-  await expect(dropdownContainer).toContainText('2022')
+  await expect(dropdownContainer).toContainText(item.year)
 
   // Fill in the form values
   const input = await lenderItem.locator('input[name="currency"]')
 
   // Clear and fill the input fields
-  await input.first().fill('5000')
+  await input.first().fill(item.payout)
   await input.nth(1).clear()
-  await input.nth(1).fill('476')
+  await input.nth(1).fill(item.tax)
 
   // Verify the values
-  await expect(input.first()).toHaveValue('5000')
-  await expect(input.nth(1)).toHaveValue('476')
+  await expect(input.first()).toHaveValue(item.payout)
+  await expect(input.nth(1)).toHaveValue(item.tax)
 
   // Check "I did not receive another refund" checkbox
   const noRefundCheckbox = lenderItem.getByRole('checkbox')

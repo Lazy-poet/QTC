@@ -8,6 +8,8 @@ import {
   fillRefunds,
 } from '../shared/procedures'
 import { APP_URL, FORM_DATA } from '../shared/data/configuration'
+import { LENDER_SECONDARY_RECORD, LENDERS_DATA } from '../shared/data/lenders.data'
+import { fillTheRefundLenderItem } from '../utilities/refund.util'
 
 test.use({
   extraHTTPHeaders: {
@@ -31,9 +33,9 @@ test('QTC Form Step - Summary', async ({ page }) => {
 
   await fillIncomeForm({ page })
 
-  await fillLenders({ page })
+  await fillLenders({ page, moreThanOneSelection: true })
 
-  await fillRefunds({ page })
+  await fillRefunds({ page, moreThanOneLenders: true })
 
   await fillContact({ page })
 
@@ -106,12 +108,90 @@ test('QTC Form Step - Summary', async ({ page }) => {
   expect(yourClaimTableHeadTh.nth(2)).toHaveText('Payout')
   expect(yourClaimTableHeadTh.nth(3)).toHaveText('Tax')
 
-  const yourClaimTableBodyTd = (await yourClaimTable.locator('table').nth(0)).locator('tbody td')
-  expect(yourClaimTableBodyTd.nth(0)).toHaveText('Abbey National')
-  expect(yourClaimTableBodyTd.nth(1)).toHaveText('2022')
-  expect(yourClaimTableBodyTd.nth(2)).toHaveText('£5000')
-  expect(yourClaimTableBodyTd.nth(3)).toHaveText('£47,600.00')
+  /**
+   * Expecting to have 3 claims..
+   */
+  const yourClaimTableBodyTr = (await yourClaimTable.locator('table').nth(0)).locator('tbody tr')
+  expect(yourClaimTableBodyTr).toHaveCount(3)
 
+  /**
+   * Validate the claims..
+   */
+  LENDERS_DATA.forEach(async (item, index) => {
+    const yourClaimTableBodyTdClaim1 = (
+      await yourClaimTable.locator('table').nth(0).locator('tbody tr').nth(index)
+    ).locator('td')
+    expect(yourClaimTableBodyTdClaim1.nth(0)).toHaveText(item.name)
+    expect(yourClaimTableBodyTdClaim1.nth(1)).toHaveText(item.year)
+    expect(yourClaimTableBodyTdClaim1.nth(2)).toHaveText(`£${item.payout}`)
+    expect(yourClaimTableBodyTdClaim1.nth(3)).toHaveText(`£${item.tax}`)
+  })
+
+  const claimTableAddAnotherButton = currentPage.getByRole('button', { name: 'Add another' })
+
+  await claimTableAddAnotherButton.click()
+
+  /**
+   * Lender Page Section..
+   */
+
+  const lenderPage = page.getByTestId('claim_step_1')
+
+  // Verify the transition to the next screen with updated heading text
+  await expect(lenderPage.locator('h1:has-text("Your lenders")')).toBeVisible({ timeout: 10000 })
+
+  // // Locate the multi-select component
+  const selectChips = lenderPage.locator('.custom-react-select__control')
+
+  // Open the dropdown
+  await selectChips.click()
+
+  // Locate all options in the dropdown
+  const options = lenderPage.locator('.custom-react-select__option')
+
+  // Select the option with the text "Abbey National"
+  const optionToSelect = await options.locator('text=Barclaycard')
+
+  await optionToSelect.click()
+
+  const LenderPageButton = await lenderPage.locator('#btnNext-1')
+
+  await LenderPageButton.click()
+
+  /**
+   * PPI Refund Page Section..
+   */
+  const refundPage = page.getByTestId('claim_step_2')
+
+  await expect(refundPage.locator('h1:has-text("Your PPI refund(s)")')).toBeVisible({ timeout: 10000 })
+
+  const lenderElements = await refundPage.locator('form > div:nth-child(1) > div')
+
+  await expect(lenderElements).toHaveCount(4)
+
+  await fillTheRefundLenderItem({ lenderItem: await lenderElements.nth(3), page: page, item: LENDER_SECONDARY_RECORD })
+
+  const refundButton = await refundPage.locator('#btnNext-2')
+
+  await refundButton.click()
+
+  /**
+   * Revalidaiton for summary..
+   */
+
+  expect(yourClaimTableBodyTr).toHaveCount(4)
+
+  const yourClaimTableBodyTdClaim1 = (await yourClaimTable.locator('table').nth(0).locator('tbody tr').nth(3)).locator(
+    'td'
+  )
+  expect(yourClaimTableBodyTdClaim1.nth(0)).toHaveText(LENDER_SECONDARY_RECORD.name)
+  expect(yourClaimTableBodyTdClaim1.nth(1)).toHaveText(LENDER_SECONDARY_RECORD.year)
+  expect(yourClaimTableBodyTdClaim1.nth(2)).toHaveText(`£${LENDER_SECONDARY_RECORD.payout}`)
+  expect(yourClaimTableBodyTdClaim1.nth(3)).toHaveText(`£${LENDER_SECONDARY_RECORD.tax}`)
+
+  /**
+   * Rest of the validations..
+   */
   const summary_confirm_section = await currentPage.locator('#summary-confirm-section')
   expect(await summary_confirm_section.locator('p')).toContainText(
     "The information I've provided is true and complete to the best of my knowledge. I understand I can submit my claim directly to HMRC for free, but I choose to authorise Quick Tax Claims Limited or its"
