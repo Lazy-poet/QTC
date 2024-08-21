@@ -40,7 +40,7 @@ export type REFUNDS = Record<
     year: string
     amount: string
     tax_deduction: string
-    id?: string
+    id: string
     firstEvent: {
       [key: string]: boolean
     }

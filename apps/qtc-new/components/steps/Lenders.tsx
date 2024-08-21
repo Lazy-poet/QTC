@@ -4,6 +4,7 @@ import { useSystemValues } from '@/contexts/ValueContext'
 import { STEP, ToastError } from '@qtc-repo/common/constants'
 import { toast } from 'sonner'
 import { useThemeContext } from '@qtc-repo/common/contexts/ThemeContext'
+import { nanoid } from 'nanoid'
 
 const LENDERS = [
   'Abbey National',
@@ -49,20 +50,20 @@ const Lenders = () => {
       localStorage.setItem('refunds_data', JSON.stringify(refunds))
     }
   }, [lendersData, refunds])
-  const handleChange = (values: string[]) => {
+  const handleChange = (lenders: string[]) => {
     setLendersData({
       firstEvent: false,
-      selectedLenders: values,
+      selectedLenders: lenders,
     })
 
     for (const key in refunds) {
-      if (!values.includes(key)) {
+      if (!lenders.includes(key)) {
         delete refunds[key]
       }
     }
-    for (const value of values) {
-      if (!(value in refunds) || refunds[value].length === 0) {
-        refunds[value] = [
+    for (const lender of lenders) {
+      if (!(lender in refunds) || refunds[lender].length === 0) {
+        refunds[lender] = [
           {
             year: '',
             amount: '',
@@ -72,6 +73,7 @@ const Lenders = () => {
               amount: true,
               tax_deduction: true,
             },
+            id: `${lender}-${nanoid(12)}`,
           },
         ]
       }
