@@ -191,9 +191,9 @@ const RefundSection = ({
     setRefunds({ ...refunds })
   }
 
-  const sortRefunds = (refunds: REFUNDS[]) => {
+  const sortRefunds = (refunds: REFUNDS[string]) => {
     return refunds.sort((a, b) => {
-      const order = {
+      const order: Record<string, number> = {
         '': 10,
         'Before 2019': 0,
         '2019': 1,
