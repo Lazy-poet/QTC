@@ -51,10 +51,10 @@ const BaseModal = ({ size = 'default', ...props }: Props) => {
             props.show ? 'flex' : 'hidden'
           } fixed left-0 right-0 top-0 z-50 h-[calc(100%-1rem)] max-h-full w-full items-center justify-center overflow-y-auto overflow-x-hidden scroll-smooth md:inset-0`}
         >
-          <div className="fixed inset-0 left-0 top-0 h-screen w-screen bg-gray-900/50 backdrop-blur dark:bg-gray-900/60" />
+          <div className="fixed inset-0 left-0 top-0 h-screen w-screen bg-gray-900/50 backdrop-blur-sm" />
           <div className={`relative w-full ${sizes[size]} max-h-full p-4`}>
-            <div className="relative w-full rounded-lg bg-white shadow dark:bg-gray-900">
-              <div className="sticky left-0 top-0 z-10 flex items-center justify-between rounded-t border-b bg-white p-4 dark:border-gray-600 dark:bg-gray-900 md:p-5">
+            <div className="relative w-full rounded-lg bg-white shadow dark:bg-gray-800">
+              <div className="sticky left-0 top-0 z-10 flex items-center justify-between rounded-t border-b bg-white p-4 dark:border-gray-600 dark:bg-gray-800 md:p-5">
                 <h3 className="text-xl font-semibold text-gray-900 dark:text-white">{props.title}</h3>
                 <button
                   type="button"
