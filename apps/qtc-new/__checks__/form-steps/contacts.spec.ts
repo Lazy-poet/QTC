@@ -1,6 +1,6 @@
 import { test, expect, Page } from '@playwright/test'
 import { fillHomePageForm, fillIncomeForm, fillLenders, fillRefunds } from '../shared/procedures'
-import { APP_URL, FORM_DATA } from '../shared/data/configuration'
+import { APP_URL, FORM_DATA, WRONG_EMAIL_ADDRESS } from '../shared/data/configuration'
 import { inputTestCase } from '../shared/generic/genericInput'
 import { locatorTextToBeVisible } from '../shared/generic/common'
 test.use({
@@ -19,8 +19,8 @@ async function scrollToBottom(page: Page) {
   })
 }
 
-test('QTC Form Step - Great News Muhammad !', async ({ page }) => {
-  const targetUrl = APP_URL
+test('QTC Form Step - Great News!', async ({ page }) => {
+  const targetUrl = process.env.ENVIRONMENT_URL || APP_URL
   // Navigate to the target URL
   const response = await page.goto(targetUrl)
 
@@ -42,7 +42,7 @@ test('QTC Form Step - Great News Muhammad !', async ({ page }) => {
   const currentPage = page.getByTestId('claim_step_3')
   //start GreatNews Test
   // Verify the transition to the next screen with updated heading text
-  const heading = currentPage.locator('h1.flash:has-text("Great News, Muhammad!")')
+  const heading = currentPage.locator(`h1.flash:has-text("Great News, ${FORM_DATA.firstname}!")`)
 
   await expect(heading).toBeVisible()
 
@@ -55,6 +55,18 @@ test('QTC Form Step - Great News Muhammad !', async ({ page }) => {
     inputValue: FORM_DATA.phone,
     placeholderText: '07123 456789',
   })
+
+  for (const wrongEmailAddress of WRONG_EMAIL_ADDRESS) {
+    await inputTestCase({
+      page: currentPage,
+      sectionLocator: '#email-section',
+      labelText: 'Email address',
+      inputValue: wrongEmailAddress,
+      placeholderText: 'e.g. john.doe@example.com',
+      helperText: 'Please enter a valid email address.',
+      isError: true,
+    })
+  }
 
   await inputTestCase({
     page: currentPage,
