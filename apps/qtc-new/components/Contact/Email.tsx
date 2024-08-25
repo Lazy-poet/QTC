@@ -44,11 +44,7 @@ const Email = ({ offscreen }: { offscreen?: boolean }) => {
   return (
     <div
       className={`form-group sm:col-span-2 ${
-        firstEvents.email || inputFocused.email || emailValidation.loading
-          ? ''
-          : data.email && emailValidation.isValid
-            ? 'success'
-            : 'error'
+        firstEvents.email || inputFocused.email || emailValidation.loading ? '' : valid ? 'success' : 'error'
       }`}
       id={SectionIds.EMAIL}
     >

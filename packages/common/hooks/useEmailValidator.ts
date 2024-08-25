@@ -10,7 +10,8 @@ enum RESULT {
   CATCHALL = 'CatchAll',
   GREYLISTED = 'GreyListed',
 }
-
+// Boolean indicating if to use the data8 api for validation or just basic regex
+const ENABLE_DATA8_VALIDATION = false
 const updateLocalStorage = (value: Record<string, boolean | string>) => {
   localStorage.setItem('email_validation', JSON.stringify(value))
 }
@@ -32,6 +33,12 @@ export const useEmailValidator = () => {
 
   const ValidateEmail = async (email: string, init?: boolean): Promise<boolean> => {
     if (!email) return Promise.resolve(false)
+    if (!ENABLE_DATA8_VALIDATION) {
+      const isValid = validateEmail(email)
+      setEmailValidation(prevState => ({ ...prevState, isValid }))
+      setLastResult({ email, isValid: isValid })
+      return Promise.resolve(isValid)
+    }
     return new Promise<boolean>(resolve => {
       const storage_data = localStorage.getItem('email_validation')
       if (!init && storage_data) {
