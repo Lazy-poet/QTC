@@ -1,5 +1,5 @@
 import { KeyboardEvent, useRef } from 'react'
-import { Button } from '../shadcn/button'
+import { Button } from '../Button'
 
 export type Props = {
   /**
@@ -77,9 +77,7 @@ const PostcodeInput = (props: Props) => {
           disabled={props.disabled}
           size="sm"
           variant="default"
-          className={`${
-            props.showPulse ? 'search-pulse' : ''
-          } absolute bottom-1/2 right-3 inline-flex translate-y-1/2 gap-1 focus:outline-none focus:ring-4 focus:ring-gray-300 dark:border-gray-700 dark:focus:ring-gray-700`}
+          className={`${props.showPulse ? 'search-pulse' : ''} absolute bottom-1/2 right-3 inline-flex translate-y-1/2`}
           onClick={event => {
             event.preventDefault()
             props.onSearch()

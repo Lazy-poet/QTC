@@ -1,24 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react'
-import Button from './NextButton'
-import { withMaxWidthDecorator } from '../../../../.storybook/decorators'
+import Button from './Button'
 
 const meta: Meta<typeof Button> = {
-  title: 'Form/Next Button',
+  title: 'Form/Button/Default Button',
   component: Button,
-  decorators: [withMaxWidthDecorator],
-  tags: ['autodocs'],
   args: {
-    label: 'Next',
-    loading: false,
-    helper: 'Need Help?',
-    timer: '60 seconds remaining',
-    onClick: () => {},
-    buttonRef: undefined,
-    secure: true,
+    children: 'Default Btn',
   },
   argTypes: {
-    buttonRef: {
-      control: 'select',
+    children: {
+      control: 'text',
     },
   },
 }
@@ -26,7 +17,7 @@ const meta: Meta<typeof Button> = {
 type Story = StoryObj<typeof Button>
 
 export const Default: Story = {
-  render: args => <Button {...args} />,
+  render: args => <Button>{args.children || 'Default Btn'}</Button>,
 }
 
 export default meta
