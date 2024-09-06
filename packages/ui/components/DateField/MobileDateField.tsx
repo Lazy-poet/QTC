@@ -8,7 +8,6 @@ const DateField = (props: DatePickerProps) => {
   const [isEmpty, setIsEmpty] = useState(true)
   const [activeSubField, setActiveSubField] = useState<SUBFIELD | null>(null)
 
-  const wrapperRef = useRef<HTMLDivElement | null>(null)
   const inputRef = useRef<HTMLInputElement | null>(null)
 
   useEffect(() => {
@@ -37,10 +36,10 @@ const DateField = (props: DatePickerProps) => {
   }, [day, month, props.maxYear, props.minYear, year])
 
   const handleSubFieldClick = (e: MouseEvent<HTMLSpanElement>, field: SUBFIELD) => {
+    e.preventDefault()
     e.stopPropagation()
-    setActiveSubField(field)
-    wrapperRef.current?.focus()
     inputRef.current?.focus()
+    setActiveSubField(field)
   }
 
   const handleChange = (key: keyof Value, value: string) => {
@@ -70,10 +69,9 @@ const DateField = (props: DatePickerProps) => {
 
   return (
     <div
-      ref={wrapperRef}
       className={`icon-input flex ${className} relative mt-2 w-full rounded-lg border`}
       onClick={() => {
-        if (!activeSubField) {
+        if (activeSubField === null) {
           setActiveSubField(SUBFIELD.DAY)
         }
       }}
@@ -127,6 +125,11 @@ const DateField = (props: DatePickerProps) => {
           value=""
           onBlur={() => {
             setActiveSubField(null)
+          }}
+          onFocus={() => {
+            if (activeSubField === null) {
+              setActiveSubField(SUBFIELD.DAY)
+            }
           }}
         />
       </div>

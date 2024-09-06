@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { FC, ReactNode, useEffect, useRef, useState } from 'react'
 import Title from '../Title'
 import { useSystemValues } from '@/contexts/ValueContext'
 import { Brands, Earnings, EmploymentStatus, STEP, ToastError } from '@qtc-repo/common/constants'
@@ -676,7 +676,7 @@ const ClaimStep = ({ children, step }: Props) => {
       } ${hideChildren ? '[&_*]:invisible' : ''}`}
     >
       <Title step={step} />
-      <form className={'mb-20 mt-10'}>
+      <ClaimStepFormWrapper onSubmit={nextStep}>
         {children}
         <TempDetails />
         {step !== STEP.ALL_DONE && (
@@ -687,7 +687,6 @@ const ClaimStep = ({ children, step }: Props) => {
               <>
                 <div className="h-1 w-full text-lg" />
                 <NextButton
-                  onClick={nextStep}
                   timer={brand === Brands.QTC ? QTC_NEXT_BUTTON_TIMERS[step] : ACG_NEXT_BUTTON_TIMERS[step]}
                   buttonRef={nextButtonRef}
                   loading={stepLoading}
@@ -700,9 +699,22 @@ const ClaimStep = ({ children, step }: Props) => {
             )}
           </div>
         )}
-      </form>
+      </ClaimStepFormWrapper>
     </div>
   )
 }
 
+const ClaimStepFormWrapper: FC<{ children: ReactNode; onSubmit: VoidFunction }> = ({ children, onSubmit }) => {
+  return (
+    <form
+      className={'mb-20 mt-10'}
+      onSubmit={e => {
+        e.preventDefault()
+        onSubmit()
+      }}
+    >
+      {children}
+    </form>
+  )
+}
 export default ClaimStep

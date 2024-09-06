@@ -6,7 +6,7 @@ export type Props = {
   /**
    * Button Click handler
    */
-  onClick: (e: MouseEvent<HTMLButtonElement>) => void
+  onClick?: (e: MouseEvent<HTMLButtonElement>) => void
   /**
    * Value used for the timer displayed on the button
    */
@@ -59,8 +59,7 @@ const NextButton = ({
               type={'submit'}
               className="inline-flex w-full items-center justify-between rounded-lg bg-[#00A400] p-5 font-medium text-white ring-[#00A400] hover:bg-[#00A100] focus:outline-none focus:ring-4 focus:ring-green-300 dark:bg-[#00A400] dark:hover:bg-[#00A100] dark:focus:ring-green-800"
               onClick={e => {
-                e.preventDefault()
-                onClick(e)
+                onClick?.(e)
               }}
             >
               <div className="flex-grow">

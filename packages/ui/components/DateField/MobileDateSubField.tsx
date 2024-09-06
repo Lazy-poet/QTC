@@ -68,15 +68,16 @@ const DateSubField = (props: Props) => {
     return value
   }
 
+  const specialKeys = ['Enter', 'Tab']
   function keydownListener(event: WindowEventMap['keydown']) {
-    event.preventDefault()
+    let key = event.key
+    if (!specialKeys.includes(key)) event.preventDefault()
     const valueRange = {
       [SUBFIELD.DAY]: { min: 1, max: 31 },
       [SUBFIELD.MONTH]: { min: 1, max: 12 },
       [SUBFIELD.YEAR]: { min: props.minYear, max: props.maxYear },
     }
     let value = ref.current!.innerText
-    let key = event.key
     const max = valueRange[props.field].max
     const min = valueRange[props.field].min
     if (key === 'ArrowLeft') {
@@ -109,7 +110,8 @@ const DateSubField = (props: Props) => {
         ref={ref}
         className={`${active ? 'bg-blue-300 text-gray-700' : ''}`}
         style={{ WebkitTextFillColor: active ? '#374151' : 'inherit' }}
-        onClick={e => {
+        //using onMouseDown cos onClick breaks the focus/blur binding to the ghost input in parent component
+        onMouseDown={e => {
           props.handleClick(e, props.field)
         }}
       >
