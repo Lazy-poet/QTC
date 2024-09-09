@@ -57,7 +57,7 @@ const NextButton = ({
               {...(buttonRef && { ref: buttonRef })}
               id={id}
               type={'submit'}
-              className="inline-flex w-full items-center justify-between rounded-lg bg-[#00A400] p-5 font-medium text-white ring-[#00A400] hover:bg-[#00A100] focus:outline-none focus:ring-4 focus:ring-green-300 dark:bg-[#00A400] dark:hover:bg-[#00A100] dark:focus:ring-green-800"
+              className="inline-flex w-full items-center justify-between rounded-lg bg-[#00A400] p-5 font-medium text-white ring-[#00A400] hover:bg-[#00A100] focus:outline-none focus:ring-4 focus:ring-green-300 active:outline-none active:ring-4 active:ring-green-300 dark:bg-[#00A400] dark:hover:bg-[#00A100] dark:focus:ring-green-800 dark:active:ring-green-800"
               onClick={e => {
                 onClick?.(e)
               }}

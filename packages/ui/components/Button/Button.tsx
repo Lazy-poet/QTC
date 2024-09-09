@@ -8,7 +8,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(({ children, className
       size="sm"
       type="button"
       className={
-        'gap-1 focus:outline-none focus:ring-4 focus:ring-gray-300 dark:border-gray-500 dark:focus:ring-gray-500 ' +
+        'gap-1 focus:outline-none focus:ring-4 focus:ring-gray-300 active:outline-none active:ring-4 active:ring-gray-300 dark:border-gray-500 dark:focus:ring-gray-500 dark:active:ring-gray-500 ' +
         className
       }
       {...props}
