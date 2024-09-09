@@ -7,6 +7,7 @@ import Address from './Address'
 import { Email, Phone } from '@/components/Contact'
 import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
 import dynamic from 'next/dynamic'
+import { getElementTop, scrollToTop } from '@qtc-repo/common/utils'
 
 const Checkbox = dynamic(() => import('@qtc-repo/ui/components/Checkbox/Checkbox'), {})
 
@@ -63,6 +64,7 @@ const Details = ({ offscreen }: { offscreen?: boolean }) => {
                 localStorage.setItem('details_checked', JSON.stringify(checked))
                 if (checked) {
                   toast.dismiss(ToastError.DETAILS_CONFIRMATION)
+                  scrollToTop(getElementTop('btnNext-' + step))
                 }
               }}
               label={

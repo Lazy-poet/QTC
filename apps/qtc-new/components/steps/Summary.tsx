@@ -1,6 +1,6 @@
 import { useSystemValues } from '@/contexts/ValueContext'
 import { useEffect } from 'react'
-import { isObjectFilled } from '@qtc-repo/common/utils'
+import { getElementTop, isObjectFilled, scrollToTop } from '@qtc-repo/common/utils'
 import { Brands, PDFTYPE, SectionIds, STEP, ToastError, UserData } from '@qtc-repo/common/constants'
 import { toast } from 'sonner'
 import UserDetailsTable from '@qtc-repo/ui/components/Tables/UserDetailsTable'
@@ -172,6 +172,9 @@ const Summary = () => {
           onChange={checked => {
             setSummaryConfirmed(checked)
             saveToLocalStorage(checked)
+            if (checked) {
+              scrollToTop(getElementTop('btnNext-' + step))
+            }
           }}
           label={
             <>
