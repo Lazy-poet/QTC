@@ -1,24 +1,37 @@
 import { useSystemValues } from './contexts/SharedContext'
 import Callout from '@qtc-repo/ui/components/Callout/Callout'
 import PdfDownload from '@qtc-repo/ui/components/PdfDownload/PdfDownload'
-import { PDFTYPE } from './constants'
+import { PDFTYPE, STEP } from './constants'
 
-export const TITLES = [
-  (_?: string) => 'Your income',
-  (_?: string) => 'Your lenders',
-  (_?: string) => 'Your PPI refund(s)',
-  (name?: string) => `Great News${name && name?.length > 1 ? ', ' + name : ''}!`,
-  (name?: string) => `Great News${name && name?.length > 1 ? ', ' + name : ''}!`,
-  (name?: string) => `Great News${name && name?.length > 1 ? ', ' + name : ''}!`,
-  (name?: string) => `Great News${name && name?.length > 1 ? ', ' + name : ''}!`,
-  (name?: string) => `Great News${name && name?.length > 1 ? ', ' + name : ''}!`,
-  (_?: string) => 'Home Address',
-  (_?: string) => 'Confirm your identity',
-  (_?: string) => 'Summary',
-  (_?: string) => 'Your signature',
-  (name?: string) => <span className="block leading-10">Thank you, {name}!</span>,
-  (_?: string) => 'Apologies, we are unable to proceed',
-]
+export const getTitle = (step: STEP, name?: string) => {
+  switch (step) {
+    case STEP.EARNINGS:
+      return 'Your income'
+    case STEP.LENDERS:
+      return 'Your lenders'
+    case STEP.REFUNDS:
+      return 'Your PPI refund(s)'
+    case STEP.CONTACT:
+    case STEP.NAME:
+    case STEP.DOB:
+    case STEP.EMAIL:
+    case STEP.PHONE:
+      return `Great News${name && name?.length > 1 ? ', ' + name : ''}!`
+    case STEP.ADDRESS:
+      return 'Home Address'
+    case STEP.INSURANCE:
+      return 'Confirm your identity'
+    case STEP.UPLOAD_DOCUMENTS:
+      return 'Now, upload photos of your service history documents.'
+    case STEP.SUMMARY:
+      return 'Summary'
+    case STEP.SIGNATURE:
+      return 'Your signature'
+    case STEP.ALL_DONE:
+      return <span className="block leading-10">Thank you, {name}!</span>
+  }
+  return ''
+}
 
 const AllDone = () => {
   const { refunds } = useSystemValues()
@@ -85,28 +98,42 @@ const AllDone = () => {
     </>
   )
 }
-export const SUB_TITLES = (step: any, onClick: any) => {
-  const subtitles = [
-    'Tell us about your income when you received your PPI refund(s)',
-    'Tell us who issued your PPI refund(s)',
-    'Select the year for each refund, then enter the total amount and tax deducted',
-    <span key="contact-page">
+export const getSubtitle = (step: STEP, onClick: any) => {
+  switch (step) {
+    case STEP.EARNINGS: 
+    return 'Tell us about your income when you received your PPI refund(s)'
+    case STEP.LENDERS: 
+    return 'Tell us who issued your PPI refund(s)'
+    case STEP.REFUNDS: 
+    return 'Select the year for each refund, then enter the total amount and tax deducted'
+    case STEP.CONTACT: 
+    return <span>
       <span className={'highlight text-gray-50 dark:text-indigo-300 '}> You&apos;re eligible</span>. Start your claim by
       providing your details below
-    </span>,
+    </span>
 
-    <span key="name-page">You qualify for our service. To initiate your claim, please provide your details below</span>,
-    <span key="dob-page">You qualify for our service. To initiate your claim, please provide your details below</span>,
-    <span key="email-page">
+    case STEP.NAME: 
+    return <span>You qualify for our service. To initiate your claim, please provide your details below</span>
+    case STEP.DOB: 
+    return <span>You qualify for our service. To initiate your claim, please provide your details below</span>
+    case STEP.EMAIL: 
+    return <span>
       You qualify for our service. To initiate your claim, please provide your details below
-    </span>,
-    <span key="phone-page">
+    </span>
+    case STEP.PHONE: 
+    return <span>
       You qualify for our service. To initiate your claim, please provide your details below
-    </span>,
-    'Please enter your current address',
-    <span key="insurance">Enter your National Insurance (NI) number to verify your identity</span>,
-    <span key="summary">Please review your details below and provide your consent to submit your claim to HMRC</span>,
-    <span key="tos">
+    </span>
+    case STEP.ADDRESS: 
+    return 'Please enter your current address'
+    case STEP.INSURANCE: 
+    return <span>Enter your National Insurance (NI) number to verify your identity</span>
+    case STEP.UPLOAD_DOCUMENTS: 
+    return <span>Please provide your documents below</span>
+    case STEP.SUMMARY: 
+    return <span>Please review your details below and provide your consent to submit your claim to HMRC</span>
+    case STEP.SIGNATURE: 
+    return <span>
       Your signature will be applied to an{' '}
       <span className="cursor-pointer font-bold underline" onClick={() => onClick(PDFTYPE.R40)}>
         R40
@@ -116,13 +143,12 @@ export const SUB_TITLES = (step: any, onClick: any) => {
         64-8
       </span>{' '}
       form and used to submit your claim to HMRC.
-    </span>,
-    <div key="what-happens-next" className="block">
+    </span>
+    case STEP.ALL_DONE: 
+    return <div key="what-happens-next" className="block">
       <AllDone />
-    </div>,
-    'Due to the Pandemic, the government asked the workforce to work from home (WFH) whenever possible. All UK taxpayers may be eligible to claim the full £312 WFH allowance since 6 April 2020, provided they have worked a minimum of one day from home (per year)',
-  ]
-  return <>{subtitles[step]}</>
+    </div>
+}
 }
 
 export const CONFIRMS = [

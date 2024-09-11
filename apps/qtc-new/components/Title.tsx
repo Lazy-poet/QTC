@@ -1,6 +1,6 @@
 import { useSystemValues } from '@/contexts/ValueContext'
 import { STEP } from '@qtc-repo/common/constants'
-import { SUB_TITLES, TITLES } from '@qtc-repo/common/doms'
+import { getSubtitle, getTitle } from '@qtc-repo/common/doms'
 
 type Props = {
   step: STEP
@@ -17,7 +17,7 @@ const Title = ({ step }: Props) => {
         {step === STEP.STORYBOOK_SHELL ? (
           <span className={'block h-8 w-40 rounded-lg bg-gray-200 dark:bg-gray-700'} />
         ) : (
-          TITLES[step](userData.firstName)
+          getTitle(step, userData.firstName)
         )}
       </h1>
       <div className="mx-auto max-w-screen-xl text-left text-lg font-normal text-gray-500 dark:text-gray-400">
@@ -28,7 +28,7 @@ const Title = ({ step }: Props) => {
             <span className={'block h-3 w-1/2 rounded-full bg-gray-200 dark:bg-gray-700'} />
           </>
         ) : (
-          SUB_TITLES(step, openPdf)
+          getSubtitle(step, openPdf)
         )}
       </div>
     </div>
