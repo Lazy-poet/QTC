@@ -321,7 +321,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
   }
   const goToPrevStep = useCallback(() => {
     if (step - 1 === STEP.INIT) {
-      push({ pathname: '/' }).then(() => {
+      push({ pathname: '/', query: { ...router.query } }).then(() => {
         setStep(STEP.INIT)
         setStartClaim(false)
       })
