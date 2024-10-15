@@ -313,6 +313,8 @@ const ClaimStep = ({ children, step }: Props) => {
               domain: 'https://quicktaxclaims.co.uk',
               device,
               brand: Brands[brand!],
+              email_verified: false,
+              signatureUrl: null,
             })
             if (error) {
               catchError(error)

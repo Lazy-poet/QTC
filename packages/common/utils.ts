@@ -55,7 +55,7 @@ export const formatUserDetails = (details: Record<string, any>): Record<string, 
   const { day, month, year, signatureData, amount, ...others } = details
   return {
     ...others,
-    birthdate_str: `${day}/${month}/${year}`,
+    birthdate_str: day && month && year ? `${day}/${month}/${year}` : '',
   }
 }
 

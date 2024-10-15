@@ -282,7 +282,7 @@ const RefundSection = ({
           Upload Offer Letter(s)
         </p>
         <Gallery
-          QRLink={`${process.env.NEXT_PUBLIC_DOMAIN}/claim?c=${linkCode}&qrcode=true`}
+          QRLink={`${process.env.NEXT_PUBLIC_VERCEL_URL}/claim?c=${linkCode}&qrcode=true`}
           files={files}
           handleUploads={handleUploads}
           onFileDelete={handleDelete}

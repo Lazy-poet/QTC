@@ -9,7 +9,7 @@ test.use({
 })
 
 test('QTC Form Step - Your Lenders', async ({ page }) => {
-  const targetUrl = process.env.ENVIRONMENT_URL || APP_URL
+  const targetUrl = process.env.NEXT_PUBLIC_VERCEL_URL || APP_URL
 
   // Navigate to the target URL
   const response = await page.goto(targetUrl)

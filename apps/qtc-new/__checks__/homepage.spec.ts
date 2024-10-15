@@ -9,7 +9,7 @@ test.use({
 })
 
 test('QTC Homepage', async ({ page }) => {
-  const targetUrl = process.env.ENVIRONMENT_URL || APP_URL
+  const targetUrl = process.env.NEXT_PUBLIC_VERCEL_URL || APP_URL
   const response = await page.goto(targetUrl)
 
   // Test that the response did not fail
@@ -97,7 +97,7 @@ test('QTC Homepage', async ({ page }) => {
 })
 
 test('QTC Homepage - Form Stepper', async ({ page }) => {
-  const targetUrl = process.env.ENVIRONMENT_URL || APP_URL
+  const targetUrl = process.env.NEXT_PUBLIC_VERCEL_URL || APP_URL
   await page.goto(targetUrl)
 
   // Locate and verify the form fields and button
