@@ -7,8 +7,13 @@ import { useEffect } from 'react'
 import getConfig from 'next/config'
 
 import PasswordProtectionWrapper from '@/components/PasswordProtectionWrapper'
+import { ClaimLogicProvider } from '@/contexts/ClaimLogicContext'
+import { SocketProvider } from '@/contexts/SocketContext'
+import dynamic from 'next/dynamic'
+import { PageProps } from '@qtc-repo/common/constants'
+const Toaster = dynamic(() => import('sonner').then(mod => mod.Toaster))
 
-export default function App({ Component, pageProps }: AppProps) {
+export default function App({ Component, pageProps }: AppProps<PageProps>) {
   const { publicRuntimeConfig } = getConfig()
 
   const { domain } = publicRuntimeConfig.site
@@ -20,12 +25,26 @@ export default function App({ Component, pageProps }: AppProps) {
     } catch {}
   }, [domain])
   return (
-    <ValueProvider>
-      <ThemeProvider>
-        <PasswordProtectionWrapper>
-          <Component {...pageProps} />
-        </PasswordProtectionWrapper>
-      </ThemeProvider>
+    <ValueProvider props={pageProps}>
+      <SocketProvider>
+        <ThemeProvider>
+          <PasswordProtectionWrapper>
+            <ClaimLogicProvider props={pageProps}>
+              <Component {...pageProps} />
+              <Toaster
+                richColors
+                position="bottom-right"
+                visibleToasts={5}
+                toastOptions={{
+                  classNames: {
+                    title: 'font-sans text-sm',
+                  },
+                }}
+              />
+            </ClaimLogicProvider>
+          </PasswordProtectionWrapper>
+        </ThemeProvider>
+      </SocketProvider>
     </ValueProvider>
   )
 }

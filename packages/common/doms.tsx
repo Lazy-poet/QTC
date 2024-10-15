@@ -1,54 +1,47 @@
 import { useSystemValues } from './contexts/SharedContext'
 import Callout from '@qtc-repo/ui/components/Callout/Callout'
 import PdfDownload from '@qtc-repo/ui/components/PdfDownload/PdfDownload'
-import { PDFTYPE, STEP } from './constants'
+import { PDFTYPE, STEP, UserData } from './constants'
 
 export const getTitle = (step: STEP, name?: string) => {
   switch (step) {
     case STEP.EARNINGS:
       return 'Your income'
-    case STEP.LENDERS:
-      return 'Your lenders'
+    case STEP.EMPLOYMENT_STATUS:
+      return 'Your employment status'
     case STEP.REFUNDS:
       return 'Your PPI refund(s)'
     case STEP.CONTACT:
-    case STEP.NAME:
+      return `Your Details`
+    case STEP.EMAIL_VERIFICATION:
+      return `Verify your email`
     case STEP.DOB:
-    case STEP.EMAIL:
-    case STEP.PHONE:
-      return `Great News${name && name?.length > 1 ? ', ' + name : ''}!`
+      return `Your date of birth`
     case STEP.ADDRESS:
       return 'Home Address'
     case STEP.INSURANCE:
       return 'Confirm your identity'
-    case STEP.UPLOAD_DOCUMENTS:
-      return 'Now, upload photos of your service history documents.'
     case STEP.SUMMARY:
       return 'Summary'
     case STEP.SIGNATURE:
       return 'Your signature'
     case STEP.ALL_DONE:
       return <span className="block leading-10">Thank you, {name}!</span>
+    default:
+      return ''
   }
-  return ''
 }
 
 const AllDone = () => {
-  const { refunds } = useSystemValues()
+  const { refunds, step } = useSystemValues()
+  if (step < STEP.ALL_DONE) return null
   let GBP = new Intl.NumberFormat('en-GB', {
     currency: 'GBP',
   })
   const deduction_value = GBP.format(
     Math.round(
-      Object.keys(refunds).reduce((total, item) => {
-        return (
-          total +
-          0.52 *
-            +refunds[item].reduce(
-              (totalDeduction, refund) => totalDeduction + +refund.tax_deduction.replace(/,/g, ''),
-              0
-            )
-        )
+      refunds.reduce((total, refund) => {
+        return total + 0.52 * +refund.tax_deduction.replace(/,/g, '')
       }, 0)
     )
   )
@@ -98,57 +91,58 @@ const AllDone = () => {
     </>
   )
 }
-export const getSubtitle = (step: STEP, onClick: any) => {
+export const getSubtitle = (step: STEP, onClick: any, user?: UserData) => {
   switch (step) {
-    case STEP.EARNINGS: 
-    return 'Tell us about your income when you received your PPI refund(s)'
-    case STEP.LENDERS: 
-    return 'Tell us who issued your PPI refund(s)'
-    case STEP.REFUNDS: 
-    return 'Select the year for each refund, then enter the total amount and tax deducted'
-    case STEP.CONTACT: 
-    return <span>
-      <span className={'highlight text-gray-50 dark:text-indigo-300 '}> You&apos;re eligible</span>. Start your claim by
-      providing your details below
-    </span>
-
-    case STEP.NAME: 
-    return <span>You qualify for our service. To initiate your claim, please provide your details below</span>
-    case STEP.DOB: 
-    return <span>You qualify for our service. To initiate your claim, please provide your details below</span>
-    case STEP.EMAIL: 
-    return <span>
-      You qualify for our service. To initiate your claim, please provide your details below
-    </span>
-    case STEP.PHONE: 
-    return <span>
-      You qualify for our service. To initiate your claim, please provide your details below
-    </span>
-    case STEP.ADDRESS: 
-    return 'Please enter your current address'
-    case STEP.INSURANCE: 
-    return <span>Enter your National Insurance (NI) number to verify your identity</span>
-    case STEP.UPLOAD_DOCUMENTS: 
-    return <span>Please provide your documents below</span>
-    case STEP.SUMMARY: 
-    return <span>Please review your details below and provide your consent to submit your claim to HMRC</span>
-    case STEP.SIGNATURE: 
-    return <span>
-      Your signature will be applied to an{' '}
-      <span className="cursor-pointer font-bold underline" onClick={() => onClick(PDFTYPE.R40)}>
-        R40
-      </span>{' '}
-      and{' '}
-      <span className="cursor-pointer font-bold underline" onClick={() => onClick(PDFTYPE.AUTHORIZE_AGENT_648)}>
-        64-8
-      </span>{' '}
-      form and used to submit your claim to HMRC.
-    </span>
-    case STEP.ALL_DONE: 
-    return <div key="what-happens-next" className="block">
-      <AllDone />
-    </div>
-}
+    case STEP.EARNINGS:
+      return 'Tell us about your income when you received your PPI refund(s)'
+    case STEP.EMPLOYMENT_STATUS:
+      return 'Tell us about your employment status when you received your PPI refund(s)'
+    case STEP.REFUNDS:
+      return 'Select the year for each refund, then enter the total amount and tax deducted'
+    case STEP.EMAIL_VERIFICATION:
+      return ''
+    case STEP.CONTACT:
+      return (
+        <span>
+          Complete your details to see if you&apos;re entitled to a refund for tax deducted from your compensation
+        </span>
+      )
+    case STEP.DOB:
+      return (
+        <>
+          <span className="sm:hidden ">Please enter your date of birth </span>
+          <span className="hidden sm:block">Please select your date of birth </span>
+        </>
+      )
+    case STEP.ADDRESS:
+      return 'Please enter your current address'
+    case STEP.INSURANCE:
+      return <span>Enter your National Insurance (NI) number to verify your identity</span>
+    case STEP.SUMMARY:
+      return <span>Please review your details below and provide your consent to submit your claim to HMRC</span>
+    case STEP.SIGNATURE:
+      return (
+        <span>
+          Your signature will be applied to an{' '}
+          <span className="cursor-pointer font-bold underline" onClick={() => onClick(PDFTYPE.R40)}>
+            R40
+          </span>{' '}
+          and{' '}
+          <span className="cursor-pointer font-bold underline" onClick={() => onClick(PDFTYPE.AUTHORIZE_AGENT_648)}>
+            64-8
+          </span>{' '}
+          form and used to submit your claim to HMRC.
+        </span>
+      )
+    case STEP.ALL_DONE:
+      return (
+        <div key="what-happens-next" className="block">
+          <AllDone />
+        </div>
+      )
+    default:
+      return ''
+  }
 }
 
 export const CONFIRMS = [
@@ -174,20 +168,55 @@ export const SIDE_INFO = [
   'Thank you',
 ]
 
-export const NEXT_BUTTON_TEXTS = [
-  'Continue',
-  'Continue',
-  'Continue',
-  'Continue',
-  'Continue',
-  'Continue',
-  'Continue',
-  'Continue',
-  'Continue',
-  'Continue',
-  'Continue',
-  'Submit',
-]
+export const getNextButtonLabels = (step: STEP, name?: string) => {
+  switch (step) {
+    case STEP.SIGNATURE:
+      return 'Submit'
+    case STEP.EMAIL_VERIFICATION:
+      return 'Verify email'
+    default:
+      return 'Continue'
+  }
+}
+
+export const getNextButtonTimers = (step: STEP) => {
+  let secsRemaining = 0
+  switch (step) {
+    case STEP.EMPLOYMENT_STATUS:
+      secsRemaining = 50
+      break
+    case STEP.EARNINGS:
+      secsRemaining = 46
+      break
+    case STEP.CONTACT:
+      secsRemaining = 44
+      break
+    case STEP.EMAIL_VERIFICATION:
+      secsRemaining = 0
+      break
+    case STEP.REFUNDS:
+      secsRemaining = 38
+      break
+    case STEP.DOB:
+      secsRemaining = 32
+      break
+    case STEP.ADDRESS:
+      secsRemaining = 24
+      break
+    case STEP.INSURANCE:
+      secsRemaining = 12
+      break
+    case STEP.SUMMARY:
+      secsRemaining = 8
+      break
+    case STEP.SIGNATURE:
+      secsRemaining = 4
+      break
+    default:
+      secsRemaining = 0
+  }
+  return secsRemaining ? `${secsRemaining} seconds remaining...` : ''
+}
 
 export const QTC_NEXT_BUTTON_TIMERS = [
   '52 seconds remaining...',
@@ -223,7 +252,47 @@ export const ACG_NEXT_BUTTON_TIMERS = [
 ]
 export const ACG_PERCENTS = [20, 33, 40, 60, '', '', '', '', 80, 87, 90, 93, 100]
 
-export const NEXT_BUTTON_HELPERS = (step: any, _onClick: any) => {
-  const nextButtonHelpers = ['', '', '', '', '', '', '']
-  return nextButtonHelpers[step]
+export const getStepProgress = (step: STEP) => {
+  let progress = 0
+  switch (step) {
+    case STEP.EMPLOYMENT_STATUS:
+      progress = 14
+      break
+    case STEP.EARNINGS:
+      progress = 21
+      break
+    case STEP.CONTACT:
+      progress = 30
+      break
+    case STEP.EMAIL_VERIFICATION:
+      progress = 38
+      break
+    case STEP.REFUNDS:
+      progress = 40
+      break
+    case STEP.DOB:
+      progress = 60
+      break
+    case STEP.ADDRESS:
+      progress = 80
+      break
+    case STEP.INSURANCE:
+      progress = 87
+      break
+    case STEP.SUMMARY:
+      progress = 93
+      break
+    case STEP.SIGNATURE:
+      progress = 100
+      break
+    default:
+      progress = 0
+  }
+  return progress
+}
+export const NEXT_BUTTON_HELPERS = (step: STEP, _onClick: any) => {
+  switch (step) {
+    default:
+      return ''
+  }
 }

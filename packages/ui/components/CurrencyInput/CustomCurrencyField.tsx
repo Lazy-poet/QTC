@@ -76,7 +76,6 @@ const CurrencyTextField = (props: Props) => {
       name="currency"
       id={props.id}
       placeholder={props.placeholder || 'Enter Total Amount'}
-      required
       maxLength={64}
       ref={input}
       value={props.value}

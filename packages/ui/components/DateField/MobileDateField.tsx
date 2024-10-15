@@ -123,6 +123,7 @@ const DateField = (props: DatePickerProps) => {
           className="absolute left-0 top-0 -z-[999] h-full w-full caret-transparent"
           ref={inputRef}
           value=""
+          onChange={() => {}}
           onBlur={() => {
             setActiveSubField(null)
           }}

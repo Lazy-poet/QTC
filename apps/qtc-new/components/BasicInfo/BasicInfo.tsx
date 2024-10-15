@@ -1,4 +1,4 @@
-import Name from '@/components/BasicInfo/Name'
+import Name from '@/components/Contact/Name'
 import DOB from '@/components/BasicInfo/DOB'
 
 const BasicInfo = () => {

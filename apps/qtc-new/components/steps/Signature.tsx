@@ -1,21 +1,15 @@
 import { useEffect, useRef } from 'react'
-import SignatureCanvas from 'react-signature-canvas'
 import { useThemeContext } from '@qtc-repo/common/contexts/ThemeContext'
 import { useSystemValues } from '@/contexts/ValueContext'
 import InputHelper from '@qtc-repo/ui/components/Form/InputHelper'
 import { toast } from 'sonner'
-import { PDFTYPE, STEP, ToastError } from '@qtc-repo/common/constants'
+import { PDFTYPE, ToastError } from '@qtc-repo/common/constants'
 import SignatureBox from '@qtc-repo/ui/components/SignatureBox/SignatureBox'
 
 const Signature = () => {
   const { theme } = useThemeContext()
 
-  const { userData, firstEvents, handleFormChange, setStepValid, openPdf } = useSystemValues()
-
-  useEffect(() => {
-    const signatureData = userData.signatureData
-    setStepValid(prev => ({ ...prev, [STEP.SIGNATURE]: !!signatureData }))
-  }, [userData.signatureData])
+  const { userData, firstEvents, handleFormChange, openPdf } = useSystemValues()
 
   useEffect(() => {
     if (!firstEvents.signatureData && userData.signatureData) {

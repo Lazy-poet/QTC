@@ -32,10 +32,14 @@ export type Props = {
    * boolean value indicating if to show ssl secure logo at the bottom of the button
    */
   secure?: boolean
+  showArrow?: boolean
   /**
    * id to assign to button
    */
   id?: string
+
+  disabled?: boolean
+  loadingText?: string
 }
 
 const NextButton = ({
@@ -46,7 +50,10 @@ const NextButton = ({
   buttonRef,
   loading,
   secure,
+  showArrow = true,
   id = 'btnNext',
+  disabled,
+  loadingText = 'Loading...',
 }: Props) => {
   return (
     <div className="w-full text-gray-500">
@@ -57,7 +64,11 @@ const NextButton = ({
               {...(buttonRef && { ref: buttonRef })}
               id={id}
               type={'submit'}
-              className="inline-flex w-full items-center justify-between rounded-lg bg-[#00A400] p-5 font-medium text-white ring-[#00A400] hover:bg-[#00A100] focus:outline-none focus:ring-4 focus:ring-green-300 active:outline-none active:ring-4 active:ring-green-300 dark:bg-[#00A400] dark:hover:bg-[#00A100] dark:focus:ring-green-800 dark:active:ring-green-800"
+              className={`inline-flex w-full items-center justify-between rounded-lg bg-[#00A400] p-5 font-medium text-white ring-[#00A400] hover:bg-[#00A100] focus:outline-none focus:ring-4 focus:ring-green-300 active:outline-none active:ring-4 active:ring-green-300 dark:bg-[#00A400] dark:hover:bg-[#00A100] dark:focus:ring-green-800 dark:active:ring-green-800 ${
+                disabled ? 'cursor-not-allowed opacity-60' : ''
+              }
+              `}
+              disabled={disabled}
               onClick={e => {
                 onClick?.(e)
               }}
@@ -84,7 +95,7 @@ const NextButton = ({
                             fill="currentColor"
                           />
                         </svg>
-                        Loading...
+                        {loadingText || 'Loading...'}
                       </>
                     ) : (
                       <span>{label}</span>
@@ -110,19 +121,21 @@ const NextButton = ({
                   )}
                 </div>
               </div>
-              <svg
-                aria-hidden="true"
-                className="ml-3 h-6 w-6"
-                fill="currentColor"
-                viewBox="0 0 20 20"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z"
-                  clipRule="evenodd"
-                ></path>
-              </svg>
+              {showArrow && (
+                <svg
+                  aria-hidden="true"
+                  className="ml-3 h-6 w-6"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    fillRule="evenodd"
+                    d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z"
+                    clipRule="evenodd"
+                  ></path>
+                </svg>
+              )}
             </button>
             {secure ? <SslSecure /> : helper ? <InputHelper>{helper}</InputHelper> : null}
           </div>

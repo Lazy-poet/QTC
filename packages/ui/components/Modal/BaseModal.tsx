@@ -9,9 +9,13 @@ type Props = {
    */
   show: boolean
   /**
-   * Function to be called when the modal close button is clicked
+   * Function to be called when the modal close icon at the top of modal is clicked
    */
   onClose: () => void
+  /**
+   * Function to be called when the button at the bottom of modal is clicked. defaults to onClose function
+   */
+  onConfirm?: () => void
   /**
    * Title / header of the modal
    */
@@ -25,6 +29,13 @@ type Props = {
    * @defaultValue default
    */
   size?: 'sm' | 'default' | 'lg' | 'xl'
+
+  /**
+   * utility classes to be applied to the confirm button
+   */
+  confirmBtnClass?: string
+
+  confirmBtnLabel?: string
 }
 
 const BaseModal = ({ size = 'default', ...props }: Props) => {
@@ -84,16 +95,17 @@ const BaseModal = ({ size = 'default', ...props }: Props) => {
                 </button>
               </div>
               <div className="space-y-4 p-4 md:p-5">
-                <p className="text-base leading-relaxed text-gray-500 dark:text-gray-400">{props.body}</p>
+                <div className="text-base leading-relaxed text-gray-500 dark:text-gray-400">{props.body}</div>
               </div>
               <div className="flex items-center rounded-b border-t border-gray-200 p-4 dark:border-gray-600 md:p-5">
                 <Button
+                  className={props.confirmBtnClass}
                   onClick={() => {
                     enableScroll()
-                    props.onClose()
+                    props.onConfirm ? props.onConfirm() : props.onClose()
                   }}
                 >
-                  Close
+                  {props.confirmBtnLabel ?? 'Close'}
                 </Button>
               </div>
             </div>

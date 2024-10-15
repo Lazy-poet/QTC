@@ -24,8 +24,9 @@ type Props = {
 
   /**
    * row edit handler
+   * @param id id of row to be edited
    */
-  onEdit: () => void
+  onEdit: (id: string) => void
   /**
    * row delete handler
    * @param id id of row to be deleted
@@ -36,8 +37,13 @@ type Props = {
    * handler function for adding new row to table
    */
   onAdd: () => void
+
+  /**
+   * value indicating if the last row in the table should be deletable
+   */
+  allowEmpty?: boolean
 }
-const ClaimTable = ({ rows, columns, onEdit, onDelete, onAdd }: Props) => {
+const ClaimTable = ({ rows, columns, onEdit, onDelete, onAdd, allowEmpty }: Props) => {
   return (
     <>
       <Card>
@@ -85,8 +91,13 @@ const ClaimTable = ({ rows, columns, onEdit, onDelete, onAdd }: Props) => {
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                           <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                          <DropdownMenuItem onClick={onEdit}>Edit</DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => onDelete(row.id)}>Delete</DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => onEdit(row.id)}>Edit</DropdownMenuItem>
+                          <DropdownMenuItem
+                            disabled={rows.length === 1 && !allowEmpty}
+                            onClick={() => onDelete(row.id)}
+                          >
+                            Delete
+                          </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </TableCell>

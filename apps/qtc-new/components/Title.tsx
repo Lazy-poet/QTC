@@ -28,7 +28,7 @@ const Title = ({ step }: Props) => {
             <span className={'block h-3 w-1/2 rounded-full bg-gray-200 dark:bg-gray-700'} />
           </>
         ) : (
-          getSubtitle(step, openPdf)
+          getSubtitle(step, openPdf, userData)
         )}
       </div>
     </div>

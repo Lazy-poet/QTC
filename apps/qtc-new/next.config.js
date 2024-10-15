@@ -9,9 +9,10 @@ const cspHeader = `
     default-src 'self';
     script-src 'self' 'unsafe-eval' 'unsafe-inline';
     style-src 'self' 'unsafe-inline';
-    img-src 'self' blob: data:;
+    connect-src 'self' https: data:;
+    img-src 'self' blob: https: data:;
     font-src 'self';
-    object-src 'none';
+    object-src 'self' data:;
     base-uri 'self';
     form-action 'self';
     frame-ancestors 'none';
@@ -43,6 +44,11 @@ const nextConfig = {
         hostname: 'flowbite.s3.amazonaws.com',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'zkfqakvzqywbqfuvgyzt.supabase.co',
+        pathname: '/**',
+      },
     ],
   },
   productionBrowserSourceMaps: true,
@@ -50,6 +56,7 @@ const nextConfig = {
   async generateBuildId() {
     return execSync(lastCommitCommand).toString().trim()
   },
+
   async headers() {
     return [
       {
@@ -58,6 +65,15 @@ const nextConfig = {
           {
             key: 'Content-Security-Policy',
             value: cspHeader.replace(/\n/g, ''),
+          },
+        ],
+      },
+      {
+        source: '/api/socket',
+        headers: [
+          {
+            key: 'Connection',
+            value: 'upgrade',
           },
         ],
       },

@@ -1,10 +1,8 @@
 import { SelectChangeEvent } from '@mui/material'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
-import dynamic from 'next/dynamic'
-
-const FormControl = dynamic(() => import('@mui/material/FormControl'), {})
-const MenuItem = dynamic(() => import('@mui/material/MenuItem'), {})
-const Select = dynamic(() => import('@mui/material/Select'), {})
+import FormControl from '@mui/material/FormControl'
+import MenuItem from '@mui/material/MenuItem'
+import Select from '@mui/material/Select'
 
 export type Props = {
   /**

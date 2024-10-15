@@ -32,11 +32,14 @@ export const useEmailValidator = () => {
   }, [])
 
   const ValidateEmail = async (email: string, init?: boolean): Promise<boolean> => {
-    if (!email) return Promise.resolve(false)
+    if (!email) {
+      setEmailValidation({ loading: false, isValid: false, proceed: false })
+      return Promise.resolve(false)
+    }
     if (!ENABLE_DATA8_VALIDATION) {
       const isValid = validateEmail(email)
       setEmailValidation(prevState => ({ ...prevState, isValid }))
-      setLastResult({ email, isValid: isValid })
+      setLastResult({ email, isValid })
       return Promise.resolve(isValid)
     }
     return new Promise<boolean>(resolve => {

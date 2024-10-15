@@ -1,5 +1,5 @@
 import { ChangeEvent, useEffect, useState } from 'react'
-import { SectionIds, STEP, ToastError } from '@qtc-repo/common/constants'
+import { FieldValidation, SectionIds, STEP, ToastError } from '@qtc-repo/common/constants'
 import TextInput from '@qtc-repo/ui/components/TextInput/TextInput'
 import InputHelper from '@qtc-repo/ui/components/Form/InputHelper'
 import { useSystemValues } from '@/contexts/ValueContext'
@@ -14,7 +14,7 @@ const Email = ({ offscreen }: { offscreen?: boolean }) => {
     handleFormChange,
     setUseAutoComplete,
     emailValidation,
-    setStepValid,
+    setFieldValid,
   } = useSystemValues()
 
   const { ValidateEmail } = useEmailValidator()
@@ -30,7 +30,7 @@ const Email = ({ offscreen }: { offscreen?: boolean }) => {
     if (valid) {
       toast.dismiss(ToastError.EMAIL)
     }
-    setStepValid(prev => ({ ...prev, [STEP.EMAIL]: valid }))
+    setFieldValid(prev => ({ ...prev, [FieldValidation.EMAIL]: valid }))
     //eslint-disable-next-line
   }, [valid])
 
@@ -53,9 +53,9 @@ const Email = ({ offscreen }: { offscreen?: boolean }) => {
           <svg
             aria-hidden="true"
             className={`h-5 w-5 text-gray-500 dark:text-gray-400 ${
-              !emailValidation.loading &&
-              !(firstEvents.email || emailValidation.isValid || inputFocused.email) &&
-              'error'
+              !emailValidation.loading && !(firstEvents.email || emailValidation.isValid || inputFocused.email)
+                ? 'error'
+                : ''
             }`}
             fill="currentColor"
             viewBox="0 0 20 20"
@@ -73,7 +73,7 @@ const Email = ({ offscreen }: { offscreen?: boolean }) => {
         value={data.email}
         onChange={async e => {
           handleInputChange(e)
-          if (offscreen) {
+          if (offscreen || document.activeElement !== e.target) {
             await ValidateEmail(e.target.value.trim())
           }
         }}
@@ -83,6 +83,7 @@ const Email = ({ offscreen }: { offscreen?: boolean }) => {
           setInputFocused({ ...inputFocused, email: false })
         }}
         loading={emailValidation.loading}
+        readOnly={data.email_verified}
       />
 
       {firstEvents.email || emailValidation.isValid || inputFocused.email ? (

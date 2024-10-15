@@ -1,16 +1,19 @@
-import React, { MouseEvent } from 'react'
+import { MouseEvent } from 'react'
 import NextButton from '@qtc-repo/ui/components/Button/NextButton'
 import Image from 'next/image'
 import HeroImg from '@qtc-repo/assets/images/hero.png'
 import { useSystemValues } from '@/contexts/ValueContext'
-import { STEP } from '@qtc-repo/common/constants'
+import { useClaimLogic } from '@/hooks/useClaimLogic'
 
 const QtcHero = () => {
-  const { brand, setStep, setReady, nextButtonRef, stepLoading } = useSystemValues()
+  const { onStartClaim } = useClaimLogic()
+
+  const { brand, nextButtonRef, stepLoading, setStepLoading } = useSystemValues()
+
   const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
+    setStepLoading(true)
     e.preventDefault()
-    setStep(STEP.EARNINGS)
-    setReady(true)
+    onStartClaim()
   }
 
   return (
@@ -35,7 +38,7 @@ const QtcHero = () => {
             />
           </div>
           <div className="hidden lg:col-span-5 lg:mt-0 lg:flex">
-            <Image className="min-h-[460px] object-cover" src={HeroImg} alt="mockup" quality={100} loading={'lazy'} />
+            <Image className="min-h-[460px] object-cover" src={HeroImg} alt="mockup" quality={100} priority />
           </div>
         </div>
       </div>

@@ -54,7 +54,7 @@ const DatePicker = ({
     setYears(_years)
   }, [maxYear, minYear])
 
-  const valid_year = value?.year && +value?.year >= minYear && +value?.year <= maxYear
+  const valid_year = !!value?.year && +value?.year >= minYear && +value?.year <= maxYear
   const valid = value?.day && value?.month && valid_year
   useEffect(() => {
     handleFieldError(!valid)
@@ -136,8 +136,8 @@ const DatePicker = ({
             onFocus={() => setInputFocused(prev => ({ ...prev, year: true }))}
             onBlur={() => setInputFocused({ ...inputFocused, year: false })}
             readOnly={readOnly}
-            error={!firstEvents.year && !inputFocused.year && !value?.year}
-            success={!inputFocused.year && !!value?.year}
+            error={!firstEvents.year && !inputFocused.year && !valid_year}
+            success={!inputFocused.year && valid_year}
             options={years.map(year => ({ label: year, value: year }))}
           />
           {!value?.year && !firstEvents?.year && !inputFocused?.year ? (

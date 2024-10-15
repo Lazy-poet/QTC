@@ -1,11 +1,11 @@
 import { ValueProvider } from '../apps/qtc-new/contexts/ValueContext'
 import { Decorator } from '@storybook/react'
-import { font } from '@qtc-repo/common/constants'
+import { font, PageProps } from '@qtc-repo/common/constants'
 import { withThemeByClassName } from '@storybook/addon-themes'
 
 export const withProvidersDecorator: Decorator = (Story, context) => {
   return (
-    <ValueProvider>
+    <ValueProvider props={{} as PageProps}>
       <div
         className={`bg-white dark:bg-gray-900`}
         style={{

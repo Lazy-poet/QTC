@@ -1,6 +1,6 @@
 import { useSystemValues } from '@/contexts/ValueContext'
-import { useEffect } from 'react'
-import { getElementTop, isObjectFilled, scrollToTop } from '@qtc-repo/common/utils'
+import { useEffect, useRef } from 'react'
+import { getElementTop, isObjectFilled, scrollToTop, validateRefund } from '@qtc-repo/common/utils'
 import { Brands, PDFTYPE, SectionIds, STEP, ToastError, UserData } from '@qtc-repo/common/constants'
 import { toast } from 'sonner'
 import UserDetailsTable from '@qtc-repo/ui/components/Tables/UserDetailsTable'
@@ -13,25 +13,21 @@ const USER_DETAILS = (details: UserData, brand: Brands) => {
   const initial_obj = {
     'Full name': {
       value: `${firstName} ${lastName}`,
-      step: brand === Brands.QTC ? STEP.NAME : STEP.INIT,
+      step: STEP.CONTACT,
     },
     'Date of birth': {
-      step: brand === Brands.QTC ? STEP.DOB : STEP.INIT,
+      step: STEP.CONTACT,
       value: `${day}/${month}/${year}`,
     },
     'NI number': { step: STEP.INSURANCE, value: insurance },
 
     Phone: {
       value: phone,
-      step: brand === Brands.QTC ? STEP.PHONE : STEP.CONTACT,
-    },
-    Email: {
-      value: email,
-      step: brand === Brands.QTC ? STEP.EMAIL : STEP.CONTACT,
+      step: STEP.CONTACT,
     },
     Address: {
       value: `${address.split(', ')[0]}, ${postCode}`,
-      step: brand === Brands.QTC ? STEP.ADDRESS : STEP.CONTACT,
+      step: STEP.ADDRESS,
     },
   }
 
@@ -45,6 +41,7 @@ const USER_DETAILS = (details: UserData, brand: Brands) => {
 const Summary = () => {
   const {
     lendersData,
+    editingSummary,
     setEditingSummary,
     step,
     setStep,
@@ -61,6 +58,22 @@ const Summary = () => {
     setSummaryConfirmed,
   } = useSystemValues()
 
+  const scrollToRefundSection = (id: string) => {
+    const elTop = getElementTop(id)
+    scrollToTop(getElementTop(id))
+  }
+
+  const scrollToSection = useRef('')
+
+  useEffect(() => {
+    if (step === STEP.REFUNDS && editingSummary && !!scrollToSection.current) {
+      setTimeout(() => {
+        scrollToRefundSection(scrollToSection.current)
+        scrollToSection.current = ''
+      }, 600)
+    }
+  }, [step, editingSummary])
+
   const saveToLocalStorage = (data: boolean) => {
     localStorage.setItem('summary_confirmed', JSON.stringify(data))
   }
@@ -69,28 +82,15 @@ const Summary = () => {
       toast.dismiss(ToastError.SUMMARY_TERMS)
     }
   }, [summaryConfirmed])
+
   useEffect(() => {
-    if (lendersData.firstEvent) return
-    if (step === STEP.SUMMARY && !lendersData.selectedLenders.length) {
-      setStep(STEP.LENDERS)
-      setEditingSummary(true)
-      setFirstEvents(f => ({ ...f, refunds: true }))
+    if (step === STEP.SUMMARY && !refunds.every(refund => validateRefund(refund))) {
+      setStep(STEP.REFUNDS)
     }
-    //eslint-disable-next-line
-  }, [lendersData])
+  }, [step, refunds])
 
   const onDelete = (id: string) => {
-    const [lender, year] = id.split('-')
-    refunds[lender] = refunds[lender].filter(({ year: payout_year }) => payout_year?.toString() !== year?.toString())
-    if (refunds[lender].length === 0) {
-      setPayoutDone(p => ({ ...p, [lender]: false }))
-      setLendersData({
-        ...lendersData,
-        selectedLenders: lendersData.selectedLenders.filter(l => l !== lender),
-      })
-    }
-
-    setRefunds({ ...refunds })
+    setRefunds(refunds.filter(({ id: payout_id }) => payout_id !== id))
   }
   return (
     <div className="grid gap-10">
@@ -105,59 +105,45 @@ const Summary = () => {
         <>
           <div className="hidden table:table">
             <ClaimTable
-              rows={Object.keys(refunds).reduce(
-                (result, key) => {
-                  for (const { amount, year, tax_deduction, id } of refunds[key]) {
-                    result.push({
-                      Lender: key,
-                      Payout: `£${amount}`,
-                      Year: year,
-                      Tax: `£${tax_deduction}`,
-                      id: id!,
-                    })
-                  }
-                  return result
-                },
-                [] as ({ id: string } & Record<string, any>)[]
-              )}
+              rows={refunds.map(({ lender, amount, year, tax_deduction, id }) => ({
+                Lender: lender,
+                Payout: `£${amount}`,
+                Year: year,
+                Tax: `£${tax_deduction}`,
+                id: id!,
+              }))}
               columns={['Lender', 'Year', 'Payout', 'Tax']}
-              onEdit={() => {
+              onEdit={id => {
                 setEditingSummary(true)
                 setStep(STEP?.REFUNDS)
+                scrollToSection.current = id
               }}
               onDelete={(id: string) => onDelete(id)}
               onAdd={() => {
                 setEditingSummary(true)
-                setStep(STEP.LENDERS)
+                setStep(STEP.REFUNDS)
               }}
             />
           </div>
 
           <div className="table:hidden">
             <ClaimTable
-              rows={Object.keys(refunds).reduce(
-                (result, key) => {
-                  for (const { year, tax_deduction, id } of refunds[key]) {
-                    result.push({
-                      Lender: key,
-                      Tax: `￡${tax_deduction}`,
-                      Year: year,
-                      id: id!,
-                    })
-                  }
-                  return result
-                },
-                [] as ({ id: string } & Record<string, any>)[]
-              )}
+              rows={refunds.map(({ lender, year, tax_deduction, id }) => ({
+                Lender: lender,
+                Tax: `￡${tax_deduction}`,
+                Year: year,
+                id: id!,
+              }))}
               columns={['Lender', 'Year', 'Tax']}
-              onEdit={() => {
+              onEdit={id => {
                 setEditingSummary(true)
                 setStep(STEP.REFUNDS)
+                scrollToSection.current = id
               }}
               onDelete={(id: string) => onDelete(id)}
               onAdd={() => {
                 setEditingSummary(true)
-                setStep(STEP.LENDERS)
+                setStep(STEP.REFUNDS)
               }}
             />
           </div>

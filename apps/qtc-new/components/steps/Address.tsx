@@ -68,16 +68,7 @@ const Address = ({ offscreen = false }: { offscreen?: boolean }) => {
   }
   // keep track of postcode whose address is currently being shown so we don't refetch unneccessarily
   const currentAddressListPostCode = useRef<string>(parse(data.postCode)?.postcode || '')
-  const postCode = useManualAddr ? manualAddr.postCode : data.postCode
-  const step_valid =
-    !!selectedAddress ||
-    (!!postCode &&
-      isValid(postCode) &&
-      (useManualAddr ? isObjectFilled(manualAddr, ['postCode', 'addressLine1', 'townOrCity']) : !!data.address))
-  useEffect(() => {
-    setStepValid(prev => ({ ...prev, [STEP.ADDRESS]: step_valid }))
-    // eslint-disable-next-line
-  }, [step_valid])
+
   useEffect(() => {
     if (useManualAddr) {
       const { addressLine1, townOrCity } = manualAddr

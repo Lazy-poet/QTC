@@ -1,20 +1,11 @@
-import { useEffect, useState } from 'react'
-import { DBData, LendersData, PDFTYPE, REFUNDS, STEP, UserData } from '@qtc-repo/common/constants'
+import { PageProps, PDFTYPE, STEP } from '@qtc-repo/common/constants'
 import { useSystemValues } from '@/contexts/ValueContext'
 import { GetServerSidePropsContext } from 'next'
 import dynamic from 'next/dynamic'
-import { useRouter } from 'next/router'
 import Layout from '@/components/Layout'
-import { TAX_YEARS } from '@/components/steps/Refunds'
-import { parse } from 'postcode'
-import { disableScroll, enableScroll, getBase64Image } from '@qtc-repo/common/utils'
-import { isMobile, isTablet, mobileModel, mobileVendor } from 'react-device-detect'
-
 import { createClient as createServerClient } from '@qtc-repo/common/supabase/server-props'
-import { upsertDetails } from '../lib/utils'
-import { useEmailValidator } from '@qtc-repo/common/hooks/useEmailValidator'
-
-const deviceType = isMobile ? 'mobile' : isTablet ? 'tablet' : 'desktop'
+import { useClaimLogic } from '@/hooks/useClaimLogic'
+import { useEffect } from 'react'
 
 const questions = [
   {
@@ -43,13 +34,7 @@ const questions = [
   },
 ]
 const Spinner = dynamic(() => import('@/components/BackdropSpinner'))
-const Claim = dynamic(() => import('@/components/Claim/Claim'), {
-  loading: () => (
-    <div className="flex h-screen w-screen items-center justify-center bg-white text-gray-600 dark:bg-gray-800 dark:text-white ">
-      <Spinner />
-    </div>
-  ),
-})
+
 const Faq = dynamic(() => import('@qtc-repo/ui/components/Faq/Faq'), {
   loading: () => (
     <div className="flex h-screen w-screen items-center justify-center bg-white text-gray-600 dark:bg-gray-800 dark:text-white ">
@@ -75,223 +60,17 @@ const TermsModal = dynamic(() => import('@/components/Modals/TermsModal'), {})
 const PrivacyModal = dynamic(() => import('@/components/Modals/PrivacyModal'), {})
 const R40Modal = dynamic(() => import('@/components/Modals/R40Modal'), {})
 const AuthorizeAgentModal = dynamic(() => import('@/components/Modals/648Modal'), {})
-const Toaster = dynamic(() => import('sonner').then(mod => mod.Toaster))
 
-type HomeProps = {
-  link_code: string
-  data: DBData
-}
-export default function Home(props: HomeProps) {
-  const [init, setInit] = useState(true)
-  const {
-    setLinkCode,
-    setDbData,
-    setUserIp,
-    setUserEmail,
-    setUserPhone,
-    showLoadingPage,
-    setUserData,
-    setFirstEvents,
-    firstEvents,
-    setTaxYears,
-    setDevice,
-    setSelectedAddress,
-    step,
-    setStep,
-    getNextStep,
-    fileURL,
-    setLendersData,
-    setRefunds,
-    setPayoutDone,
-    setDetailsChecked,
-    stepValid,
-    setStepValid,
-    setSummaryConfirmed,
-    emailValidation,
-    userData,
-    setShowBackdrop,
-  } = useSystemValues()
-  const { ValidateEmail } = useEmailValidator()
+export default function Home(props: PageProps) {
+  const { showLoadingPage, fileURL } = useSystemValues()
 
-  const router = useRouter()
-  const getPrevData = async (data: DBData) => {
-    if (!data) {
-      return
-    }
-    let dob = { day: '', month: '', year: '' }
-    if (data?.birthdate_str) {
-      const separator = data.birthdate_str.includes('/') ? '/' : data.birthdate_str.includes('-') ? '-' : ' '
-      const [day, month, year] = data.birthdate_str.split(separator)
-      dob = { day, month, year }
-    }
-    let signatureData = ''
-    if (data?.signatureUrl) {
-      signatureData = await getBase64Image(data.signatureUrl)
-    }
+  const { routeLoading } = useClaimLogic()
 
-    if (data?.refunds_breakdown) {
-      const selectedLenders = Object.keys(data.refunds_breakdown)
-      setLendersData({
-        firstEvent: false,
-        selectedLenders,
-      })
-      setRefunds(data.refunds_breakdown)
-    }
-    /* update the form data with existing user data */
-
-    const user_data = {
-      firstName: data?.firstName ? data.firstName : '',
-      lastName: data?.lastName ? data.lastName : '',
-      email: data?.email ? data.email : '',
-      postCode: data?.postCode ? (parse(data.postCode).postcode as string) : '',
-      address: data?.address ? data.address : '',
-      day: dob.day,
-      month: dob.month,
-      year: dob.year,
-      phone: data?.phone || '',
-      signatureData,
-      earnings: data?.earnings || '',
-      employment_status: data?.employment_status || '',
-      insurance: data?.insurance || '',
-    }
-    setUserData(user_data)
-    if (user_data.email) {
-      await ValidateEmail(user_data.email)
-    }
-
-    if (user_data.address) {
-      setSelectedAddress(user_data.address)
-    }
-    setFirstEvents(
-      (Object.keys(firstEvents) as (keyof typeof firstEvents)[]).reduce(
-        (obj, ev) => {
-          obj[ev] = false
-          return obj
-        },
-        {} as typeof firstEvents
-      )
-    )
-    setTaxYears({
-      tax_years: Object.keys(TAX_YEARS).reduce(
-        (obj, key) => {
-          obj[key] = data?.tax_years?.[key]
-          return obj
-        },
-        {} as Record<string, string>
-      ),
-      // if a key in tax_years has been previously filled, set its firstEvent to false and vice-versa
-
-      firstEvents: Object.keys(TAX_YEARS).reduce(
-        (obj, key) => {
-          obj[key] = !data?.tax_years?.[key]
-          return obj
-        },
-        {} as Record<string, boolean>
-      ),
-    })
-  }
-
-  useEffect(() => {
-    ;(async () => {
-      // disable auto brand switching
-      // const minutes = new Date().getMinutes()
-      // const brand = Math.floor(minutes / 10) % 2
-      // setBrand(brand)
-      if (!props.link_code) {
-        const usr_dat = localStorage.getItem('usr_data')
-        if (usr_dat) {
-          const data = JSON.parse(usr_dat) as UserData
-          setUserData(data)
-          for (const item in data) {
-            if (data[item as keyof UserData]) {
-              firstEvents[item as keyof UserData] = false
-            }
-          }
-          if (data.email) {
-            void ValidateEmail(data.email)
-          }
-          setFirstEvents({ ...firstEvents })
-        }
-        const step_valid = localStorage.getItem('step_valid')
-        if (step_valid) {
-          const data = JSON.parse(step_valid) as Record<STEP, boolean>
-          setStepValid(data)
-        }
-        const lendersData = localStorage.getItem('lenders_data')
-        if (lendersData) {
-          const data = JSON.parse(lendersData) as LendersData
-          setLendersData({ ...data, firstEvent: false })
-        }
-        const refundsData = localStorage.getItem('refunds_data')
-        if (refundsData) {
-          const data = JSON.parse(refundsData) as REFUNDS
-          setRefunds({ ...data })
-        }
-        const payoutDone = localStorage.getItem('payout_done')
-        if (payoutDone) {
-          const data = JSON.parse(payoutDone) as Record<string, boolean>
-          setPayoutDone({ ...data })
-        }
-        const checked = localStorage.getItem('details_checked')
-        setDetailsChecked(checked === 'true')
-        const confirmed = localStorage.getItem('summary_confirmed')
-        setSummaryConfirmed(confirmed === 'true')
-      }
-      if (router.query.c && !props.link_code) {
-        void router.push('/')
-      }
-      setLinkCode(props.link_code)
-      const data = props.data
-      if (data) {
-        setDbData(_ => ({ ...data }))
-        setUserEmail(data.email)
-        setUserPhone(data.phone)
-      }
-      setDevice(`${mobileVendor} ${mobileModel} (${deviceType})`)
-      const { userIp } = await (await fetch('/api/ip')).json()
-      // const currentHour = new Date().getHours();
-      // const brand = Number(currentHour > 12);
-      setUserIp(userIp)
-      if (props.link_code) {
-        await getPrevData(props.data)
-        await upsertDetails({ link_code: props.link_code, user_ip: userIp })
-      }
-      setInit(false)
-    })()
-    //eslint-disable-next-line
-  }, [])
-
-  useEffect(() => {
-    if (!localStorage.getItem('usr_data')) {
-      setShowBackdrop(false)
-    }
-    if (init) {
-      disableScroll()
-      return
-    }
-    setTimeout(() => {
-      const nextStep = getNextStep()
-      setStep(nextStep)
-      setTimeout(
-        () => {
-          setShowBackdrop(false)
-          enableScroll()
-        },
-        nextStep === STEP.INIT ? 0 : 10
-      )
-    }, 0)
-
-    //eslint-disable-next-line
-  }, [init])
-
-  useEffect(() => {
-    if (!Object.keys(stepValid).length) {
-      return
-    }
-    localStorage.setItem('step_valid', JSON.stringify(stepValid))
-  }, [JSON.stringify(stepValid)])
-
-  return (
+  return routeLoading ? (
+    <div className="flex h-screen w-screen items-center justify-center bg-white text-gray-600 dark:bg-gray-800 dark:text-white ">
+      <Spinner />
+    </div>
+  ) : (
     <Layout>
       <>
         {fileURL === PDFTYPE.TERMS_OF_ENGAGEMENT && <TermsModal />}
@@ -301,48 +80,47 @@ export default function Home(props: HomeProps) {
       </>
       {showLoadingPage && <Loading />}
       <div>
-        {step > STEP.INIT ? (
-          <Claim />
-        ) : (
-          <>
-            <HeroSection />
-            <Faq questions={questions} />
-          </>
-        )}
+        <HeroSection />
+        <Faq questions={questions} />
       </div>
-      <Toaster
-        richColors
-        position="bottom-right"
-        visibleToasts={5}
-        toastOptions={{
-          classNames: {
-            title: 'font-sans text-sm',
-          },
-        }}
-      />
     </Layout>
   )
 }
 
-export async function getServerSideProps(context: GetServerSidePropsContext) {
+export async function getServerSideProps(context: GetServerSidePropsContext): Promise<{ props: PageProps }> {
   context.res.setHeader('Cache-Control', 'public, s-maxage=10, stale-while-revalidate=59')
-  let { c: link_code } = context.query
+  let { c: link_code, qrcode } = context.query
 
-  let data = null as Record<string, any> | null
+  let data = null as PageProps['data']
 
   if (link_code) {
     const supabase = createServerClient(context)
-    const { data: result } = await supabase.rpc('fetch_customer', { p_unique_link: link_code })
+    let { data: result } = await supabase.rpc('fetch_customer', { p_unique_link: link_code })
+    if (!result) {
+      console.error('Invalid link code: ', link_code)
+      // result = dummy_data
+    }
     if (result?.signatureUrl) {
       link_code = undefined
     } else {
       data = result
     }
   }
+  const shouldVerifyEmail = !!link_code && !!data?.link_code && !data.email_verified
   return {
     props: {
-      link_code: link_code && data ? link_code : null,
+      link_code: link_code && data ? (link_code as string) : null,
       data,
+      initStep:
+        shouldVerifyEmail || qrcode || data?.email_verified
+          ? STEP.REFUNDS
+          : data?.refunds_breakdown?.length && !data?.birthdate_str
+            ? STEP.DOB
+            : context.resolvedUrl.startsWith('/claim')
+              ? STEP.EMPLOYMENT_STATUS
+              : STEP.INIT,
+      joinedWithQR: !!qrcode,
+      shouldVerifyEmail,
     },
   }
 }

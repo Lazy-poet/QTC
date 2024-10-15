@@ -1,29 +1,24 @@
 import React, { useEffect, useState } from 'react'
-import { SectionIds, STEP, ToastError } from '@qtc-repo/common/constants'
+import { FieldValidation, SectionIds, STEP, ToastError } from '@qtc-repo/common/constants'
 import TextInput from '@qtc-repo/ui/components/TextInput/TextInput'
 import InputHelper from '@qtc-repo/ui/components/Form/InputHelper'
 import { useSystemValues } from '@/contexts/ValueContext'
 import { toast } from 'sonner'
 
 const Name = () => {
-  const { userData, firstEvents, setStepValid, handleFormChange } = useSystemValues()
+  const { userData, firstEvents, setFieldValid, handleFormChange } = useSystemValues()
   const [inputFocused, setInputFocused] = useState({
     firstName: false,
     lastName: false,
   })
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     let { name, value } = e.target
-    switch (name) {
-      case 'firstName':
-      case 'lastName':
-        value = value
-          .replace(/\s+(\S)/g, '-$1') //replace spaces with '-'
-          .replace(/-+/g, '-') //enforce the occurence of only one consecutive hyphen
-          .replace(/[^a-z\-\s]/gi, '')
-          .replace(/^-+/, '')
-        value = value.charAt(0).toUpperCase() + value.slice(1)
-        break
-    }
+    value = value
+      .replace(/\s+(\S)/g, '-$1') //replace spaces with '-'
+      .replace(/-+/g, '-') //enforce the occurence of only one consecutive hyphen
+      .replace(/[^a-z\-\s]/gi, '')
+      .replace(/^-+/, '')
+    value = value.charAt(0).toUpperCase() + value.slice(1)
     handleFormChange(name, value)
   }
   const handleInputBlur = (e: React.FocusEvent<HTMLInputElement>) => {
@@ -40,14 +35,15 @@ const Name = () => {
     if (userData.lastName.length > 1) {
       toast.dismiss(ToastError.LAST_NAME)
     }
-    setStepValid(s => ({
+    setFieldValid(s => ({
       ...s,
-      [STEP.NAME]: userData.firstName.length > 1 && userData.lastName.length > 1,
+      [FieldValidation.FIRST_NAME]: userData.firstName.length > 1,
+      [FieldValidation.LAST_NAME]: userData.lastName.length > 1,
     }))
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [userData])
+  }, [userData.firstName, userData.lastName])
   return (
-    <div className={'grid w-full gap-5 sm:grid-cols-2'}>
+    <div className={'grid w-full gap-5 sm:col-span-2 sm:grid-cols-2'}>
       <TextInput
         name="firstName"
         id="first-name"

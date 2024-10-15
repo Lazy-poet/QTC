@@ -343,6 +343,12 @@ select:focus+.form-icon {
     color: #0e9f6e;
 }
 
+.MuiPopover-root .MuiMenu-paper {
+    background: #F9FAFB;
+}
+.dark .MuiPopover-root .MuiMenu-paper {
+    background: #374151 !important;
+}
 /* MUI Select Menu List */
 .MuiPopover-root .MuiMenu-list .MuiMenuItem-root {
     white-space: nowrap;
@@ -363,13 +369,11 @@ select:focus+.form-icon {
 
 
 .MuiPopover-root .MuiMenu-list {
-    background: #F9FAFB;
     padding: 8px 0;
     max-height: 19rem;
 }
 
 .dark .MuiPopover-root .MuiMenu-list {
-    background: #374151;
     color: #fff;
 }
 

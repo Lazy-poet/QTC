@@ -14,6 +14,7 @@ export type UserData = {
   employment_status: EmploymentStatus
   signatureData: string
   insurance: string
+  email_verified: boolean
 }
 
 export type ManualAddr = {
@@ -23,7 +24,7 @@ export type ManualAddr = {
   postCode: string
 }
 export type FirstEvents = {
-  [key in keyof UserData]: boolean
+  [key in keyof Omit<UserData, 'email_verified'>]: boolean
 } & { [key in keyof ManualAddr]: boolean } & {
   lendersData: boolean
   otherLender: boolean
@@ -34,18 +35,18 @@ export type FirstEvents = {
   details: boolean
 }
 
-export type REFUNDS = Record<
-  string,
-  {
-    year: string
-    amount: string
-    tax_deduction: string
-    id: string
-    firstEvent: {
-      [key: string]: boolean
-    }
-  }[]
->
+export type REFUNDS = {
+  lender: string
+  year: string
+  amount: string
+  tax_deduction: string
+  id: string
+  documents?: string[]
+  firstEvent: {
+    [key: string]: boolean
+  }
+}[]
+
 export type LendersData = {
   selectedLenders: string[]
   firstEvent: boolean
@@ -80,17 +81,14 @@ export enum EmploymentStatus {
 export enum STEP {
   STORYBOOK_SHELL = -2,
   INIT = -1,
+  EMPLOYMENT_STATUS,
   EARNINGS,
-  LENDERS,
-  REFUNDS,
   CONTACT,
-  NAME,
+  EMAIL_VERIFICATION,
+  REFUNDS,
   DOB,
-  EMAIL,
-  PHONE,
   ADDRESS,
   INSURANCE,
-  UPLOAD_DOCUMENTS,
   SUMMARY,
   SIGNATURE,
   ALL_DONE,
@@ -113,9 +111,24 @@ export enum ToastError {
   DOB = 'dob-toast',
   CONTACT_DETAILS = 'contact-details-toast',
   EmploymentStatus = 'employment-status-toast',
-  Income = 'income-toast',
+  EARNINGS = 'earnings-toast',
   ADDRESS_PULSE = 'address-pulse-toast',
   CUSTOM = 'custom-toast',
+}
+
+export enum FieldValidation {
+  EmploymentStatus,
+  EARNINGS,
+  FIRST_NAME,
+  LAST_NAME,
+  DOB,
+  EMAIL,
+  PHONE,
+  REFUNDS,
+  ADDRESS,
+  INSURANCE,
+  SUMMARY,
+  SIGNATURE,
 }
 
 export enum SectionIds {
@@ -165,6 +178,7 @@ export type DBData = {
     }
   }
   refunds_breakdown: REFUNDS
+  email_verified: boolean
 }
 
 export const DATA8_TOKEN =
@@ -180,4 +194,12 @@ export enum PDFTYPE {
   SIGNATURE_TERMS = 'signature-terms',
   R40 = 'r40',
   AUTHORIZE_AGENT_648 = 'authorize-agent',
+}
+
+export type PageProps = {
+  link_code: string | null
+  data: DBData | null
+  initStep: STEP
+  joinedWithQR?: boolean
+  shouldVerifyEmail: boolean
 }

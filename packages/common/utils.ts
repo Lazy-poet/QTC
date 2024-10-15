@@ -2,6 +2,7 @@ import { REFUNDS, ToastError } from './constants'
 import { toast as SonnerToast } from 'sonner'
 import { ClassValue, clsx } from 'clsx'
 import { twMerge } from 'tailwind-merge'
+import jwt from 'jsonwebtoken'
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -129,15 +130,24 @@ export const getElementTop = (id: string) => {
   return 0
 }
 
-export const validateRefund = (refund: REFUNDS[string][number]) => {
+export const validateRefund = (refund: REFUNDS[number]) => {
+  if (!refund) return false
   return (
     refund?.amount &&
-    Number(refund.amount.replace(/,/g, '')) > 0 &&
-    Number(refund.tax_deduction.replace(/,/g, '')) > 0 &&
-    refund?.year
+    refund.tax_deduction &&
+    Number(refund.amount?.replace(/,/g, '')) > 0 &&
+    Number(refund.tax_deduction?.replace(/,/g, '')) > 0 &&
+    refund.year &&
+    refund.documents?.length
   )
 }
-export const toast = (id: ToastError, customMessage?: string, customId?: string) => {
+export const toast = (
+  id: ToastError,
+  customMessage?: string,
+  customId?: string,
+  type?: 'info' | 'success' | 'error',
+  opts?: Object
+) => {
   let message: string
   switch (id) {
     case ToastError.SUMMARY_TERMS:
@@ -158,7 +168,7 @@ export const toast = (id: ToastError, customMessage?: string, customId?: string)
     case ToastError.EmploymentStatus:
       message = 'Please select your employment status'
       break
-    case ToastError.Income:
+    case ToastError.EARNINGS:
       message = 'Please select your annual income'
       break
     case ToastError.FIRST_NAME:
@@ -198,7 +208,7 @@ export const toast = (id: ToastError, customMessage?: string, customId?: string)
     default:
       message = 'Please ensure all fields are filled correctly'
   }
-  SonnerToast.error(message, { duration: Infinity, id, dismissible: true })
+  SonnerToast[type || 'error'](message, { duration: Infinity, id, dismissible: true, ...opts })
 }
 
 export const padValue = (value: number, max: number, position?: 'start' | 'end', padWith = '0') => {
@@ -208,4 +218,36 @@ export const padValue = (value: number, max: number, position?: 'start' | 'end',
 
 export const isWithinRange = (value: number, min: number, max: number) => {
   return value >= min && value <= max
+}
+
+const JWT_SECRET = process.env.JWT_SECRET || ''
+
+export function createJWTToken(payload: object): string {
+  return jwt.sign(payload, JWT_SECRET, { expiresIn: '1y' })
+}
+
+export function verifyJWTToken(token: string) {
+  try {
+    return jwt.verify(token, JWT_SECRET) as { link_code: string; email: string }
+  } catch (error) {
+    console.error('Error verifying token:', error)
+    return null
+  }
+}
+
+export const normalizeAmount = (amount: string) => {
+  return Number(amount.replace(/,/g, '')).toFixed(2)
+}
+
+export const clickDomBtn = (id: string) => {
+  const btnElement = document.getElementById(id)
+  if (btnElement) {
+    btnElement.click()
+  }
+}
+
+export const calculateTaxDeduction = (value: string) => {
+  value = value.replace(/,/g, '')
+  const claim = Number(value) * 0.0952
+  return claim.toFixed(2)
 }

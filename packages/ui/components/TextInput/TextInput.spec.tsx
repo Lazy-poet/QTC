@@ -65,7 +65,6 @@ describe('TextInput Component Testing', () => {
     const formGroup: Element = screen.getByRole('textbox').closest('.form-group') as Element
     expect(formGroup).toHaveClass('success')
     const successIcon = formGroup.querySelector('.form-icon')
-    console.log(successIcon?.DOCUMENT_NODE)
     expect(successIcon).toBeInTheDocument()
   })
 

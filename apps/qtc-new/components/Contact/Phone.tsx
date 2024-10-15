@@ -1,5 +1,5 @@
 import React, { ChangeEvent, useEffect, useState } from 'react'
-import { SectionIds, STEP, ToastError } from '@qtc-repo/common/constants'
+import { FieldValidation, SectionIds, STEP, ToastError } from '@qtc-repo/common/constants'
 import TextInput from '@qtc-repo/ui/components/TextInput/TextInput'
 import InputHelper from '@qtc-repo/ui/components/Form/InputHelper'
 import { useSystemValues } from '@/contexts/ValueContext'
@@ -10,7 +10,7 @@ type Props = {
 }
 
 const Phone = ({ offscreen }: Props) => {
-  const { userData: data, firstEvents, handleFormChange, setUseAutoComplete, setStepValid } = useSystemValues()
+  const { userData: data, firstEvents, handleFormChange, setUseAutoComplete, setFieldValid } = useSystemValues()
 
   const [inputFocused, setInputFocused] = useState(false)
 
@@ -21,9 +21,9 @@ const Phone = ({ offscreen }: Props) => {
     if (isPhoneValid) {
       toast.dismiss(ToastError.TELEPHONE)
     }
-    setStepValid(prev => ({
+    setFieldValid(prev => ({
       ...prev,
-      [STEP.PHONE]: isPhoneValid,
+      [FieldValidation.PHONE]: isPhoneValid,
     }))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [details.phone])

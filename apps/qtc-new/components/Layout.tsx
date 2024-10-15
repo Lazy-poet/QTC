@@ -30,9 +30,10 @@ type LayoutProps = {
 
 const Layout = ({ children, ...customMeta }: LayoutProps) => {
   const router = useRouter()
-  const { asPath } = router
+  const { asPath, pathname } = router
   const { name, url, title, description, socialPreview } = publicRuntimeConfig.site
 
+  const showHeader = !pathname.startsWith('/claim')
   const meta = {
     name,
     url,
@@ -80,14 +81,14 @@ const Layout = ({ children, ...customMeta }: LayoutProps) => {
         <title key="title">{meta.title}</title>
       </Head>
       <ThemeProvider theme={muiTheme}>
-        {step === STEP.INIT && (
+        {showHeader && (
           <>
             {/* <Banner /> */}
             <Header theme={theme} />
           </>
         )}
         <Main>{children}</Main>
-        {step === STEP.INIT ? <Footer theme={theme} /> : <SmallFooter />}
+        {showHeader ? <Footer theme={theme} /> : <SmallFooter />}
       </ThemeProvider>
     </div>
   )

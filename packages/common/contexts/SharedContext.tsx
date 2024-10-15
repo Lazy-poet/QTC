@@ -3,9 +3,11 @@ import {
   DBData,
   Earnings,
   EmploymentStatus,
+  FieldValidation,
   FirstEvents,
   LendersData,
   ManualAddr,
+  PageProps,
   PDFTYPE,
   REFUNDS,
   SectionIds,
@@ -23,17 +25,17 @@ import React, {
   useRef,
   useState,
 } from 'react'
-import { getElementTop as getTop, scrollToTop, validateEmail, validateRefund } from '../utils'
+import { getElementTop as getTop, scrollToTop, validateRefund } from '../utils'
 import useViewportSize from '../hooks/useViewportSize'
 
-const useValue = () => {
+const useValue = (props: PageProps) => {
   const router = useRouter()
 
   const [checkedYears, setCheckedYears] = useState<string[]>([])
   const [claimValue, setClaimValue] = useState<number>(0)
   const [showPulse, setShowPulse] = useState<boolean>(false)
   const [addressList, setAddressList] = useState([] as object[])
-  const [linkCode, setLinkCode] = useState<any>(null)
+  const [linkCode, setLinkCode] = useState<string | null>(null)
   const [dbData, setDbData] = useState({} as DBData)
   const [userEmail, setUserEmail] = useState<any>(null)
   const [userPhone, setUserPhone] = useState<any>(null)
@@ -45,7 +47,7 @@ const useValue = () => {
   const [signatureTermsChecked, setSignatureTermsChecked] = useState(true)
   const titleRef = useRef<HTMLDivElement>(null)
   const nextButtonRef = useRef<HTMLButtonElement>(null)
-  const [step, setStep] = useState<STEP>(STEP.INIT)
+  const [step, setStep] = useState<STEP>(props.initStep)
   const [utmParams, setUtmParams] = useState({} as Record<string, string>)
   const [device, setDevice] = useState('')
   const [selectedAddress, setSelectedAddress] = useState('')
@@ -59,7 +61,24 @@ const useValue = () => {
   })
   const [summaryConfirmed, setSummaryConfirmed] = useState(false)
   const [stepLoading, setStepLoading] = useState(false)
-  const [refunds, setRefunds] = useState({} as REFUNDS)
+  const [nextBtnClicked, setNextBtnClicked] = useState(false)
+  const [refunds, setRefunds] = useState<REFUNDS>([
+    {
+      lender: '',
+      year: '',
+      amount: '',
+      tax_deduction: '',
+      id: '',
+      firstEvent: {
+        lender: true,
+        year: true,
+        amount: true,
+        tax_deduction: true,
+        documents: true,
+        id: true,
+      },
+    },
+  ])
   const [brand, setBrand] = useState<Brands | null>(Brands.ACG)
   const [lendersData, setLendersData] = useState<LendersData>({
     selectedLenders: [],
@@ -85,6 +104,7 @@ const useValue = () => {
     earnings: '' as Earnings,
     insurance: '',
     amount: '',
+    email_verified: false,
     employment_status: '' as EmploymentStatus,
   } as UserData)
   const [firstEvents, setFirstEvents] = useState({
@@ -119,6 +139,7 @@ const useValue = () => {
   } as ManualAddr)
   const [detailsChecked, setDetailsChecked] = useState(false)
   const [stepValid, setStepValid] = useState({} as Record<STEP, boolean>)
+  const [fieldValid, setFieldValid] = useState({} as Record<FieldValidation, boolean>)
   const [useManualAddr, setUseManualAddr] = useState(false)
   const [taxYears, setTaxYears] = useState<any>({
     firstEvents: {
@@ -130,15 +151,7 @@ const useValue = () => {
     tax_years: {},
   })
   const [editingSummary, setEditingSummary] = useState(false)
-  const [payoutDone, setPayoutDone] = useState<Record<string, boolean>>(
-    lendersData.selectedLenders.reduce(
-      (obj, key) => ({
-        ...obj,
-        [key]: false,
-      }),
-      {}
-    )
-  )
+  const [payoutDone, setPayoutDone] = useState(false)
   const [showBackdrop, setShowBackdrop] = useState(true)
   const [submittingClaims, setSubmittingClaims] = useState(false)
 
@@ -175,17 +188,15 @@ const useValue = () => {
         }
         break
       case STEP.REFUNDS:
-        parentLoop: for (const lender of [...lendersData.selectedLenders]) {
-          for (let j = 0; j < refunds[lender].length; j++) {
-            if (!validateRefund(refunds[lender][j])) {
-              scrollToTop(getElementTop(lender + '-' + j + '-' + SectionIds.REFUNDS))
-              break parentLoop
-            }
-            if (j === refunds[lender].length - 1 && !payoutDone[lender]) {
-              scrollToTop(getElementTop(lender + '-' + j + '-' + SectionIds.REFUNDS))
-              break parentLoop
-            }
+        for (const refund of refunds) {
+          const lender = refund.lender
+          if (!validateRefund(refund)) {
+            scrollToTop(getElementTop(refund.id))
+            break
           }
+          // if (j === refunds.length - 1 && !payoutDone) {
+          //   scrollToTop(getElementTop(lender + '-' + j + '-' + SectionIds.REFUNDS))
+          // }
         }
         break
       case STEP.CONTACT:
@@ -243,23 +254,19 @@ const useValue = () => {
   const checkStepCompleteness = (step: STEP) => {
     switch (step) {
       case STEP.INIT:
-        return brand === Brands.QTC ? !!localStorage.getItem('usr_data') : stepValid[STEP.NAME] && stepValid[STEP.DOB]
+        return !!localStorage.getItem('usr_data') || !!router.query.c || ready
       case STEP.EARNINGS:
         return stepValid[STEP.EARNINGS]
-      case STEP.LENDERS:
-        return stepValid[STEP.LENDERS]
+      case STEP.EMPLOYMENT_STATUS:
+        return stepValid[STEP.EMPLOYMENT_STATUS]
+      case STEP.EMAIL_VERIFICATION:
+        return userData.email_verified
       case STEP.REFUNDS:
         return stepValid[STEP.REFUNDS]
       case STEP.CONTACT:
-        return stepValid[STEP.PHONE] && emailValidation.isValid && stepValid[STEP.ADDRESS] && detailsChecked
+        return stepValid[STEP.CONTACT]
       case STEP.ADDRESS:
         return stepValid[STEP.ADDRESS]
-      case STEP.NAME:
-        return userData && userData.firstName?.length > 1 && userData.lastName?.length > 1
-      case STEP.EMAIL:
-        return validateEmail(userData.email) && emailValidation.isValid
-      case STEP.PHONE:
-        return userData.phone?.length === 11 && userData.phone?.startsWith('07')
       case STEP.DOB:
         return !!(userData.day && userData.month && userData.year)
       case STEP.INSURANCE:
@@ -272,13 +279,11 @@ const useValue = () => {
     let i = step
     while (i < Object.keys(STEP).length * 0.5) {
       if (
-        (brand === Brands.QTC && i === STEP.CONTACT) ||
-        (brand === Brands.ACG && i >= STEP.NAME && i <= STEP.ADDRESS)
+        (i === STEP.EMPLOYMENT_STATUS && userData.employment_status === EmploymentStatus.UNEMPLOYED) ||
+        (step === STEP.EMAIL_VERIFICATION && userData.email_verified)
       ) {
         i++
-        continue
-      }
-      if (!checkStepCompleteness(i)) {
+      } else if (!checkStepCompleteness(i)) {
         break
       }
       i++
@@ -362,6 +367,8 @@ const useValue = () => {
     setDetailsChecked,
     stepValid,
     setStepValid,
+    fieldValid,
+    setFieldValid,
     editingSummary,
     setEditingSummary,
     tableMenuPosition,
@@ -372,6 +379,8 @@ const useValue = () => {
     setSubmittingClaims,
     showBackdrop,
     setShowBackdrop,
+    nextBtnClicked,
+    setNextBtnClicked,
   }
 }
 
@@ -393,8 +402,8 @@ export interface SharedValue {
   setTaxYears: Dispatch<SetStateAction<{ [x: string]: any }>>
   addressList: Record<string, any>[]
   setAddressList: Dispatch<SetStateAction<Record<string, any>[]>>
-  linkCode: string
-  setLinkCode: Dispatch<SetStateAction<string>>
+  linkCode: string | null
+  setLinkCode: Dispatch<SetStateAction<string | null>>
   dbData: DBData
   setDbData: Dispatch<SetStateAction<DBData>>
   userEmail: string
@@ -457,22 +466,26 @@ export interface SharedValue {
   detailsChecked: boolean
   stepValid: Record<STEP, boolean>
   setStepValid: Dispatch<SetStateAction<Record<STEP, boolean>>>
+  fieldValid: Record<FieldValidation, boolean>
+  setFieldValid: Dispatch<SetStateAction<Record<FieldValidation, boolean>>>
   editingSummary: boolean
   setEditingSummary: Dispatch<SetStateAction<boolean>>
   tableMenuPosition: { x: number; y: number; show: boolean; id: string }
   setTableMenuPosition: Dispatch<SetStateAction<{ x: number; y: number; show: boolean; id: string }>>
-  payoutDone: Record<string, boolean>
-  setPayoutDone: Dispatch<SetStateAction<Record<string, boolean>>>
+  payoutDone: boolean
+  setPayoutDone: Dispatch<SetStateAction<boolean>>
   showBackdrop: boolean
   setShowBackdrop: Dispatch<SetStateAction<boolean>>
   submittingClaims: boolean
   setSubmittingClaims: Dispatch<SetStateAction<boolean>>
+  nextBtnClicked: boolean
+  setNextBtnClicked: Dispatch<SetStateAction<boolean>>
 }
 
 export const SharedValueContext = createContext({} as SharedValue)
 
-export const SharedValueProvider = ({ children }: React.PropsWithChildren) => {
-  const value = useValue()
+export const SharedValueProvider = ({ children, props }: React.PropsWithChildren & { props: PageProps }) => {
+  const value = useValue(props)
 
   return <SharedValueContext.Provider value={value}>{children}</SharedValueContext.Provider>
 }

@@ -1,8 +1,6 @@
 import { useSystemValues } from '@/contexts/ValueContext'
 import InputHelper from '@qtc-repo/ui/components/Form/InputHelper'
-import { ChangeEvent, useEffect, useState } from 'react'
-import { toast } from 'sonner'
-import { STEP, ToastError } from '@qtc-repo/common/constants'
+import { ChangeEvent, useState } from 'react'
 import TextInput from '@qtc-repo/ui/components/TextInput/TextInput'
 
 const isNino = require('is-national-insurance-number')
@@ -27,15 +25,6 @@ const Insurance = () => {
 
     handleFormChange(name, value)
   }
-  const valid = !!(userData.insurance && isNino(userData.insurance.replace(/-/g, '')))
-
-  useEffect(() => {
-    setStepValid(prev => ({ ...prev, [STEP.INSURANCE]: valid }))
-    if (valid) {
-      toast.dismiss(ToastError.INSURANCE)
-    }
-    //eslint-disable-next-line
-  }, [step, valid])
 
   return (
     <div className="grid gap-5">

@@ -1,0 +1,3 @@
+{
+  "extends": "@qtc-repo/tsconfig/base"
+}
