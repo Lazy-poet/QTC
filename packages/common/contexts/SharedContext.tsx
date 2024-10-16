@@ -20,6 +20,7 @@ import React, {
   Dispatch,
   RefObject,
   SetStateAction,
+  useCallback,
   useContext,
   useEffect,
   useRef,
@@ -275,7 +276,7 @@ const useValue = (props: PageProps) => {
         return false
     }
   }
-  const getNextStep = () => {
+  const getNextStep = useCallback(() => {
     let i = step
     while (i < Object.keys(STEP).length * 0.5) {
       if (
@@ -289,7 +290,7 @@ const useValue = (props: PageProps) => {
       i++
     }
     return i
-  }
+  }, [step, userData])
 
   return {
     scrollToIncompleteSection,
@@ -480,14 +481,14 @@ export interface SharedValue {
   setSubmittingClaims: Dispatch<SetStateAction<boolean>>
   nextBtnClicked: boolean
   setNextBtnClicked: Dispatch<SetStateAction<boolean>>
+  pageProps: PageProps
 }
 
 export const SharedValueContext = createContext({} as SharedValue)
 
 export const SharedValueProvider = ({ children, props }: React.PropsWithChildren & { props: PageProps }) => {
   const value = useValue(props)
-
-  return <SharedValueContext.Provider value={value}>{children}</SharedValueContext.Provider>
+  return <SharedValueContext.Provider value={{ ...value, pageProps: props }}>{children}</SharedValueContext.Provider>
 }
 
 export const useSystemValues = () => useContext(SharedValueContext)

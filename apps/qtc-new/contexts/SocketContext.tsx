@@ -38,7 +38,7 @@ const SocketContext = createContext<SocketContextType | undefined>(undefined)
 
 export const SocketProvider: FC<{ children: ReactNode }> = ({ children }) => {
   const [socket, setSocket] = useState<Socket | null>(null)
-  const { linkCode, setRefunds, setPayoutDone, payoutDone, refunds, step } = useSystemValues()
+  const { linkCode, setRefunds, setPayoutDone, payoutDone, refunds, step, pageProps } = useSystemValues()
   const [isEmitting, setIsEmitting] = useState(false)
   const refundsRef = useRef(refunds)
   const router = useRouter()
@@ -136,7 +136,10 @@ export const SocketProvider: FC<{ children: ReactNode }> = ({ children }) => {
       })
 
       socket.on('qr-scanned', () => {
-        toast(ToastError.CUSTOM, 'mobile scan detected', 'qr-scanned', 'info')
+        if (pageProps.joinedWithQR) return
+        toast(ToastError.CUSTOM, 'You can now continue on your phone', 'qr-scanned', 'info', {
+          duration: 3000,
+        })
         socket.emit('update-form', linkCode, SocketDataType.REFUNDS, refunds)
         socket.emit('update-form', linkCode, SocketDataType.REFUNDS_CHECKBOX, payoutDone)
       })

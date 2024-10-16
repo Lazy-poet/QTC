@@ -6,6 +6,7 @@ import AddMore from '@qtc-repo/ui/components/AddMore/AddMore'
 import dynamic from 'next/dynamic'
 import { nanoid } from 'nanoid'
 import RefundSection from '../Refunds/RefundSection'
+import { normalizeAmount } from '@qtc-repo/common/utils'
 
 const Checkbox = dynamic(() => import('@qtc-repo/ui/components/Checkbox/Checkbox'))
 
@@ -37,26 +38,26 @@ const Refunds = () => {
 
   useEffect(() => {
     for (const refund of refunds) {
-      if (payoutDone) {
-        toast.dismiss(`payout-done-toast`)
-      }
       const lender = refund.lender
       if (lender) {
         toast.dismiss(`${refund.id}-refund-lender-toast`)
       }
-      if (+refund?.tax_deduction.replace(/,/g, '') > 0) {
+      if (+normalizeAmount(refund?.tax_deduction) > 0) {
         toast.dismiss(`${refund.id}-refund-tax-toast`)
       }
-      if (+refund?.amount.replace(/,/g, '') > 0) {
+      if (+normalizeAmount(refund?.amount) > 0) {
         toast.dismiss(`${refund.id}-refund-amount-toast`)
       }
       if (refund?.year) {
         toast.dismiss(`${refund.id}-refund-year-toast`)
       }
+
+      if (refund.documents?.length) {
+        toast.dismiss(`${lender}-refund-documents-toast`)
+      }
     }
-    localStorage.setItem('payout_done', JSON.stringify(payoutDone))
     //eslint-disable-next-line
-  }, [refunds, payoutDone])
+  }, [refunds])
   return (
     <div className="grid gap-5">
       {refunds.map((refund, index) => (

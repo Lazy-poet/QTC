@@ -277,7 +277,7 @@ const RefundSection = ({
 
       <div className={`w-full`}>
         <p
-          className={`mb-2 inline-block text-lg font-bold ${!firstEvents.refunds && !refund.documents?.length ? 'text-red-600 dark:text-red-500' : 'text-gray-900 dark:text-white'}`}
+          className={`mb-2 inline-block text-lg font-bold ${!refund?.firstEvent?.documents && !refund.documents?.length ? 'text-red-600 dark:text-red-500' : 'text-gray-900 dark:text-white'}`}
         >
           Upload Offer Letter(s)
         </p>

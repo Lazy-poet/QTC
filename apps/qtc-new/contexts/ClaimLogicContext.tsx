@@ -159,17 +159,15 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
       return
     }
     setTimeout(() => {
-      if (props.joinedWithQR) return
-      const nextStep = getNextStep()
-      setStep(nextStep === STEP.EMAIL_VERIFICATION ? nextStep - 1 : nextStep) // go back to contacts page on refresh if next step is email verification page'
-      setStartClaim(nextStep > STEP.INIT)
-      setTimeout(
-        () => {
-          setShowBackdrop(false)
-          enableScroll()
-        },
-        nextStep === STEP.INIT ? 0 : 10
-      )
+      if (!props.joinedWithQR) {
+        const nextStep = getNextStep() === STEP.EMAIL_VERIFICATION ? getNextStep() - 1 : getNextStep()
+        setStep(nextStep) // go back to contacts page on refresh if next step is email verification page'
+        setStartClaim(nextStep > STEP.INIT)
+      }
+      setTimeout(() => {
+        setShowBackdrop(false)
+        enableScroll()
+      }, 0)
     }, 0)
 
     //eslint-disable-next-line

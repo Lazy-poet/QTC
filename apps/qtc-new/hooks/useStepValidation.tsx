@@ -98,6 +98,12 @@ const useStepValidation = () => {
     }))
     //eslint-disable-next-line
   }, [should_proceed[STEP.REFUNDS]])
+  useEffect(() => {
+    if (payoutDone) {
+      toast.dismiss(`payout-done-toast`)
+    }
+    localStorage.setItem('payout_done', JSON.stringify(payoutDone))
+  }, [payoutDone])
 
   useEffect(() => {
     setStepValid(prevState => ({ ...prevState, [STEP.EMAIL_VERIFICATION]: userData.email_verified }))
