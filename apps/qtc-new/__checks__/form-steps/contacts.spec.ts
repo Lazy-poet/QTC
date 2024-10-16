@@ -20,7 +20,7 @@ async function scrollToBottom(page: Page) {
 }
 
 test('QTC Form Step - Great News Muhammad !', async ({ page }) => {
-  const targetUrl = process.env.NEXT_PUBLIC_VERCEL_URL || APP_URL
+  const targetUrl = APP_URL
   // Navigate to the target URL
   const response = await page.goto(targetUrl)
 

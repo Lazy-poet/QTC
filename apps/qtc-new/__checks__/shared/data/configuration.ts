@@ -1,4 +1,6 @@
-export const APP_URL = 'https://quicktaxclaims.co.uk'
+const url = process.env.NEXT_PUBLIC_VERCEL_URL
+
+export const APP_URL = url ? `https://${url.replace('https://', '')}` : 'https://quicktaxclaims.co.uk'
 
 export const FORM_DATA = {
   firstname: 'Muhammad',

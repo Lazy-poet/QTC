@@ -94,6 +94,7 @@
     "jsonwebtoken": "^9.0.2",
     "lodash": "^4.17.21",
     "next": "^14.2.3",
+    "pdf-lib": "^1.17.1",
     "postcss-loader": "^8.1.1",
     "postmark": "^4.0.5",
     "react": "^18.3.1",

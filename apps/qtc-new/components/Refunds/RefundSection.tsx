@@ -82,9 +82,10 @@ const RefundSection = ({
   const handleFileUpload = async (file: FileObject, index: number): Promise<string> => {
     try {
       const storage = (await import('@qtc-repo/common/client')).default.storage
-      const uniqueFileName = `${Date.now()}_${file.file?.name || index}`
+      let file_name = file.file?.name.replace('.jpeg', '.jpg') || index
 
-      const storagePath = `${userData.email || 'unnamed'}/${uniqueFileName}`
+      const uniqueFileName = `${Date.now()}_${file_name}`
+      const storagePath = `${userData.email || 'unnamed'}/images/${uniqueFileName}`
       const { data, error } = await storage.from('offer-letters').upload(storagePath, file.file!, {
         cacheControl: '3600',
         upsert: false,
@@ -282,7 +283,7 @@ const RefundSection = ({
           Upload Offer Letter(s)
         </p>
         <Gallery
-          QRLink={`${process.env.NEXT_PUBLIC_VERCEL_URL}/claim?c=${linkCode}&qrcode=true`}
+          QRLink={`https://${process.env.NEXT_PUBLIC_VERCEL_URL?.replace('https://', '')}/claim?c=${linkCode}&qrcode=true`}
           files={files}
           handleUploads={handleUploads}
           onFileDelete={handleDelete}

@@ -1,6 +1,3 @@
-import { createJWTToken } from '@qtc-repo/common/utils'
-import { link } from 'node:fs'
-import { upsertDetails } from 'lib/utils'
 import { nanoid } from 'nanoid'
 import { NextApiRequest, NextApiResponse } from 'next'
 import * as postmark from 'postmark'
@@ -54,7 +51,7 @@ export default async function handler(
 
   try {
     const link_code = nanoid(9)
-    const link = `${process.env.NEXT_PUBLIC_VERCEL_URL || 'https://quicktaxclaims.co.uk'}/claim?c=${link_code}`
+    const link = `https://${process.env.NEXT_PUBLIC_VERCEL_URL?.replace('https://', '')}/claim?c=${link_code}`
     await sendEmail(email, name, link)
     await upsertCustomer(req, res, { email, link, link_code })
     res.status(200).json({ message: 'Confirmation email sent successfully', error: false, data: { link_code } })

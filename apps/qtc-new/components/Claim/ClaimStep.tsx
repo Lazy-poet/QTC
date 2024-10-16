@@ -491,12 +491,25 @@ const ClaimStep = ({ children, step }: Props) => {
             const tax_deduction = (+prev_data['tax_deduction'] + +normalizeAmount(refund.tax_deduction)).toFixed(2)
             const gross = (+tax_deduction / 0.2).toFixed(2)
             const net = (+gross - +tax_deduction).toFixed(2)
-
+            let pdf_url = ''
+            const pdfResp = await (
+              await fetch('/api/generate-pdf', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ email: userData.email, images: refund.documents }),
+              })
+            ).json()
+            if (!pdfResp.error && pdfResp.data) {
+              pdf_url = pdfResp.data.url
+            }
             refunds_summary[lender_year] = {
               amount,
               tax_deduction,
               gross,
               net,
+              pdf_url,
             }
           }
 
