@@ -9,7 +9,7 @@ const cspHeader = `
     default-src 'self';
     script-src 'self' 'unsafe-eval' 'unsafe-inline';
     style-src 'self' 'unsafe-inline';
-    connect-src 'self' https: data:;
+    connect-src 'self' https: wss: data:;
     img-src 'self' blob: https: data:;
     font-src 'self';
     object-src 'self' data:;

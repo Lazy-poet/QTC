@@ -22,7 +22,7 @@ import {
 import { isValid } from 'postcode'
 import dynamic from 'next/dynamic'
 import { upsertDetails } from '../../lib/utils'
-import { useSocketContext } from '@/contexts/SocketContext'
+import { useRealtimeContext } from '@/contexts/RealtimeContext'
 type Props = {
   children: React.ReactNode
   step: STEP
@@ -76,7 +76,7 @@ const ClaimStep = ({ children, step }: Props) => {
     summaryConfirmed,
     setNextBtnClicked,
   } = useSystemValues()
-  const { clickButton } = useSocketContext()
+  const { clickButton } = useRealtimeContext()
   const [recalibrate, setRecalibrate] = useState(false)
 
   // FUNCTION TO BE REVIEWED AND TESTED

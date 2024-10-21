@@ -8,7 +8,7 @@ import getConfig from 'next/config'
 
 import PasswordProtectionWrapper from '@/components/PasswordProtectionWrapper'
 import { ClaimLogicProvider } from '@/contexts/ClaimLogicContext'
-import { SocketProvider } from '@/contexts/SocketContext'
+import { RealtimeProvider } from '@/contexts/RealtimeContext'
 import dynamic from 'next/dynamic'
 import { PageProps } from '@qtc-repo/common/constants'
 const Toaster = dynamic(() => import('sonner').then(mod => mod.Toaster))
@@ -26,7 +26,7 @@ export default function App({ Component, pageProps }: AppProps<PageProps>) {
   }, [domain])
   return (
     <ValueProvider props={pageProps}>
-      <SocketProvider>
+      <RealtimeProvider>
         <ThemeProvider>
           <PasswordProtectionWrapper>
             <ClaimLogicProvider props={pageProps}>
@@ -44,7 +44,7 @@ export default function App({ Component, pageProps }: AppProps<PageProps>) {
             </ClaimLogicProvider>
           </PasswordProtectionWrapper>
         </ThemeProvider>
-      </SocketProvider>
+      </RealtimeProvider>
     </ValueProvider>
   )
 }

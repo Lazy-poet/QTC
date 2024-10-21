@@ -1,13 +1,13 @@
 import { useEffect, useState, createContext, FC, Dispatch, SetStateAction, useCallback, useTransition } from 'react'
 import { useRouter } from 'next/router'
 import { useSystemValues } from '@/contexts/ValueContext'
-import { DBData, STEP, UserData, REFUNDS, PageProps, EmploymentStatus } from '@qtc-repo/common/constants'
+import { DBData, STEP, UserData, REFUNDS, PageProps, EmploymentStatus, ToastError } from '@qtc-repo/common/constants'
 import { useEmailValidator } from '@qtc-repo/common/hooks/useEmailValidator'
-import { disableScroll, enableScroll, getBase64Image } from '@qtc-repo/common/utils'
-import { upsertDetails } from '../lib/utils'
+import { disableScroll, enableScroll, getBase64Image, toast } from '@qtc-repo/common/utils'
+import { upsertDetails, verifyEmail } from '../lib/utils'
 import { parse } from 'postcode'
 import { isMobile, isTablet, mobileModel, mobileVendor } from 'react-device-detect'
-import { SocketDataType, useSocketContext } from './SocketContext'
+import { RealtimeDataType, useRealtimeContext } from './RealtimeContext'
 import useDeepCompareEffect from '@/hooks/useDeepCompareEffect'
 import { Url } from 'next/dist/shared/lib/router/router'
 
@@ -66,7 +66,8 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
     setReady,
   } = useSystemValues()
   const { ValidateEmail } = useEmailValidator()
-  const { joinRoom, socket, sendData, isEmitting, setIsEmitting, onQRScanned, verifyEmail } = useSocketContext()
+  const { joinRoom, channel, sendData, isEmitting, setIsEmitting, onQRScanned, removeChannel } = useRealtimeContext()
+
   const router = useRouter()
   useEffect(() => {
     setStep(props.initStep)
@@ -143,7 +144,10 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
       if (props.link_code && props.data) {
         await getPrevData(props.data)
         setDetailsChecked(true)
-        await upsertDetails({ link_code: props.link_code, user_ip: userIp })
+        await upsertDetails({
+          link_code: props.link_code,
+          user_ip: userIp,
+        })
       }
       setInit(false)
     })()
@@ -174,23 +178,30 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
   }, [init])
 
   useEffect(() => {
-    if (init) return
+    if (init || !channel || !linkCode) return
     if (props.joinedWithQR) {
       setTimeout(onQRScanned, 600)
     }
 
     if (props.shouldVerifyEmail) {
-      setTimeout(verifyEmail, 600)
+      setTimeout(async () => {
+        const { error } = await verifyEmail(linkCode)
+        if (!error) {
+          toast(ToastError.CUSTOM, 'Email verification successful', 'email-verification-toast', 'success', {
+            duration: 3000,
+          })
+        }
+      }, 600)
     }
-  }, [init, linkCode, socket])
+  }, [init, linkCode, channel])
 
   useDeepCompareEffect(() => {
-    if (!linkCode || !socket?.connected) return
+    if (!linkCode || !channel) return
     if (isEmitting) {
       setIsEmitting(false)
     } else if (refunds.length) {
       process.env.NODE_ENV === 'development' && console.log('STEP 1----- should send data', refunds)
-      sendData(SocketDataType.REFUNDS, refunds)
+      sendData(RealtimeDataType.REFUNDS, refunds)
       void upsertDetails({ link_code: linkCode, refunds_breakdown: refunds })
     }
   }, [refunds, linkCode])
@@ -201,7 +212,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
     }
   }, [props.data])
   useEffect(() => {
-    sendData(SocketDataType.REFUNDS_CHECKBOX, payoutDone)
+    sendData(RealtimeDataType.REFUNDS_CHECKBOX, payoutDone)
   }, [payoutDone])
 
   useEffect(() => {
@@ -212,10 +223,11 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
   }, [JSON.stringify(stepValid)])
 
   useEffect(() => {
-    if (linkCode && socket) {
-      if (!socket.connected) joinRoom(linkCode as string)
+    if (linkCode && !init && !channel) {
+      joinRoom(linkCode as string)
     }
-  }, [linkCode, socket, init])
+    return removeChannel
+  }, [linkCode, channel, init])
 
   const [routeLoading, setRouteLoading] = useState(false)
   const [transitionLoading, startTransition] = useTransition()

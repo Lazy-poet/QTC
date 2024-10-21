@@ -14,3 +14,16 @@ export const upsertDetails = async (details: Record<string, any>): Promise<{ dat
     })
   ).json()
 }
+export const verifyEmail = async (link_code: string): Promise<{ message: string; error: any }> => {
+  if (!link_code) {
+    return { message: 'Link code required', error: true }
+  }
+  return (
+    await fetch(`/api/verify-email?c=${link_code}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    })
+  ).json()
+}

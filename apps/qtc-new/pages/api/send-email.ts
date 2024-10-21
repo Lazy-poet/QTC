@@ -30,7 +30,6 @@ async function sendEmail(email: string, name: string, link: string, retryCount =
       })
       return sendEmail(email, name, link, retryCount + 1)
     }
-    //TODO: shorten token link
     throw error
   }
 }
