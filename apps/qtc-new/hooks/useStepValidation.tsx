@@ -80,7 +80,7 @@ const useStepValidation = () => {
 
   useEffect(() => {
     setStepValid(prev => ({ ...prev, [STEP.EARNINGS]: should_proceed[STEP.EARNINGS] }))
-    setStepValid(prev => ({ ...prev, [STEP.EARNINGS]: should_proceed[STEP.EARNINGS] }))
+    setFieldValid(prev => ({ ...prev, [STEP.EARNINGS]: should_proceed[STEP.EARNINGS] }))
 
     //eslint-disable-next-line
   }, [should_proceed[STEP.EARNINGS]])
@@ -105,9 +105,6 @@ const useStepValidation = () => {
     localStorage.setItem('payout_done', JSON.stringify(payoutDone))
   }, [payoutDone])
 
-  useEffect(() => {
-    setStepValid(prevState => ({ ...prevState, [STEP.EMAIL_VERIFICATION]: userData.email_verified }))
-  }, [userData])
   return { handleDOBFieldError }
 }
 

@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react'
-import InputHelper from '@qtc-repo/ui/components/Form/InputHelper'
+import InputHelper from '../Form/InputHelper'
 import { SelectChangeEvent } from '@mui/material/Select'
 import { DatePickerProps } from './type'
 import dynamic from 'next/dynamic'
+import MuiSelect from '../Select/MuiSelect'
 
 const MobileDateField = dynamic(() => import('./MobileDateField'), { ssr: true })
-
-const MuiSelect = dynamic(() => import('../Select/MuiSelect'), { ssr: true })
 
 const DatePicker = ({
   onChange,

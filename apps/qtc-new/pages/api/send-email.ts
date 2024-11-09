@@ -52,8 +52,8 @@ export default async function handler(
     const link_code = nanoid(9)
     const link = `https://${process.env.NEXT_PUBLIC_VERCEL_URL?.replace('https://', '')}/claim?c=${link_code}`
     await sendEmail(email, name, link)
-    await upsertCustomer(req, res, { email, link, link_code })
-    res.status(200).json({ message: 'Confirmation email sent successfully', error: false, data: { link_code } })
+    const { data } = await upsertCustomer(req, res, { email, link, link_code })
+    res.status(200).json({ message: 'Confirmation email sent successfully', error: false, data })
   } catch (error: any) {
     console.error('Error sending email:', error)
     res.status(500).json({ message: error.message, error: true })

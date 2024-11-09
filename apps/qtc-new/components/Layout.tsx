@@ -8,6 +8,7 @@ import { createTheme, ThemeProvider } from '@mui/material'
 import { useThemeContext } from '@qtc-repo/common/contexts/ThemeContext'
 import Main from '@qtc-repo/ui/components/Layout/Main'
 import { useEffect } from 'react'
+import FontWrapper from '@qtc-repo/ui/components/FontWrapper'
 
 const muiTheme = createTheme({
   typography: {
@@ -32,7 +33,6 @@ const Layout = ({ children, ...customMeta }: LayoutProps) => {
   const router = useRouter()
   const { asPath, pathname } = router
   const { name, url, title, description, socialPreview } = publicRuntimeConfig.site
-
   const showHeader = !pathname.startsWith('/claim')
   const meta = {
     name,
@@ -46,17 +46,9 @@ const Layout = ({ children, ...customMeta }: LayoutProps) => {
 
   const { step } = useSystemValues()
 
-  useEffect(() => {
-    document.documentElement.style.fontFamily = font.style.fontFamily
-  }, [])
-
   return (
     <div className={`flex min-h-screen w-full flex-col justify-start`}>
-      <style jsx>{`
-        * {
-          font-family: ${font.style.fontFamily};
-        }
-      `}</style>
+      <FontWrapper />
       <Head>
         <link rel="icon" href="/images/favicon120.png" key="favicon" />
         <link rel="canonical" href={`${url}${asPath}`} key="canonical" />

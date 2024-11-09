@@ -8,14 +8,6 @@ import RadioGroup from '@qtc-repo/ui/components/Radio/RadioGroup'
 import { clickDomBtn, scrollToTop } from '@qtc-repo/common/utils'
 
 const Income = () => {
-  const { userData, firstEvents, setStepValid } = useSystemValues()
-
-  const should_proceed = !!userData.earnings?.length
-  useEffect(() => {
-    setStepValid(prev => ({ ...prev, [STEP.EARNINGS]: should_proceed }))
-    //eslint-disable-next-line
-  }, [should_proceed])
-
   return (
     <div className="grid gap-[40px] sm:grid-cols-2">
       <EarningsSection />

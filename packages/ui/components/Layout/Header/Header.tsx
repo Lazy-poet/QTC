@@ -2,6 +2,7 @@ import { THEME } from '@qtc-repo/common/contexts/ThemeContext'
 import Flag from '../../../../assets/images/union-flag.svg'
 import Logo from 'qtc-new/components/Logo'
 import Image from 'next/image'
+import ClerkAuth from '../../ClerkAuth/ClerkAuth'
 
 const Header = ({ theme }: { theme: THEME }) => {
   return (
@@ -9,8 +10,9 @@ const Header = ({ theme }: { theme: THEME }) => {
       <nav className="mx-auto max-w-screen-xl border-gray-200 px-4 py-6 md:px-20 ">
         <div className="mx-auto flex max-w-screen-xl flex-wrap items-center justify-between gap-2">
           <Logo dark={theme === THEME.LIGHT} />
-          <div className=" flex justify-end">
+          <div className=" flex items-center justify-end gap-2">
             <Image className="max-h-full w-10 md:w-12" src={Flag} alt="uk logo" />
+            <ClerkAuth />
           </div>
         </div>
       </nav>

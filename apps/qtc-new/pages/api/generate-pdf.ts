@@ -39,9 +39,7 @@ const createPDF = async (req: NextApiRequest, res: NextApiResponse) => {
     for (let i = 0; i < images.length; i++) {
       let imageUrl = images[i]
       const pageNumberText = `${i + 1}`
-      console.log('fettching image')
       const response = await axios.get<ArrayBuffer>(imageUrl, { responseType: 'arraybuffer' })
-      console.log('image fetched', imageUrl)
       const imageBytes = response.data
 
       // Embed the image into the PDF

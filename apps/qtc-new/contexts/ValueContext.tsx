@@ -1,24 +1,61 @@
 import { PageProps, STEP } from '@qtc-repo/common/constants'
 import { SharedValue, SharedValueProvider, useSystemValues as useValues } from '@qtc-repo/common/contexts/SharedContext'
-import { createContext, Dispatch, SetStateAction, useContext, useEffect, useState } from 'react'
+import { createContext, Dispatch, SetStateAction, useCallback, useContext, useEffect, useState } from 'react'
 
 interface Value {
   emailVerificationSent: boolean
   setEmailVerificationSent: Dispatch<SetStateAction<boolean>>
+  sendConfirmationEmail: () => Promise<boolean | undefined>
 }
 
-const ValueContext = createContext({} as Value & Partial<SharedValue>)
+const ValueContext = createContext({} as Value & SharedValue)
 
-export const ValueProvider = ({ props, children }: React.PropsWithChildren & { props: PageProps }) => {
+const ValueProvider = ({ props, children }: React.PropsWithChildren & { props: PageProps }) => {
   const [emailVerificationSent, setEmailVerificationSent] = useState(false)
+  const values = useValues()
+  const { userData, setLinkCode } = values
+  const email = userData.email
+
+  const sendConfirmationEmail = useCallback(async () => {
+    try {
+      const response = await fetch('/api/send-email', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email, name: userData.firstName }),
+      })
+
+      if (!response.ok) {
+        return false
+      }
+      const { data } = await response.json()
+      if (data?.link_code) {
+        setLinkCode(data.link_code)
+      }
+      setEmailVerificationSent(true)
+      return true
+    } catch (error) {
+      console.error('Error:', error)
+    }
+  }, [email])
   return (
-    <ValueContext.Provider value={{ emailVerificationSent, setEmailVerificationSent }}>
-      <SharedValueProvider props={props}>{children}</SharedValueProvider>
+    <ValueContext.Provider
+      value={{ ...values, emailVerificationSent, setEmailVerificationSent, sendConfirmationEmail }}
+    >
+      {children}
     </ValueContext.Provider>
   )
 }
 
+export const ValueProviderWrapper = ({ props, children }: React.PropsWithChildren & { props: PageProps }) => {
+  return (
+    <SharedValueProvider props={props}>
+      <ValueProvider props={props}>{children}</ValueProvider>
+    </SharedValueProvider>
+  )
+}
+
 export const useSystemValues = () => ({
-  ...useValues(),
   ...useContext(ValueContext),
 })

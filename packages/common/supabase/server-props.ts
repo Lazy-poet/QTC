@@ -1,8 +1,8 @@
 import { createServerClient, type CookieOptions, serialize } from '@supabase/ssr'
 import { type GetServerSidePropsContext } from 'next'
 
-export function createClient(context: GetServerSidePropsContext) {
-  return createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_SERVICE_KEY!, {
+export function createClient(context: GetServerSidePropsContext, token?: string) {
+  return createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
     cookies: {
       get(name: string) {
         return context.req.cookies[name]
@@ -14,5 +14,12 @@ export function createClient(context: GetServerSidePropsContext) {
         context.res.setHeader('Set-Cookie', serialize(name, '', options))
       },
     },
+    ...(token && {
+      global: {
+        headers: {
+          Authorization: token ? `Bearer ${token}` : '',
+        },
+      },
+    }),
   })
 }

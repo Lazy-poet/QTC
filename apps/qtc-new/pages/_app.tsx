@@ -1,11 +1,10 @@
 import '@qtc-repo/ui/styles/globals.css'
-
 import type { AppProps } from 'next/app'
-import { ValueProvider } from '@/contexts/ValueContext'
+import { ValueProviderWrapper } from '@/contexts/ValueContext'
 import { ThemeProvider } from '@qtc-repo/common/contexts/ThemeContext'
 import { useEffect } from 'react'
 import getConfig from 'next/config'
-
+import { ClerkProvider } from '@clerk/nextjs'
 import PasswordProtectionWrapper from '@/components/PasswordProtectionWrapper'
 import { ClaimLogicProvider } from '@/contexts/ClaimLogicContext'
 import { RealtimeProvider } from '@/contexts/RealtimeContext'
@@ -25,26 +24,28 @@ export default function App({ Component, pageProps }: AppProps<PageProps>) {
     } catch {}
   }, [domain])
   return (
-    <ValueProvider props={pageProps}>
-      <RealtimeProvider>
-        <ThemeProvider>
-          <PasswordProtectionWrapper>
-            <ClaimLogicProvider props={pageProps}>
-              <Component {...pageProps} />
-              <Toaster
-                richColors
-                position="bottom-right"
-                visibleToasts={5}
-                toastOptions={{
-                  classNames: {
-                    title: 'font-sans text-sm',
-                  },
-                }}
-              />
-            </ClaimLogicProvider>
-          </PasswordProtectionWrapper>
-        </ThemeProvider>
-      </RealtimeProvider>
-    </ValueProvider>
+    <ClerkProvider afterSignOutUrl={'/?signout=true'}>
+      <ValueProviderWrapper props={pageProps}>
+        <RealtimeProvider>
+          <ThemeProvider>
+            <PasswordProtectionWrapper>
+              <ClaimLogicProvider props={pageProps}>
+                <Component {...pageProps} />
+                <Toaster
+                  richColors
+                  position="bottom-right"
+                  visibleToasts={5}
+                  toastOptions={{
+                    classNames: {
+                      title: 'font-sans text-sm',
+                    },
+                  }}
+                />
+              </ClaimLogicProvider>
+            </PasswordProtectionWrapper>
+          </ThemeProvider>
+        </RealtimeProvider>
+      </ValueProviderWrapper>
+    </ClerkProvider>
   )
 }

@@ -1,3 +1,4 @@
+import ClerkAuth from '../ClerkAuth/ClerkAuth'
 export type Props = {
   /**
    * Integer value indicating progress of the bar (in percent)
@@ -42,8 +43,8 @@ const ProgressBar = ({ hide, value, goToPrevStep }: Props) => {
               </svg>
               Back
             </button>
-
-            <span className="ml-auto text-sm font-bold text-gray-900 dark:text-white">{clampValue()}% completed</span>
+            <span className="text-sm font-bold text-gray-900 dark:text-white">{clampValue()}% completed</span>
+            <ClerkAuth />
           </div>
           <div className="my-4 h-2.5 w-full rounded-full bg-gray-200 dark:bg-gray-700 md:my-5" role="progressbar">
             <div

@@ -1,4 +1,6 @@
-import { DBData } from '@qtc-repo/common/constants'
+import { DBData, EmploymentStatus, REFUNDS, STEP } from '@qtc-repo/common/constants'
+import { parseDataAsArray, validateEmail, validateRefund } from '@qtc-repo/common/utils'
+const isNino = require('is-national-insurance-number')
 
 export const upsertDetails = async (details: Record<string, any>): Promise<{ data: DBData | null; error: any }> => {
   if (!(details.email || details.link_code)) {
@@ -26,4 +28,38 @@ export const verifyEmail = async (link_code: string): Promise<{ message: string;
       },
     })
   ).json()
+}
+
+export const getInitStepFromServerData = (record: DBData) => {
+  let initStep = STEP.INIT
+  const should_proceed = {
+    [STEP.INIT]: !!record.employment_status,
+    [STEP.EMPLOYMENT_STATUS]: !!record.employment_status,
+    [STEP.EARNINGS]: record.employment_status === EmploymentStatus.UNEMPLOYED || !!record.earnings?.length,
+    [STEP.CONTACT]:
+      record.firstName?.length > 1 &&
+      record.lastName?.length > 1 &&
+      record.phone?.length === 11 &&
+      record.phone?.startsWith('07') &&
+      !!record.email &&
+      validateEmail(record.email),
+    [STEP.REFUNDS]: parseDataAsArray(record.refunds_breakdown)?.every((refund: REFUNDS[number]) =>
+      validateRefund(refund)
+    ),
+    [STEP.ADDRESS]: !!record.address,
+    [STEP.INSURANCE]: !!(record.insurance && isNino(record.insurance?.replace(/-/g, ''))),
+    [STEP.SIGNATURE]: !!record.signatureUrl,
+    [STEP.DOB]: !!record.birthdate_str,
+  } as Record<STEP, any>
+  const stepsArr = Object.keys(STEP)
+    .filter(v => !isNaN(Number(v)))
+    .map(k => +k)
+    .sort((a, b) => a - b) as STEP[]
+  for (const key of stepsArr) {
+    if (key in should_proceed && !should_proceed[key as STEP]) {
+      initStep = key
+      break
+    }
+  }
+  return initStep
 }

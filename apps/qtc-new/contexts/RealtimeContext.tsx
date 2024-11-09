@@ -13,11 +13,10 @@ import { useSystemValues } from './ValueContext'
 import { debounce, isEqual } from 'lodash'
 import { clickDomBtn, normalizeAmount, toast } from '@qtc-repo/common/utils'
 import { REFUNDS, ToastError } from '@qtc-repo/common/constants'
-import { useRouter } from 'next/router'
-import { createClient } from '@qtc-repo/common/supabase/component'
 import { RealtimeChannel, REALTIME_CHANNEL_STATES } from '@supabase/supabase-js'
+import useSupabaseClerkClient from '@/hooks/useSupabaseClerkClient'
 
-interface RealtimeContextType {
+export interface RealtimeContextType {
   channel: RealtimeChannel | null
   receivedData: any
   sendData: (type: RealtimeDataType, data: any) => void
@@ -34,16 +33,14 @@ export enum RealtimeDataType {
   REFUNDS_CHECKBOX,
 }
 
-const RealtimeContext = createContext<RealtimeContextType | undefined>(undefined)
-
-const supabase = createClient()
+export const RealtimeContext = createContext<RealtimeContextType | undefined>(undefined)
 
 export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
   const { linkCode, setRefunds, setPayoutDone, payoutDone, refunds, step, pageProps } = useSystemValues()
   const [isEmitting, setIsEmitting] = useState(false)
   const refundsRef = useRef(refunds)
-  const router = useRouter()
   const [channel, setChannel] = useState<RealtimeChannel | null>(null)
+  const supabase = useSupabaseClerkClient();
 
   const removeChannel = () => {
     if (

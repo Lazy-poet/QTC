@@ -2,9 +2,8 @@ import { Spinner } from 'flowbite-react'
 import dynamic from 'next/dynamic'
 import { useEffect } from 'react'
 import Layout from '@/components/Layout'
-import { useRouter } from 'next/router'
 import { PageProps, STEP } from '@qtc-repo/common/constants'
-import { useClaimLogic } from '@/hooks/useClaimLogic'
+import { useClaimLogicContext } from '@/contexts/ClaimLogicContext'
 import { useSystemValues } from '@/contexts/ValueContext'
 
 const Claim = dynamic(() => import('@/components/Claim/Claim'), {
@@ -16,10 +15,11 @@ const Claim = dynamic(() => import('@/components/Claim/Claim'), {
 })
 const ClaimPage = (props: PageProps) => {
   const { step } = useSystemValues()
-  const { setStartClaim, routeLoading } = useClaimLogic()
+  const { setStartClaim, routeLoading } = useClaimLogicContext()
   useEffect(() => {
     setStartClaim(true)
   }, [])
+
   if (step === STEP.INIT) return null
   return (
     <>
@@ -36,6 +36,6 @@ const ClaimPage = (props: PageProps) => {
   )
 }
 
-export { getServerSideProps } from './index'
+export { getServerSideProps } from '.'
 
 export default ClaimPage

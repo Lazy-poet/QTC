@@ -124,13 +124,17 @@ input:not([type="checkbox"], [type="radio"])::placeholder {
     -webkit-text-fill-color: #f05252 !important;
     opacity: 1 !important;
 }
+.cl-formFieldInput {
+    border-radius: 2px;
+    font-size: 13px;
+}
 
-.dark input:not([type="checkbox"], [type="radio"]) {
+.dark input:not([type="checkbox"], [type="radio"], .cl-formFieldInput) {
     -webkit-text-fill-color: #9ca3af !important;
     -webkit-box-shadow: 0 0 0 40px #374151 inset !important;
 }
 
-input:focus:not([type="checkbox"], [type="radio"], .custom-react-select__input),
+input:focus:not([type="checkbox"], [type="radio"], .custom-react-select__input, .cl-formFieldInput),
 select:focus,
 .success input:focus:not([type="checkbox"], [type="radio"]),
 .success select:focus,
@@ -215,7 +219,7 @@ select:focus+.form-icon {
     color: #ffffff;
 }
 
-.dark input:focus:not([type="checkbox"], [type="radio"], .custom-react-select__input),
+.dark input:focus:not([type="checkbox"], [type="radio"], .custom-react-select__input, .cl-formFieldInput),
 .dark select:focus,
 .dark .mui-select .MuiInputBase-root:focus,
 .dark .success input:focus:not([type="checkbox"], [type="radio"]),

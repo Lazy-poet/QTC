@@ -251,3 +251,14 @@ export const calculateTaxDeduction = (value: string) => {
   const claim = Number(value) * 0.0952
   return claim.toFixed(2)
 }
+
+export const parseDataAsArray = (data: any) => {
+  try {
+    if (typeof data !== 'string') return data
+    const parsedData = JSON.parse(data)
+    return Array.isArray(parsedData) ? parsedData : []
+  } catch (error) {
+    console.error(error)
+    return []
+  }
+}

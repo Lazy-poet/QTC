@@ -13,8 +13,6 @@ export const getTitle = (step: STEP, name?: string) => {
       return 'Your PPI refund(s)'
     case STEP.CONTACT:
       return `Your Details`
-    case STEP.EMAIL_VERIFICATION:
-      return `Verify your email`
     case STEP.DOB:
       return `Your date of birth`
     case STEP.ADDRESS:
@@ -99,8 +97,6 @@ export const getSubtitle = (step: STEP, onClick: any, user?: UserData) => {
       return 'Tell us about your employment status when you received your PPI refund(s)'
     case STEP.REFUNDS:
       return 'Select the year for each refund, then enter the total amount and tax deducted'
-    case STEP.EMAIL_VERIFICATION:
-      return ''
     case STEP.CONTACT:
       return (
         <span>
@@ -172,8 +168,6 @@ export const getNextButtonLabels = (step: STEP, name?: string) => {
   switch (step) {
     case STEP.SIGNATURE:
       return 'Submit'
-    case STEP.EMAIL_VERIFICATION:
-      return 'Verify email'
     default:
       return 'Continue'
   }
@@ -191,8 +185,6 @@ export const getNextButtonTimers = (step: STEP) => {
     case STEP.CONTACT:
       secsRemaining = 44
       break
-    case STEP.EMAIL_VERIFICATION:
-      secsRemaining = 0
       break
     case STEP.REFUNDS:
       secsRemaining = 38
@@ -264,8 +256,6 @@ export const getStepProgress = (step: STEP) => {
     case STEP.CONTACT:
       progress = 30
       break
-    case STEP.EMAIL_VERIFICATION:
-      progress = 38
       break
     case STEP.REFUNDS:
       progress = 40

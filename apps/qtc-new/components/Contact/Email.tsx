@@ -6,6 +6,7 @@ import { useSystemValues } from '@/contexts/ValueContext'
 import { validateEmail } from '@qtc-repo/common/utils'
 import { toast } from 'sonner'
 import { useEmailValidator } from '@qtc-repo/common/hooks/useEmailValidator'
+import { useUser } from '@clerk/nextjs'
 
 const Email = ({ offscreen }: { offscreen?: boolean }) => {
   const {
@@ -25,7 +26,7 @@ const Email = ({ offscreen }: { offscreen?: boolean }) => {
 
   const { insurance, signatureData, ...details } = data
   const valid = !!details.email && validateEmail(details.email) && !!emailValidation.isValid
-
+  const { user } = useUser()
   useEffect(() => {
     if (valid) {
       toast.dismiss(ToastError.EMAIL)
@@ -83,7 +84,7 @@ const Email = ({ offscreen }: { offscreen?: boolean }) => {
           setInputFocused({ ...inputFocused, email: false })
         }}
         loading={emailValidation.loading}
-        readOnly={data.email_verified}
+        readOnly={!!user}
       />
 
       {firstEvents.email || emailValidation.isValid || inputFocused.email ? (

@@ -84,7 +84,6 @@ export enum STEP {
   EMPLOYMENT_STATUS,
   EARNINGS,
   CONTACT,
-  EMAIL_VERIFICATION,
   REFUNDS,
   DOB,
   ADDRESS,
@@ -92,6 +91,7 @@ export enum STEP {
   SUMMARY,
   SIGNATURE,
   ALL_DONE,
+  LOGIN,
 }
 
 export enum ToastError {

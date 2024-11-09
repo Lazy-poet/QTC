@@ -20,7 +20,6 @@ import React, {
   Dispatch,
   RefObject,
   SetStateAction,
-  useCallback,
   useContext,
   useEffect,
   useRef,
@@ -28,6 +27,7 @@ import React, {
 } from 'react'
 import { getElementTop as getTop, scrollToTop, validateRefund } from '../utils'
 import useViewportSize from '../hooks/useViewportSize'
+import { useUser } from '@clerk/nextjs'
 
 const useValue = (props: PageProps) => {
   const router = useRouter()
@@ -155,7 +155,7 @@ const useValue = (props: PageProps) => {
   const [payoutDone, setPayoutDone] = useState(false)
   const [showBackdrop, setShowBackdrop] = useState(true)
   const [submittingClaims, setSubmittingClaims] = useState(false)
-
+  const { user, isSignedIn } = useUser()
   useEffect(() => {
     if (router.query) {
       let utmParams: any = {}
@@ -251,21 +251,18 @@ const useValue = (props: PageProps) => {
     }))
     localStorage.setItem('step_valid', JSON.stringify(stepValid))
   }
-
   const checkStepCompleteness = (step: STEP) => {
     switch (step) {
       case STEP.INIT:
-        return !!localStorage.getItem('usr_data') || !!router.query.c || ready
+        return !!localStorage.getItem('usr_data') || user || ready
       case STEP.EARNINGS:
-        return stepValid[STEP.EARNINGS]
+        return user && stepValid[STEP.EARNINGS]
       case STEP.EMPLOYMENT_STATUS:
-        return stepValid[STEP.EMPLOYMENT_STATUS]
-      case STEP.EMAIL_VERIFICATION:
-        return userData.email_verified
-      case STEP.REFUNDS:
-        return stepValid[STEP.REFUNDS]
+        return user && stepValid[STEP.EMPLOYMENT_STATUS]
       case STEP.CONTACT:
         return stepValid[STEP.CONTACT]
+      case STEP.REFUNDS:
+        return stepValid[STEP.REFUNDS]
       case STEP.ADDRESS:
         return stepValid[STEP.ADDRESS]
       case STEP.DOB:
@@ -279,14 +276,24 @@ const useValue = (props: PageProps) => {
   const getNextStep = () => {
     let i = step
     while (i < Object.keys(STEP).length * 0.5) {
-      if (
-        (i === STEP.EMPLOYMENT_STATUS && userData.employment_status === EmploymentStatus.UNEMPLOYED) ||
-        (step === STEP.EMAIL_VERIFICATION && userData.email_verified)
-      ) {
-        i++
-      } else if (!checkStepCompleteness(i)) {
+      if (i === STEP.EMPLOYMENT_STATUS) {
+        if (userData.employment_status === EmploymentStatus.UNEMPLOYED) {
+          i++
+          if (user) i++ // jump to contact step if authenticated
+          continue
+        }
+      }
+
+      if (i + 1 === STEP.CONTACT && (!user || !isSignedIn)) {
+        router.push('/signin')
+        i = STEP.LOGIN
+        break
+      } else {
+      }
+      if (!checkStepCompleteness(i)) {
         break
       }
+
       i++
     }
     return i
@@ -483,7 +490,6 @@ export interface SharedValue {
   setNextBtnClicked: Dispatch<SetStateAction<boolean>>
   pageProps: PageProps
 }
-
 export const SharedValueContext = createContext({} as SharedValue)
 
 export const SharedValueProvider = ({ children, props }: React.PropsWithChildren & { props: PageProps }) => {

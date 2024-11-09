@@ -11,7 +11,8 @@ import ClaimSkeleton, { ClaimFormSkeleton } from './Claim.skeleton'
 import { scrollToTop } from '@qtc-repo/common/utils'
 import EmailVerificaiton from '../steps/EmailVerificaiton'
 import { useRouter } from 'next/router'
-import { useClaimLogic } from '@/hooks/useClaimLogic'
+import { useClaimLogicContext } from '@/contexts/ClaimLogicContext'
+import TempDetails from '../TempDetails'
 
 const Contact = dynamic(() => import('../steps/Contact'), {
   loading: () => <ClaimFormSkeleton />,
@@ -49,7 +50,7 @@ const AllDone = dynamic(() => import('../steps/AllDone'), {
 
 const Claim = () => {
   const { step, currentStepHeight, showBackdrop } = useSystemValues()
-  const { goToPrevStep } = useClaimLogic()
+  const { goToPrevStep, goToNextStep } = useClaimLogicContext()
 
   useEffect(() => {
     // always scroll to top on step change
@@ -64,13 +65,18 @@ const Claim = () => {
         {showBackdrop ? (
           <ClaimSkeleton />
         ) : (
-          <div
+          <form
             style={{
               height: currentStepHeight,
             }}
             className="relative flex w-full overflow-hidden"
             data-testid="claim_steps"
+            onSubmit={e => {
+              e.preventDefault()
+              goToNextStep()
+            }}
           >
+            <TempDetails />
             <ClaimStep step={STEP.EMPLOYMENT_STATUS}>
               <Employment />
             </ClaimStep>
@@ -79,9 +85,6 @@ const Claim = () => {
             </ClaimStep>
             <ClaimStep step={STEP.CONTACT}>
               <Contact />
-            </ClaimStep>
-            <ClaimStep step={STEP.EMAIL_VERIFICATION}>
-              <EmailVerificaiton />
             </ClaimStep>
             <ClaimStep step={STEP.REFUNDS}>
               <Refunds />
@@ -104,7 +107,7 @@ const Claim = () => {
             <ClaimStep step={STEP.ALL_DONE}>
               <AllDone />
             </ClaimStep>
-          </div>
+          </form>
         )}
       </div>
     </ClaimWrapper>

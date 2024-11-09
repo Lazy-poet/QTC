@@ -4,42 +4,14 @@ import { ToastError } from '@qtc-repo/common/constants'
 import { useInterval } from '@qtc-repo/common/hooks/useInterval'
 import { toast } from '@qtc-repo/common/utils'
 import { NextButton } from '@qtc-repo/ui/components/Button'
+import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
 import React, { useCallback, useEffect, useState } from 'react'
-
-type Props = {}
 
 const EMAIL_RESEND_COUNTDOWN = 60
 const EmailVerificaiton = () => {
-  const { userData, emailVerificationSent, setEmailVerificationSent, setLinkCode } = useSystemValues()
+  const { userData, sendConfirmationEmail } = useSystemValues()
   const [loading, setLoading] = useState(false)
   const [countdown, setCountdown] = useState(0)
-  const email = userData.email
-  const sendConfirmationEmail = useCallback(async () => {
-    try {
-      const response = await fetch('/api/send-email', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ email, name: userData.firstName }),
-      })
-
-      if (!response.ok) {
-        return false
-      }
-      const { data } = await response.json()
-      if (data?.link_code) {
-        setLinkCode(data.link_code)
-      }
-      return true
-    } catch (error) {
-      console.error('Error:', error)
-    }
-  }, [email])
-
-  useEffect(() => {
-    if (emailVerificationSent) setEmailVerificationSent(false)
-  }, [userData.email])
 
   const startCountdown = useCallback(() => {
     setCountdown(EMAIL_RESEND_COUNTDOWN)
@@ -55,7 +27,6 @@ const EmailVerificaiton = () => {
   const handleClick = async () => {
     setLoading(true)
     await sendConfirmationEmail()
-    setEmailVerificationSent(true)
     toast(ToastError.CUSTOM, 'Email sent', 'email-sent-toast', 'success', { duration: 3000 })
     if (countdown === 0) {
       startCountdown()
@@ -66,32 +37,20 @@ const EmailVerificaiton = () => {
   return (
     <div className="flex w-full flex-col gap-10 sm:grid-cols-2">
       <div className="mx-auto max-w-screen-xl text-left text-lg font-normal text-gray-500 dark:text-gray-400">
-        {emailVerificationSent ? (
-          <span>
-            We have sent a verification link to you at{' '}
-            <span className="break-all font-semibold text-gray-900 dark:text-white">{userData?.email}</span>. Please
-            check your inbox and click the link to confirm your email address or click the button below to resend if you
-            have not received it.
-          </span>
-        ) : (
-          <span>
-            To continue with your claim process, we need to verify your email address.{' '}
-            <span className="mt-5 block">
-              Click the button below to receive a verification mail to the provided email address{' '}
-              <span className="font-semibold text-gray-900 dark:text-white">{userData?.email}</span> or go back to edit
-              if incorrect.
-            </span>
-          </span>
-        )}
+        <span>
+          A verification email been sent to{' '}
+          <span className="break-all font-semibold text-gray-900 dark:text-white">{userData?.email}</span>. Please click
+          on the link to continue.
+          <br />
+          <br />
+          Not received the email? Please check your spam folder or{' '}
+          <LinkText text="send the email again" onClick={handleClick} disabled={countdown > 0} />
+        </span>
       </div>
       <NextButton
         loading={loading}
         loadingText="Please wait..."
-        label={
-          emailVerificationSent
-            ? `Resend verification mail ${countdown > 0 ? `in 0:${countdown.toString().padStart(2, '0')}s` : ''}`
-            : 'Send verification mail'
-        }
+        label={`Resend verification mail ${countdown > 0 ? `in 0:${countdown.toString().padStart(2, '0')}s` : ''}`}
         secure={false}
         id={`btnNext-emailVerificaiton`}
         showArrow={false}

@@ -1,4 +1,4 @@
-import { ChangeEvent, FocusEvent, useEffect, useRef, useState } from 'react'
+import { ChangeEvent, FocusEvent, useCallback, useEffect, useRef, useState } from 'react'
 import { SelectChangeEvent } from '@mui/material/Select'
 import { useSystemValues } from '@/contexts/ValueContext'
 import { isValid, parse } from 'postcode'
@@ -207,31 +207,34 @@ const Address = ({ offscreen = false }: { offscreen?: boolean }) => {
 
   //   // eslint-disable-next-line react-hooks/exhaustive-deps
   // }, [data.address, isAddressValid, addressList]);
-  const searchAddressByPostcode = (e: string) => {
-    if (!e || !isValid(e)) {
-      return
-    }
-    const endpoint = `https://api.ideal-postcodes.co.uk/v1/autocomplete/addresses?api_key=ak_ku4e95aqGky1uIIQZMefHVykARiTn&q=${e}`
-    setFetchingAddresses(true)
-    fetch(endpoint, { method: 'GET', redirect: 'follow' })
-      .then(response => response.json())
-      .then(res => {
-        if (res.result && res.result.hits) {
-          setAddressList(res.result.hits)
-          currentAddressListPostCode.current = e
-        } else {
-          setAddressList([])
-        }
-      })
-      .catch(error => console.log('error', error.message))
-      .finally(() => {
-        setFetchingAddresses(false)
-      })
-  }
+  const searchAddressByPostcode = useCallback(
+    (e: string) => {
+      if (!e || !isValid(e)) {
+        return
+      }
+      const endpoint = `https://api.ideal-postcodes.co.uk/v1/autocomplete/addresses?api_key=ak_ku4e95aqGky1uIIQZMefHVykARiTn&q=${e}`
+      setFetchingAddresses(true)
+      fetch(endpoint, { method: 'GET', redirect: 'follow' })
+        .then(response => response.json())
+        .then(res => {
+          if (res.result && res.result.hits) {
+            setAddressList(res.result.hits)
+            currentAddressListPostCode.current = e
+          } else {
+            setAddressList([])
+          }
+        })
+        .catch(error => console.log('error', error.message))
+        .finally(() => {
+          setFetchingAddresses(false)
+        })
+    },
+    [data.postCode]
+  )
 
   useEffect(() => {
     if (data && data.postCode) {
-      if (!addressList.length) {
+      if (!selectedAddress && !addressList.length) {
         searchAddressByPostcode(data.postCode)
       }
     }

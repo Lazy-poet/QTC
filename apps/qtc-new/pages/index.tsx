@@ -1,11 +1,15 @@
-import { PageProps, PDFTYPE, STEP } from '@qtc-repo/common/constants'
+import { DBData, PageProps, PDFTYPE, STEP } from '@qtc-repo/common/constants'
 import { useSystemValues } from '@/contexts/ValueContext'
 import { GetServerSidePropsContext } from 'next'
 import dynamic from 'next/dynamic'
 import Layout from '@/components/Layout'
 import { createClient as createServerClient } from '@qtc-repo/common/supabase/server-props'
-import { useClaimLogic } from '@/hooks/useClaimLogic'
+import { getInitStepFromServerData } from 'lib/utils'
+import { useClaimLogicContext } from '@/contexts/ClaimLogicContext'
+import { SignIn, useUser } from '@clerk/nextjs'
+import { useRouter } from 'next/router'
 import { useEffect } from 'react'
+import { buildClerkProps, getAuth } from '@clerk/nextjs/server'
 
 const questions = [
   {
@@ -63,8 +67,16 @@ const AuthorizeAgentModal = dynamic(() => import('@/components/Modals/648Modal')
 
 export default function Home(props: PageProps) {
   const { showLoadingPage, fileURL } = useSystemValues()
-
-  const { routeLoading } = useClaimLogic()
+  const router = useRouter()
+  const { routeLoading } = useClaimLogicContext()
+  const shouldSignout = router.query.signout === 'true'
+  useEffect(() => {
+    if (shouldSignout) {
+      localStorage.clear()
+      router.push('/')
+      setTimeout(() => window.location.reload(), 200)
+    }
+  }, [shouldSignout])
 
   return routeLoading ? (
     <div className="flex h-screen w-screen items-center justify-center bg-white text-gray-600 dark:bg-gray-800 dark:text-white ">
@@ -92,39 +104,47 @@ export async function getServerSideProps(context: GetServerSidePropsContext): Pr
   let { c: link_code, qrcode } = context.query
 
   let data = null as PageProps['data']
+  const { userId, sessionId, getToken } = getAuth(context.req)
 
-  if (link_code) {
-    const supabase = createServerClient(context)
-    let { data: result } = await supabase.rpc('fetch_customer', { p_unique_link: link_code })
-    if (!result) {
-      console.error('Invalid link code: ', link_code)
-      // result = dummy_data
+  if (userId) {
+    const token = await getToken({ template: 'supabase' })
+    if (token) {
+      console.log('userid is', userId)
+      const supabase = createServerClient(context, token)
+      const { data: result, error } = await supabase
+        .from(process.env.NEXT_PUBLIC_TABLE_NAME!)
+        .select()
+        .match({ user_id: userId })
+        .single()
+      console.log('result is', result)
+      if (!result) {
+        console.log('no data found')
+      }
+      if (result?.signatureUrl) {
+        link_code = undefined
+      } else {
+        data = result
+      }
     }
-    if (result?.signatureUrl) {
-      link_code = undefined
-    } else {
-      data = result
-    }
+  } else {
+    console.log('unauthenticated userr')
   }
-  const shouldVerifyEmail = !!link_code && !!data?.link_code && !data.email_verified
+
   return {
     props: {
+      ...buildClerkProps(context.req),
       link_code: link_code && data ? (link_code as string) : null,
       data,
-      initStep:
-        shouldVerifyEmail || qrcode || data?.email_verified
-          ? STEP.REFUNDS
-          : data?.refunds_breakdown?.length && !data?.birthdate_str
-            ? STEP.DOB
-            : context.resolvedUrl.startsWith('/claim')
-              ? STEP.EMPLOYMENT_STATUS
-              : STEP.INIT,
+      initStep: data
+        ? getInitStepFromServerData(data)
+        : context.resolvedUrl.startsWith('/claim')
+          ? STEP.EMPLOYMENT_STATUS
+          : STEP.INIT,
       joinedWithQR: !!qrcode,
-      shouldVerifyEmail,
+      shouldVerifyEmail: false,
     },
   }
 }
-
 // Workaround for issues with function size limit
 export const config = {
   unstable_excludeFiles: ['public/**/*', 'node_modules/canvas/**/*'],

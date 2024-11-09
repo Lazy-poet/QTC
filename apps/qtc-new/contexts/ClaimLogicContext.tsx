@@ -1,15 +1,47 @@
-import { useEffect, useState, createContext, FC, Dispatch, SetStateAction, useCallback, useTransition } from 'react'
+import {
+  useEffect,
+  useState,
+  createContext,
+  FC,
+  Dispatch,
+  SetStateAction,
+  useCallback,
+  useTransition,
+  useContext,
+} from 'react'
 import { useRouter } from 'next/router'
 import { useSystemValues } from '@/contexts/ValueContext'
-import { DBData, STEP, UserData, REFUNDS, PageProps, EmploymentStatus, ToastError } from '@qtc-repo/common/constants'
+import {
+  DBData,
+  STEP,
+  UserData,
+  REFUNDS,
+  PageProps,
+  EmploymentStatus,
+  ToastError,
+  Brands,
+  FieldValidation,
+} from '@qtc-repo/common/constants'
 import { useEmailValidator } from '@qtc-repo/common/hooks/useEmailValidator'
-import { disableScroll, enableScroll, getBase64Image, toast } from '@qtc-repo/common/utils'
-import { upsertDetails, verifyEmail } from '../lib/utils'
-import { parse } from 'postcode'
+import {
+  disableScroll,
+  enableScroll,
+  formatUserDetails,
+  getBase64Image,
+  getObjectDifference,
+  hasObjectValueChanged,
+  normalizeAmount,
+  parseDataAsArray,
+  toast,
+} from '@qtc-repo/common/utils'
+import { verifyEmail } from '../lib/utils'
+import { isValid, parse } from 'postcode'
 import { isMobile, isTablet, mobileModel, mobileVendor } from 'react-device-detect'
 import { RealtimeDataType, useRealtimeContext } from './RealtimeContext'
 import useDeepCompareEffect from '@/hooks/useDeepCompareEffect'
 import { Url } from 'next/dist/shared/lib/router/router'
+import useSupabaseClerkClient from '@/hooks/useSupabaseClerkClient'
+import { useAuth, useUser } from '@clerk/nextjs'
 
 const deviceType = isMobile ? 'mobile' : isTablet ? 'tablet' : 'desktop'
 
@@ -22,17 +54,10 @@ export interface ClaimLogicContextType {
   push: (url: Url, as?: Url, options?: any) => Promise<void>
   routeLoading: boolean
   setRouteLoading: Dispatch<SetStateAction<boolean>>
+  goToNextStep: VoidFunction
 }
 export const ClaimLogicContext = createContext({} as ClaimLogicContextType)
 
-const parseDataAsArray = (data: any) => {
-  try {
-    const parsedData = JSON.parse(data)
-    return Array.isArray(parsedData) ? parsedData : []
-  } catch (error) {
-    return []
-  }
-}
 export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProps }> = ({ children, props }) => {
   const [init, setInit] = useState(true)
   const [startClaim, setStartClaim] = useState(props.initStep > STEP.INIT)
@@ -64,11 +89,57 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
     setEditingSummary,
     userData,
     setReady,
+    catchError,
+    setShowLoadingPage,
+    setSubmittingClaims,
+    scrollToIncompleteSection,
+    setStepLoading,
+    setNextBtnClicked,
+    brand,
+    userEmail,
+    dbData,
+    emailVerificationSent,
+    sendConfirmationEmail,
+    detailsChecked,
+    fieldValid,
+    emailValidation,
+    setEmailValidation,
+    utmParams,
+    userIp,
+    device,
+    useManualAddr,
+    addressList,
+    manualAddr,
+    summaryConfirmed,
+    selectedAddress,
   } = useSystemValues()
   const { ValidateEmail } = useEmailValidator()
   const { joinRoom, channel, sendData, isEmitting, setIsEmitting, onQRScanned, removeChannel } = useRealtimeContext()
-
+  const { isLoaded, user, isSignedIn } = useUser()
   const router = useRouter()
+  const supabaseClient = useSupabaseClerkClient()
+  const props_link_code = props.link_code
+  const upsertDetails = async (details: Record<string, any>): Promise<{ data: DBData | null; error: any }> => {
+    if (!details.email) {
+      return { data: null, error: new Error('At least one unique column required') }
+    }
+    if (!supabaseClient) return { data: null, error: new Error('Internal error') }
+    const { data, error } = await supabaseClient
+      .from(process.env.NEXT_PUBLIC_TABLE_NAME!)
+      .upsert(
+        {
+          ...details,
+        },
+        {
+          onConflict: 'email',
+          ignoreDuplicates: false,
+        }
+      )
+      .limit(1)
+      .single()
+    return Promise.resolve({ data, error })
+  }
+
   useEffect(() => {
     setStep(props.initStep)
   }, [])
@@ -76,17 +147,42 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
   useEffect(() => {
     setReady(startClaim)
   }, [startClaim, setReady])
-  useEffect(() => {
-    if (!router.isReady) return
-    if (router.query.c && props.link_code) {
-      localStorage.clear()
+
+  const fetchUserData = useCallback(async () => {
+    if (!supabaseClient || !user || !isLoaded) return
+    const email = user.emailAddresses[0]?.emailAddress
+    setUserEmail(email)
+    const userObj = {
+      ...(user?.firstName && { firstName: user?.firstName }),
+      ...(user?.lastName && { lastName: user?.lastName }),
+      ...(user?.phoneNumbers[0] && { phone: user?.phoneNumbers[0].phoneNumber }),
     }
+    setUserData(d => ({ ...d, ...userObj }))
+    const { data, error } = await supabaseClient.from(process.env.NEXT_PUBLIC_TABLE_NAME!).select().match({ email })
+    if (data && data[0]) {
+      await getPrevData({
+        ...data[0],
+        ...userObj,
+      })
+    }
+  }, [supabaseClient, user, isLoaded])
+
+  useEffect(() => {
+    if (!supabaseClient) return
+    if (isLoaded && user && isSignedIn) {
+      localStorage.clear()
+      // fetchUserData()
+    }
+  }, [isLoaded, user, isSignedIn, supabaseClient])
+
+  useEffect(() => {
+    if (!isLoaded) return
     ;(async () => {
       // disable auto brand switching
       // const minutes = new Date().getMinutes()
       // const brand = Math.floor(minutes / 10) % 2
       // setBrand(brand)
-      if (!props.link_code) {
+      if (isLoaded && !user) {
         const usr_dat = localStorage.getItem('usr_data')
         if (usr_dat) {
           const data = JSON.parse(usr_dat) as UserData
@@ -138,21 +234,18 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
       }
       setDevice(`${mobileVendor} ${mobileModel} (${deviceType})`)
       const { userIp } = await (await fetch('/api/ip')).json()
-      // const currentHour = new Date().getHours();
-      // const brand = Number(currentHour > 12);
       setUserIp(userIp)
-      if (props.link_code && props.data) {
+      if (props.data) {
         await getPrevData(props.data)
         setDetailsChecked(true)
         await upsertDetails({
-          link_code: props.link_code,
           user_ip: userIp,
         })
       }
       setInit(false)
     })()
     //eslint-disable-next-line
-  }, [router.isReady])
+  }, [router.isReady, isLoaded, user])
 
   useEffect(() => {
     if (!localStorage.getItem('usr_data')) {
@@ -162,20 +255,21 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
       disableScroll()
       return
     }
+    if (!isLoaded) return
     setTimeout(() => {
       if (!props.joinedWithQR) {
-        const nextStep = getNextStep() === STEP.EMAIL_VERIFICATION ? getNextStep() - 1 : getNextStep()
-        setStep(nextStep) // go back to contacts page on refresh if next step is email verification page'
+        const nextStep = getNextStep()
+        setStep(nextStep)
         setStartClaim(nextStep > STEP.INIT)
       }
       setTimeout(() => {
         setShowBackdrop(false)
         enableScroll()
       }, 0)
-    }, 0)
+    }, 100)
 
     //eslint-disable-next-line
-  }, [init])
+  }, [init, isLoaded])
 
   useEffect(() => {
     if (init || !channel || !linkCode) return
@@ -251,11 +345,14 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
     }
   }, [router])
 
-  const push = async (url: Url, as?: Url, options?: any) => {
-    startTransition(async () => {
-      setRouteLoading(true)
-      await router.push(url, as, options)
-      setRouteLoading(false)
+  const push = async (url: Url, as?: Url, options?: any): Promise<void> => {
+    return new Promise(resolve => {
+      startTransition(async () => {
+        setRouteLoading(true)
+        await router.push(url, as, options)
+        setRouteLoading(false)
+        resolve()
+      })
     })
   }
   useEffect(() => {
@@ -266,15 +363,22 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
       }
     }
   }, [step])
-
   const onStartClaim = useCallback(() => {
-    setStep(Math.max(STEP.EMPLOYMENT_STATUS, getNextStep()))
-  }, [router, setStep, setStartClaim])
+    const nextStep = Math.max(STEP.EMPLOYMENT_STATUS, getNextStep())
+    setStep(user ? nextStep : STEP.EMPLOYMENT_STATUS)
+    // if (nextStep >= STEP.CONTACT && !user) {
+    //   push('/signin')
+    // } else {
+    //   setStep(nextStep)
+    // }
+  }, [getNextStep, setStep, user])
 
   const getPrevData = async (data: DBData) => {
     if (!data) {
       return
     }
+    setDbData(_ => ({ ...data }))
+    setUserPhone(data.phone)
     let dob = { day: '', month: '', year: '' }
     if (data?.birthdate_str) {
       const separator = data.birthdate_str.includes('/') ? '/' : data.birthdate_str.includes('-') ? '-' : ' '
@@ -329,6 +433,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
       ),
     }))
   }
+  const authenticate = () => {}
   const goToPrevStep = useCallback(() => {
     if (step - 1 === STEP.INIT) {
       push({ pathname: '/', query: { ...router.query } }).then(() => {
@@ -347,14 +452,466 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
           (!userData.employment_status || userData.employment_status === EmploymentStatus.UNEMPLOYED)
         ) {
           newStep = STEP.EMPLOYMENT_STATUS
-        } else if (newStep === STEP.EMAIL_VERIFICATION && userData.email_verified) {
-          newStep = STEP.CONTACT
         }
         return newStep
       })
     }
   }, [userData, editingSummary, setEditingSummary, router, step])
 
+  const INDEXES = ['first', 'second', 'third', 'fourth', 'fifth']
+  const base64ToFile = async (base64String: string) =>
+    new File([await fetch(base64String).then(res => res.blob())], `${+new Date()}.png`)
+
+  // FUNCTION TO BE REVIEWED AND TESTED
+  const setUserDataFromDB = (data: DBData) => {
+    const newUserData = (Object.keys(userData) as (keyof UserData)[]).reduce((acc, key) => {
+      if (key in data && data[key as keyof DBData]) {
+        Object.assign(acc, { [key]: data[key as keyof DBData] })
+      }
+      return acc
+    }, {} as UserData)
+
+    setUserData(u => ({ ...u, ...newUserData }))
+  }
+  const address_toast = () => {
+    if (useManualAddr) {
+      const { addressLine1, townOrCity } = manualAddr
+      if (!townOrCity) {
+        toast(ToastError.TOWN)
+      }
+      if (!addressLine1) {
+        toast(ToastError.ADDRESS_LINE_1)
+      }
+    } else {
+      if (userData.postCode && addressList?.length > 0 && !selectedAddress) {
+        toast(ToastError.SELECTED_ADDRESS)
+      }
+      if (userData.postCode && addressList?.length === 0 && !selectedAddress) {
+        toast(ToastError.ADDRESS_PULSE)
+      }
+    }
+    if (!isValid(userData.postCode) || (useManualAddr && !isValid(manualAddr.postCode))) {
+      toast(ToastError.POSTCODE)
+    }
+  }
+  const goToNextStep = async () => {
+    let proceed = false
+    setStepLoading(true)
+    setNextBtnClicked(true)
+    let refund_toast = () => {
+      if (!payoutDone) {
+        toast(ToastError.CUSTOM, `Please confirm you did not receive another payout`, `payout-done-toast`)
+      }
+      for (let index = refunds.length - 1; index >= 0; index--) {
+        const refund = refunds[index]
+        const lender = refund.lender
+
+        if (refund.lender) {
+          if (!refund.documents?.length) {
+            toast(
+              ToastError.CUSTOM,
+              `Please upload at least one offer letter for all refunds from "${lender}"`,
+              `${lender}-refund-documents-toast` // using lender in id to avoid duplication
+            )
+          }
+          if (!(+refund?.tax_deduction.replace(/,/g, '') > 0)) {
+            toast(
+              ToastError.CUSTOM,
+              `Please enter the ${INDEXES[index]} tax deduction amount for "${lender}"`,
+              `${refund.id}-refund-tax-toast`
+            )
+          }
+          if (!(+refund?.amount.replace(/,/g, '') > 0)) {
+            toast(
+              ToastError.CUSTOM,
+              `Please enter the ${INDEXES[index]} total PPI amount you received from "${lender}"`,
+              `${refund.id}-refund-amount-toast`
+            )
+          }
+          if (!refund.year) {
+            toast(
+              ToastError.CUSTOM,
+              `Please select the year you received a ${INDEXES[index]} refund from "${lender}"`,
+              `${refund.id}-refund-year-toast`
+            )
+          }
+        } else {
+          toast(ToastError.CUSTOM, `Please select a lender for all refunds added`, `${refund.id}-refund-lender-toast`)
+          continue
+        }
+      }
+    }
+    switch (step) {
+      case STEP.EMPLOYMENT_STATUS:
+        setFirstEvents({
+          ...firstEvents,
+          employment_status: false,
+        })
+        if (stepValid[STEP.EMPLOYMENT_STATUS]) {
+          const valueChanged = userData.employment_status !== dbData.employment_status
+          if ((userEmail || linkCode) && valueChanged) {
+            const { data, error } = await upsertDetails({
+              employment_status: userData.employment_status,
+              brand: Brands[brand!],
+              ...(userEmail ? { email: userEmail } : { link_code: linkCode }),
+            })
+            if (data) {
+              setDbData(data)
+            }
+            if (error) {
+              catchError(error)
+            }
+          }
+          if (userData.employment_status === EmploymentStatus.UNEMPLOYED) {
+            proceed = true
+          } else {
+            setStep(STEP.EARNINGS)
+          }
+        } else {
+          toast(ToastError.EmploymentStatus)
+        }
+        break
+      case STEP.EARNINGS:
+        setFirstEvents({
+          ...firstEvents,
+          earnings: false,
+        })
+        if (stepValid[STEP.EARNINGS]) {
+          const valueChanged = userData.earnings !== dbData.earnings
+          if ((userEmail || linkCode) && valueChanged) {
+            const { data, error } = await upsertDetails({
+              earnings: userData.earnings,
+              brand: Brands[brand!],
+              ...(userEmail ? { email: userEmail } : { link_code: linkCode }),
+            })
+            if (data) {
+              setDbData(data)
+            }
+            if (error) {
+              catchError(error)
+            }
+          }
+
+          proceed = true
+        } else {
+          toast(ToastError.EARNINGS)
+        }
+        break
+      case STEP.CONTACT:
+        setFirstEvents({
+          ...firstEvents,
+          phone: false,
+          email: false,
+          firstName: false,
+          lastName: false,
+          day: false,
+          month: false,
+          year: false,
+          details: false,
+        })
+        const { insurance, signatureData, ...details } = userData
+        if (emailValidation.loading) {
+          setEmailValidation(v => ({ ...v, proceed: true }))
+          return
+        }
+
+        if (stepValid[STEP.CONTACT]) {
+          const formattedDetails = formatUserDetails(details)
+          if (hasObjectValueChanged(formattedDetails, dbData)) {
+            // if email has changed, copy current data to new row, otherwise only update changed fields
+            delete dbData.id
+            const diff =
+              details.email === userEmail
+                ? getObjectDifference(dbData, formattedDetails)
+                : getObjectDifference({}, { ...dbData, insurance: null, ...formattedDetails }) // strip out empty fields;
+            // set a new link_code either if there isnt an existing one or when user email has changed
+            const { data, error } = await upsertDetails({
+              ...utmParams,
+              ...diff,
+              email: details.email,
+              user_ip: userIp,
+              domain: 'https://quicktaxclaims.co.uk',
+              device,
+              brand: Brands[brand!],
+            })
+            if (error) {
+              catchError(error)
+            } else if (data) {
+              setDbData(data)
+              setUserDataFromDB(data)
+              setUserEmail(details.email)
+              if (data.email_verified) {
+                setLinkCode(data.link_code)
+              }
+            }
+          }
+          // if (!emailVerificationSent) {
+          //   await sendConfirmationEmail()
+          // }
+          proceed = true
+        } else {
+          const field_toasts = () => {
+            if (!detailsChecked) {
+              toast(ToastError.DETAILS_CONFIRMATION)
+            }
+            if (!fieldValid[FieldValidation.PHONE]) {
+              toast(ToastError.TELEPHONE)
+            }
+            if (!fieldValid[FieldValidation.EMAIL]) {
+              toast(ToastError.EMAIL)
+            }
+            if (!fieldValid[FieldValidation.LAST_NAME]) {
+              toast(ToastError.LAST_NAME)
+            }
+            if (!fieldValid[FieldValidation.FIRST_NAME]) {
+              toast(ToastError.FIRST_NAME)
+            }
+          }
+          field_toasts()
+        }
+        break
+      case STEP.LOGIN:
+        break
+      case STEP.REFUNDS:
+        setFirstEvents({ ...firstEvents, refunds: false })
+        setRefunds(
+          refunds.map(refund => ({
+            ...refund,
+            firstEvent: {
+              year: false,
+              amount: false,
+              tax_deduction: false,
+            },
+          }))
+        )
+        if (stepValid[STEP.REFUNDS]) {
+          localStorage.setItem('refunds_data', JSON.stringify(refunds))
+          if (hasObjectValueChanged(refunds, dbData.refunds_breakdown || {})) {
+            const { data, error } = await upsertDetails({
+              refunds_breakdown: refunds.map(({ firstEvent, ...others }) => ({ ...others })),
+              brand: Brands[brand!],
+              email: userData.email,
+            })
+            if (data) {
+              setDbData(data)
+            }
+            if (error) {
+              catchError(error)
+            }
+          }
+          proceed = true
+        } else {
+          refund_toast()
+        }
+        break
+      case STEP.DOB:
+        setFirstEvents({
+          ...firstEvents,
+          day: false,
+          year: false,
+          month: false,
+        })
+        if (stepValid[STEP.DOB]) {
+          const { email, day, month, year } = userData
+          const { birthdate_str } = formatUserDetails({ day, month, year })
+          if (birthdate_str !== formatUserDetails(dbData).birthdate_str) {
+            const { data, error } = await upsertDetails({
+              birthdate_str,
+              brand: Brands[brand!],
+              email,
+            })
+            if (data) {
+              setDbData(data)
+            }
+            if (error) {
+              catchError(error)
+            }
+          }
+          proceed = true
+        } else {
+          toast(ToastError.DOB)
+        }
+        break
+      case STEP.ADDRESS:
+        setFirstEvents({
+          ...firstEvents,
+          postCode: false,
+          ...(useManualAddr ? { addressLine1: false, townOrCity: false } : { address: addressList.length === 0 }),
+        })
+        let { address, postCode, email } = userData
+        if (useManualAddr) {
+          const { addressLine1, addressLine2, townOrCity, postCode: pc } = manualAddr
+          if (!addressLine1 || !townOrCity) {
+            address = '' //prevent proceeding
+          } else {
+            address = `${addressLine1}, ${addressLine2 ? addressLine2 + ', ' : ''}${townOrCity}`
+            postCode = pc
+            setSelectedAddress(address)
+            setUserData(prev => ({ ...prev, address, postCode: pc }))
+          }
+        }
+        if (stepValid[STEP.ADDRESS]) {
+          if (address !== dbData.address) {
+            const { data, error } = await upsertDetails({
+              address,
+              postCode,
+              brand: Brands[brand!],
+              email,
+            })
+            if (data) {
+              setDbData(data)
+            }
+            if (error) {
+              catchError(error)
+            }
+          }
+          proceed = true
+        } else {
+          address_toast()
+        }
+        break
+      case STEP.INSURANCE:
+        setFirstEvents({ ...firstEvents, insurance: false })
+        if (stepValid[STEP.INSURANCE]) {
+          if (userData.insurance !== dbData.insurance) {
+            const { data, error } = await upsertDetails({
+              email: userData.email,
+              insurance: userData.insurance?.replace(/-/g, ''),
+              brand: Brands[brand!],
+            })
+            if (data) {
+              setDbData(data)
+            }
+            if (error) {
+              catchError(error)
+            }
+          }
+          proceed = true
+        } else {
+          toast(ToastError.INSURANCE)
+        }
+        break
+      case STEP.SUMMARY:
+        setFirstEvents(prev => ({ ...prev, summary: false }))
+        if (summaryConfirmed) {
+          const refunds_summary = {} as {
+            [year: string]: {
+              amount: string
+              tax_deduction: string
+              gross: string
+              net: string
+              pdf_url?: string
+            }
+          }
+
+          for (const refund of refunds) {
+            const lender_year = refund.year
+            const prev_data = refunds_summary[lender_year] || {
+              amount: 0,
+              tax_deduction: 0,
+            }
+            const amount = (+prev_data['amount'] + +normalizeAmount(refund.amount)).toFixed(2)
+            const tax_deduction = (+prev_data['tax_deduction'] + +normalizeAmount(refund.tax_deduction)).toFixed(2)
+            const gross = (+tax_deduction / 0.2).toFixed(2)
+            const net = (+gross - +tax_deduction).toFixed(2)
+            let pdf_url = ''
+            const pdfResp = await (
+              await fetch('/api/generate-pdf', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ email: userData.email, images: refund.documents }),
+              })
+            ).json()
+            if (!pdfResp.error && pdfResp.data) {
+              pdf_url = pdfResp.data.url
+            }
+            refunds_summary[lender_year] = {
+              amount,
+              tax_deduction,
+              gross,
+              net,
+              pdf_url,
+            }
+          }
+
+          if (hasObjectValueChanged(refunds_summary, dbData.refunds_summary || {})) {
+            const { data, error } = await upsertDetails({
+              refunds_summary,
+              refunds_breakdown: refunds,
+              brand: Brands[brand!],
+              email: userData.email,
+            })
+            if (data) {
+              setDbData(data)
+            }
+            if (error) {
+              catchError(error)
+            }
+          }
+          setStep(STEP.SIGNATURE)
+        } else {
+          if (!summaryConfirmed) {
+            toast(ToastError.SUMMARY_TERMS)
+          }
+          refund_toast()
+        }
+        break
+      case STEP.SIGNATURE:
+        setFirstEvents({
+          ...firstEvents,
+          signatureData: false,
+          signatureTermsChecked: false,
+        })
+        if (stepValid[STEP.SIGNATURE]) {
+          const signatureUrlPrefix = 'https://zkfqakvzqywbqfuvgyzt.supabase.co/storage/v1/object/public/signatures/'
+          const storage = (await import('@qtc-repo/common/client')).default.storage
+          const { data: sigData } = await storage
+            .from('signatures')
+            .upload(`claim-form/${+new Date()}.png`, await base64ToFile(userData.signatureData))
+
+          const { data, error } = await upsertDetails({
+            email: userData.email,
+            signatureUrl: signatureUrlPrefix + sigData?.path,
+            completed: true,
+            brand: Brands[brand!],
+          })
+
+          if (data) {
+            setDbData(data)
+          }
+          if (error) {
+            catchError(error)
+          }
+          setShowLoadingPage(true)
+          setSubmittingClaims(true)
+          setTimeout(() => {
+            setShowLoadingPage(false)
+            setSubmittingClaims(false)
+            setStep(STEP.ALL_DONE)
+          }, 5000)
+        } else {
+          toast(ToastError.SIGNATURE)
+        }
+        break
+      case STEP.ALL_DONE:
+        setStep(STEP.INIT)
+        break
+      default:
+        break
+    }
+    document.getElementById('btnNext')?.blur()
+    if (proceed) {
+      let nextStep = editingSummary ? STEP.SUMMARY : getNextStep()
+      setStep(nextStep)
+    } else {
+      scrollToIncompleteSection()
+    }
+    if (!emailValidation.loading) {
+      setStepLoading(false)
+    }
+  }
   return (
     <ClaimLogicContext.Provider
       value={{
@@ -366,9 +923,18 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
         push,
         routeLoading: transitionLoading || routeLoading,
         setRouteLoading,
+        goToNextStep,
       }}
     >
       {children}
     </ClaimLogicContext.Provider>
   )
+}
+
+export const useClaimLogicContext = () => {
+  const context = useContext(ClaimLogicContext)
+  if (!context) {
+    throw new Error('useClaimLogicContextmust be used within a ClaimLogicProvider')
+  }
+  return context
 }

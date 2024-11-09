@@ -3,10 +3,10 @@ import NextButton from '@qtc-repo/ui/components/Button/NextButton'
 import Image from 'next/image'
 import HeroImg from '@qtc-repo/assets/images/hero.png'
 import { useSystemValues } from '@/contexts/ValueContext'
-import { useClaimLogic } from '@/hooks/useClaimLogic'
+import { useClaimLogicContext } from '@/contexts/ClaimLogicContext'
 
 const QtcHero = () => {
-  const { onStartClaim } = useClaimLogic()
+  const { onStartClaim } = useClaimLogicContext()
 
   const { brand, nextButtonRef, stepLoading, setStepLoading } = useSystemValues()
 
