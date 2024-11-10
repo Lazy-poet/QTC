@@ -5,7 +5,7 @@ import { createClient } from '@qtc-repo/common/supabase/component'
 const useSupabaseClerkClient = () => {
   const { getToken, isLoaded } = useAuth()
   const { session } = useSession()
-  const [supabaseClient, setSupabaseClient] = useState<ReturnType<typeof createClient>>()
+  const [supabaseClient, setSupabaseClient] = useState<ReturnType<typeof createClient>>(createClient())
 
   useEffect(() => {
     const initializeSupabaseClient = async () => {
@@ -24,7 +24,6 @@ const useSupabaseClerkClient = () => {
       })
 
       setSupabaseClient(client)
-      console.log('Supabase client initialized')
     }
 
     if (isLoaded && session) initializeSupabaseClient()

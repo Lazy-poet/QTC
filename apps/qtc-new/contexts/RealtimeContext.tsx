@@ -40,7 +40,7 @@ export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
   const [isEmitting, setIsEmitting] = useState(false)
   const refundsRef = useRef(refunds)
   const [channel, setChannel] = useState<RealtimeChannel | null>(null)
-  const supabase = useSupabaseClerkClient();
+  const supabase = useSupabaseClerkClient()!
 
   const removeChannel = () => {
     if (
