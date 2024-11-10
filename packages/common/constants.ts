@@ -202,4 +202,5 @@ export type PageProps = {
   initStep: STEP
   joinedWithQR?: boolean
   shouldVerifyEmail: boolean
+  afterSignout?: boolean
 }

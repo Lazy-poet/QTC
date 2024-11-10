@@ -13,10 +13,10 @@ const ClerkAuth = (props: Props) => {
   const { step } = useSystemValues()
   const showSigninButton = step === STEP.INIT
   return (
-    <div className="">
+    <div className="inline-flex items-center justify-center">
       {showSigninButton && (
         <SignedOut>
-          <Button size={'sm'} className="text-[13px]" onClick={() => push('/signin')}>
+          <Button size={'sm'} className="h-7 text-[13px] sm:h-8 " onClick={() => push('/signin')}>
             Sign in
           </Button>
         </SignedOut>

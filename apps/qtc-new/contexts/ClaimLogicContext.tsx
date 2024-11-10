@@ -145,6 +145,15 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
   }, [])
 
   useEffect(() => {
+    if (router.query.signout === 'true') {
+      localStorage.clear()
+      router.replace('/', undefined, { shallow: true }).then(() => {
+        window.location.reload()
+      })
+    }
+  }, [router])
+
+  useEffect(() => {
     setReady(startClaim)
   }, [startClaim, setReady])
 
@@ -153,6 +162,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
     const email = user.emailAddresses[0]?.emailAddress
     setUserEmail(email)
     const userObj = {
+      email,
       ...(user?.firstName && { firstName: user?.firstName }),
       ...(user?.lastName && { lastName: user?.lastName }),
       ...(user?.phoneNumbers[0] && { phone: user?.phoneNumbers[0].phoneNumber }),
@@ -171,7 +181,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
     if (!supabaseClient) return
     if (isLoaded && user && isSignedIn) {
       localStorage.clear()
-      // fetchUserData()
+      fetchUserData()
     }
   }, [isLoaded, user, isSignedIn, supabaseClient])
 

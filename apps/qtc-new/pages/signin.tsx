@@ -117,4 +117,6 @@ const Signin = () => {
   )
 }
 
+export { getServerSideProps } from '.'
+
 export default Signin

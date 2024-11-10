@@ -110,12 +110,14 @@ const Signup = () => {
             </div>
           </div>
           <div className="col-span-6 mx-auto h-full w-full rounded-lg sm:max-w-lg md:mt-0 xl:p-0">
-            <SignUp routing="hash" fallbackRedirectUrl={'/claim'} />
+            <SignUp routing="hash" fallbackRedirectUrl={'/claim'} signInUrl="/signin" />
           </div>
         </div>
       </section>
     </div>
   )
 }
+
+export { getServerSideProps } from '.'
 
 export default Signup

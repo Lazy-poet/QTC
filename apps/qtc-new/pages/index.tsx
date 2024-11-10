@@ -69,14 +69,6 @@ export default function Home(props: PageProps) {
   const { showLoadingPage, fileURL } = useSystemValues()
   const router = useRouter()
   const { routeLoading } = useClaimLogicContext()
-  const shouldSignout = router.query.signout === 'true'
-  useEffect(() => {
-    if (shouldSignout) {
-      localStorage.clear()
-      router.push('/')
-      setTimeout(() => window.location.reload(), 200)
-    }
-  }, [shouldSignout])
 
   return routeLoading ? (
     <div className="flex h-screen w-screen items-center justify-center bg-white text-gray-600 dark:bg-gray-800 dark:text-white ">
@@ -101,10 +93,10 @@ export default function Home(props: PageProps) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext): Promise<{ props: PageProps }> {
   context.res.setHeader('Cache-Control', 'public, s-maxage=10, stale-while-revalidate=59')
-  let { c: link_code, qrcode } = context.query
+  let { c: link_code, qrcode, signout } = context.query
 
   let data = null as PageProps['data']
-  const { userId, sessionId, getToken } = getAuth(context.req)
+  const { userId, getToken } = getAuth(context.req)
 
   if (userId) {
     const token = await getToken({ template: 'supabase' })
@@ -142,6 +134,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext): Pr
           : STEP.INIT,
       joinedWithQR: !!qrcode,
       shouldVerifyEmail: false,
+      afterSignout: signout === 'true',
     },
   }
 }
