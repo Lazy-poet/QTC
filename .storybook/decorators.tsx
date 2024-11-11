@@ -2,29 +2,32 @@ import { ValueProviderWrapper } from '../apps/qtc-new/contexts/ValueContext'
 import { Decorator } from '@storybook/react'
 import { font, PageProps } from '@qtc-repo/common/constants'
 import { withThemeByClassName } from '@storybook/addon-themes'
+import { ClerkProvider } from '@clerk/nextjs'
 
 export const withProvidersDecorator: Decorator = (Story, context) => {
   return (
-    <ValueProviderWrapper props={{} as PageProps}>
-      <div
-        className={`bg-white dark:bg-gray-900`}
-        style={{
-          height: 'fit-content',
-          width: '100%',
-          padding: '16px',
-          margin: 'auto',
-          position: 'relative',
-          transform: 'scale(1)',
-        }}
-      >
-        <style jsx global>{`
-          html {
-            font-family: ${font.style.fontFamily};
-          }
-        `}</style>
-        <Story {...context} />
-      </div>
-    </ValueProviderWrapper>
+    <ClerkProvider afterSignOutUrl={'/?signout=true'}>
+      <ValueProviderWrapper props={{} as PageProps}>
+        <div
+          className={`bg-white dark:bg-gray-900`}
+          style={{
+            height: 'fit-content',
+            width: '100%',
+            padding: '16px',
+            margin: 'auto',
+            position: 'relative',
+            transform: 'scale(1)',
+          }}
+        >
+          <style jsx global>{`
+            html {
+              font-family: ${font.style.fontFamily};
+            }
+          `}</style>
+          <Story {...context} />
+        </div>
+      </ValueProviderWrapper>
+    </ClerkProvider>
   )
 }
 

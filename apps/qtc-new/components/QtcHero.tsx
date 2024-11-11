@@ -26,7 +26,7 @@ const QtcHero = () => {
             </h1>
             <p className="mb-6 max-w-2xl font-light text-gray-500 dark:text-gray-400 md:text-lg lg:mb-8 lg:text-xl">
               Now you can claim a tax refund in 60 seconds…
-              <i>Guaranteed!</i> – simply click the button below to get started!
+              <i>Guaranteed!</i> - simply click the button below to get started!
             </p>
 
             <NextButton

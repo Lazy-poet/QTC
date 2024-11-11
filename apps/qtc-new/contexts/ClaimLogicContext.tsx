@@ -10,7 +10,7 @@ import {
   useContext,
 } from 'react'
 import { useRouter } from 'next/router'
-import { useSystemValues } from '@/contexts/ValueContext'
+import { useSystemValues } from './ValueContext'
 import {
   DBData,
   STEP,
@@ -38,9 +38,9 @@ import { verifyEmail } from '../lib/utils'
 import { isValid, parse } from 'postcode'
 import { isMobile, isTablet, mobileModel, mobileVendor } from 'react-device-detect'
 import { RealtimeDataType, useRealtimeContext } from './RealtimeContext'
-import useDeepCompareEffect from '@/hooks/useDeepCompareEffect'
+import useDeepCompareEffect from '../hooks/useDeepCompareEffect'
 import { Url } from 'next/dist/shared/lib/router/router'
-import useSupabaseClerkClient from '@/hooks/useSupabaseClerkClient'
+import useSupabaseClerkClient from '../hooks/useSupabaseClerkClient'
 import { useAuth, useUser } from '@clerk/nextjs'
 
 const deviceType = isMobile ? 'mobile' : isTablet ? 'tablet' : 'desktop'

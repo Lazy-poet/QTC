@@ -21,9 +21,11 @@ const ClerkAuth = (props: Props) => {
           </Button>
         </SignedOut>
       )}
-      <SignedIn>
-        <UserButton />
-      </SignedIn>
+      {!showSigninButton && (
+        <SignedIn>
+          <UserButton />
+        </SignedIn>
+      )}
     </div>
   )
 }

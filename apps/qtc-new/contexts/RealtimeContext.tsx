@@ -14,7 +14,7 @@ import { debounce, isEqual } from 'lodash'
 import { clickDomBtn, normalizeAmount, toast } from '@qtc-repo/common/utils'
 import { REFUNDS, ToastError } from '@qtc-repo/common/constants'
 import { RealtimeChannel, REALTIME_CHANNEL_STATES } from '@supabase/supabase-js'
-import useSupabaseClerkClient from '@/hooks/useSupabaseClerkClient'
+import useSupabaseClerkClient from '../hooks/useSupabaseClerkClient'
 
 export interface RealtimeContextType {
   channel: RealtimeChannel | null
@@ -60,20 +60,31 @@ export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
               broadcast: { ack: true, self: false },
             },
           })
-          .on('broadcast', { event: 'form-updated' }, ({ payload }) => {
-            setIsEmitting(true)
-            if (payload.dataType === RealtimeDataType.REFUNDS) {
-              const normalizedData = normalizeRefundsAmount(payload.data)
-              const normalizedRefunds = normalizeRefundsAmount(refundsRef.current)
-              if (!isEqual(normalizedData, normalizedRefunds)) {
-                setRefunds([...normalizedData])
+          .on(
+            'broadcast',
+            { event: 'form-updated' },
+            ({
+              payload,
+            }: {
+              payload: {
+                dataType: RealtimeDataType
+                data: boolean | REFUNDS
               }
-            } else if (payload.dataType === RealtimeDataType.REFUNDS_CHECKBOX) {
-              setPayoutDone(payload.data === true)
-              setIsEmitting(false)
+            }) => {
+              setIsEmitting(true)
+              if (payload.dataType === RealtimeDataType.REFUNDS) {
+                const normalizedData = normalizeRefundsAmount(payload.data as REFUNDS)
+                const normalizedRefunds = normalizeRefundsAmount(refundsRef.current)
+                if (!isEqual(normalizedData, normalizedRefunds)) {
+                  setRefunds([...normalizedData])
+                }
+              } else if (payload.dataType === RealtimeDataType.REFUNDS_CHECKBOX) {
+                setPayoutDone(payload.data === true)
+                setIsEmitting(false)
+              }
             }
-          })
-          .on('broadcast', { event: 'btn-clicked' }, ({ payload }) => {
+          )
+          .on('broadcast', { event: 'btn-clicked' }, ({ payload }: { payload: { id: string } }) => {
             if (!isEmitting) {
               clickDomBtn(payload.id)
             }

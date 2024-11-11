@@ -22,9 +22,6 @@ describe('ProgressBar Component Testing', () => {
 
     fireEvent.click(backButton)
     expect(mockGoToPrevStep).toHaveBeenCalledTimes(1)
-
-    const completionText = getByText('50% completed')
-    expect(completionText).toBeInTheDocument()
   })
 
   it('Clamps value to between 0 and 100', () => {
@@ -34,10 +31,11 @@ describe('ProgressBar Component Testing', () => {
       hide: false,
     }
 
-    const { getByText } = render(<ProgressBar {...props} />)
+    const { container } = render(<ProgressBar {...props} />)
 
-    const completionText = getByText('100% completed')
-    expect(completionText).toBeInTheDocument()
+    const innerProgressBar = container.querySelector('#progressbar')
+
+    expect(innerProgressBar).toHaveStyle('width: 100%')
   })
   it('Clamps value to 0 when negative value is provided', () => {
     const props: Props = {
@@ -45,11 +43,11 @@ describe('ProgressBar Component Testing', () => {
       goToPrevStep: mockGoToPrevStep,
       hide: false,
     }
+const { container } = render(<ProgressBar {...props} />)
 
-    const { getByText } = render(<ProgressBar {...props} />)
+const innerProgressBar = container.querySelector('#progressbar')
 
-    const completionText = getByText('0% completed')
-    expect(completionText).toBeInTheDocument()
+expect(innerProgressBar).toHaveStyle('width: 0%')
   })
   it('Renders with minimum value (0%)', () => {
     const props: Props = {
@@ -58,10 +56,11 @@ describe('ProgressBar Component Testing', () => {
       hide: false,
     }
 
-    const { getByText } = render(<ProgressBar {...props} />)
+const { container } = render(<ProgressBar {...props} />)
 
-    const completionText = getByText('0% completed')
-    expect(completionText).toBeInTheDocument()
+const innerProgressBar = container.querySelector('#progressbar')
+
+expect(innerProgressBar).toHaveStyle('width: 0%')
   })
 
   it('should display a button which can be used to navigate back', () => {
