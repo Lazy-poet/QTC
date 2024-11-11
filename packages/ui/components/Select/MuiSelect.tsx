@@ -58,34 +58,35 @@ const MuiSelect = (props: Props) => {
         </label>
       )}
       <div className="icon-input">
-        <FormControl className="mui-select w-full">
-          <Select
-            data-testid="select-dropdown"
-            id={props.id}
-            name={props.name}
-            aria-label={props.name}
-            inputProps={{ 'aria-label': props.name }}
-            className="block rounded-lg border border-gray-300 bg-gray-50 text-lg text-gray-900 focus:border-blue-500 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:focus:border-blue-500 dark:focus:ring-blue-500"
-            value={props.value}
-            //@ts-ignore
-            onChange={props.onChange}
-            displayEmpty
-            onFocus={props.onFocus}
-            onBlur={props.onBlur}
-            readOnly={props.readOnly}
-            IconComponent={ExpandMoreIcon}
-          >
-            <MenuItem sx={{ fontSize: '18px' }} value="" disabled>
-              {props.defaultOption || 'Select...'}
-            </MenuItem>
-            {props.options.map(option => (
-              <MenuItem value={option.value} sx={{ fontSize: '18px' }} key={option.value} disabled={option.disabled}>
-                {option.label}
+        {props.options.length && (
+          <FormControl className="mui-select w-full">
+            <Select
+              data-testid="select-dropdown"
+              id={props.id}
+              name={props.name}
+              aria-label={props.name}
+              inputProps={{ 'aria-label': props.name }}
+              className="block rounded-lg border border-gray-300 bg-gray-50 text-lg text-gray-900 focus:border-blue-500 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:focus:border-blue-500 dark:focus:ring-blue-500"
+              value={props.value}
+              onChange={props.onChange}
+              displayEmpty
+              onFocus={props.onFocus}
+              onBlur={props.onBlur}
+              readOnly={props.readOnly}
+              IconComponent={ExpandMoreIcon}
+            >
+              <MenuItem sx={{ fontSize: '18px' }} value="" disabled>
+                {props.defaultOption || 'Select...'}
               </MenuItem>
-            ))}
-          </Select>
-          <span className="form-icon"></span>
-        </FormControl>
+              {props.options.map(option => (
+                <MenuItem value={option.value} sx={{ fontSize: '18px' }} key={option.value} disabled={option.disabled}>
+                  {option.label}
+                </MenuItem>
+              ))}
+            </Select>
+            <span className="form-icon"></span>
+          </FormControl>
+        )}
       </div>
     </div>
   )

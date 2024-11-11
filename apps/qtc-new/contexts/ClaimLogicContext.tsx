@@ -291,15 +291,15 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
   }, [init, linkCode, channel])
 
   useDeepCompareEffect(() => {
-    if (!linkCode || !channel) return
+    if (!isLoaded || !user || !channel || !supabaseClient) return
     if (isEmitting) {
       setIsEmitting(false)
     } else if (refunds.length) {
       process.env.NODE_ENV === 'development' && console.log('STEP 1----- should send data', refunds)
       sendData(RealtimeDataType.REFUNDS, refunds)
-      void upsertDetails({ link_code: linkCode, refunds_breakdown: refunds })
+      void upsertDetails({ email: userEmail, refunds_breakdown: refunds })
     }
-  }, [refunds, linkCode])
+  }, [refunds, user, isLoaded, supabaseClient])
 
   useEffect(() => {
     if (props.data?.refunds_breakdown?.length && props.data?.birthdate_str) {
@@ -318,11 +318,11 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
   }, [JSON.stringify(stepValid)])
 
   useEffect(() => {
-    if (linkCode && !init && !channel) {
-      joinRoom(linkCode as string)
+    if (supabaseClient && isLoaded && user && !init && !channel) {
+      joinRoom()
     }
     return removeChannel
-  }, [linkCode, channel, init])
+  }, [isLoaded, user, channel, init, supabaseClient])
 
   const [routeLoading, setRouteLoading] = useState(false)
   const [transitionLoading, startTransition] = useTransition()

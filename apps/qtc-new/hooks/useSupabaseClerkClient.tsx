@@ -10,7 +10,7 @@ const useSupabaseClerkClient = () => {
   useEffect(() => {
     const initializeSupabaseClient = async () => {
       const clerkToken = await getToken({ template: 'supabase' })
-      if (!clerkToken) return // Exit if no token is available
+      if (!clerkToken) return
 
       const client = createClient({
         global: {
@@ -27,7 +27,7 @@ const useSupabaseClerkClient = () => {
     }
 
     if (isLoaded && session) initializeSupabaseClient()
-  }, [isLoaded, session, getToken])
+  }, [isLoaded, session])
   return supabaseClient
 }
 

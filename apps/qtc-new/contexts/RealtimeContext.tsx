@@ -15,12 +15,13 @@ import { clickDomBtn, normalizeAmount, toast } from '@qtc-repo/common/utils'
 import { REFUNDS, ToastError } from '@qtc-repo/common/constants'
 import { RealtimeChannel, REALTIME_CHANNEL_STATES } from '@supabase/supabase-js'
 import useSupabaseClerkClient from '../hooks/useSupabaseClerkClient'
+import { useUser } from '@clerk/nextjs'
 
 export interface RealtimeContextType {
   channel: RealtimeChannel | null
   receivedData: any
   sendData: (type: RealtimeDataType, data: any) => void
-  joinRoom: (sessionId: string) => void
+  joinRoom: () => void
   onQRScanned: VoidFunction
   clickButton: (id: string) => void
   isEmitting: boolean
@@ -36,12 +37,13 @@ export enum RealtimeDataType {
 export const RealtimeContext = createContext<RealtimeContextType | undefined>(undefined)
 
 export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
-  const { linkCode, setRefunds, setPayoutDone, payoutDone, refunds, step, pageProps } = useSystemValues()
+  const { linkCode, setRefunds, setPayoutDone, refunds, pageProps, userEmail } = useSystemValues()
   const [isEmitting, setIsEmitting] = useState(false)
   const refundsRef = useRef(refunds)
   const [channel, setChannel] = useState<RealtimeChannel | null>(null)
-  const supabase = useSupabaseClerkClient()!
-
+  const { user, isLoaded } = useUser()
+  let supabase = useSupabaseClerkClient()!
+  const sessionId = supabase && user && isLoaded ? userEmail : ''
   const removeChannel = () => {
     if (
       channel &&
@@ -50,63 +52,62 @@ export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
       supabase.removeChannel(channel)
     }
   }
-  const joinRoom = useCallback(
-    (sessionId: string) => {
-      if (sessionId) {
-        console.log('JOINING ROOOOOM')
-        const ch = supabase
-          .channel(sessionId, {
-            config: {
-              broadcast: { ack: true, self: false },
-            },
-          })
-          .on(
-            'broadcast',
-            { event: 'form-updated' },
-            ({
-              payload,
-            }: {
-              payload: {
-                dataType: RealtimeDataType
-                data: boolean | REFUNDS
+  const joinRoom = useCallback(() => {
+    if (sessionId) {
+      console.log('JOINING ROOOOOM')
+      const ch = supabase
+        .channel(sessionId, {
+          config: {
+            broadcast: { ack: true, self: false },
+          },
+        })
+        .on(
+          'broadcast',
+          { event: 'form-updated' },
+          ({
+            payload,
+          }: {
+            payload: {
+              dataType: RealtimeDataType
+              data: boolean | REFUNDS
+            }
+          }) => {
+            console.log('BROADCASTING FORM UPDATE')
+            setIsEmitting(true)
+            if (payload.dataType === RealtimeDataType.REFUNDS) {
+              const normalizedData = normalizeRefundsAmount(payload.data as REFUNDS)
+              const normalizedRefunds = normalizeRefundsAmount(refundsRef.current)
+              if (!isEqual(normalizedData, normalizedRefunds)) {
+                setRefunds([...normalizedData])
               }
-            }) => {
-              setIsEmitting(true)
-              if (payload.dataType === RealtimeDataType.REFUNDS) {
-                const normalizedData = normalizeRefundsAmount(payload.data as REFUNDS)
-                const normalizedRefunds = normalizeRefundsAmount(refundsRef.current)
-                if (!isEqual(normalizedData, normalizedRefunds)) {
-                  setRefunds([...normalizedData])
-                }
-              } else if (payload.dataType === RealtimeDataType.REFUNDS_CHECKBOX) {
-                setPayoutDone(payload.data === true)
-                setIsEmitting(false)
-              }
+            } else if (payload.dataType === RealtimeDataType.REFUNDS_CHECKBOX) {
+              setPayoutDone(payload.data === true)
+              setIsEmitting(false)
             }
-          )
-          .on('broadcast', { event: 'btn-clicked' }, ({ payload }: { payload: { id: string } }) => {
-            if (!isEmitting) {
-              clickDomBtn(payload.id)
-            }
-          })
-          .on('broadcast', { event: 'qr-scanned' }, () => {
-            if (!pageProps.joinedWithQR) {
-              toast(ToastError.CUSTOM, 'You can now continue on your phone', 'qr-scanned', 'info', {
-                duration: 3000,
-              })
-            }
-          })
-          .subscribe()
-        setChannel(ch)
-      }
-    },
-    [isEmitting, setRefunds, setPayoutDone]
-  )
+          }
+        )
+        .on('broadcast', { event: 'btn-clicked' }, ({ payload }: { payload: { id: string } }) => {
+          if (!isEmitting) {
+            clickDomBtn(payload.id)
+          }
+        })
+        .on('broadcast', { event: 'qr-scanned' }, () => {
+          if (!pageProps.joinedWithQR) {
+            toast(ToastError.CUSTOM, 'You can now continue on your phone', 'qr-scanned', 'info', {
+              duration: 3000,
+            })
+          }
+        })
+        .subscribe()
+      setChannel(ch)
+    }
+  }, [isEmitting, supabase, sessionId])
 
   const sendData = useCallback(
     debounce(async (dataType: RealtimeDataType, data: any) => {
-      if (linkCode) {
-        await supabase.channel(linkCode).send({
+      if (sessionId) {
+        console.log('sending dataaa')
+        await supabase.channel(sessionId).send({
           type: 'broadcast',
           event: 'form-updated',
           payload: { dataType, data },
@@ -114,18 +115,18 @@ export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
         setIsEmitting(false)
       }
     }, 300),
-    [linkCode]
+    [sessionId]
   )
 
   const onQRScanned = useCallback(() => {
-    if (linkCode) {
-      supabase.channel(linkCode).send({
+    if (sessionId) {
+      supabase.channel(sessionId).send({
         type: 'broadcast',
         event: 'qr-scanned',
         payload: {},
       })
     }
-  }, [linkCode])
+  }, [sessionId])
 
   const clickButton = useCallback(
     (id: string) => {
