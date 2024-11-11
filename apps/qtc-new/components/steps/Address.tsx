@@ -247,7 +247,6 @@ const Address = ({ offscreen = false }: { offscreen?: boolean }) => {
   return (
     <>
       <div className="grid gap-5 sm:grid-cols-2">
-        {'showbackfrop isss:' + showBackdrop}
         <>
           {!selectedAddress && !useManualAddr && (
             <PostcodeInput
