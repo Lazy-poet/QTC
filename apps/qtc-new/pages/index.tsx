@@ -4,12 +4,12 @@ import { GetServerSidePropsContext } from 'next'
 import dynamic from 'next/dynamic'
 import Layout from '@/components/Layout'
 import { createClient as createServerClient } from '@qtc-repo/common/supabase/server-props'
-import { getInitStepFromServerData } from 'lib/utils'
+import { getDbUserObjFromClerkUser, getInitStepFromServerData } from 'lib/utils'
 import { useClaimLogicContext } from '@/contexts/ClaimLogicContext'
 import { SignIn, useUser } from '@clerk/nextjs'
 import { useRouter } from 'next/router'
 import { useEffect } from 'react'
-import { buildClerkProps, getAuth } from '@clerk/nextjs/server'
+import { buildClerkProps, getAuth, clerkClient } from '@clerk/nextjs/server'
 
 const questions = [
   {
@@ -99,9 +99,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext): Pr
   const { userId, getToken } = getAuth(context.req)
 
   if (userId) {
+    const user = await (await clerkClient()).users.getUser(userId)
     const token = await getToken({ template: 'supabase' })
-    if (token) {
-      console.log('userid is', userId)
+    if (token && user) {
       const supabase = createServerClient(context, token)
       const { data: result, error } = await supabase
         .from(process.env.NEXT_PUBLIC_TABLE_NAME!)
@@ -115,7 +115,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext): Pr
       if (result?.signatureUrl) {
         link_code = undefined
       } else {
-        data = result
+        data = { ...result, ...getDbUserObjFromClerkUser(user) }
       }
     }
   } else {

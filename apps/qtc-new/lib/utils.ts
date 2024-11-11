@@ -63,3 +63,13 @@ export const getInitStepFromServerData = (record: DBData) => {
   }
   return initStep
 }
+
+export const getDbUserObjFromClerkUser = (user: Record<string, any>) => {
+  const email = user.emailAddresses[0]?.emailAddress
+  return {
+    email,
+    ...(user?.firstName && { firstName: user?.firstName }),
+    ...(user?.lastName && { lastName: user?.lastName }),
+    ...(user?.phoneNumbers[0] && { phone: user?.phoneNumbers[0].phoneNumber }),
+  }
+}

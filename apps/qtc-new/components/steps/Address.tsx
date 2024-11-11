@@ -3,9 +3,10 @@ import { SelectChangeEvent } from '@mui/material/Select'
 import { useSystemValues } from '@/contexts/ValueContext'
 import { isValid, parse } from 'postcode'
 import { toast } from 'sonner'
-import { STEP, ToastError } from '@qtc-repo/common/constants'
-import { isObjectFilled, scrollToTop } from '@qtc-repo/common/utils'
+import { ToastError } from '@qtc-repo/common/constants'
+import { scrollToTop } from '@qtc-repo/common/utils'
 import dynamic from 'next/dynamic'
+import { useClaimLogicContext } from '@/contexts/ClaimLogicContext'
 
 const TextInput = dynamic(() => import('@qtc-repo/ui/components/TextInput/TextInput'), {})
 const AddressCard = dynamic(() => import('@qtc-repo/ui/components/AddressCard/AddressCard'), {})
@@ -33,8 +34,10 @@ const Address = ({ offscreen = false }: { offscreen?: boolean }) => {
     setSelectedAddress,
     setUseAutoComplete,
     setStepValid,
+    showBackdrop,
   } = useSystemValues()
 
+  const { init } = useClaimLogicContext()
   const useManualAddr = offscreen || useManualAddress
   const [postCodeFocus, setPostCodeFocus] = useState(false)
   const [fetchingAddresses, setFetchingAddresses] = useState(false)
@@ -244,6 +247,7 @@ const Address = ({ offscreen = false }: { offscreen?: boolean }) => {
   return (
     <>
       <div className="grid gap-5 sm:grid-cols-2">
+        {'showbackfrop isss:' + showBackdrop}
         <>
           {!selectedAddress && !useManualAddr && (
             <PostcodeInput

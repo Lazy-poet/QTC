@@ -50,7 +50,7 @@ const AllDone = dynamic(() => import('../steps/AllDone'), {
 
 const Claim = () => {
   const { step, currentStepHeight, showBackdrop } = useSystemValues()
-  const { goToPrevStep, goToNextStep } = useClaimLogicContext()
+  const { goToPrevStep, goToNextStep, init } = useClaimLogicContext()
 
   useEffect(() => {
     // always scroll to top on step change
@@ -62,14 +62,16 @@ const Claim = () => {
     <ClaimWrapper>
       <div data-testid="claim_steps_container" className="relative w-full">
         <ProgressBar value={getStepProgress(step)} goToPrevStep={goToPrevStep} hide={step > STEP.SIGNATURE} />
-        {showBackdrop ? (
+        <div className={` ${showBackdrop ? 'block' : 'hidden'} `}>
           <ClaimSkeleton />
-        ) : (
+        </div>
+        {/* load form after init is false */}
+        {!init && (
           <form
             style={{
               height: currentStepHeight,
             }}
-            className="relative flex w-full overflow-hidden"
+            className={`relative ${showBackdrop ? 'hidden' : 'flex'} w-full overflow-hidden`}
             data-testid="claim_steps"
             onSubmit={e => {
               e.preventDefault()

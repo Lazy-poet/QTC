@@ -43,11 +43,11 @@ describe('ProgressBar Component Testing', () => {
       goToPrevStep: mockGoToPrevStep,
       hide: false,
     }
-const { container } = render(<ProgressBar {...props} />)
+    const { container } = render(<ProgressBar {...props} />)
 
-const innerProgressBar = container.querySelector('#progressbar')
+    const innerProgressBar = container.querySelector('#progressbar')
 
-expect(innerProgressBar).toHaveStyle('width: 0%')
+    expect(innerProgressBar).toHaveStyle('width: 0%')
   })
   it('Renders with minimum value (0%)', () => {
     const props: Props = {
@@ -56,11 +56,11 @@ expect(innerProgressBar).toHaveStyle('width: 0%')
       hide: false,
     }
 
-const { container } = render(<ProgressBar {...props} />)
+    const { container } = render(<ProgressBar {...props} />)
 
-const innerProgressBar = container.querySelector('#progressbar')
+    const innerProgressBar = container.querySelector('#progressbar')
 
-expect(innerProgressBar).toHaveStyle('width: 0%')
+    expect(innerProgressBar).toHaveStyle('width: 0%')
   })
 
   it('should display a button which can be used to navigate back', () => {

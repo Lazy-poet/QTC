@@ -34,7 +34,7 @@ import {
   parseDataAsArray,
   toast,
 } from '@qtc-repo/common/utils'
-import { verifyEmail } from '../lib/utils'
+import { getDbUserObjFromClerkUser, verifyEmail } from '../lib/utils'
 import { isValid, parse } from 'postcode'
 import { isMobile, isTablet, mobileModel, mobileVendor } from 'react-device-detect'
 import { RealtimeDataType, useRealtimeContext } from './RealtimeContext'
@@ -159,20 +159,11 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
 
   const fetchUserData = useCallback(async () => {
     if (!supabaseClient || !user || !isLoaded) return
-    const email = user.emailAddresses[0]?.emailAddress
-    setUserEmail(email)
-    const userObj = {
-      email,
-      ...(user?.firstName && { firstName: user?.firstName }),
-      ...(user?.lastName && { lastName: user?.lastName }),
-      ...(user?.phoneNumbers[0] && { phone: user?.phoneNumbers[0].phoneNumber }),
-    }
+    const userObj = getDbUserObjFromClerkUser(user)
     setUserData(d => ({ ...d, ...userObj }))
-    const { data, error } = await supabaseClient.from(process.env.NEXT_PUBLIC_TABLE_NAME!).select().match({ email })
-    if (data && data[0]) {
+    if (props.data) {
       await getPrevData({
-        ...data[0],
-        ...userObj,
+        ...props.data,
       })
     }
   }, [supabaseClient, user, isLoaded])
@@ -258,7 +249,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
   }, [router.isReady, isLoaded, user])
 
   useEffect(() => {
-    if (!localStorage.getItem('usr_data')) {
+    if (isLoaded && !user && !localStorage.getItem('usr_data')) {
       setShowBackdrop(false)
     }
     if (init) {
@@ -275,11 +266,11 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
       setTimeout(() => {
         setShowBackdrop(false)
         enableScroll()
-      }, 0)
-    }, 100)
+      }, 1000)
+    }, 0)
 
     //eslint-disable-next-line
-  }, [init, isLoaded])
+  }, [init, isLoaded, user])
 
   useEffect(() => {
     if (init || !channel || !linkCode) return
@@ -376,11 +367,6 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
   const onStartClaim = useCallback(() => {
     const nextStep = Math.max(STEP.EMPLOYMENT_STATUS, getNextStep())
     setStep(user ? nextStep : STEP.EMPLOYMENT_STATUS)
-    // if (nextStep >= STEP.CONTACT && !user) {
-    //   push('/signin')
-    // } else {
-    //   setStep(nextStep)
-    // }
   }, [getNextStep, setStep, user])
 
   const getPrevData = async (data: DBData) => {
@@ -443,7 +429,6 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
       ),
     }))
   }
-  const authenticate = () => {}
   const goToPrevStep = useCallback(() => {
     if (step - 1 === STEP.INIT) {
       push({ pathname: '/', query: { ...router.query } }).then(() => {
