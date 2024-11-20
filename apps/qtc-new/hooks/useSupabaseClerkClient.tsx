@@ -1,34 +1,19 @@
 import { useAuth, useSession } from '@clerk/nextjs'
 import { useEffect, useState } from 'react'
-import { createClient } from '@qtc-repo/common/supabase/component'
+import SupabaseClerkClient from '../lib/supabaseClerkClient'
 
 const useSupabaseClerkClient = () => {
-  const { getToken, isLoaded } = useAuth()
+  const { getToken } = useAuth()
   const { session } = useSession()
-  const [supabaseClient, setSupabaseClient] = useState<ReturnType<typeof createClient>>()
+  const [client, setClient] = useState<SupabaseClerkClient | null>(null)
 
   useEffect(() => {
-    const initializeSupabaseClient = async () => {
-      const clerkToken = await getToken({ template: 'supabase' })
-      if (!clerkToken) return
-
-      const client = createClient({
-        global: {
-          fetch: async (url, options = {}) => {
-            const headers = new Headers(options.headers)
-            headers.set('Authorization', `Bearer ${clerkToken}`)
-
-            return fetch(url, { ...options, headers })
-          },
-        },
-      })
-
-      setSupabaseClient(client)
+    if (getToken && session) {
+      const supabaseClerkClient = new SupabaseClerkClient(getToken, session)
+      setClient(supabaseClerkClient)
     }
-
-    if (isLoaded && session) initializeSupabaseClient()
-  }, [isLoaded, session])
-  return supabaseClient
+  }, [getToken, session])
+  return client
 }
 
 export default useSupabaseClerkClient

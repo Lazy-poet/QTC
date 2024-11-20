@@ -73,3 +73,24 @@ export const getDbUserObjFromClerkUser = (user: Record<string, any>) => {
     ...(user?.phoneNumbers[0] && { phone: user?.phoneNumbers[0].phoneNumber }),
   }
 }
+
+type ApiProxyPayload = {
+  event: string
+  payload: Record<string, any>
+}
+
+export const RealtimeApiProxy = {
+  async send(sessionId: string, payload: ApiProxyPayload) {
+    const resp = (
+      await fetch('/api/realtime-proxy', {
+        method: 'POST',
+        body: JSON.stringify({ sessionId, payload: { ...payload, type: 'broadcast' } }),
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      })
+    ).json()
+    console.log('PROXY API response ', resp)
+    return resp
+  },
+}

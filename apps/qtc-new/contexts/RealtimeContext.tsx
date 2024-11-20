@@ -8,14 +8,16 @@ import {
   useRef,
   useState,
   FC,
+  useEffect,
 } from 'react'
 import { useSystemValues } from './ValueContext'
 import { debounce, isEqual } from 'lodash'
 import { clickDomBtn, normalizeAmount, toast } from '@qtc-repo/common/utils'
 import { REFUNDS, ToastError } from '@qtc-repo/common/constants'
-import { RealtimeChannel, REALTIME_CHANNEL_STATES } from '@supabase/supabase-js'
+import { RealtimeChannel, REALTIME_SUBSCRIBE_STATES } from '@supabase/supabase-js'
 import useSupabaseClerkClient from '../hooks/useSupabaseClerkClient'
 import { useUser } from '@clerk/nextjs'
+import { RealtimeApiProxy } from 'lib/utils'
 
 export interface RealtimeContextType {
   channel: RealtimeChannel | null
@@ -42,20 +44,28 @@ export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
   const refundsRef = useRef(refunds)
   const [channel, setChannel] = useState<RealtimeChannel | null>(null)
   const { user, isLoaded } = useUser()
-  let supabase = useSupabaseClerkClient()!
-  const sessionId = supabase && user && isLoaded ? userEmail : ''
+  const [channelState, setChannelState] = useState<REALTIME_SUBSCRIBE_STATES | null>(null)
+
+  useEffect(() => {
+    if (!channelState) return
+    if (channelState === REALTIME_SUBSCRIBE_STATES.CLOSED) {
+      removeChannel()
+      setTimeout(joinRoom, 200)
+    }
+  }, [channelState])
+
+  const supabaseClerkClient = useSupabaseClerkClient()
+  const supabaseClient = supabaseClerkClient?.getClient()
+  const sessionId = supabaseClient && user && isLoaded ? userEmail : ''
   const removeChannel = () => {
-    if (
-      channel &&
-      (channel.state === REALTIME_CHANNEL_STATES.joined || channel.state === REALTIME_CHANNEL_STATES.joining)
-    ) {
-      supabase.removeChannel(channel)
+    if (supabaseClient && channel) {
+      supabaseClient.removeChannel(channel)
     }
   }
-  const joinRoom = useCallback(() => {
+  const joinRoom = useCallback(async () => {
     if (sessionId) {
-      console.log('JOINING ROOOOOM')
-      const ch = supabase
+      await supabaseClerkClient?.refreshToken()
+      const ch = supabaseClient!
         .channel(sessionId, {
           config: {
             broadcast: { ack: true, self: false },
@@ -98,17 +108,26 @@ export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
             })
           }
         })
-        .subscribe()
+        .subscribe((status, err) => {
+          console.log('realtime status:', status)
+          setChannelState(status as REALTIME_SUBSCRIBE_STATES)
+        })
       setChannel(ch)
     }
-  }, [isEmitting, supabase, sessionId])
+  }, [isEmitting, supabaseClient, sessionId])
 
+  const handleConnStatus = (status: string) => {
+    switch (status) {
+      case 'CLOSED':
+        if (channel) {
+          channel
+        }
+    }
+  }
   const sendData = useCallback(
     debounce(async (dataType: RealtimeDataType, data: any) => {
       if (sessionId) {
-        console.log('sending dataaa')
-        await supabase.channel(sessionId).send({
-          type: 'broadcast',
+        await RealtimeApiProxy.send(sessionId, {
           event: 'form-updated',
           payload: { dataType, data },
         })
@@ -120,8 +139,7 @@ export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
 
   const onQRScanned = useCallback(() => {
     if (sessionId) {
-      supabase.channel(sessionId).send({
-        type: 'broadcast',
+      RealtimeApiProxy.send(sessionId, {
         event: 'qr-scanned',
         payload: {},
       })
@@ -132,8 +150,7 @@ export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
     (id: string) => {
       if (linkCode) {
         setIsEmitting(true)
-        supabase.channel(linkCode).send({
-          type: 'broadcast',
+        RealtimeApiProxy.send(sessionId, {
           event: 'btn-clicked',
           payload: { id },
         })
@@ -167,7 +184,6 @@ export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
   )
 }
 
-// Custom hook to use the RealtimeContext
 export const useRealtimeContext = () => {
   const context = useContext(RealtimeContext)
   if (!context) {

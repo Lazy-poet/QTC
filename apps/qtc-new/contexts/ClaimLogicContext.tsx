@@ -117,9 +117,15 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
   const { joinRoom, channel, sendData, isEmitting, setIsEmitting, onQRScanned, removeChannel } = useRealtimeContext()
   const { isLoaded, user, isSignedIn } = useUser()
   const router = useRouter()
-  const supabaseClient = useSupabaseClerkClient()
-  const props_link_code = props.link_code
-  const upsertDetails = async (details: Record<string, any>): Promise<{ data: DBData | null; error: any }> => {
+  const supabaseClerkClient = useSupabaseClerkClient()
+  const supabaseClient = supabaseClerkClient?.getClient()
+
+  const upsertDetails = async (
+    details: Record<string, any>
+  ): Promise<{
+    data: DBData | null
+    error: any
+  }> => {
     if (!details.email) {
       return { data: null, error: new Error('At least one unique column required') }
     }
@@ -135,8 +141,10 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
           ignoreDuplicates: false,
         }
       )
-      .limit(1)
       .single()
+    if (error) {
+      console.error('an error occured', error)
+    }
     return Promise.resolve({ data, error })
   }
 
@@ -150,6 +158,18 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
       router.replace('/', undefined, { shallow: true }).then(() => {
         window.location.reload()
       })
+    } else {
+      if (router.query.emp_stat !== undefined || router.query.earnings !== undefined) {
+        const { emp_stat, earnings, ...restQuery } = router.query
+        router.replace(
+          {
+            pathname: router.pathname,
+            query: restQuery,
+          },
+          undefined,
+          { shallow: true }
+        )
+      }
     }
   }, [router])
 
@@ -162,17 +182,15 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
     const userObj = getDbUserObjFromClerkUser(user)
     setUserData(d => ({ ...d, ...userObj }))
     if (props.data) {
-      await getPrevData({
-        ...props.data,
-      })
+      await getPrevData(props.data)
     }
   }, [supabaseClient, user, isLoaded])
 
   useEffect(() => {
     if (!supabaseClient) return
     if (isLoaded && user && isSignedIn) {
-      localStorage.clear()
       fetchUserData()
+      localStorage.clear()
     }
   }, [isLoaded, user, isSignedIn, supabaseClient])
 
@@ -223,9 +241,6 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
         const confirmed = localStorage.getItem('summary_confirmed')
         setSummaryConfirmed(confirmed === 'true')
       }
-      if (router.query.c && !props.link_code) {
-        void push('/')
-      }
       setLinkCode(props.link_code)
       const data = props.data
       if (data) {
@@ -237,7 +252,6 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
       const { userIp } = await (await fetch('/api/ip')).json()
       setUserIp(userIp)
       if (props.data) {
-        await getPrevData(props.data)
         setDetailsChecked(true)
         await upsertDetails({
           user_ip: userIp,
@@ -295,7 +309,6 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
     if (isEmitting) {
       setIsEmitting(false)
     } else if (refunds.length) {
-      process.env.NODE_ENV === 'development' && console.log('STEP 1----- should send data', refunds)
       sendData(RealtimeDataType.REFUNDS, refunds)
       void upsertDetails({ email: userEmail, refunds_breakdown: refunds })
     }

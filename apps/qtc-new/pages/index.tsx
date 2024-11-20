@@ -93,30 +93,48 @@ export default function Home(props: PageProps) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext): Promise<{ props: PageProps }> {
   context.res.setHeader('Cache-Control', 'public, s-maxage=10, stale-while-revalidate=59')
-  let { c: link_code, qrcode, signout } = context.query
+  let { c: link_code, qrcode, signout, emp_stat, earnings } = context.query
 
   let data = null as PageProps['data']
   const { userId, getToken } = getAuth(context.req)
-
+  let qualifiers = {} as Record<string, any>
   if (userId) {
-    const user = await (await clerkClient()).users.getUser(userId)
-    const token = await getToken({ template: 'supabase' })
-    if (token && user) {
-      const supabase = createServerClient(context, token)
-      const { data: result, error } = await supabase
-        .from(process.env.NEXT_PUBLIC_TABLE_NAME!)
-        .select()
-        .match({ user_id: userId })
-        .single()
-      console.log('result is', result)
-      if (!result) {
-        console.log('no data found')
+    if (emp_stat || earnings) {
+      qualifiers.employment_status = decodeURIComponent(emp_stat as string) || null
+      qualifiers.earnings = decodeURIComponent(earnings as string) || null
+    }
+    try {
+      const user = await (await clerkClient()).users.getUser(userId)
+      const token = await getToken({ template: 'supabase' })
+      if (token && user) {
+        const supabase = createServerClient(context, token)
+        const { data: result, error } = (await supabase
+          .from(process.env.NEXT_PUBLIC_TABLE_NAME!)
+          .upsert(
+            { email: user.emailAddresses[0].emailAddress, ...qualifiers },
+            {
+              onConflict: 'email',
+              ignoreDuplicates: false,
+            }
+          )
+          .select()
+          .limit(1)) as { data: DBData[]; error: any }
+
+        console.log('result is', result)
+        if (!result[0]) {
+          console.log('no data found')
+        }
+        if (error) {
+          console.log('error found', error)
+        }
+        if (result[0]?.signatureUrl) {
+          link_code = undefined
+        } else {
+          data = { ...result[0], ...getDbUserObjFromClerkUser(user) }
+        }
       }
-      if (result?.signatureUrl) {
-        link_code = undefined
-      } else {
-        data = { ...result, ...getDbUserObjFromClerkUser(user) }
-      }
+    } catch (e) {
+      console.error('Error: ', e)
     }
   } else {
     console.log('unauthenticated userr')
