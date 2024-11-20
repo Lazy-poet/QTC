@@ -112,7 +112,6 @@ const Signin = () => {
             <SignIn
               routing="hash"
               fallbackRedirectUrl={`/claim?emp_stat=${userData.employment_status}&earnings=${userData.earnings}`}
-              transferable={false}
             />
           </div>
         </div>
