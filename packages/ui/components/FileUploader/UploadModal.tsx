@@ -11,7 +11,6 @@ const ModalBody = () => {
   return (
     <div className="flex w-full flex-col gap-5 p-2">
       <Image src={SampleImg} alt="" />
-
       <ul className="space-y-4 text-left text-gray-500 dark:text-gray-400">
         <li className="flex items-center space-x-3 rtl:space-x-reverse">
           <svg

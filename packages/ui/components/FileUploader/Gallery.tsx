@@ -8,12 +8,12 @@ import Divider from '../Divider/Divider'
 import NotWorkingModal from './NotWorkingModal'
 import QrCode from '../QrCode/QrCode'
 import NoOfferLetterModal from './NoOfferLetterModal'
+import { useClaimLogicContext } from 'qtc-new/contexts/ClaimLogicContext'
 
 type Props = {
   handleUploads: (newFiles: FileObject[]) => void
   onFileDelete: (url: string) => void
   files: FileObject[]
-  QRLink: string
   error?: boolean
 }
 
@@ -25,11 +25,12 @@ export type FileObject = {
   previewURL: string
 }
 
-const Gallery = ({ files, handleUploads, QRLink, onFileDelete, error }: Props) => {
+const Gallery = ({ files, handleUploads, onFileDelete, error }: Props) => {
   const [showNotWorkingModal, setShowNotWorkingModal] = useState(false)
   const [showNoOfferLetterModal, setShowNoOfferLetterModal] = useState(false)
   const [showUploadModal, setShowUploadModal] = useState(false)
   const fileUploaderRef = useRef<HTMLInputElement>(null)
+  const { QRLink } = useClaimLogicContext()
 
   const handleUpload = useCallback(
     (newFiles: File[]) => {

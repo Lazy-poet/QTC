@@ -81,7 +81,7 @@ type ApiProxyPayload = {
 
 export const RealtimeApiProxy = {
   async send(sessionId: string, payload: ApiProxyPayload) {
-    const resp = (
+    const resp = await (
       await fetch('/api/realtime-proxy', {
         method: 'POST',
         body: JSON.stringify({ sessionId, payload: { ...payload, type: 'broadcast' } }),
@@ -90,7 +90,6 @@ export const RealtimeApiProxy = {
         },
       })
     ).json()
-    console.log('PROXY API response ', resp)
     return resp
   },
 }

@@ -93,7 +93,15 @@ export default function Home(props: PageProps) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext): Promise<{ props: PageProps }> {
   context.res.setHeader('Cache-Control', 'public, s-maxage=10, stale-while-revalidate=59')
-  let { c: link_code, qrcode, signout, emp_stat, earnings } = context.query
+  let {
+    c: link_code,
+    qrcode,
+    signout,
+    emp_stat,
+    earnings,
+    sub = '',
+    sessionToken = '',
+  } = context.query as Record<string, any>
 
   let data = null as PageProps['data']
   const { userId, getToken } = getAuth(context.req)
@@ -105,6 +113,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext): Pr
     }
     try {
       const user = await (await clerkClient()).users.getUser(userId)
+
       const token = await getToken({ template: 'supabase' })
       if (token && user) {
         const supabase = createServerClient(context, token)
@@ -145,14 +154,18 @@ export async function getServerSideProps(context: GetServerSidePropsContext): Pr
       ...buildClerkProps(context.req),
       link_code: link_code && data ? (link_code as string) : null,
       data,
-      initStep: data
-        ? getInitStepFromServerData(data)
-        : context.resolvedUrl.startsWith('/claim')
-          ? STEP.EMPLOYMENT_STATUS
-          : STEP.INIT,
+      initStep: qrcode
+        ? STEP.REFUNDS
+        : data
+          ? getInitStepFromServerData(data)
+          : context.resolvedUrl.startsWith('/claim')
+            ? STEP.EMPLOYMENT_STATUS
+            : STEP.INIT,
       joinedWithQR: !!qrcode,
       shouldVerifyEmail: false,
       afterSignout: signout === 'true',
+      sessionToken,
+      sub,
     },
   }
 }

@@ -10,6 +10,7 @@ import { ClaimLogicProvider } from '@/contexts/ClaimLogicContext'
 import { RealtimeProvider } from '@/contexts/RealtimeContext'
 import dynamic from 'next/dynamic'
 import { PageProps } from '@qtc-repo/common/constants'
+import AuthProvider from '@/contexts/AuthContext'
 const Toaster = dynamic(() => import('sonner').then(mod => mod.Toaster))
 
 export default function App({ Component, pageProps }: AppProps<PageProps>) {
@@ -25,27 +26,29 @@ export default function App({ Component, pageProps }: AppProps<PageProps>) {
   }, [domain])
   return (
     <ClerkProvider afterSignOutUrl={'/?signout=true'}>
-      <ValueProviderWrapper props={pageProps}>
-        <RealtimeProvider>
-          <ThemeProvider>
-            <PasswordProtectionWrapper>
-              <ClaimLogicProvider props={pageProps}>
-                <Component {...pageProps} />
-                <Toaster
-                  richColors
-                  position="bottom-right"
-                  visibleToasts={5}
-                  toastOptions={{
-                    classNames: {
-                      title: 'font-sans text-sm',
-                    },
-                  }}
-                />
-              </ClaimLogicProvider>
-            </PasswordProtectionWrapper>
-          </ThemeProvider>
-        </RealtimeProvider>
-      </ValueProviderWrapper>
+      <AuthProvider props={pageProps}>
+        <ValueProviderWrapper props={pageProps}>
+          <RealtimeProvider>
+            <ThemeProvider>
+              <PasswordProtectionWrapper>
+                <ClaimLogicProvider props={pageProps}>
+                  <Component {...pageProps} />
+                  <Toaster
+                    richColors
+                    position="bottom-right"
+                    visibleToasts={5}
+                    toastOptions={{
+                      classNames: {
+                        title: 'font-sans text-sm',
+                      },
+                    }}
+                  />
+                </ClaimLogicProvider>
+              </PasswordProtectionWrapper>
+            </ThemeProvider>
+          </RealtimeProvider>
+        </ValueProviderWrapper>
+      </AuthProvider>
     </ClerkProvider>
   )
 }

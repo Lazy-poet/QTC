@@ -203,4 +203,6 @@ export type PageProps = {
   joinedWithQR?: boolean
   shouldVerifyEmail: boolean
   afterSignout?: boolean
+  sessionToken?: string
+  sub?: string
 }

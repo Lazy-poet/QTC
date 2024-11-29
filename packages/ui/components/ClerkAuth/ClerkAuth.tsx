@@ -1,14 +1,11 @@
 'use client'
-import { SignedOut, SignInButton, SignedIn, UserButton, useClerk } from '@clerk/nextjs'
+import { SignedOut, SignedIn, UserButton } from '@clerk/nextjs'
 import Button from '../Button/Button'
-import LinkText from '../LinkText/LinkText'
 import { useClaimLogicContext } from 'qtc-new/contexts/ClaimLogicContext'
 import { useSystemValues } from 'qtc-new/contexts/ValueContext'
 import { STEP } from '@qtc-repo/common/constants'
 
-type Props = {}
-
-const ClerkAuth = (props: Props) => {
+const ClerkAuth = () => {
   const { push } = useClaimLogicContext()
   const { step } = useSystemValues()
   const showSigninButton = step === STEP.INIT

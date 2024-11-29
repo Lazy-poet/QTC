@@ -48,7 +48,7 @@ export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
 
   useEffect(() => {
     if (!channelState) return
-    if (channelState === REALTIME_SUBSCRIBE_STATES.CLOSED) {
+    if (channelState === REALTIME_SUBSCRIBE_STATES.CLOSED || channelState === REALTIME_SUBSCRIBE_STATES.CHANNEL_ERROR) {
       removeChannel()
       setTimeout(joinRoom, 200)
     }
@@ -109,21 +109,12 @@ export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
           }
         })
         .subscribe((status, err) => {
-          console.log('realtime status:', status)
           setChannelState(status as REALTIME_SUBSCRIBE_STATES)
         })
       setChannel(ch)
     }
   }, [isEmitting, supabaseClient, sessionId])
 
-  const handleConnStatus = (status: string) => {
-    switch (status) {
-      case 'CLOSED':
-        if (channel) {
-          channel
-        }
-    }
-  }
   const sendData = useCallback(
     debounce(async (dataType: RealtimeDataType, data: any) => {
       if (sessionId) {

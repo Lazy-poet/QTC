@@ -41,7 +41,7 @@ import { RealtimeDataType, useRealtimeContext } from './RealtimeContext'
 import useDeepCompareEffect from '../hooks/useDeepCompareEffect'
 import { Url } from 'next/dist/shared/lib/router/router'
 import useSupabaseClerkClient from '../hooks/useSupabaseClerkClient'
-import { useAuth, useUser } from '@clerk/nextjs'
+import { useUser } from '@clerk/nextjs'
 
 const deviceType = isMobile ? 'mobile' : isTablet ? 'tablet' : 'desktop'
 
@@ -55,12 +55,15 @@ export interface ClaimLogicContextType {
   routeLoading: boolean
   setRouteLoading: Dispatch<SetStateAction<boolean>>
   goToNextStep: VoidFunction
+  QRLink: string
 }
 export const ClaimLogicContext = createContext({} as ClaimLogicContextType)
 
 export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProps }> = ({ children, props }) => {
   const [init, setInit] = useState(true)
+  const [QRLink, setQRLink] = useState('')
   const [startClaim, setStartClaim] = useState(props.initStep > STEP.INIT)
+
   const {
     step,
     setLinkCode,
@@ -98,8 +101,6 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
     brand,
     userEmail,
     dbData,
-    emailVerificationSent,
-    sendConfirmationEmail,
     detailsChecked,
     fieldValid,
     emailValidation,
@@ -113,6 +114,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
     summaryConfirmed,
     selectedAddress,
   } = useSystemValues()
+
   const { ValidateEmail } = useEmailValidator()
   const { joinRoom, channel, sendData, isEmitting, setIsEmitting, onQRScanned, removeChannel } = useRealtimeContext()
   const { isLoaded, user, isSignedIn } = useUser()
@@ -147,35 +149,11 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
     }
     return Promise.resolve({ data, error })
   }
-
-  useEffect(() => {
-    setStep(props.initStep)
-  }, [])
-
-  useEffect(() => {
-    if (router.query.signout === 'true') {
-      localStorage.clear()
-      router.replace('/', undefined, { shallow: true }).then(() => {
-        window.location.reload()
-      })
-    } else {
-      if (router.query.emp_stat !== undefined || router.query.earnings !== undefined) {
-        const { emp_stat, earnings, ...restQuery } = router.query
-        router.replace(
-          {
-            pathname: router.pathname,
-            query: restQuery,
-          },
-          undefined,
-          { shallow: true }
-        )
-      }
-    }
-  }, [router])
-
-  useEffect(() => {
-    setReady(startClaim)
-  }, [startClaim, setReady])
+  const buildQRLink = useCallback(async () => {
+    if (!user) return
+    const url = `https://${process.env.NEXT_PUBLIC_VERCEL_URL?.replace('https://', '')}/api/get-token?sub=${user.id}&qrcode=true`
+    setQRLink(url)
+  }, [user])
 
   const fetchUserData = useCallback(async () => {
     if (!supabaseClient || !user || !isLoaded) return
@@ -187,21 +165,24 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
   }, [supabaseClient, user, isLoaded])
 
   useEffect(() => {
-    if (!supabaseClient) return
-    if (isLoaded && user && isSignedIn) {
+    setStep(props.initStep)
+  }, [])
+
+  useEffect(() => {
+    setReady(startClaim)
+  }, [startClaim, setReady])
+
+  useEffect(() => {
+    if (isLoaded && user && isSignedIn && supabaseClient) {
       fetchUserData()
       localStorage.clear()
     }
-  }, [isLoaded, user, isSignedIn, supabaseClient])
+  }, [isLoaded, user, isSignedIn, supabaseClient, props.data])
 
   useEffect(() => {
     if (!isLoaded) return
     ;(async () => {
-      // disable auto brand switching
-      // const minutes = new Date().getMinutes()
-      // const brand = Math.floor(minutes / 10) % 2
-      // setBrand(brand)
-      if (isLoaded && !user) {
+      if (!user) {
         const usr_dat = localStorage.getItem('usr_data')
         if (usr_dat) {
           const data = JSON.parse(usr_dat) as UserData
@@ -263,6 +244,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
   }, [router.isReady, isLoaded, user])
 
   useEffect(() => {
+    if (!isLoaded) return
     if (isLoaded && !user && !localStorage.getItem('usr_data')) {
       setShowBackdrop(false)
     }
@@ -270,8 +252,8 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
       disableScroll()
       return
     }
-    if (!isLoaded) return
-    setTimeout(() => {
+    setTimeout(async () => {
+      void buildQRLink()
       if (!props.joinedWithQR) {
         const nextStep = getNextStep()
         setStep(nextStep)
@@ -282,30 +264,14 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
         enableScroll()
       }, 1000)
     }, 0)
-
     //eslint-disable-next-line
   }, [init, isLoaded, user])
 
-  useEffect(() => {
-    if (init || !channel || !linkCode) return
+  useDeepCompareEffect(() => {
+    if (!isLoaded || !user || !channel || !supabaseClient) return
     if (props.joinedWithQR) {
       setTimeout(onQRScanned, 600)
     }
-
-    if (props.shouldVerifyEmail) {
-      setTimeout(async () => {
-        const { error } = await verifyEmail(linkCode)
-        if (!error) {
-          toast(ToastError.CUSTOM, 'Email verification successful', 'email-verification-toast', 'success', {
-            duration: 3000,
-          })
-        }
-      }, 600)
-    }
-  }, [init, linkCode, channel])
-
-  useDeepCompareEffect(() => {
-    if (!isLoaded || !user || !channel || !supabaseClient) return
     if (isEmitting) {
       setIsEmitting(false)
     } else if (refunds.length) {
@@ -319,6 +285,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
       setPayoutDone(true)
     }
   }, [props.data])
+
   useEffect(() => {
     sendData(RealtimeDataType.REFUNDS_CHECKBOX, payoutDone)
   }, [payoutDone])
@@ -932,6 +899,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
         routeLoading: transitionLoading || routeLoading,
         setRouteLoading,
         goToNextStep,
+        QRLink,
       }}
     >
       {children}
