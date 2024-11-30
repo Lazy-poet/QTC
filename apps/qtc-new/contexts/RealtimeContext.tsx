@@ -139,7 +139,7 @@ export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
 
   const clickButton = useCallback(
     (id: string) => {
-      if (linkCode) {
+      if (sessionId) {
         setIsEmitting(true)
         RealtimeApiProxy.send(sessionId, {
           event: 'btn-clicked',
@@ -147,7 +147,7 @@ export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
         })
       }
     },
-    [linkCode]
+    [sessionId]
   )
 
   const normalizeRefundsAmount = (refunds: REFUNDS = []) =>
