@@ -285,13 +285,11 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
   }, [refunds, user, isLoaded, supabaseClient])
 
   useEffect(() => {
-    if (props.data?.refunds_breakdown?.length && props.data?.birthdate_str) {
-      setPayoutDone(true)
-    }
-  }, [props.data])
-
-  useEffect(() => {
+    if (!userEmail) return
     sendData(RealtimeDataType.REFUNDS_CHECKBOX, payoutDone)
+    ;(async () => {
+      await upsertDetails({ payoutDone, email: userEmail })
+    })()
   }, [payoutDone])
 
   useEffect(() => {
@@ -374,7 +372,9 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
       const refunds = parseDataAsArray(data.refunds_breakdown)
       setRefunds(refunds)
     }
-    /* update the form data with existing user data */
+    if (data.payoutDone) {
+      setPayoutDone(data.payoutDone)
+    }
 
     const user_data = {
       firstName: data?.firstName ? data.firstName : '',
@@ -528,11 +528,11 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
         })
         if (stepValid[STEP.EMPLOYMENT_STATUS]) {
           const valueChanged = userData.employment_status !== dbData.employment_status
-          if ((userEmail || linkCode) && valueChanged) {
+          if (userEmail && valueChanged) {
             const { data, error } = await upsertDetails({
               employment_status: userData.employment_status,
               brand: Brands[brand!],
-              ...(userEmail ? { email: userEmail } : { link_code: linkCode }),
+              email: userEmail,
             })
             if (data) {
               setDbData(data)
@@ -670,6 +670,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
               refunds_breakdown: refunds.map(({ firstEvent, ...others }) => ({ ...others })),
               brand: Brands[brand!],
               email: userData.email,
+              payoutDone: true,
             })
             if (data) {
               setDbData(data)

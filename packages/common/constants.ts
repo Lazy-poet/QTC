@@ -179,6 +179,7 @@ export type DBData = {
   }
   refunds_breakdown: REFUNDS
   email_verified: boolean
+  payoutDone: boolean
 }
 
 export const DATA8_TOKEN =

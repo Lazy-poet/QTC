@@ -43,9 +43,9 @@ export const getInitStepFromServerData = (record: DBData) => {
       record.phone?.startsWith('07') &&
       !!record.email &&
       validateEmail(record.email),
-    [STEP.REFUNDS]: parseDataAsArray(record.refunds_breakdown)?.every((refund: REFUNDS[number]) =>
-      validateRefund(refund)
-    ),
+    [STEP.REFUNDS]:
+      record.payoutDone &&
+      parseDataAsArray(record.refunds_breakdown)?.every((refund: REFUNDS[number]) => validateRefund(refund)),
     [STEP.ADDRESS]: !!record.address,
     [STEP.INSURANCE]: !!(record.insurance && isNino(record.insurance?.replace(/-/g, ''))),
     [STEP.SIGNATURE]: !!record.signatureUrl,
