@@ -23,7 +23,8 @@ const ClaimPage = (props: PageProps) => {
   if (step === STEP.INIT) return null
   return (
     <>
-      {!routeLoading ? (
+      {/* dont render claim form if sessionToken is present to avoid page jumps since page would be reloaded */}
+      {!props.sessionToken && !routeLoading ? (
         <Layout>
           <Claim />
         </Layout>

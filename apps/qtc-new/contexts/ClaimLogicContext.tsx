@@ -244,7 +244,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
   }, [router.isReady, isLoaded, user])
 
   useEffect(() => {
-    if (!isLoaded) return
+    if (!isLoaded || props.sessionToken) return
     if (isLoaded && !user && !localStorage.getItem('usr_data')) {
       setShowBackdrop(false)
     }

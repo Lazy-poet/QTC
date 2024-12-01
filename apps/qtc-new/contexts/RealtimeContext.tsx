@@ -103,9 +103,9 @@ export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
         })
         .on('broadcast', { event: 'qr-scanned' }, () => {
           if (!pageProps.joinedWithQR) {
-            toast(ToastError.CUSTOM, 'You can now continue on your phone', 'qr-scanned', 'info', {
-              duration: 3000,
-            })
+            // toast(ToastError.CUSTOM, 'You can now continue on your phone', 'qr-scanned', 'info', {
+            //   duration: 3000,
+            // })
           }
         })
         .subscribe((status, err) => {
