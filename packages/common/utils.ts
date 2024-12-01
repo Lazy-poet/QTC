@@ -243,6 +243,7 @@ export const clickDomBtn = (id: string) => {
   const btnElement = document.getElementById(id)
   if (btnElement) {
     btnElement.click()
+    console.log('ELEMENT WITH ID %s NOT FOUND', id)
   }
 }
 
