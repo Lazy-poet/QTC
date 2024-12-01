@@ -7,10 +7,10 @@ type Props = {
   label?: string
   showUploadModal: VoidFunction
   error?: boolean
+  id?: string
 }
 
 const FileUploader = forwardRef<HTMLInputElement, Props>((props, ref) => {
-  const compID = nanoid(10)
   const internalUploaderRef = useRef<HTMLInputElement>(null)
 
   // use ref provided by parent component if available
@@ -28,7 +28,7 @@ const FileUploader = forwardRef<HTMLInputElement, Props>((props, ref) => {
   return (
     <>
       <label
-        htmlFor={props.showGuide ? '' : `filepicker-${compID}`}
+        htmlFor={props.showGuide ? '' : props.id}
         className={`relative flex h-full w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed dark:bg-gray-700  dark:hover:border-gray-500 ${!props.error ? 'border-gray-300 bg-gray-50  hover:bg-gray-100 dark:border-gray-600 dark:hover:border-gray-500 dark:hover:bg-gray-800' : 'border-red-300 bg-red-50 hover:bg-red-100 dark:border-red-600 dark:hover:border-red-500 dark:hover:bg-gray-800'}`}
         onClick={e => {
           if (props.showGuide) {
@@ -62,7 +62,7 @@ const FileUploader = forwardRef<HTMLInputElement, Props>((props, ref) => {
           </p>
         </div>
         <input
-          id={`filepicker-${compID}`}
+          id={props.id}
           type="file"
           onChange={handleFileChange}
           className="hidden"

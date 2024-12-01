@@ -287,6 +287,7 @@ const RefundSection = ({
           handleUploads={handleUploads}
           onFileDelete={handleDelete}
           error={!refund.firstEvent?.documents && !refund.documents?.length}
+          id={refund.id}
         />
       </div>
     </div>

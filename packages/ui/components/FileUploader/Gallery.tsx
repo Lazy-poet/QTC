@@ -9,12 +9,14 @@ import NotWorkingModal from './NotWorkingModal'
 import QrCode from '../QrCode/QrCode'
 import NoOfferLetterModal from './NoOfferLetterModal'
 import { useClaimLogicContext } from 'qtc-new/contexts/ClaimLogicContext'
+import { clickDomBtn } from '@qtc-repo/common/utils'
 
 type Props = {
   handleUploads: (newFiles: FileObject[]) => void
   onFileDelete: (url: string) => void
   files: FileObject[]
   error?: boolean
+  id: string
 }
 
 export type FileObject = {
@@ -25,7 +27,7 @@ export type FileObject = {
   previewURL: string
 }
 
-const Gallery = ({ files, handleUploads, onFileDelete, error }: Props) => {
+const Gallery = ({ files, handleUploads, onFileDelete, error, id }: Props) => {
   const [showNotWorkingModal, setShowNotWorkingModal] = useState(false)
   const [showNoOfferLetterModal, setShowNoOfferLetterModal] = useState(false)
   const [showUploadModal, setShowUploadModal] = useState(false)
@@ -53,7 +55,8 @@ const Gallery = ({ files, handleUploads, onFileDelete, error }: Props) => {
     if (!file.uploadURL) URL.revokeObjectURL(file.previewURL)
     onFileDelete(file.uploadURL || file.previewURL)
   }
-
+  const emptyUploaderId = id + '-filepicker-empty-uploader'
+  const nonEmptyUploaderId = id + '-filepicker-nonempty-uploader'
   return (
     <div className="col-span-2 flex w-full flex-col gap-5 pr-2">
       {files.length ? (
@@ -61,6 +64,7 @@ const Gallery = ({ files, handleUploads, onFileDelete, error }: Props) => {
           <div className="relative h-48 w-full rounded-full bg-gray-200">
             <FileUploader
               ref={fileUploaderRef}
+              id={nonEmptyUploaderId}
               handleUpload={handleUpload}
               showUploadModal={() => setShowUploadModal(true)}
               label="Click to upload more files"
@@ -80,6 +84,7 @@ const Gallery = ({ files, handleUploads, onFileDelete, error }: Props) => {
           <div className="relative h-[60px] w-full">
             <FileUploader
               ref={fileUploaderRef}
+              id={emptyUploaderId}
               handleUpload={handleUpload}
               showUploadModal={() => setShowUploadModal(true)}
               showGuide
@@ -143,7 +148,9 @@ const Gallery = ({ files, handleUploads, onFileDelete, error }: Props) => {
         onClose={() => setShowUploadModal(false)}
         onConfirm={() => {
           setShowUploadModal(false)
-          setTimeout(() => fileUploaderRef.current?.click(), 100)
+          setTimeout(() => {
+            clickDomBtn(emptyUploaderId)
+          }, 100)
         }}
       />
     </div>
