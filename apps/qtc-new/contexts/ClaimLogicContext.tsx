@@ -267,11 +267,15 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
     //eslint-disable-next-line
   }, [init, isLoaded, user])
 
-  useDeepCompareEffect(() => {
-    if (!isLoaded || !user || !channel || !supabaseClient) return
+  useEffect(() => {
+    if (!isLoaded || !channel || !supabaseClient) return
     if (props.joinedWithQR) {
       setTimeout(onQRScanned, 600)
     }
+  }, [isLoaded, supabaseClient, channel])
+
+  useDeepCompareEffect(() => {
+    if (!isLoaded || !user || !channel || !supabaseClient) return
     if (isEmitting) {
       setIsEmitting(false)
     } else if (refunds.length) {
