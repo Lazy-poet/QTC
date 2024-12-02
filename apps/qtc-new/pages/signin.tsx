@@ -1,4 +1,3 @@
-'use client'
 import Logo from '@/components/Logo'
 import { SignIn } from '@clerk/nextjs'
 import { PDFTYPE, STEP } from '@qtc-repo/common/constants'

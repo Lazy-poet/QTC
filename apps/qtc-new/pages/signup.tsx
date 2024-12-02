@@ -1,4 +1,3 @@
-'use client'
 import Logo from '@/components/Logo'
 import { SignUp } from '@clerk/nextjs'
 import zIndex from '@mui/material/styles/zIndex'

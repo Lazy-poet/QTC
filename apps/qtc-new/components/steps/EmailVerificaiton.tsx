@@ -1,4 +1,3 @@
-'use client'
 import { useSystemValues } from '@/contexts/ValueContext'
 import { ToastError } from '@qtc-repo/common/constants'
 import { useInterval } from '@qtc-repo/common/hooks/useInterval'

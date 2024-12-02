@@ -1,4 +1,3 @@
-'use client'
 import { SignedOut, SignedIn, UserButton } from '@clerk/nextjs'
 import Button from '../Button/Button'
 import { useClaimLogicContext } from 'qtc-new/contexts/ClaimLogicContext'
