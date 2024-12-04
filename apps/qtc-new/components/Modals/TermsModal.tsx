@@ -1,6 +1,5 @@
 import BaseModal from '@qtc-repo/ui/components/Modal/BaseModal'
 import { useSystemValues } from '@/contexts/ValueContext'
-import { useRouter } from 'next/router'
 import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
 import { PDFTYPE } from '@qtc-repo/common/constants'
 
@@ -327,8 +326,6 @@ const ModalBody = (
 )
 const TermsModal = () => {
   const { fileURL, setFileURL } = useSystemValues()
-  const router = useRouter()
-  console.log('show terms', fileURL)
   return (
     <BaseModal
       size={'lg'}
