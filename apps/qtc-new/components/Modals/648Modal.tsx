@@ -26,8 +26,8 @@ const AuthorizeAgentModal = () => {
       show={fileURL === PDFTYPE.AUTHORIZE_AGENT_648}
       onClose={() => {
         setFileURL(null)
-        delete router.query['open-pdf']
-        void router.push({ pathname: router.pathname, query: router.query })
+        // delete router.query['open-pdf']
+        // void router.push({ pathname: router.pathname, query: router.query })
       }}
     />
   )

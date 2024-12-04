@@ -5,6 +5,7 @@ import Layout from '@/components/Layout'
 import { PageProps, STEP } from '@qtc-repo/common/constants'
 import { useClaimLogicContext } from '@/contexts/ClaimLogicContext'
 import { useSystemValues } from '@/contexts/ValueContext'
+import Modals from '@/components/Modals'
 
 const Claim = dynamic(() => import('@/components/Claim/Claim'), {
   loading: () => (
@@ -27,6 +28,7 @@ const ClaimPage = (props: PageProps) => {
       {!props.sessionToken && !routeLoading ? (
         <Layout>
           <Claim />
+          <Modals />
         </Layout>
       ) : (
         <div className="flex h-screen w-screen items-center justify-center bg-white text-gray-600 dark:bg-gray-800 dark:text-white ">

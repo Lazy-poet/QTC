@@ -1,4 +1,4 @@
-import { DBData, PageProps, PDFTYPE, STEP } from '@qtc-repo/common/constants'
+import { DBData, PageProps, STEP } from '@qtc-repo/common/constants'
 import { useSystemValues } from '@/contexts/ValueContext'
 import { GetServerSidePropsContext } from 'next'
 import dynamic from 'next/dynamic'
@@ -6,10 +6,9 @@ import Layout from '@/components/Layout'
 import { createClient as createServerClient } from '@qtc-repo/common/supabase/server-props'
 import { getDbUserObjFromClerkUser, getInitStepFromServerData } from 'lib/utils'
 import { useClaimLogicContext } from '@/contexts/ClaimLogicContext'
-import { SignIn, useUser } from '@clerk/nextjs'
 import { useRouter } from 'next/router'
-import { useEffect } from 'react'
 import { buildClerkProps, getAuth, clerkClient } from '@clerk/nextjs/server'
+import Modals from '@/components/Modals'
 
 const questions = [
   {
@@ -60,13 +59,9 @@ const HeroSection = dynamic(() => import('@/components/HeroSection'), {
     </div>
   ),
 })
-const TermsModal = dynamic(() => import('@/components/Modals/TermsModal'), {})
-const PrivacyModal = dynamic(() => import('@/components/Modals/PrivacyModal'), {})
-const R40Modal = dynamic(() => import('@/components/Modals/R40Modal'), {})
-const AuthorizeAgentModal = dynamic(() => import('@/components/Modals/648Modal'), {})
 
 export default function Home(props: PageProps) {
-  const { showLoadingPage, fileURL } = useSystemValues()
+  const { showLoadingPage } = useSystemValues()
   const router = useRouter()
   const { routeLoading } = useClaimLogicContext()
 
@@ -76,12 +71,7 @@ export default function Home(props: PageProps) {
     </div>
   ) : (
     <Layout>
-      <>
-        {fileURL === PDFTYPE.TERMS_OF_ENGAGEMENT && <TermsModal />}
-        {fileURL === PDFTYPE.PRIVACY_POLICY && <PrivacyModal />}
-        {fileURL === PDFTYPE.R40 && <R40Modal />}
-        {fileURL === PDFTYPE.AUTHORIZE_AGENT_648 && <AuthorizeAgentModal />}
-      </>
+      <Modals />
       {showLoadingPage && <Loading />}
       <div>
         <HeroSection />

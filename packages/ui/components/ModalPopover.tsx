@@ -15,10 +15,16 @@ const ReusablePopover = ({ content, show }: Props) => {
       popoverRef.current.setAttribute('popover-open', '')
     }
   }, [show, popoverRef.current])
-  if (!show) return null
+  if (!show) {
+    return null
+  }
   return (
     <>
-      <div ref={popoverRef} data-popover={'true'} className="min-h-screen">
+      <div
+        ref={popoverRef}
+        data-popover={'true'}
+        className="fixed left-0 top-0 z-[999] h-screen w-screen bg-gray-900/50 backdrop-blur-sm"
+      >
         {content}
       </div>
       <style jsx>{`

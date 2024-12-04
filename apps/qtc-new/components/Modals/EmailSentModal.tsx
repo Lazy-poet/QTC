@@ -15,8 +15,6 @@ const EmailSentModal = () => {
       show
       onClose={() => {
         setFileURL(null)
-        delete router.query['open-pdf']
-        void router.push({ pathname: router.pathname, query: router.query })
       }}
     />
   )

@@ -328,6 +328,7 @@ const ModalBody = (
 const TermsModal = () => {
   const { fileURL, setFileURL } = useSystemValues()
   const router = useRouter()
+  console.log('show terms', fileURL)
   return (
     <BaseModal
       size={'lg'}
@@ -336,8 +337,6 @@ const TermsModal = () => {
       show={fileURL === PDFTYPE.TERMS_OF_ENGAGEMENT}
       onClose={() => {
         setFileURL(null)
-        delete router.query['open-pdf']
-        void router.push({ pathname: router.pathname, query: router.query })
       }}
     />
   )

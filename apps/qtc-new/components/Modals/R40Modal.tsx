@@ -27,8 +27,6 @@ const R40Modal = () => {
       show={fileURL === PDFTYPE.R40}
       onClose={() => {
         setFileURL(null)
-        delete router.query['open-pdf']
-        void router.push({ pathname: router.pathname, query: router.query })
       }}
     />
   )
