@@ -6,7 +6,7 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
 })
 
 const cspHeader = `
-    default-src 'self';
+    default-src 'self' https:;
     script-src 'self' https: blob: 'unsafe-eval' 'unsafe-inline';
     style-src 'self' 'unsafe-inline';
     connect-src 'self' https: wss: data:;
