@@ -17,7 +17,7 @@ import { REFUNDS, ToastError } from '@qtc-repo/common/constants'
 import { RealtimeChannel, REALTIME_SUBSCRIBE_STATES } from '@supabase/supabase-js'
 import useSupabaseClerkClient from '../hooks/useSupabaseClerkClient'
 import { useUser } from '@clerk/nextjs'
-import { RealtimeApiProxy } from 'lib/utils'
+import { RealtimeApiProxy } from '../lib/utils'
 
 export interface RealtimeContextType {
   channel: RealtimeChannel | null

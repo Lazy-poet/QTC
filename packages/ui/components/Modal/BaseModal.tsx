@@ -2,7 +2,7 @@ import { ReactNode, useEffect, useRef } from 'react'
 import ModalPopover from '../ModalPopover'
 import { disableScroll, enableScroll } from '@qtc-repo/common/utils'
 import { Button } from '../Button'
-import { nanoid } from 'nanoid'
+
 type Props = {
   /**
    * Show or hide the modal
@@ -39,7 +39,6 @@ type Props = {
 }
 
 const BaseModal = ({ size = 'default', ...props }: Props) => {
-  const confirmBtnId = useRef(nanoid(8))
   useEffect(() => {
     if (props.show) {
       if (document.body.classList.value?.includes('sb-main')) return // dont disable scroll in storybook
@@ -104,7 +103,6 @@ const BaseModal = ({ size = 'default', ...props }: Props) => {
                     props.onConfirm ? props.onConfirm() : props.onClose()
                     enableScroll()
                   }}
-                  id={confirmBtnId.current}
                 >
                   {props.confirmBtnLabel ?? 'Close'}
                 </Button>
