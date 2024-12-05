@@ -1,4 +1,4 @@
-import { DBData, EmploymentStatus, REFUNDS, STEP } from '@qtc-repo/common/constants'
+import { DBData, Earnings, EmploymentStatus, REFUNDS, STEP } from '@qtc-repo/common/constants'
 import { parseDataAsArray, validateEmail, validateRefund } from '@qtc-repo/common/utils'
 const isNino = require('is-national-insurance-number')
 
@@ -34,8 +34,12 @@ export const getInitStepFromServerData = (record: DBData) => {
   let initStep = STEP.INIT
   const should_proceed = {
     [STEP.INIT]: !!record.employment_status,
-    [STEP.EMPLOYMENT_STATUS]: !!record.employment_status,
-    [STEP.EARNINGS]: record.employment_status === EmploymentStatus.UNEMPLOYED || !!record.earnings?.length,
+    [STEP.EMPLOYMENT_STATUS]:
+      !!record.employment_status &&
+      Object.values(EmploymentStatus).includes(record?.employment_status as EmploymentStatus),
+    [STEP.EARNINGS]:
+      record.employment_status === EmploymentStatus.UNEMPLOYED ||
+      (!!record.earnings?.length && Object.values(Earnings).includes(record?.earnings as Earnings)),
     [STEP.CONTACT]:
       record.firstName?.length > 1 &&
       record.lastName?.length > 1 &&

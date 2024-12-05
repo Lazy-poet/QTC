@@ -68,7 +68,8 @@ export enum TAX_TYPE {
 export enum Earnings {
   LessThan12570 = 'Less than £12,570',
   Between12571And50270 = '£12,571 to £50,270',
-  MoreThan50271 = 'More than £50,271',
+  Between50271And150000 = '£50,271 to £150,000',
+  MoreThan150000 = 'More than £150,000',
 }
 
 export enum EmploymentStatus {

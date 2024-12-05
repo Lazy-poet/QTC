@@ -46,24 +46,10 @@ const EarningsSection = () => {
           ) : null
         }
       >
-        <EarningsRadioInput
-          value={Earnings.LessThan12570}
-          earnings={userData.earnings}
-          id="bordered-radio-1"
-          firstEvent={firstEvents.earnings}
-        />
-        <EarningsRadioInput
-          value={Earnings.Between12571And50270}
-          earnings={userData.earnings}
-          id="bordered-radio-2"
-          firstEvent={firstEvents.earnings}
-        />
-        <EarningsRadioInput
-          value={Earnings.MoreThan50271}
-          earnings={userData.earnings}
-          id="bordered-radio-3"
-          firstEvent={firstEvents.earnings}
-        />
+        <EarningsRadioInput value={Earnings.LessThan12570} earnings={userData.earnings} id="bordered-radio-1" />
+        <EarningsRadioInput value={Earnings.Between12571And50270} earnings={userData.earnings} id="bordered-radio-2" />
+        <EarningsRadioInput value={Earnings.Between50271And150000} earnings={userData.earnings} id="bordered-radio-3" />
+        <EarningsRadioInput value={Earnings.MoreThan150000} earnings={userData.earnings} id="bordered-radio-4" />
       </RadioGroup>
     </div>
   )
@@ -73,10 +59,9 @@ const EarningsRadioInput: React.FC<{
   value: Earnings
   earnings: Earnings
   id: string
-  firstEvent: boolean
-}> = ({ earnings, value, id, firstEvent }) => {
-  const { handleFormChange, nextButtonRef } = useSystemValues()
-
+}> = ({ earnings, value, id }) => {
+  const { handleFormChange, firstEvents } = useSystemValues()
+  const firstEvent = firstEvents.earnings
   return (
     <Radio
       checked={earnings === value}

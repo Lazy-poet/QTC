@@ -102,7 +102,15 @@ const RefundSection = ({
     }
   }
 
-  const REFUND_YEARS = ['Before 2021', '2021', '2022', '2023', '2024']
+  const REFUND_YEARS = [
+    'Before 5 April 2021',
+    '6 April 2021 to 5 April 2022',
+    '6 April 2022 to 5 April 2023',
+    '6 April 2023 to 5 April 2024',
+    '6 April 2024 to 5 April 2025',
+  ]
+  const refundYear = REFUND_YEARS.includes(refund?.year) ? refund.year : ''
+
   const removeLender = () => {
     setRefunds(refunds.filter((r, idx) => refund.id !== r.id))
     toast.dismiss(`${refund.id}-refund-lender-toast`)
@@ -183,10 +191,10 @@ const RefundSection = ({
       <MuiSelect
         id={`${refund.id}-year`}
         name={`${refund.id}-year`}
-        value={refund?.year || ''}
+        value={refundYear}
         onChange={e => handleChange('year', e.target.value)}
-        error={!refund?.firstEvent?.year && !refund?.year}
-        success={!!refund?.year}
+        error={!refund?.firstEvent?.year && !refundYear}
+        success={!!refundYear}
         options={REFUND_YEARS.map(key => ({
           label: key,
           value: key,

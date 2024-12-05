@@ -33,7 +33,9 @@ const Details = ({ offscreen }: { offscreen?: boolean }) => {
     <>
       <div className="mb-5 grid gap-5 sm:grid-cols-2">
         <Name />
-        <Email offscreen={offscreen} />
+        <span className="absolute max-h-0 overflow-hidden">
+          <Email offscreen={offscreen} />
+        </span>
         <Phone offscreen={offscreen} />
 
         {!offscreen && (

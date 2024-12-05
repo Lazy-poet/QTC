@@ -21,6 +21,7 @@ import {
   ToastError,
   Brands,
   FieldValidation,
+  Earnings,
 } from '@qtc-repo/common/constants'
 import { useEmailValidator } from '@qtc-repo/common/hooks/useEmailValidator'
 import {
@@ -149,7 +150,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
     }
     return Promise.resolve({ data, error })
   }
-  const buildQRLink = useCallback(async () => {
+  const buildQRLink = useCallback(() => {
     if (!user) return
     const url = `https://${process.env.NEXT_PUBLIC_VERCEL_URL?.replace('https://', '')}/api/get-token?sub=${user.id}&qrcode=true`
     setQRLink(url)
@@ -252,8 +253,8 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
       disableScroll()
       return
     }
-    setTimeout(async () => {
-      void buildQRLink()
+    setTimeout(() => {
+      buildQRLink()
       if (!props.joinedWithQR) {
         const nextStep = getNextStep()
         setStep(nextStep)
@@ -387,11 +388,13 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
       year: dob.year,
       phone: data?.phone || '',
       signatureData,
-      earnings: data?.earnings || '',
-      employment_status: data?.employment_status || '',
+      earnings: Object.values(Earnings).includes(data?.earnings as Earnings) ? data.earnings : '',
+      employment_status: Object.values(EmploymentStatus).includes(data?.employment_status as EmploymentStatus)
+        ? data.employment_status
+        : '',
       insurance: data?.insurance || '',
       email_verified: data?.email_verified || false,
-    }
+    } as UserData
     setUserData(user_data)
     if (user_data.email) {
       await ValidateEmail(user_data.email)
