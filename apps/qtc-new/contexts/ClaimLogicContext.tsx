@@ -289,7 +289,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
 
   useEffect(() => {
     if (!userEmail) return
-    
+
     const debouncedSendData = debounce(() => {
       sendData(RealtimeDataType.REFUNDS_CHECKBOX, payoutDone)
     }, 500)
