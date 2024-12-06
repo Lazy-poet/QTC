@@ -1,5 +1,5 @@
 import { useSystemValues } from '@/contexts/ValueContext'
-import { REFUNDS } from '@qtc-repo/common/constants'
+import { REFUND_YEARS, REFUNDS } from '@qtc-repo/common/constants'
 import Gallery, { FileObject } from '@qtc-repo/ui/components/FileUploader/Gallery'
 import InputHelper from '@qtc-repo/ui/components/Form/InputHelper'
 import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
@@ -102,13 +102,6 @@ const RefundSection = ({
     }
   }
 
-  const REFUND_YEARS = [
-    'Before 5 April 2021',
-    '6 April 2021 to 5 April 2022',
-    '6 April 2022 to 5 April 2023',
-    '6 April 2023 to 5 April 2024',
-    '6 April 2024 to 5 April 2025',
-  ]
   const refundYear = REFUND_YEARS.includes(refund?.year) ? refund.year : ''
 
   const removeLender = () => {
@@ -168,7 +161,7 @@ const RefundSection = ({
         }))}
         label={
           <div className={'flex items-end justify-between text-lg'}>
-            <span className={'leading-tight'}>Select Lender</span>
+            <span className={'leading-tight'}>Select lender</span>
             {refunds.length > 1 && (
               <span className="text-red-800 dark:text-red-300">
                 <span
@@ -201,7 +194,7 @@ const RefundSection = ({
         }))}
         label={
           <div className={'flex items-end justify-between text-lg'}>
-            <span className={'leading-tight'}>Select year</span>
+            <span className={'leading-tight'}>Select tax year</span>
           </div>
         }
       />

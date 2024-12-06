@@ -39,7 +39,9 @@ export const getInitStepFromServerData = (record: DBData) => {
       Object.values(EmploymentStatus).includes(record?.employment_status as EmploymentStatus),
     [STEP.EARNINGS]:
       record.employment_status === EmploymentStatus.UNEMPLOYED ||
-      (!!record.earnings?.length && Object.values(Earnings).includes(record?.earnings as Earnings)),
+      (!!record.earnings?.length &&
+        Object.values(Earnings).includes(record?.earnings as Earnings) &&
+        record.earnings !== Earnings.MoreThan150000),
     [STEP.CONTACT]:
       record.firstName?.length > 1 &&
       record.lastName?.length > 1 &&

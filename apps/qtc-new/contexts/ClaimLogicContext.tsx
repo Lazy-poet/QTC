@@ -22,6 +22,7 @@ import {
   Brands,
   FieldValidation,
   Earnings,
+  REFUND_YEARS,
 } from '@qtc-repo/common/constants'
 import { useEmailValidator } from '@qtc-repo/common/hooks/useEmailValidator'
 import {
@@ -43,6 +44,7 @@ import useDeepCompareEffect from '../hooks/useDeepCompareEffect'
 import { Url } from 'next/dist/shared/lib/router/router'
 import useSupabaseClerkClient from '../hooks/useSupabaseClerkClient'
 import { useUser } from '@clerk/nextjs'
+import { debounce } from 'lodash'
 
 const deviceType = isMobile ? 'mobile' : isTablet ? 'tablet' : 'desktop'
 
@@ -287,11 +289,23 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
 
   useEffect(() => {
     if (!userEmail) return
-    sendData(RealtimeDataType.REFUNDS_CHECKBOX, payoutDone)
-    ;(async () => {
+    
+    const debouncedSendData = debounce(() => {
+      sendData(RealtimeDataType.REFUNDS_CHECKBOX, payoutDone)
+    }, 500)
+
+    const debouncedUpsertDetails = debounce(async () => {
       await upsertDetails({ payoutDone, email: userEmail })
-    })()
-  }, [payoutDone])
+    }, 500)
+
+    debouncedSendData()
+    debouncedUpsertDetails()
+
+    return () => {
+      debouncedSendData.cancel()
+      debouncedUpsertDetails.cancel()
+    }
+  }, [payoutDone, userEmail])
 
   useEffect(() => {
     if (!Object.keys(stepValid).length) {
@@ -418,7 +432,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
   }
   const goToPrevStep = useCallback(() => {
     if (step - 1 === STEP.INIT) {
-      push({ pathname: '/', query: { ...router.query } }).then(() => {
+      router.replace('/', undefined, { shallow: true }).then(() => {
         setStep(STEP.INIT)
         setStartClaim(false)
       })
@@ -510,7 +524,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
               `${refund.id}-refund-amount-toast`
             )
           }
-          if (!refund.year) {
+          if (!refund.year || !REFUND_YEARS.includes(refund.year)) {
             toast(
               ToastError.CUSTOM,
               `Please select the year you received a ${INDEXES[index]} refund from "${lender}"`,
@@ -576,7 +590,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
 
           proceed = true
         } else {
-          toast(ToastError.EARNINGS)
+          if (!userData.earnings) toast(ToastError.EARNINGS)
         }
         break
       case STEP.CONTACT:

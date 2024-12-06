@@ -1,5 +1,5 @@
 import { useSystemValues } from '@/contexts/ValueContext'
-import { FieldValidation, STEP, ToastError } from '@qtc-repo/common/constants'
+import { Earnings, FieldValidation, STEP, ToastError } from '@qtc-repo/common/constants'
 import { isObjectFilled, validateRefund } from '@qtc-repo/common/utils'
 import { isValid } from 'postcode'
 import { useEffect } from 'react'
@@ -24,7 +24,7 @@ const useStepValidation = () => {
 
   const should_proceed = {
     [STEP.EMPLOYMENT_STATUS]: !!userData.employment_status,
-    [STEP.EARNINGS]: !!userData.earnings?.length,
+    [STEP.EARNINGS]: !!userData.earnings?.length && userData.earnings !== Earnings.MoreThan150000,
     [STEP.CONTACT]:
       fieldValid[FieldValidation.FIRST_NAME] &&
       fieldValid[FieldValidation.LAST_NAME] &&

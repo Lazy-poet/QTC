@@ -1,4 +1,4 @@
-import { REFUNDS, ToastError } from './constants'
+import { REFUND_YEARS, REFUNDS, ToastError } from './constants'
 import { toast as SonnerToast } from 'sonner'
 import { ClassValue, clsx } from 'clsx'
 import { twMerge } from 'tailwind-merge'
@@ -138,6 +138,7 @@ export const validateRefund = (refund: REFUNDS[number]) => {
     Number(refund.amount?.replace(/,/g, '')) > 0 &&
     Number(refund.tax_deduction?.replace(/,/g, '')) > 0 &&
     refund.year &&
+    REFUND_YEARS.includes(refund.year) &&
     refund.documents?.length
   )
 }

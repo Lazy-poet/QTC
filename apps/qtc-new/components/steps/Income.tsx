@@ -39,9 +39,11 @@ const EarningsSection = () => {
         id={SectionIds.EARNINGS}
         success={!!userData.earnings}
         error={!firstEvents.earnings && !userData.earnings}
-        label="How much did you earn?"
+        label="How much do you earn?"
         helper={
-          !(firstEvents.earnings || !!userData.earnings) ? (
+          userData.earnings === Earnings.MoreThan150000 ? (
+            <InputHelper text={'Sorry you are not eligible'} error />
+          ) : !(firstEvents.earnings || !!userData.earnings) ? (
             <InputHelper text={'Please select your annual income'} error />
           ) : null
         }
@@ -62,10 +64,11 @@ const EarningsRadioInput: React.FC<{
 }> = ({ earnings, value, id }) => {
   const { handleFormChange, firstEvents } = useSystemValues()
   const firstEvent = firstEvents.earnings
+  const checked = earnings === value
   return (
     <Radio
-      checked={earnings === value}
-      error={!firstEvent && !earnings}
+      checked={checked}
+      error={(!firstEvent && !earnings) || (checked && earnings === Earnings.MoreThan150000)}
       id={id}
       label={value}
       name="earnings"

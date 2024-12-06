@@ -47,6 +47,13 @@ export type REFUNDS = {
   }
 }[]
 
+export const REFUND_YEARS = [
+  'Before 5 April 2021',
+  '6 April 2021 to 5 April 2022',
+  '6 April 2022 to 5 April 2023',
+  '6 April 2023 to 5 April 2024',
+  '6 April 2024 to 5 April 2025',
+]
 export type LendersData = {
   selectedLenders: string[]
   firstEvent: boolean

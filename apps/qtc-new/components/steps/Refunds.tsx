@@ -7,6 +7,7 @@ import dynamic from 'next/dynamic'
 import { nanoid } from 'nanoid'
 import RefundSection from '../Refunds/RefundSection'
 import { normalizeAmount } from '@qtc-repo/common/utils'
+import { REFUND_YEARS } from '@qtc-repo/common/constants'
 
 const Checkbox = dynamic(() => import('@qtc-repo/ui/components/Checkbox/Checkbox'))
 
@@ -48,7 +49,7 @@ const Refunds = () => {
       if (+normalizeAmount(refund?.amount) > 0) {
         toast.dismiss(`${refund.id}-refund-amount-toast`)
       }
-      if (refund?.year) {
+      if (refund?.year && REFUND_YEARS.includes(refund.year)) {
         toast.dismiss(`${refund.id}-refund-year-toast`)
       }
 
@@ -70,8 +71,8 @@ const Refunds = () => {
       <div className={'w-fit'}>
         <AddMore
           label={<>Add another</>}
-          disabled={payoutDone}
           onClick={() => {
+            setPayoutDone(false)
             setRefunds(r => [
               ...r,
               {
