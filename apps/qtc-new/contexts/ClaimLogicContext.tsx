@@ -395,7 +395,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
       firstName: data?.firstName ? data.firstName : '',
       lastName: data?.lastName ? data.lastName : '',
       email: data?.email ? data.email : '',
-      postCode: data?.postCode ? (parse(data.postCode).postcode as string) : '',
+      postCode: (parse(data?.postCode || '').postcode as string) || '',
       address: data?.address ? data.address : '',
       day: dob.day,
       month: dob.month,
