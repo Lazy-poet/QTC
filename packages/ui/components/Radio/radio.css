@@ -18,14 +18,18 @@
 
 .radio-wrapper.error input {
     border: 1px solid #f05252 !important;
-    background: transparent !important;
+    background-color: #f05252 !important;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.dark .radio-wrapper.error input {
+.radio-wrapper.error input:not(:checked) {
     background: transparent !important;
+}
+
+.radio-wrapper input:focus:checked {
+    box-shadow: none;
 }
 
 .radio-wrapper:has(.radio-hover):hover {
