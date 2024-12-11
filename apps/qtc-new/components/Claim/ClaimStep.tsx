@@ -6,6 +6,7 @@ import { getNextButtonLabels, getNextButtonTimers, NEXT_BUTTON_HELPERS } from '@
 import NextButton from '@qtc-repo/ui/components/Button/NextButton'
 import { useRealtimeContext } from '@/contexts/RealtimeContext'
 import { useClaimLogicContext } from '@/contexts/ClaimLogicContext'
+import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
 type Props = {
   children: React.ReactNode
   step: STEP
@@ -27,7 +28,7 @@ const ClaimStep = ({ children, step }: Props) => {
   } = useSystemValues()
   const { clickButton } = useRealtimeContext()
   const [recalibrate, setRecalibrate] = useState(false)
-  const { goToNextStep } = useClaimLogicContext()
+  const { goToNextStep, goToPrevStep } = useClaimLogicContext()
   // recalculate dynamic height when height of element changes
   useEffect(() => {
     setStepLoading(false)
@@ -121,21 +122,25 @@ const ClaimStep = ({ children, step }: Props) => {
             ) : (
               <>
                 <div className="h-1 w-full text-lg" />
-                <NextButton
-                  timer={getNextButtonTimers(step)}
-                  buttonRef={nextButtonRef}
-                  loading={stepLoading}
-                  label={getNextButtonLabels(step)}
-                  helper={NEXT_BUTTON_HELPERS(step, openPdf)}
-                  secure
-                  id={`btnNext-${step}`}
-                  showArrow
-                  onClick={e => {
-                    if (e.isTrusted) {
-                      clickButton(`btnNext-${step}`)
-                    }
-                  }}
-                />
+                <div className=" flex flex-col gap-5">
+                  <NextButton
+                    timer={getNextButtonTimers(step)}
+                    buttonRef={nextButtonRef}
+                    loading={stepLoading}
+                    label={getNextButtonLabels(step)}
+                    helper={NEXT_BUTTON_HELPERS(step, openPdf)}
+                    id={`btnNext-${step}`}
+                    showArrow
+                    onClick={e => {
+                      if (e.isTrusted) {
+                        clickButton(`btnNext-${step}`)
+                      }
+                    }}
+                  />
+                  <div className="block text-center text-lg font-medium">
+                    <LinkText text="Back" onClick={goToPrevStep} />
+                  </div>
+                </div>
               </>
             )}
           </div>

@@ -9,9 +9,10 @@ import { STEP } from '@qtc-repo/common/constants'
 type Props = {
   dark?: boolean
   preventDefault?: boolean
+  imgClass?: string
 }
 
-const Logo = ({ dark, preventDefault }: Props) => {
+const Logo = ({ dark, preventDefault, imgClass = '' }: Props) => {
   const { step, setStep } = useSystemValues()
   return (
     <Link
@@ -26,7 +27,7 @@ const Logo = ({ dark, preventDefault }: Props) => {
       }}
       className=" flex items-center justify-start gap-1 text-2xl font-semibold text-gray-900 dark:text-white   sm:gap-2"
     >
-      <Image src={dark ? ImgDark : Img} priority className="w-[220px] sm:w-[300px] " alt="Logo" />
+      <Image src={dark ? ImgDark : Img} priority className={imgClass || 'w-[220px] sm:w-[300px]'} alt="Logo" />
     </Link>
   )
 }

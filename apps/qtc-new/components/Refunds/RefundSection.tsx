@@ -9,6 +9,7 @@ import { toast } from 'sonner'
 
 import dynamic from 'next/dynamic'
 import { calculateTaxDeduction } from '@qtc-repo/common/utils'
+import { DeleteIcon } from '@qtc-repo/ui/components/Icons/Icons'
 
 const CustomCurrencyField = dynamic(() => import('@qtc-repo/ui/components/CurrencyInput/CustomCurrencyField'), {})
 
@@ -162,22 +163,7 @@ const RefundSection = ({
         label={
           <div className={'flex items-end justify-between text-lg'}>
             <span className={'leading-tight'}>Select lender</span>
-            {refunds.length > 1 && (
-              <span className="text-red-800 dark:text-red-300">
-                <span
-                  role="button"
-                  className={`inline-flex  h-5 w-5 items-center justify-center rounded-full bg-red-300 hover:bg-[#FFBDAD] hover:bg-red-200 hover:text-[#DE350B] hover:text-red-900 dark:bg-gray-800 dark:hover:bg-red-600 dark:hover:text-red-300`}
-                  onClick={removeLender}
-                >
-                  <svg height="14" width="14" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-                    <path
-                      fill={'currentColor'}
-                      d="M14.348 14.849c-0.469 0.469-1.229 0.469-1.697 0l-2.651-3.030-2.651 3.029c-0.469 0.469-1.229 0.469-1.697 0-0.469-0.469-0.469-1.229 0-1.697l2.758-3.15-2.759-3.152c-0.469-0.469-0.469-1.228 0-1.697s1.228-0.469 1.697 0l2.652 3.031 2.651-3.031c0.469-0.469 1.228-0.469 1.697 0s0.469 1.229 0 1.697l-2.758 3.152 2.758 3.15c0.469 0.469 0.469 1.229 0 1.698z"
-                    ></path>
-                  </svg>
-                </span>
-              </span>
-            )}
+            {refunds.length > 1 && <DeleteIcon onClick={removeLender} />}
           </div>
         }
       />

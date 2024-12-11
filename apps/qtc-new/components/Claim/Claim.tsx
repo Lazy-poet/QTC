@@ -9,10 +9,9 @@ import { toast } from 'sonner'
 import dynamic from 'next/dynamic'
 import ClaimSkeleton, { ClaimFormSkeleton } from './Claim.skeleton'
 import { scrollToTop } from '@qtc-repo/common/utils'
-import EmailVerificaiton from '../steps/EmailVerificaiton'
-import { useRouter } from 'next/router'
 import { useClaimLogicContext } from '@/contexts/ClaimLogicContext'
 import TempDetails from '../TempDetails'
+import { useThemeContext } from '@qtc-repo/common/contexts/ThemeContext'
 
 const Contact = dynamic(() => import('../steps/Contact'), {
   loading: () => <ClaimFormSkeleton />,
@@ -50,8 +49,8 @@ const AllDone = dynamic(() => import('../steps/AllDone'), {
 
 const Claim = () => {
   const { step, currentStepHeight, showBackdrop } = useSystemValues()
-  const { goToPrevStep, goToNextStep, init } = useClaimLogicContext()
-
+  const { goToNextStep, init } = useClaimLogicContext()
+  const { theme } = useThemeContext()
   useEffect(() => {
     // always scroll to top on step change
     scrollToTop()
@@ -61,7 +60,7 @@ const Claim = () => {
   return (
     <ClaimWrapper>
       <div data-testid="claim_steps_container" className="relative w-full">
-        <ProgressBar value={getStepProgress(step)} goToPrevStep={goToPrevStep} hide={step > STEP.SIGNATURE} />
+        <ProgressBar value={getStepProgress(step)} theme={theme} hide={step > STEP.SIGNATURE} />
         <div className={` ${showBackdrop ? 'block' : 'hidden'} `}>
           <ClaimSkeleton />
         </div>

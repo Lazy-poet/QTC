@@ -39,7 +39,7 @@ export enum RealtimeDataType {
 export const RealtimeContext = createContext<RealtimeContextType | undefined>(undefined)
 
 export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
-  const { linkCode, setRefunds, setPayoutDone, refunds, pageProps, userEmail } = useSystemValues()
+  const { setRefunds, setPayoutDone, refunds, pageProps, userEmail } = useSystemValues()
   const [isEmitting, setIsEmitting] = useState(false)
   const refundsRef = useRef(refunds)
   const [channel, setChannel] = useState<RealtimeChannel | null>(null)

@@ -1,3 +1,4 @@
+import { DeleteIcon } from '../Icons/Icons'
 import Image from 'next/image'
 import { useState } from 'react'
 
@@ -27,18 +28,8 @@ const Preview = (props: Props) => {
           </div>
         </div>
       ) : (
-        <span
-          role="button"
-          title="delete image"
-          className={`absolute bottom-0 right-0 inline-flex h-5 w-5 translate-x-1/2 translate-y-1/2  cursor-pointer items-center justify-center rounded-full bg-red-200 text-[#DE350B] hover:bg-red-300 dark:bg-red-500 dark:text-white dark:hover:bg-red-600`}
-          onClick={() => props.onDelete(props.url)}
-        >
-          <svg height="16" width="16" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-            <path
-              fill={'currentColor'}
-              d="M14.348 14.849c-0.469 0.469-1.229 0.469-1.697 0l-2.651-3.030-2.651 3.029c-0.469 0.469-1.229 0.469-1.697 0-0.469-0.469-0.469-1.229 0-1.697l2.758-3.15-2.759-3.152c-0.469-0.469-0.469-1.228 0-1.697s1.228-0.469 1.697 0l2.652 3.031 2.651-3.031c0.469-0.469 1.228-0.469 1.697 0s0.469 1.229 0 1.697l-2.758 3.152 2.758 3.15c0.469 0.469 0.469 1.229 0 1.698z"
-            ></path>
-          </svg>
+        <span className={`absolute bottom-0 right-0 h-fit w-fit translate-x-1/2 translate-y-1/2`}>
+          <DeleteIcon onClick={() => props.onDelete(props.url)} />
         </span>
       )}
       <Image
