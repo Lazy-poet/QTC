@@ -8,7 +8,6 @@ const meta: Meta<typeof ProgressBar> = {
   tags: ['autodocs'],
   args: {
     value: 50,
-    goToPrevStep: () => {},
     hide: false,
   },
   argTypes: {
@@ -29,7 +28,7 @@ export const Default: Story = {
     const goToPrevStep = () => {
       updateArgs({ value: Math.max(0, _.value - 10) })
     }
-    return <ProgressBar {...args} goToPrevStep={goToPrevStep} />
+    return <ProgressBar {...args} />
   },
 }
 
