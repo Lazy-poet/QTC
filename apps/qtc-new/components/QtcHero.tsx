@@ -35,6 +35,7 @@ const QtcHero = () => {
               label={'Start now'}
               loading={stepLoading}
               buttonRef={nextButtonRef}
+              secure
             />
           </div>
           <div className="hidden lg:col-span-5 lg:mt-0 lg:flex">
