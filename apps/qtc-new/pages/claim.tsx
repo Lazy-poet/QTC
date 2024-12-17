@@ -14,8 +14,16 @@ const Claim = dynamic(() => import('@/components/Claim/Claim'), {
     </div>
   ),
 })
+const Loading = dynamic(() => import('@/components/Loading'), {
+  loading: () => (
+    <div className="flex h-screen w-screen items-center justify-center bg-white text-gray-600 dark:bg-gray-800 dark:text-white  ">
+      <Spinner />
+    </div>
+  ),
+})
 const ClaimPage = (props: PageProps) => {
   const { step } = useSystemValues()
+  const { showLoadingPage } = useSystemValues()
   const { setStartClaim, routeLoading } = useClaimLogicContext()
   useEffect(() => {
     setStartClaim(true)
@@ -29,6 +37,7 @@ const ClaimPage = (props: PageProps) => {
         <Layout>
           <Claim />
           <Modals />
+          {showLoadingPage && <Loading />}
         </Layout>
       ) : (
         <div className="flex h-screen w-screen items-center justify-center bg-white text-gray-600 dark:bg-gray-800 dark:text-white ">

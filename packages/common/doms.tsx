@@ -169,7 +169,7 @@ export const getNextButtonLabels = (step: STEP, name?: string) => {
     case STEP.SIGNATURE:
       return 'Submit'
     default:
-      return 'Continue'
+      return 'Save and continue'
   }
 }
 
@@ -184,7 +184,6 @@ export const getNextButtonTimers = (step: STEP) => {
       break
     case STEP.CONTACT:
       secsRemaining = 44
-      break
       break
     case STEP.REFUNDS:
       secsRemaining = 38
@@ -256,7 +255,6 @@ export const getStepProgress = (step: STEP) => {
     case STEP.CONTACT:
       progress = 30
       break
-      break
     case STEP.REFUNDS:
       progress = 40
       break
@@ -273,6 +271,9 @@ export const getStepProgress = (step: STEP) => {
       progress = 93
       break
     case STEP.SIGNATURE:
+      progress = 98
+      break
+    case STEP.ALL_DONE:
       progress = 100
       break
     default:

@@ -204,12 +204,8 @@ const useValue = (props: PageProps) => {
         const { firstName, lastName, email, phone, address, day, month, year } = userData
         if (!firstName || !lastName) {
           if (brand === Brands.QTC) scrollToTop(getElementTop(SectionIds.NAME))
-        } else if (!day || !year || !month) {
-          scrollToTop(getElementTop(SectionIds.DOB))
         } else if (!phone) {
           scrollToTop(getElementTop(SectionIds.PHONE))
-        } else if (!email) {
-          scrollToTop(getElementTop(SectionIds.EMAIL))
         } else if (!address) {
           scrollToTop(getElementTop(SectionIds.ADDRESS))
         } else if (!detailsChecked) {
@@ -256,9 +252,9 @@ const useValue = (props: PageProps) => {
       case STEP.INIT:
         return !!localStorage.getItem('usr_data') || user || ready
       case STEP.EARNINGS:
-        return user && stepValid[STEP.EARNINGS]
+        return stepValid[STEP.EARNINGS] || userData.employment_status === EmploymentStatus.UNEMPLOYED
       case STEP.EMPLOYMENT_STATUS:
-        return user && stepValid[STEP.EMPLOYMENT_STATUS]
+        return stepValid[STEP.EMPLOYMENT_STATUS]
       case STEP.CONTACT:
         return stepValid[STEP.CONTACT]
       case STEP.REFUNDS:
@@ -284,16 +280,14 @@ const useValue = (props: PageProps) => {
         }
       }
 
-      if (i + 1 === STEP.CONTACT && (!user || !isSignedIn)) {
-        router.push('/signin')
-        i = STEP.LOGIN
-        break
-      } else {
-      }
       if (!checkStepCompleteness(i)) {
         break
       }
 
+      if (i + 1 === STEP.REFUNDS && (!user || !isSignedIn)) {
+        router.push('/signin')
+        break
+      }
       i++
     }
     return i

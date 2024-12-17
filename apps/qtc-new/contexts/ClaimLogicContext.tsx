@@ -28,6 +28,7 @@ import { useEmailValidator } from '@qtc-repo/common/hooks/useEmailValidator'
 import {
   disableScroll,
   enableScroll,
+  excludeEmptyFields,
   formatUserDetails,
   getBase64Image,
   getObjectDifference,
@@ -36,7 +37,7 @@ import {
   parseDataAsArray,
   toast,
 } from '@qtc-repo/common/utils'
-import { getDbUserObjFromClerkUser, verifyEmail } from '../lib/utils'
+import { getDbUserObjFromClerkUser, getInitStepFromServerData } from '../lib/utils'
 import { isValid, parse } from 'postcode'
 import { isMobile, isTablet, mobileModel, mobileVendor } from 'react-device-detect'
 import { RealtimeDataType, useRealtimeContext } from './RealtimeContext'
@@ -139,13 +140,14 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
       .from(process.env.NEXT_PUBLIC_TABLE_NAME!)
       .upsert(
         {
-          ...details,
+          ...excludeEmptyFields(details),
         },
         {
           onConflict: 'email',
           ignoreDuplicates: false,
         }
       )
+      .select()
       .single()
     if (error) {
       console.error('an error occured', error)
@@ -160,10 +162,28 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
 
   const fetchUserData = useCallback(async () => {
     if (!supabaseClient || !user || !isLoaded) return
-    const userObj = getDbUserObjFromClerkUser(user)
-    setUserData(d => ({ ...d, ...userObj }))
+
+    let userObj = getDbUserObjFromClerkUser(user)
+    // set data from supabase if available
+    userObj = {
+      ...userObj,
+      ...(props.data?.firstName && { firstName: props.data.firstName }),
+      ...(props.data?.lastName && { lastName: props.data.lastName }),
+      ...(props.data?.phone && { phone: props.data.phone }),
+    }
+    const existingData = localStorage.getItem('usr_data')
+    if (existingData && props.syncStorage) {
+      const data = excludeEmptyFields(JSON.parse(existingData) as UserData)
+      Object.assign(userObj, data)
+    }
     if (props.data) {
-      await getPrevData(props.data)
+      const updatedData = { ...props.data, ...excludeEmptyFields(formatUserDetails(userObj)) }
+      await getPrevData(updatedData)
+      if (props.syncStorage) {
+        const newStep = getInitStepFromServerData(updatedData)
+        setStep(newStep)
+        void upsertDetails(updatedData)
+      }
     }
   }, [supabaseClient, user, isLoaded])
 
@@ -288,7 +308,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
   }, [refunds, user, isLoaded, supabaseClient])
 
   useEffect(() => {
-    if (!userEmail) return
+    if (!userEmail || init) return
 
     const debouncedSendData = debounce(() => {
       sendData(RealtimeDataType.REFUNDS_CHECKBOX, payoutDone)
@@ -363,7 +383,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
   }, [step])
   const onStartClaim = useCallback(() => {
     const nextStep = Math.max(STEP.EMPLOYMENT_STATUS, getNextStep())
-    setStep(user ? nextStep : STEP.EMPLOYMENT_STATUS)
+    setStep(nextStep)
   }, [getNextStep, setStep, user])
 
   const getPrevData = async (data: DBData) => {
@@ -597,12 +617,8 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
         setFirstEvents({
           ...firstEvents,
           phone: false,
-          email: false,
           firstName: false,
           lastName: false,
-          day: false,
-          month: false,
-          year: false,
           details: false,
         })
         const { insurance, signatureData, ...details } = userData
@@ -613,7 +629,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
 
         if (stepValid[STEP.CONTACT]) {
           const formattedDetails = formatUserDetails(details)
-          if (hasObjectValueChanged(formattedDetails, dbData)) {
+          if (details.email && hasObjectValueChanged(formattedDetails, dbData)) {
             // if email has changed, copy current data to new row, otherwise only update changed fields
             delete dbData.id
             const diff =
@@ -738,7 +754,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
         let { address, postCode, email } = userData
         if (useManualAddr) {
           const { addressLine1, addressLine2, townOrCity, postCode: pc } = manualAddr
-          if (!addressLine1 || !townOrCity) {
+          if (!addressLine1 || !townOrCity || !isValid(pc)) {
             address = '' //prevent proceeding
           } else {
             address = `${addressLine1}, ${addressLine2 ? addressLine2 + ', ' : ''}${townOrCity}`

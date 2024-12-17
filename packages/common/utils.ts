@@ -52,7 +52,7 @@ export const excludeEmptyFields = (obj: Record<string, any>) => {
 }
 
 export const formatUserDetails = (details: Record<string, any>): Record<string, any> & { birthdate_str: string } => {
-  const { day, month, year, signatureData, amount, ...others } = details
+  const { day, month, year, signatureData, amount, email_verified, ...others } = details
   return {
     ...others,
     birthdate_str: day && month && year ? `${day}/${month}/${year}` : '',

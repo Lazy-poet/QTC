@@ -9,7 +9,7 @@ import { Card } from '@qtc-repo/ui/components/shadcn/card'
 
 const Signin = () => {
   const { theme } = useThemeContext()
-  const { openPdf, userData } = useSystemValues()
+  const { openPdf } = useSystemValues()
   return (
     <div className="flex min-h-screen items-center justify-center bg-zinc-50 dark:bg-zinc-950">
       <FontWrapper />
@@ -108,10 +108,7 @@ const Signin = () => {
             </div>
           </div>
           <div className="col-span-6 mx-auto h-full w-full rounded-lg sm:max-w-lg md:mt-0 xl:p-0">
-            <SignIn
-              routing="hash"
-              fallbackRedirectUrl={`/claim?emp_stat=${userData.employment_status}&earnings=${userData.earnings}`}
-            />
+            <SignIn routing="hash" fallbackRedirectUrl={`/claim`} />
           </div>
         </div>
       </section>

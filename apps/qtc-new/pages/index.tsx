@@ -45,13 +45,7 @@ const Faq = dynamic(() => import('@qtc-repo/ui/components/Faq/Faq'), {
     </div>
   ),
 })
-const Loading = dynamic(() => import('@/components/Loading'), {
-  loading: () => (
-    <div className="flex h-screen w-screen items-center justify-center bg-white text-gray-600 dark:bg-gray-800 dark:text-white  ">
-      <Spinner />
-    </div>
-  ),
-})
+
 const HeroSection = dynamic(() => import('@/components/HeroSection'), {
   loading: () => (
     <div className="flex h-screen w-screen items-center justify-center bg-white text-gray-600 dark:bg-gray-800 dark:text-white ">
@@ -61,7 +55,6 @@ const HeroSection = dynamic(() => import('@/components/HeroSection'), {
 })
 
 export default function Home(props: PageProps) {
-  const { showLoadingPage } = useSystemValues()
   const router = useRouter()
   const { routeLoading } = useClaimLogicContext()
 
@@ -72,7 +65,6 @@ export default function Home(props: PageProps) {
   ) : (
     <Layout>
       <Modals />
-      {showLoadingPage && <Loading />}
       <div>
         <HeroSection />
         <Faq questions={questions} />
@@ -96,6 +88,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext): Pr
   let data = null as PageProps['data']
   const { userId, getToken } = getAuth(context.req)
   let qualifiers = {} as Record<string, any>
+  let syncStorage = false
   if (userId) {
     if (emp_stat || earnings) {
       qualifiers.employment_status = decodeURIComponent(emp_stat as string) || null
@@ -123,14 +116,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext): Pr
         if (!result[0]) {
           console.log('no data found')
         }
+        syncStorage = result[0].employment_status === null
         if (error) {
           console.log('error found', error)
         }
-        if (result[0]?.signatureUrl) {
-          link_code = undefined
-        } else {
-          data = { ...result[0], ...getDbUserObjFromClerkUser(user) }
-        }
+        data = { ...result[0] }
       }
     } catch (e) {
       console.error('Error: ', e)
@@ -144,6 +134,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext): Pr
       ...buildClerkProps(context.req),
       link_code: link_code && data ? (link_code as string) : null,
       data,
+      syncStorage,
       initStep: qrcode
         ? STEP.REFUNDS
         : data

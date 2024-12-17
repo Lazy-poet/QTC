@@ -31,7 +31,7 @@ export const verifyEmail = async (link_code: string): Promise<{ message: string;
 }
 
 export const getInitStepFromServerData = (record: DBData) => {
-  let initStep = STEP.INIT
+  let initStep = record.signatureUrl ? STEP.ALL_DONE : STEP.INIT
   const should_proceed = {
     [STEP.INIT]: !!record.employment_status,
     [STEP.EMPLOYMENT_STATUS]:

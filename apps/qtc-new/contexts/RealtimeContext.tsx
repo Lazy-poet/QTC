@@ -13,11 +13,12 @@ import {
 import { useSystemValues } from './ValueContext'
 import { debounce, isEqual } from 'lodash'
 import { clickDomBtn, normalizeAmount, toast } from '@qtc-repo/common/utils'
-import { REFUNDS, ToastError } from '@qtc-repo/common/constants'
+import { REFUNDS } from '@qtc-repo/common/constants'
 import { RealtimeChannel, REALTIME_SUBSCRIBE_STATES } from '@supabase/supabase-js'
 import useSupabaseClerkClient from '../hooks/useSupabaseClerkClient'
 import { useUser } from '@clerk/nextjs'
 import { RealtimeApiProxy } from '../lib/utils'
+import { nanoid } from 'nanoid'
 
 export interface RealtimeContextType {
   channel: RealtimeChannel | null
@@ -39,6 +40,7 @@ export enum RealtimeDataType {
 export const RealtimeContext = createContext<RealtimeContextType | undefined>(undefined)
 
 export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
+  const clientId = useRef(nanoid(7))
   const { setRefunds, setPayoutDone, refunds, pageProps, userEmail } = useSystemValues()
   const [isEmitting, setIsEmitting] = useState(false)
   const refundsRef = useRef(refunds)
@@ -80,8 +82,13 @@ export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
             payload: {
               dataType: RealtimeDataType
               data: boolean | REFUNDS
+              senderId: string
             }
           }) => {
+            if (payload.senderId === clientId.current) {
+              return
+            }
+
             console.log('BROADCASTING FORM UPDATE')
             setIsEmitting(true)
             if (payload.dataType === RealtimeDataType.REFUNDS) {
@@ -96,7 +103,8 @@ export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
             }
           }
         )
-        .on('broadcast', { event: 'btn-clicked' }, ({ payload }: { payload: { id: string } }) => {
+        .on('broadcast', { event: 'btn-clicked' }, ({ payload }: { payload: { id: string; senderId: string } }) => {
+          if (payload.senderId === clientId.current) return
           if (!isEmitting) {
             clickDomBtn(payload.id)
           }
@@ -120,7 +128,7 @@ export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
       if (sessionId) {
         await RealtimeApiProxy.send(sessionId, {
           event: 'form-updated',
-          payload: { dataType, data },
+          payload: { dataType, data, senderId: clientId.current },
         })
         setIsEmitting(false)
       }
@@ -143,7 +151,7 @@ export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
         setIsEmitting(true)
         RealtimeApiProxy.send(sessionId, {
           event: 'btn-clicked',
-          payload: { id },
+          payload: { id, senderId: clientId.current },
         })
       }
     },

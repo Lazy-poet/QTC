@@ -92,8 +92,8 @@ export enum STEP {
   EMPLOYMENT_STATUS,
   EARNINGS,
   CONTACT,
-  REFUNDS,
   DOB,
+  REFUNDS,
   ADDRESS,
   INSURANCE,
   SUMMARY,
@@ -214,4 +214,5 @@ export type PageProps = {
   afterSignout?: boolean
   sessionToken?: string
   sub?: string
+  syncStorage?: boolean
 }

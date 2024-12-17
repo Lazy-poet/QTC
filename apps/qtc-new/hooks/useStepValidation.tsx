@@ -29,7 +29,6 @@ const useStepValidation = () => {
       fieldValid[FieldValidation.FIRST_NAME] &&
       fieldValid[FieldValidation.LAST_NAME] &&
       fieldValid[FieldValidation.PHONE] &&
-      fieldValid[FieldValidation.EMAIL] &&
       detailsChecked,
     [STEP.REFUNDS]: refunds.every(refund => validateRefund(refund) && payoutDone),
     [STEP.ADDRESS]:

@@ -60,7 +60,6 @@ const AuthProvider: FC<{ children: React.ReactNode; props: PageProps }> = ({ chi
             session: signInAttempt.createdSessionId,
           })
           console.log('SUCCESSFUL SIGNIN ATTEMPT')
-          //   router.replace('/claim')
           window.location.reload()
         } else {
           console.error(JSON.stringify(signInAttempt, null, 2))

@@ -60,7 +60,7 @@ const Claim = () => {
   return (
     <ClaimWrapper>
       <div data-testid="claim_steps_container" className="relative w-full">
-        <ProgressBar value={getStepProgress(step)} theme={theme} hide={step > STEP.SIGNATURE} />
+        <ProgressBar value={getStepProgress(step)} theme={theme} hide={false} />
         <div className={` ${showBackdrop ? 'block' : 'hidden'} `}>
           <ClaimSkeleton />
         </div>
