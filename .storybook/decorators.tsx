@@ -6,7 +6,6 @@ import { ClerkProvider } from '@clerk/nextjs'
 
 export const withProvidersDecorator: Decorator = (Story, context) => {
   const publishableKey = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
-  console.log('publishable key', publishableKey)
   return (
     <ClerkProvider afterSignOutUrl={'/?signout=true'} publishableKey={publishableKey}>
       <ValueProviderWrapper props={{} as PageProps}>

@@ -35,13 +35,14 @@ export interface RealtimeContextType {
 export enum RealtimeDataType {
   REFUNDS,
   REFUNDS_CHECKBOX,
+  SUMMARY_CHECKBOX,
 }
 
 export const RealtimeContext = createContext<RealtimeContextType | undefined>(undefined)
 
 export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
   const clientId = useRef(nanoid(7))
-  const { setRefunds, setPayoutDone, refunds, pageProps, userEmail } = useSystemValues()
+  const { setRefunds, setPayoutDone, refunds, pageProps, userEmail, setSummaryConfirmed } = useSystemValues()
   const [isEmitting, setIsEmitting] = useState(false)
   const refundsRef = useRef(refunds)
   const [channel, setChannel] = useState<RealtimeChannel | null>(null)
@@ -99,6 +100,9 @@ export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
               }
             } else if (payload.dataType === RealtimeDataType.REFUNDS_CHECKBOX) {
               setPayoutDone(payload.data === true)
+              setIsEmitting(false)
+            } else if (payload.dataType === RealtimeDataType.SUMMARY_CHECKBOX) {
+              setSummaryConfirmed(true)
               setIsEmitting(false)
             }
           }

@@ -206,7 +206,6 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
   useEffect(() => {
     if (isLoaded && user && isSignedIn && supabaseClient) {
       fetchUserData().then(user_data => {
-        console.log('user dataaa', user_data)
         if (!user_data?.signatureData) localStorage.clear()
       })
     }
@@ -338,6 +337,26 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
   }, [payoutDone, userEmail])
 
   useEffect(() => {
+    if (!userEmail || init) return
+
+    const debouncedSendData = debounce(() => {
+      sendData(RealtimeDataType.SUMMARY_CHECKBOX, summaryConfirmed)
+    }, 500)
+
+    const debouncedUpsertDetails = debounce(async () => {
+      await upsertDetails({ summaryConfirmed, email: userEmail })
+    }, 500)
+
+    debouncedSendData()
+    debouncedUpsertDetails()
+
+    return () => {
+      debouncedSendData.cancel()
+      debouncedUpsertDetails.cancel()
+    }
+  }, [summaryConfirmed, userEmail])
+
+  useEffect(() => {
     if (!Object.keys(stepValid).length) {
       return
     }
@@ -419,6 +438,9 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
     }
     if (data.payoutDone) {
       setPayoutDone(data.payoutDone)
+    }
+    if (data.summaryConfirmed) {
+      setSummaryConfirmed(data.summaryConfirmed)
     }
 
     const user_data = {
