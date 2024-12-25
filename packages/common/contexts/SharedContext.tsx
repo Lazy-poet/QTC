@@ -25,7 +25,7 @@ import React, {
   useRef,
   useState,
 } from 'react'
-import { getElementTop as getTop, scrollToTop, validateRefund } from '../utils'
+import { getElementTop as getTop, scrollToTop, validateRefund, validateRefundWithoutDocs } from '../utils'
 import useViewportSize from '../hooks/useViewportSize'
 import { useUser } from '@clerk/nextjs'
 
@@ -176,11 +176,14 @@ const useValue = (props: PageProps) => {
 
   const isMobile = useViewportSize().width < 480
 
-  const scrollToIncompleteSection = () => {
+  const scrollToIncompleteSection = (opts?: { defaultStep?: STEP; validateWithDocs?: boolean }) => {
     const getElementTop = (id: string) => {
       return getTop(id) - (isMobile ? 120 : 0)
     }
-    switch (step) {
+    const defaultStep = opts?.defaultStep
+    const validateWithDocs = !!opts?.validateWithDocs
+    let switchStep = defaultStep ?? step
+    switch (switchStep) {
       case STEP.EARNINGS:
         if (!userData.employment_status) {
           scrollToTop()
@@ -190,14 +193,11 @@ const useValue = (props: PageProps) => {
         break
       case STEP.REFUNDS:
         for (const refund of refunds) {
-          const lender = refund.lender
-          if (!validateRefund(refund)) {
+          const validator = validateWithDocs ? validateRefund : validateRefundWithoutDocs
+          if (!validator(refund)) {
             scrollToTop(getElementTop(refund.id))
             break
           }
-          // if (j === refunds.length - 1 && !payoutDone) {
-          //   scrollToTop(getElementTop(lender + '-' + j + '-' + SectionIds.REFUNDS))
-          // }
         }
         break
       case STEP.CONTACT:
@@ -447,7 +447,7 @@ export interface SharedValue {
   useAutoComplete: boolean
   setUseAutoComplete: Dispatch<SetStateAction<boolean>>
   getNextStep: () => STEP
-  scrollToIncompleteSection: () => void
+  scrollToIncompleteSection: (opts?: { validateWithDocs?: boolean; defaultStep: STEP }) => void
   showBanner: boolean
   setShowBanner: Dispatch<SetStateAction<boolean>>
   stepLoading: boolean

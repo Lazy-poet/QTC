@@ -36,6 +36,7 @@ import {
   normalizeAmount,
   parseDataAsArray,
   toast,
+  validateRefund,
 } from '@qtc-repo/common/utils'
 import { getDbUserObjFromClerkUser, getInitStepFromServerData } from '../lib/utils'
 import { isValid, parse } from 'postcode'
@@ -161,6 +162,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
   }, [user])
 
   const fetchUserData = useCallback(async () => {
+    let user_data = {} as UserData
     if (!supabaseClient || !user || !isLoaded) return
 
     let userObj = getDbUserObjFromClerkUser(user)
@@ -172,19 +174,25 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
       ...(props.data?.phone && { phone: props.data.phone }),
     }
     const existingData = localStorage.getItem('usr_data')
-    if (existingData && props.syncStorage) {
+    if (existingData) {
       const data = excludeEmptyFields(JSON.parse(existingData) as UserData)
-      Object.assign(userObj, data)
+      if (data.signatureData || props.syncStorage) {
+        Object.assign(userObj, data)
+      }
     }
     if (props.data) {
-      const updatedData = { ...props.data, ...excludeEmptyFields(formatUserDetails(userObj)) }
-      await getPrevData(updatedData)
+      const updatedData = {
+        ...props.data,
+        ...excludeEmptyFields({ ...formatUserDetails(userObj), signatureData: userObj.signatureData }),
+      } as DBData & { signatureData: string }
+      user_data = await getPrevData(updatedData)
       if (props.syncStorage) {
         const newStep = getInitStepFromServerData(updatedData)
         setStep(newStep)
         void upsertDetails(updatedData)
       }
     }
+    return user_data
   }, [supabaseClient, user, isLoaded])
 
   useEffect(() => {
@@ -197,8 +205,10 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
 
   useEffect(() => {
     if (isLoaded && user && isSignedIn && supabaseClient) {
-      fetchUserData()
-      localStorage.clear()
+      fetchUserData().then(user_data => {
+        console.log('user dataaa', user_data)
+        if (!user_data?.signatureData) localStorage.clear()
+      })
     }
   }, [isLoaded, user, isSignedIn, supabaseClient, props.data])
 
@@ -386,9 +396,9 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
     setStep(nextStep)
   }, [getNextStep, setStep, user])
 
-  const getPrevData = async (data: DBData) => {
+  const getPrevData = async (data: DBData & { signatureData: string }): Promise<UserData> => {
     if (!data) {
-      return
+      return {} as UserData
     }
     setDbData(_ => ({ ...data }))
     setUserPhone(data.phone)
@@ -398,7 +408,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
       const [day, month, year] = data.birthdate_str.split(separator)
       dob = { day, month, year }
     }
-    let signatureData = ''
+    let signatureData = data.signatureData || ''
     if (data?.signatureUrl) {
       signatureData = await getBase64Image(data.signatureUrl)
     }
@@ -449,6 +459,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
         {} as typeof firstEvents
       ),
     }))
+    return user_data
   }
   const goToPrevStep = useCallback(() => {
     if (step - 1 === STEP.INIT) {
@@ -514,7 +525,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
     let proceed = false
     setStepLoading(true)
     setNextBtnClicked(true)
-    let refund_toast = () => {
+    let refund_toast = (withDocs?: boolean) => {
       if (!payoutDone) {
         toast(ToastError.CUSTOM, `Please confirm you did not receive another payout`, `payout-done-toast`)
       }
@@ -523,31 +534,31 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
         const lender = refund.lender
 
         if (refund.lender) {
-          if (!refund.documents?.length) {
+          if (!refund.documents?.length && withDocs) {
             toast(
               ToastError.CUSTOM,
               `Please upload at least one offer letter for all refunds from "${lender}"`,
-              `${lender}-refund-documents-toast` // using lender in id to avoid duplication
+              `${lender}-refund-documents-toast` // using lender in place of id to avoid duplication of toasts per lender
             )
           }
           if (!(+refund?.tax_deduction.replace(/,/g, '') > 0)) {
             toast(
               ToastError.CUSTOM,
-              `Please enter the ${INDEXES[index]} tax deduction amount for "${lender}"`,
+              `Please enter the tax deduction amount for "${lender}"`,
               `${refund.id}-refund-tax-toast`
             )
           }
           if (!(+refund?.amount.replace(/,/g, '') > 0)) {
             toast(
               ToastError.CUSTOM,
-              `Please enter the ${INDEXES[index]} total PPI amount you received from "${lender}"`,
+              `Please enter the total PPI amount you received from "${lender}"`,
               `${refund.id}-refund-amount-toast`
             )
           }
           if (!refund.year || !REFUND_YEARS.includes(refund.year)) {
             toast(
               ToastError.CUSTOM,
-              `Please select the year you received a ${INDEXES[index]} refund from "${lender}"`,
+              `Please select the year you received a refund from "${lender}"`,
               `${refund.id}-refund-year-toast`
             )
           }
@@ -799,13 +810,27 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
               catchError(error)
             }
           }
-          proceed = true
         } else {
-          toast(ToastError.INSURANCE)
+          // toast(ToastError.INSURANCE)
         }
+        proceed = true
         break
       case STEP.SUMMARY:
         setFirstEvents(prev => ({ ...prev, summary: false }))
+        if (!refunds.every(validateRefund)) {
+          setStep(STEP.REFUNDS)
+          setTimeout(() => {
+            scrollToIncompleteSection({ defaultStep: STEP.REFUNDS, validateWithDocs: true })
+            refund_toast(true)
+          }, 650)
+          break
+        }
+        if (!stepValid[STEP.INSURANCE]) {
+          setStep(STEP.INSURANCE)
+          setEditingSummary(true)
+          toast(ToastError.INSURANCE)
+          break
+        }
         if (summaryConfirmed) {
           const refunds_summary = {} as {
             [year: string]: {

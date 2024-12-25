@@ -1,7 +1,8 @@
-import { ReactNode, useEffect, useRef } from 'react'
+import { ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 import SignatureCanvas from 'react-signature-canvas'
 import { THEME } from '@qtc-repo/common/contexts/ThemeContext'
 import { Button } from '../Button'
+import { debounce } from 'lodash'
 
 type Props = {
   /**
@@ -40,25 +41,48 @@ type Props = {
 }
 const SignatureBox = (props: Props) => {
   const canvasRef = useRef<SignatureCanvas>(null)
+  const containerRef = useRef<HTMLDivElement>(null)
+  const [dimensions, setDimensions] = useState({ width: 0, height: 200 })
+
+  useEffect(() => {
+    if (containerRef.current) {
+      setDimensions({
+        width: containerRef.current.offsetWidth,
+        height: window.innerWidth < 768 ? 200 : 220,
+      })
+    }
+
+    const resizeObserver = new ResizeObserver(entries => {
+      const { width } = entries[0].contentRect
+      setDimensions(prev => ({
+        ...prev,
+        width,
+      }))
+    })
+
+    if (containerRef.current) {
+      resizeObserver.observe(containerRef.current)
+    }
+
+    return () => resizeObserver.disconnect()
+  }, [])
 
   const clear = () => {
-    if (!props.value) return
-    // @ts-expect-error
+    if (!props.value || !canvasRef.current) return
     canvasRef.current.clear()
     props.onChange('')
   }
 
-  const trim = async () => {
-    let data_url = canvasRef.current!.toDataURL('image/png')
-    if (props.theme === THEME.DARK) {
-      data_url = await convertToGrayScaleOrBlack(data_url, 'black')
-    }
-    props.onChange(data_url)
+  const trim = () => {
+    if (!canvasRef.current) return
+    let dataUrl = canvasRef.current.toDataURL('image/png')
+    props.onChange(dataUrl)
   }
+
   const convertToGrayScaleOrBlack = async (dataUrl: string, convertTo: 'gray' | 'black'): Promise<string> => {
-    const img = new Image()
-    img.src = dataUrl
     return new Promise(resolve => {
+      const img = new Image()
+      img.src = dataUrl
       img.onload = () => {
         const canvas = document.createElement('canvas')
         canvas.width = img.width
@@ -76,36 +100,59 @@ const SignatureBox = (props: Props) => {
     })
   }
 
-  const sig_loaded = useRef<boolean>(false)
+  const init_signature_loaded = useRef(false)
+
+  const loadSignature = useCallback(async () => {
+    if (!props.value || !canvasRef.current) return
+
+    try {
+      const conversionType = props.theme === THEME.DARK ? 'gray' : 'black'
+      const processedDataUrl = await convertToGrayScaleOrBlack(props.value, conversionType)
+      canvasRef.current.fromDataURL(processedDataUrl, { ratio: 1 })
+      if (!init_signature_loaded.current) init_signature_loaded.current = true
+    } catch (_) {}
+  }, [props.value, canvasRef.current])
 
   useEffect(() => {
-    if (props.value && !sig_loaded.current) {
-      ;(async () => {
-        const dataUrl = await convertToGrayScaleOrBlack(props.value, props.theme === THEME.DARK ? 'gray' : 'black')
-        canvasRef.current!.fromDataURL(dataUrl)
-      })()
-    }
-  }, [props.value, props.theme])
+    loadSignature()
+  }, [props.value, props.theme, canvasRef.current])
+
+  useEffect(() => {
+    const debouncedSignatureReload = debounce(() => {
+      if (init_signature_loaded.current) {
+        canvasRef.current!.clear()
+        loadSignature()
+      }
+    }, 500)
+
+    debouncedSignatureReload()
+
+    return () => debouncedSignatureReload.cancel()
+  }, [dimensions])
 
   return (
     <div className={`form-group mt-6 ${props.success ? 'success' : props.error ? 'error' : ''}`}>
       <label htmlFor="first-name" className="mb-2 block text-lg font-bold text-gray-900 dark:text-white">
         {props.label}
       </label>
-
       <div className="w-full rounded-lg border border-gray-200 bg-gray-50 dark:border-gray-600 dark:bg-gray-700">
-        <div className={` rounded-t-lg dark:bg-gray-800  ${props.error ? 'bg-red-50' : 'bg-[#F9FAFB]'} relative`}>
+        <div
+          ref={containerRef}
+          className={` rounded-t-lg dark:bg-gray-800  ${props.error ? 'bg-red-50' : 'bg-[#F9FAFB]'} relative`}
+        >
           <div
             className={`pointer-events-none absolute bottom-1/4 left-1/2 h-[1px] w-11/12 -translate-x-1/2 -translate-y-1/2 transform rounded-lg bg-gray-700 dark:bg-gray-400`}
           />
+
           <SignatureCanvas
             ref={canvasRef}
             canvasProps={{
-              className: 'w-full h-[200px] md:h-[220px]',
+              ...dimensions,
+              style: dimensions,
             }}
-            clearOnResize={false}
             {...(props.theme === THEME.DARK && { penColor: 'gray' })}
             onEnd={() => trim()}
+            clearOnResize={false}
           />
         </div>
 

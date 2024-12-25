@@ -20,7 +20,7 @@ type Props = {
   /**
    * an array of objects to be used in the table body. Every entry specified in the `columns` array should be present as a key in the object, alongside an extra key `id` which is a unique identifier for each row
    */
-  rows: ({ id: string } & { [K in Props['columns'][number]]: any })[]
+  rows: ({ id: string; error?: boolean } & { [K in Props['columns'][number]]: any })[]
 
   /**
    * row edit handler
@@ -64,16 +64,17 @@ const ClaimTable = ({ rows, columns, onEdit, onDelete, onAdd, allowEmpty }: Prop
             <TableBody>
               {rows.map(row => {
                 return (
-                  <TableRow key={row.id}>
+                  <TableRow
+                    key={row.id}
+                    className={`${row?.error ? 'bg-red-50 text-red-600 hover:bg-red-50 dark:bg-gray-900/40 dark:text-red-500 ' : ''}`}
+                  >
                     {columns.map((col, index) => (
                       <TableCell
                         scope="row"
                         className={
                           index === 0
-                            ? 'max-w-24 overflow-hidden overflow-ellipsis whitespace-nowrap font-medium text-gray-900 dark:text-white'
-                            : index === 1
-                              ? 'max-w-12'
-                              : ''
+                            ? `max-w-24 overflow-hidden overflow-ellipsis whitespace-nowrap font-medium ${row?.error ? 'text-red-600 dark:text-red-500' : 'text-gray-900 dark:text-white'}`
+                            : ''
                         }
                         key={`${row.id}-${row[col]}-${index}`}
                       >

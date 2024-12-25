@@ -32,9 +32,6 @@ const ClaimStep = ({ children, step }: Props) => {
   // recalculate dynamic height when height of element changes
   useEffect(() => {
     setStepLoading(false)
-    if (currStep > STEP.SIGNATURE && currStep !== STEP.LOGIN) {
-      localStorage.clear()
-    }
     if (step === currStep) {
       const resizeObserver = new ResizeObserver(entries => {
         for (const entry of entries) {

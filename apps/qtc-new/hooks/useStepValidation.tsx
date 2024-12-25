@@ -1,6 +1,6 @@
 import { useSystemValues } from '@/contexts/ValueContext'
 import { Earnings, FieldValidation, STEP, ToastError } from '@qtc-repo/common/constants'
-import { isObjectFilled, validateRefund } from '@qtc-repo/common/utils'
+import { isObjectFilled, validateRefundWithoutDocs } from '@qtc-repo/common/utils'
 import { isValid } from 'postcode'
 import { useEffect } from 'react'
 import { toast } from 'sonner'
@@ -30,7 +30,7 @@ const useStepValidation = () => {
       fieldValid[FieldValidation.LAST_NAME] &&
       fieldValid[FieldValidation.PHONE] &&
       detailsChecked,
-    [STEP.REFUNDS]: refunds.every(refund => validateRefund(refund) && payoutDone),
+    [STEP.REFUNDS]: refunds.every(refund => validateRefundWithoutDocs(refund)) && payoutDone,
     [STEP.ADDRESS]:
       !!selectedAddress ||
       (!!postCode &&

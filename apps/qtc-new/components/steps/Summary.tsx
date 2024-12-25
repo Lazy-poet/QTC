@@ -1,33 +1,64 @@
 import { useSystemValues } from '@/contexts/ValueContext'
 import { useEffect, useRef } from 'react'
-import { getElementTop, isObjectFilled, scrollToTop, validateRefund } from '@qtc-repo/common/utils'
-import { Brands, PDFTYPE, SectionIds, STEP, ToastError, UserData } from '@qtc-repo/common/constants'
+import { getElementTop, isObjectFilled, scrollToTop } from '@qtc-repo/common/utils'
+import { EmploymentStatus, PDFTYPE, SectionIds, STEP, ToastError, UserData } from '@qtc-repo/common/constants'
 import { toast } from 'sonner'
 import UserDetailsTable from '@qtc-repo/ui/components/Tables/UserDetailsTable'
 import ClaimTable from '@qtc-repo/ui/components/Tables/ClaimTable'
 import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
 import Checkbox from '@qtc-repo/ui/components/Checkbox/Checkbox'
+import { FileText, AlertCircle } from 'lucide-react'
+import { nanoid } from 'nanoid'
+const isNino = require('is-national-insurance-number')
 
-const USER_DETAILS = (details: UserData, brand: Brands) => {
-  const { firstName, lastName, address, postCode, day, month, year, insurance, phone, email } = details
+const USER_DETAILS = (details: UserData) => {
+  const { firstName, lastName, address, postCode, day, month, year, insurance, phone, earnings, employment_status } =
+    details
   const initial_obj = {
     'Full name': {
       value: `${firstName} ${lastName}`,
       step: STEP.CONTACT,
+      error: false,
     },
     'Date of birth': {
       step: STEP.CONTACT,
       value: `${day}/${month}/${year}`,
+      error: false,
     },
-    'NI number': { step: STEP.INSURANCE, value: insurance },
+    'Employment status': {
+      step: STEP.EMPLOYMENT_STATUS,
+      value: employment_status,
+      error: false,
+    },
+    ...(employment_status !== EmploymentStatus.UNEMPLOYED && {
+      Income: {
+        step: STEP.EARNINGS,
+        value: earnings,
+        error: false,
+      },
+    }),
+    'NI number': {
+      step: STEP.INSURANCE,
+      value:
+        insurance && isNino(insurance) ? (
+          insurance
+        ) : (
+          <div className="inline-flex items-center gap-2 font-medium text-red-600 dark:text-red-500">
+            <AlertCircle className="h-4 w-4 text-red-600 dark:text-red-500" /> NIN missing
+          </div>
+        ),
+      error: !insurance,
+    },
 
     Phone: {
       value: phone,
       step: STEP.CONTACT,
+      error: false,
     },
     Address: {
       value: `${address.split(', ')[0]}, ${postCode}`,
       step: STEP.ADDRESS,
+      error: false,
     },
   }
 
@@ -35,12 +66,12 @@ const USER_DETAILS = (details: UserData, brand: Brands) => {
     key: entry[0],
     value: entry[1].value,
     step: entry[1].step,
+    error: !!entry[1].error,
   }))
 }
 
 const Summary = () => {
   const {
-    lendersData,
     editingSummary,
     setEditingSummary,
     step,
@@ -50,16 +81,13 @@ const Summary = () => {
     userData,
     refunds,
     summaryConfirmed,
-    setLendersData,
     setRefunds,
-    setPayoutDone,
-    setFirstEvents,
     firstEvents,
     setSummaryConfirmed,
+    setPayoutDone,
   } = useSystemValues()
 
   const scrollToRefundSection = (id: string) => {
-    const elTop = getElementTop(id)
     scrollToTop(getElementTop(id))
   }
 
@@ -83,19 +111,13 @@ const Summary = () => {
     }
   }, [summaryConfirmed])
 
-  useEffect(() => {
-    if (step === STEP.SUMMARY && !refunds.every(refund => validateRefund(refund))) {
-      setStep(STEP.REFUNDS)
-    }
-  }, [step, refunds])
-
   const onDelete = (id: string) => {
     setRefunds(refunds.filter(({ id: payout_id }) => payout_id !== id))
   }
   return (
     <div className="grid gap-10">
       <UserDetailsTable
-        rows={USER_DETAILS(userData, brand!)}
+        rows={USER_DETAILS(userData)}
         onEdit={field => {
           setEditingSummary(true)
           setStep(field.step)
@@ -105,14 +127,24 @@ const Summary = () => {
         <>
           <div className="hidden table:table">
             <ClaimTable
-              rows={refunds.map(({ lender, amount, year, tax_deduction, id }) => ({
+              rows={refunds.map(({ lender, year, tax_deduction, documents, id }) => ({
                 Lender: lender,
-                Payout: `£${amount}`,
+                'Offer letters': documents?.length ? (
+                  <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-2 py-1 text-xs font-medium text-blue-600">
+                    <FileText className="h-4 w-4" />
+                    <span>{documents?.length} attached</span>
+                  </div>
+                ) : (
+                  <div className="inline-flex items-center gap-2 rounded-full bg-red-200/60 px-2 py-1 text-xs font-medium text-red-600 dark:text-red-500 ">
+                    <AlertCircle color="red" className="h-4 w-4" /> files missing
+                  </div>
+                ),
                 Year: year,
                 Tax: `£${tax_deduction}`,
                 id: id!,
+                error: !documents?.length,
               }))}
-              columns={['Lender', 'Year', 'Payout', 'Tax']}
+              columns={['Lender', 'Year', 'Tax', 'Offer letters']}
               onEdit={id => {
                 setEditingSummary(true)
                 setStep(STEP?.REFUNDS)
@@ -122,6 +154,30 @@ const Summary = () => {
               onAdd={() => {
                 setEditingSummary(true)
                 setStep(STEP.REFUNDS)
+                const newId = nanoid(12)
+                setTimeout(() => {
+                  setRefunds(r => [
+                    ...r,
+                    {
+                      lender: '',
+                      year: '',
+                      amount: '',
+                      tax_deduction: '',
+                      id: newId,
+                      firstEvent: {
+                        year: true,
+                        amount: true,
+                        tax_deduction: true,
+                        lender: true,
+                        documents: true,
+                      },
+                    },
+                  ])
+                  setPayoutDone(false)
+                  setTimeout(() => {
+                    scrollToRefundSection(newId)
+                  }, 200)
+                }, 500)
               }}
             />
           </div>
@@ -144,6 +200,24 @@ const Summary = () => {
               onAdd={() => {
                 setEditingSummary(true)
                 setStep(STEP.REFUNDS)
+                setPayoutDone(false)
+                setRefunds(r => [
+                  ...r,
+                  {
+                    lender: '',
+                    year: '',
+                    amount: '',
+                    tax_deduction: '',
+                    id: nanoid(12),
+                    firstEvent: {
+                      year: true,
+                      amount: true,
+                      tax_deduction: true,
+                      lender: true,
+                      documents: true,
+                    },
+                  },
+                ])
               }}
             />
           </div>

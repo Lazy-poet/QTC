@@ -1,5 +1,5 @@
 import { DBData, Earnings, EmploymentStatus, REFUNDS, STEP } from '@qtc-repo/common/constants'
-import { parseDataAsArray, validateEmail, validateRefund } from '@qtc-repo/common/utils'
+import { parseDataAsArray, validateEmail, validateRefund, validateRefundWithoutDocs } from '@qtc-repo/common/utils'
 const isNino = require('is-national-insurance-number')
 
 export const upsertDetails = async (details: Record<string, any>): Promise<{ data: DBData | null; error: any }> => {
@@ -51,7 +51,7 @@ export const getInitStepFromServerData = (record: DBData) => {
       validateEmail(record.email),
     [STEP.REFUNDS]:
       record.payoutDone &&
-      parseDataAsArray(record.refunds_breakdown)?.every((refund: REFUNDS[number]) => validateRefund(refund)),
+      parseDataAsArray(record.refunds_breakdown)?.every((refund: REFUNDS[number]) => validateRefundWithoutDocs(refund)),
     [STEP.ADDRESS]: !!record.address,
     [STEP.INSURANCE]: !!(record.insurance && isNino(record.insurance?.replace(/-/g, ''))),
     [STEP.SIGNATURE]: !!record.signatureUrl,

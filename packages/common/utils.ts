@@ -129,8 +129,7 @@ export const getElementTop = (id: string) => {
   }
   return 0
 }
-
-export const validateRefund = (refund: REFUNDS[number]) => {
+export const validateRefundWithoutDocs = (refund: REFUNDS[number]) => {
   if (!refund) return false
   return (
     refund?.amount &&
@@ -138,9 +137,12 @@ export const validateRefund = (refund: REFUNDS[number]) => {
     Number(refund.amount?.replace(/,/g, '')) > 0 &&
     Number(refund.tax_deduction?.replace(/,/g, '')) > 0 &&
     refund.year &&
-    REFUND_YEARS.includes(refund.year) &&
-    refund.documents?.length
+    REFUND_YEARS.includes(refund.year)
   )
+}
+export const validateRefund = (refund: REFUNDS[number]) => {
+  if (!refund) return false
+  return validateRefundWithoutDocs(refund) && refund.documents?.length
 }
 export const toast = (
   id: ToastError,
