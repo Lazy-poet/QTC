@@ -1,6 +1,8 @@
 import Logo from 'qtc-new/components/Logo'
-import ClerkAuth from '../ClerkAuth/ClerkAuth'
 import { THEME } from '@qtc-repo/common/contexts/ThemeContext'
+import dynamic from 'next/dynamic'
+
+const ClerkAuth = dynamic(() => import('../ClerkAuth/ClerkAuth'))
 
 export type Props = {
   /**

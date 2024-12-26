@@ -8,10 +8,10 @@ export const jestConfigJsdom: Config = {
   moduleDirectories: ['node_modules'],
   setupFilesAfterEnv: ['<rootDir>/setupTest.ts'],
   transform: {
-    '^.+\\.tsx?$': ['ts-jest', { tsconfig: '<rootDir>/tsconfig.json' }],
+    '^.+\\.(ts|tsx)$': ['ts-jest', { tsconfig: '<rootDir>/tsconfig.json', jsx: 'react-jsx' }],
     '^.+\\.svg$': 'jest-transformer-svg',
   },
   moduleNameMapper: {
-    '\\.(css|less)$': '<rootDir>/__mocks__/styleMock.js',
+    '\\.(css|less|jp*g|png|svg)$': '<rootDir>/__mocks__/styleMock.js',
   },
 }

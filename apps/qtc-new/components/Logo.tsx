@@ -3,7 +3,7 @@ import React from 'react'
 import Img from '@qtc-repo/assets/images/favicon.png'
 import ImgDark from '@qtc-repo/assets/images/favicon-dark.png'
 import Image from 'next/image'
-import { useSystemValues } from '@/contexts/ValueContext'
+import { useSystemValues } from 'qtc-new/contexts/ValueContext'
 import { STEP } from '@qtc-repo/common/constants'
 
 type Props = {
