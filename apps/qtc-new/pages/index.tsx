@@ -123,7 +123,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext): Pr
         data = { ...result[0] }
       }
     } catch (e) {
-      console.error('Error: ', e)
+      console.error('Error: ', e, e.errors)
     }
   } else {
     console.log('unauthenticated userr')

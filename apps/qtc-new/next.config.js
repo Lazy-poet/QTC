@@ -20,7 +20,6 @@ const cspHeader = `
 
 const nextConfig = {
   reactStrictMode: true,
-  swcMinify: true,
   transpilePackages: ['@qtc-repo/ui', '@qtc-repo/common', 'pdfjs-dist'],
   i18n: {
     locales: ['en'],

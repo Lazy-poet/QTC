@@ -30,7 +30,7 @@ const UserDetailsTable = ({ rows, onEdit }: Props) => {
               return (
                 <TableRow
                   key={`${row.key}`}
-                  className={`${row?.error ? 'bg-red-50 text-red-600 hover:bg-red-50  dark:bg-gray-900/40 dark:text-red-500' : 'xyz-sss'}`}
+                  className={`${row?.error ? 'bg-red-50 text-red-600 hover:bg-red-50  dark:bg-gray-900/40 dark:text-red-500' : ''}`}
                 >
                   <TableHead
                     scope="row"

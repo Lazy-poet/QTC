@@ -137,7 +137,11 @@ const ClaimStep = ({ children, step }: Props) => {
                   <div className="block text-center text-lg font-medium">
                     <button
                       className="inline-flex items-center gap-1 text-sm font-bold text-blue-600 underline dark:text-blue-500"
-                      onClick={goToPrevStep}
+                      onClick={e => {
+                        e.preventDefault()
+                        e.stopPropagation()
+                        goToPrevStep()
+                      }}
                     >
                       <svg
                         width="20"
