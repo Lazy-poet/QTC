@@ -394,12 +394,14 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
 
   const push = async (url: Url, as?: Url, options?: any): Promise<void> => {
     return new Promise(resolve => {
-      startTransition(async () => {
-        setRouteLoading(true)
-        await router.push(url, as, options)
-        setRouteLoading(false)
+      // No need to manage loading state here since useEffect handles it
+      const handleComplete = () => {
+        router.events.off('routeChangeComplete', handleComplete)
         resolve()
-      })
+      }
+
+      router.events.on('routeChangeComplete', handleComplete)
+      router.push(url, as, options)
     })
   }
   useEffect(() => {
