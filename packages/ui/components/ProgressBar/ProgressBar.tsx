@@ -1,4 +1,4 @@
-import Logo from 'qtc-new/components/Logo'
+import Logo from 'qtc-new/app/components/Logo'
 import { THEME } from '@qtc-repo/common/contexts/ThemeContext'
 import dynamic from 'next/dynamic'
 

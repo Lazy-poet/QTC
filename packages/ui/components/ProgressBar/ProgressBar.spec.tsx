@@ -1,7 +1,24 @@
 import { render, screen, fireEvent } from '@testing-library/react'
 import '@testing-library/jest-dom/'
 import ProgressBar, { Props } from './ProgressBar'
-
+// Mock useRouter:
+jest.mock('next/navigation', () => ({
+  useRouter() {
+    return {
+      prefetch: () => null,
+    }
+  },
+  useSearchParams() {
+    return {
+      prefetch: () => null,
+    }
+  },
+  usePathname() {
+    return {
+      prefetch: () => null,
+    }
+  },
+}))
 describe('ProgressBar Component Testing', () => {
   it('Renders with provided value and does not hide when hide prop is false', () => {
     const props = {

@@ -1,3 +1,4 @@
+'use client'
 import {
   Brands,
   DBData,
@@ -14,7 +15,6 @@ import {
   STEP,
   UserData,
 } from '../constants'
-import { useRouter } from 'next/router'
 import React, {
   createContext,
   Dispatch,
@@ -28,6 +28,7 @@ import React, {
 import { getElementTop as getTop, scrollToTop, validateRefund, validateRefundWithoutDocs } from '../utils'
 import useViewportSize from '../hooks/useViewportSize'
 import { useUser } from '@clerk/nextjs'
+import { useSearchParams, usePathname, useRouter } from 'next/navigation'
 
 const useValue = (props: PageProps) => {
   const router = useRouter()
@@ -156,23 +157,25 @@ const useValue = (props: PageProps) => {
   const [showBackdrop, setShowBackdrop] = useState(true)
   const [submittingClaims, setSubmittingClaims] = useState(false)
   const { user, isSignedIn } = useUser()
+  const searchParams = useSearchParams()
+
   useEffect(() => {
-    if (router.query) {
-      let utmParams: any = {}
-      Object.keys(router.query).forEach(key => {
-        if (key.startsWith('utm_')) {
-          utmParams[key] = router.query[key]
-        }
-        if (key === 's') {
-          utmParams['utm_source'] = router.query[key]
-        }
-        if (key === 'open-pdf') {
-          openPdf(router.query[key] as unknown as PDFTYPE)
-        }
-        setUtmParams(utmParams)
-      })
-    }
-  }, [router.query, router])
+    let utmParams: any = {}
+    if (!searchParams) return
+    searchParams.forEach((value, key) => {
+      if (key.startsWith('utm_')) {
+        utmParams[key] = value
+      }
+      if (key === 's') {
+        utmParams['utm_source'] = value
+      }
+      if (key === 'open-pdf') {
+        openPdf(value as unknown as PDFTYPE)
+      }
+    })
+
+    setUtmParams(utmParams)
+  }, [searchParams])
 
   const isMobile = useViewportSize().width < 480
 
@@ -250,7 +253,7 @@ const useValue = (props: PageProps) => {
   const checkStepCompleteness = (step: STEP) => {
     switch (step) {
       case STEP.INIT:
-        return !!localStorage.getItem('usr_data') || user || ready
+        return true
       case STEP.EARNINGS:
         return stepValid[STEP.EARNINGS] || userData.employment_status === EmploymentStatus.UNEMPLOYED
       case STEP.EMPLOYMENT_STATUS:

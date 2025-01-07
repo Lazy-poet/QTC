@@ -1,3 +1,4 @@
+'use client'
 import { font, STEP } from '@qtc-repo/common/constants'
 import React, { useEffect } from 'react'
 

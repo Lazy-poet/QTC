@@ -1,17 +1,20 @@
 import { createServerClient, type CookieOptions, serialize } from '@supabase/ssr'
 import { type GetServerSidePropsContext } from 'next'
+import { cookies } from 'next/headers'
 
-export function createClient(context: GetServerSidePropsContext, token?: string) {
+export async function createClient(token?: string) {
+  const cookieStore = await cookies()
   return createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
     cookies: {
-      get(name: string) {
-        return context.req.cookies[name]
+      getAll() {
+        return cookieStore.getAll()
       },
-      set(name: string, value: string, options: CookieOptions) {
-        context.res.setHeader('Set-Cookie', serialize(name, value, options))
-      },
-      remove(name: string, options: CookieOptions) {
-        context.res.setHeader('Set-Cookie', serialize(name, '', options))
+      setAll(cookiesToSet) {
+        try {
+          cookiesToSet.forEach(({ name, value, options }) => cookieStore.set(name, value, options))
+        } catch {
+          // The `setAll` method was called from a Server Component.
+        }
       },
     },
     ...(token && {

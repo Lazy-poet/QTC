@@ -5,7 +5,7 @@ import { DatePickerProps } from './type'
 import dynamic from 'next/dynamic'
 import MuiSelect from '../Select/MuiSelect'
 
-const MobileDateField = dynamic(() => import('./MobileDateField'), { ssr: true })
+const MobileDateField = dynamic(() => import('./MobileDateField'))
 
 const DatePicker = ({
   onChange,

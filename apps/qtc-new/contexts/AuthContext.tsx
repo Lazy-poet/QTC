@@ -1,47 +1,50 @@
+'use client'
 import { useSignIn, useUser } from '@clerk/nextjs'
-import { PageProps } from '@qtc-repo/common/constants'
-import { useRouter } from 'next/router'
-import { createContext, FC, useEffect, useState } from 'react'
+import { useSearchParams, usePathname, useRouter } from 'next/navigation'
+
+import { createContext, FC, useEffect, useRef } from 'react'
+import { useServerProps } from './ServerPropsContext'
 
 export const AuthContext = createContext({})
 
-const AuthProvider: FC<{ children: React.ReactNode; props: PageProps }> = ({ children, props }) => {
+const AuthProvider: FC<{ children: React.ReactNode }> = ({ children }) => {
   const { signIn, setActive } = useSignIn()
-  const [loading, setLoading] = useState(false)
   const { user } = useUser()
+  const searchParams = useSearchParams()
+  const { pageProps } = useServerProps()
+  const pathname = usePathname()!
   const router = useRouter()
-
+  const hasSignedOut = useRef(false)
   useEffect(() => {
-    if (router.query.signout === 'true') {
+    if (!searchParams) return
+    if (searchParams.get('signout') === 'true' && !hasSignedOut.current) {
       localStorage.clear()
-      router.replace('/', undefined, { shallow: true }).then(() => {
-        window.location.reload()
-      })
+      hasSignedOut.current = true
+      router.replace('/?signout=complete')
+    } else if (searchParams.get('signout') === 'complete' && hasSignedOut.current) {
+      window.location.href = '/'
     } else {
-      if (router.query.emp_stat !== undefined || router.query.earnings !== undefined) {
-        const { emp_stat, earnings, ...restQuery } = router.query
-        router.replace(
-          {
-            pathname: router.pathname,
-            query: restQuery,
-          },
-          undefined,
-          { shallow: true }
-        )
+      const params = new URLSearchParams(searchParams.toString())
+      let shouldUpdate = false
+
+      if (params.has('emp_stat') || params.has('earnings')) {
+        params.delete('emp_stat')
+        params.delete('earnings')
+        shouldUpdate = true
       }
-      if (router.query.sessionToken !== undefined) {
-        const { sessionToken, ...restQuery } = router.query
-        router.replace(
-          {
-            pathname: router.pathname,
-            query: restQuery,
-          },
-          undefined,
-          { shallow: true }
-        )
+
+      if (params.has('sessionToken')) {
+        params.delete('sessionToken')
+        shouldUpdate = true
+      }
+
+      if (shouldUpdate) {
+        const newQuery = params.toString()
+        const newPath = newQuery ? `${pathname}?${newQuery}` : pathname
+        router.push(newPath)
       }
     }
-  }, [router])
+  }, [searchParams, pathname, router])
 
   useEffect(() => {
     if (!signIn || !setActive || !signInToken || user) {
@@ -71,9 +74,9 @@ const AuthProvider: FC<{ children: React.ReactNode; props: PageProps }> = ({ chi
     }
 
     createSignIn()
-  }, [signIn, setActive, props.sessionToken, user])
+  }, [signIn, setActive, pageProps.sessionToken, user])
 
-  const signInToken = props.sessionToken
+  const signInToken = pageProps.sessionToken
   return <AuthContext.Provider value={{}}>{children}</AuthContext.Provider>
 }
 
