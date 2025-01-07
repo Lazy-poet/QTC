@@ -1,6 +1,8 @@
+'use client'
 import { PageProps, STEP } from '@qtc-repo/common/constants'
 import { SharedValue, SharedValueProvider, useSystemValues as useValues } from '@qtc-repo/common/contexts/SharedContext'
 import { createContext, Dispatch, SetStateAction, useCallback, useContext, useEffect, useState } from 'react'
+import { useServerProps } from './ServerPropsContext'
 
 interface Value {
   emailVerificationSent: boolean
@@ -48,10 +50,11 @@ const ValueProvider = ({ props, children }: React.PropsWithChildren & { props: P
   )
 }
 
-export const ValueProviderWrapper = ({ props, children }: React.PropsWithChildren & { props: PageProps }) => {
+export const ValueProviderWrapper = ({ children }: React.PropsWithChildren) => {
+  const { pageProps } = useServerProps()
   return (
-    <SharedValueProvider props={props}>
-      <ValueProvider props={props}>{children}</ValueProvider>
+    <SharedValueProvider props={pageProps}>
+      <ValueProvider props={pageProps}>{children}</ValueProvider>
     </SharedValueProvider>
   )
 }

@@ -149,7 +149,6 @@ const Gallery = ({ files, handleUploads, onFileDelete, error, id }: Props) => {
         onConfirm={() => {
           setShowUploadModal(false)
           setTimeout(() => {
-            console.log('BUTTON CLICK DETECTED. SHOULD OPEN FILE SYSTEM')
             clickDomBtn(emptyUploaderId)
           }, 100)
         }}

@@ -119,7 +119,7 @@ const SignatureBox = (props: Props) => {
 
   useEffect(() => {
     const debouncedSignatureReload = debounce(() => {
-      if (init_signature_loaded.current) {
+      if (init_signature_loaded.current && canvasRef.current) {
         canvasRef.current!.clear()
         loadSignature()
       }
@@ -143,7 +143,7 @@ const SignatureBox = (props: Props) => {
           <div
             className={`pointer-events-none absolute bottom-1/4 left-1/2 h-[1px] w-11/12 -translate-x-1/2 -translate-y-1/2 transform rounded-lg bg-gray-700 dark:bg-gray-400`}
           />
-
+          {/* @ts-expect-error Server Component */}
           <SignatureCanvas
             ref={canvasRef}
             canvasProps={{

@@ -8,7 +8,7 @@ export const withProvidersDecorator: Decorator = (Story, context) => {
   const publishableKey = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
   return (
     <ClerkProvider afterSignOutUrl={'/?signout=true'} publishableKey={publishableKey}>
-      <ValueProviderWrapper props={{} as PageProps}>
+      <ValueProviderWrapper>
         <div
           className={`bg-white dark:bg-gray-900`}
           style={{

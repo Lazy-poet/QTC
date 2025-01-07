@@ -1,3 +1,4 @@
+'use client'
 import {
   useEffect,
   useState,
@@ -9,14 +10,13 @@ import {
   useTransition,
   useContext,
 } from 'react'
-import { useRouter } from 'next/router'
+import { useSearchParams, usePathname, useRouter } from 'next/navigation'
 import { useSystemValues } from './ValueContext'
 import {
   DBData,
   STEP,
   UserData,
   REFUNDS,
-  PageProps,
   EmploymentStatus,
   ToastError,
   Brands,
@@ -29,6 +29,7 @@ import {
   disableScroll,
   enableScroll,
   excludeEmptyFields,
+  formatInsurance,
   formatUserDetails,
   getBase64Image,
   getObjectDifference,
@@ -43,10 +44,10 @@ import { isValid, parse } from 'postcode'
 import { isMobile, isTablet, mobileModel, mobileVendor } from 'react-device-detect'
 import { RealtimeDataType, useRealtimeContext } from './RealtimeContext'
 import useDeepCompareEffect from '../hooks/useDeepCompareEffect'
-import { Url } from 'next/dist/shared/lib/router/router'
 import useSupabaseClerkClient from '../hooks/useSupabaseClerkClient'
 import { useUser } from '@clerk/nextjs'
 import { debounce } from 'lodash'
+import { useServerProps } from './ServerPropsContext'
 
 const deviceType = isMobile ? 'mobile' : isTablet ? 'tablet' : 'desktop'
 
@@ -56,7 +57,7 @@ export interface ClaimLogicContextType {
   setStartClaim: Dispatch<SetStateAction<boolean>>
   onStartClaim: VoidFunction
   goToPrevStep: VoidFunction
-  push: (url: Url, as?: Url, options?: any) => Promise<void>
+  push: (url: string, options?: any) => Promise<void>
   routeLoading: boolean
   setRouteLoading: Dispatch<SetStateAction<boolean>>
   goToNextStep: VoidFunction
@@ -64,10 +65,11 @@ export interface ClaimLogicContextType {
 }
 export const ClaimLogicContext = createContext({} as ClaimLogicContextType)
 
-export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProps }> = ({ children, props }) => {
+export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children }) => {
   const [init, setInit] = useState(true)
   const [QRLink, setQRLink] = useState('')
-  const [startClaim, setStartClaim] = useState(props.initStep > STEP.INIT)
+  const { pageProps } = useServerProps()
+  const [startClaim, setStartClaim] = useState(pageProps.initStep > STEP.INIT)
 
   const {
     step,
@@ -124,6 +126,9 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
   const { joinRoom, channel, sendData, isEmitting, setIsEmitting, onQRScanned, removeChannel } = useRealtimeContext()
   const { isLoaded, user, isSignedIn } = useUser()
   const router = useRouter()
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
+
   const supabaseClerkClient = useSupabaseClerkClient()
   const supabaseClient = supabaseClerkClient?.getClient()
 
@@ -169,47 +174,56 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
     // set data from supabase if available
     userObj = {
       ...userObj,
-      ...(props.data?.firstName && { firstName: props.data.firstName }),
-      ...(props.data?.lastName && { lastName: props.data.lastName }),
-      ...(props.data?.phone && { phone: props.data.phone }),
+      ...(pageProps.data?.firstName && { firstName: pageProps.data.firstName }),
+      ...(pageProps.data?.lastName && { lastName: pageProps.data.lastName }),
+      ...(pageProps.data?.phone && { phone: pageProps.data.phone }),
     }
     const existingData = localStorage.getItem('usr_data')
     if (existingData) {
       const data = excludeEmptyFields(JSON.parse(existingData) as UserData)
-      if (data.signatureData || props.syncStorage) {
+      if (data.signatureData || pageProps.syncStorage) {
         Object.assign(userObj, data)
       }
     }
-    if (props.data) {
+    if (pageProps.data) {
       const updatedData = {
-        ...props.data,
+        ...pageProps.data,
         ...excludeEmptyFields({ ...formatUserDetails(userObj), signatureData: userObj.signatureData }),
       } as DBData & { signatureData: string }
       user_data = await getPrevData(updatedData)
-      if (props.syncStorage) {
-        const newStep = getInitStepFromServerData(updatedData)
+      const newStep = getInitStepFromServerData(updatedData)
+      if (newStep > STEP.CONTACT) {
+        setDetailsChecked(true)
+      }
+      if (pageProps.syncStorage) {
         setStep(newStep)
         void upsertDetails(updatedData)
       }
     }
     return user_data
-  }, [supabaseClient, user, isLoaded])
+  }, [supabaseClient, user, isLoaded, pageProps])
 
   useEffect(() => {
-    setStep(props.initStep)
-  }, [])
+    if (!pageProps || pageProps.init || isNaN(pageProps.initStep)) return
+
+    pageProps.initStep === STEP.INIT
+      ? (() => {
+          router.push('/')
+        })()
+      : setStep(pageProps.initStep)
+  }, [pageProps])
 
   useEffect(() => {
     setReady(startClaim)
   }, [startClaim, setReady])
 
   useEffect(() => {
-    if (isLoaded && user && isSignedIn && supabaseClient) {
+    if (isLoaded && user && isSignedIn && supabaseClient && !pageProps.init) {
       fetchUserData().then(user_data => {
         if (!user_data?.signatureData) localStorage.clear()
       })
     }
-  }, [isLoaded, user, isSignedIn, supabaseClient, props.data])
+  }, [isLoaded, user, isSignedIn, supabaseClient, pageProps])
 
   useEffect(() => {
     if (!isLoaded) return
@@ -254,8 +268,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
         const confirmed = localStorage.getItem('summary_confirmed')
         setSummaryConfirmed(confirmed === 'true')
       }
-      setLinkCode(props.link_code)
-      const data = props.data
+      const data = pageProps.data
       if (data) {
         setDbData(_ => ({ ...data }))
         setUserEmail(data.email)
@@ -264,7 +277,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
       setDevice(`${mobileVendor} ${mobileModel} (${deviceType})`)
       const { userIp } = await (await fetch('/api/ip')).json()
       setUserIp(userIp)
-      if (props.data) {
+      if (pageProps.data) {
         setDetailsChecked(true)
         await upsertDetails({
           user_ip: userIp,
@@ -273,10 +286,10 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
       setInit(false)
     })()
     //eslint-disable-next-line
-  }, [router.isReady, isLoaded, user])
+  }, [isLoaded, user])
 
   useEffect(() => {
-    if (!isLoaded || props.sessionToken) return
+    if (!isLoaded || pageProps.sessionToken) return
     if (isLoaded && !user && !localStorage.getItem('usr_data')) {
       setShowBackdrop(false)
     }
@@ -286,7 +299,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
     }
     setTimeout(() => {
       buildQRLink()
-      if (!props.joinedWithQR) {
+      if (!pageProps.joinedWithQR) {
         const nextStep = getNextStep()
         setStep(nextStep)
         setStartClaim(nextStep > STEP.INIT)
@@ -297,14 +310,14 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
       }, 1000)
     }, 0)
     //eslint-disable-next-line
-  }, [init, isLoaded, user])
+  }, [init, isLoaded, user, pageProps])
 
   useEffect(() => {
     if (!isLoaded || !channel || !supabaseClient) return
-    if (props.joinedWithQR) {
+    if (pageProps.joinedWithQR) {
       setTimeout(onQRScanned, 600)
     }
-  }, [isLoaded, supabaseClient, channel])
+  }, [isLoaded, supabaseClient, channel, pageProps])
 
   useDeepCompareEffect(() => {
     if (!isLoaded || !user || !channel || !supabaseClient) return
@@ -317,7 +330,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
   }, [refunds, user, isLoaded, supabaseClient])
 
   useEffect(() => {
-    if (!userEmail || init) return
+    if (!user || !userEmail || init) return
 
     const debouncedSendData = debounce(() => {
       sendData(RealtimeDataType.REFUNDS_CHECKBOX, payoutDone)
@@ -334,7 +347,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
       debouncedSendData.cancel()
       debouncedUpsertDetails.cancel()
     }
-  }, [payoutDone, userEmail])
+  }, [payoutDone, userEmail, user])
 
   useEffect(() => {
     if (!userEmail || init) return
@@ -373,45 +386,28 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
   const [routeLoading, setRouteLoading] = useState(false)
   const [transitionLoading, startTransition] = useTransition()
 
-  useEffect(() => {
-    const handleStart = () => {
-      setRouteLoading(true)
-    }
-    const handleComplete = () => {
-      setRouteLoading(false)
-    }
-
-    router.events.on('routeChangeStart', handleStart)
-    router.events.on('routeChangeComplete', handleComplete)
-    router.events.on('routeChangeError', handleComplete)
-
-    return () => {
-      router.events.off('routeChangeStart', handleStart)
-      router.events.off('routeChangeComplete', handleComplete)
-      router.events.off('routeChangeError', handleComplete)
-    }
-  }, [router])
-
-  const push = async (url: Url, as?: Url, options?: any): Promise<void> => {
+  const push = async (url: string, options?: any): Promise<void> => {
     return new Promise(resolve => {
-      // No need to manage loading state here since useEffect handles it
-      const handleComplete = () => {
-        router.events.off('routeChangeComplete', handleComplete)
+      setRouteLoading(true)
+      startTransition(() => {
+        router.push(url)
+        setRouteLoading(false)
         resolve()
-      }
-
-      router.events.on('routeChangeComplete', handleComplete)
-      router.push(url, as, options)
+      })
     })
   }
+
   useEffect(() => {
     if (step > STEP.INIT) {
       setStartClaim(true)
-      if (router.pathname !== '/claim') {
-        push({ pathname: '/claim', query: { ...router.query } })
+
+      if (searchParams && pathname !== '/claim') {
+        const query = Object.fromEntries(searchParams.entries()) // Convert searchParams to an object
+        router.push(`/claim?${new URLSearchParams(query).toString()}`) // Preserve query params
       }
     }
-  }, [step])
+  }, [step, STEP, pathname, searchParams, router, setStartClaim])
+
   const onStartClaim = useCallback(() => {
     const nextStep = Math.max(STEP.EMPLOYMENT_STATUS, getNextStep())
     setStep(nextStep)
@@ -460,7 +456,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
       employment_status: Object.values(EmploymentStatus).includes(data?.employment_status as EmploymentStatus)
         ? data.employment_status
         : '',
-      insurance: data?.insurance || '',
+      insurance: data?.insurance ? formatInsurance(data.insurance) : '',
       email_verified: data?.email_verified || false,
     } as UserData
     setUserData(user_data)
@@ -485,12 +481,9 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
     }))
     return user_data
   }
-  const goToPrevStep = useCallback(() => {
+  const goToPrevStep = useCallback(async () => {
     if (step - 1 === STEP.INIT) {
-      router.replace('/', undefined, { shallow: true }).then(() => {
-        setStep(STEP.INIT)
-        setStartClaim(false)
-      })
+      router.replace('/')
     } else {
       setStep(prevStep => {
         if (editingSummary) {
@@ -703,9 +696,6 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode; props: PageProp
             }
             if (!fieldValid[FieldValidation.PHONE]) {
               toast(ToastError.TELEPHONE)
-            }
-            if (!fieldValid[FieldValidation.EMAIL]) {
-              toast(ToastError.EMAIL)
             }
             if (!fieldValid[FieldValidation.LAST_NAME]) {
               toast(ToastError.LAST_NAME)

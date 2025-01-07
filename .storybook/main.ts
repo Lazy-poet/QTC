@@ -25,6 +25,7 @@ const config: StorybookConfig = {
     getAbsolutePath("@storybook/addon-interactions"),
     getAbsolutePath("storybook-addon-react-docgen"),
     getAbsolutePath("@storybook/addon-themes"),
+    getAbsolutePath("@storybook/addons"),
   ],
   framework: "@storybook/nextjs",
   docs: {

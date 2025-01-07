@@ -1,9 +1,8 @@
-import { CookieMethods, CookieOptionsWithName, createBrowserClient } from '@supabase/ssr'
+import { CookieOptionsWithName, createBrowserClient } from '@supabase/ssr'
 import { SupabaseClientOptions } from '@supabase/supabase-js'
 
 export function createClient(
   options?: SupabaseClientOptions<'public'> & {
-    cookies?: CookieMethods
     cookieOptions?: CookieOptionsWithName
     isSingleton?: boolean
     fetch?: typeof fetch

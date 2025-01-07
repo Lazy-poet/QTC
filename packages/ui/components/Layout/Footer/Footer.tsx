@@ -1,9 +1,10 @@
+'use client'
 import Link from 'next/link'
-import Logo from 'qtc-new/components/Logo'
 import { THEME } from '@qtc-repo/common/contexts/ThemeContext'
 import { useSystemValues } from '@qtc-repo/common/contexts/SharedContext'
 import LinkText from '../../LinkText/LinkText'
 import { PDFTYPE } from '@qtc-repo/common/constants'
+import Logo from 'qtc-new/app/components/Logo'
 
 const Footer = ({ theme }: { theme: THEME }) => {
   const { openPdf } = useSystemValues()

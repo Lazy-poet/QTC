@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import Features from './Features'
-import { _data } from '../../../../apps/qtc-new/components/HeroSection'
+import { _data } from 'qtc-new/app/components/HeroSection'
 
 const meta: Meta<typeof Features> = {
   title: 'Sections/Feature Cards',
