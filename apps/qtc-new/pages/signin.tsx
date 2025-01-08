@@ -5,7 +5,6 @@ import { useSystemValues } from '@qtc-repo/common/contexts/SharedContext'
 import { THEME, useThemeContext } from '@qtc-repo/common/contexts/ThemeContext'
 import FontWrapper from '@qtc-repo/ui/components/FontWrapper'
 import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
-import { Card } from '@qtc-repo/ui/components/shadcn/card'
 
 const Signin = () => {
   const { theme } = useThemeContext()
