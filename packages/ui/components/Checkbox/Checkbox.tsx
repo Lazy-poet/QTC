@@ -43,6 +43,7 @@ const Checkbox = (props: Props) => {
       <label
         htmlFor={props.id}
         className={`-my-0.5 ml-2 w-fit cursor-pointer text-sm font-medium  ${props.error ? 'text-red-600 dark:text-red-500' : 'text-gray-500 dark:text-gray-300'}`}
+        onClick={() => setChecked(!checked)}
       >
         {props.label}
       </label>
