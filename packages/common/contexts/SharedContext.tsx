@@ -288,7 +288,7 @@ const useValue = (props: PageProps) => {
       }
 
       if (i + 1 === STEP.REFUNDS && (!user || !isSignedIn)) {
-        router.push('/signin')
+        router.push('/sign-in')
         break
       }
       i++

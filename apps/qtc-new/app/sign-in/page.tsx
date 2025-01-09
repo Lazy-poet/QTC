@@ -1,6 +1,5 @@
 'use client'
-//app/signin/[[...signin]]/page.tsx
-import Logo from '../../components/Logo'
+import Logo from '../components/Logo'
 import { SignIn } from '@clerk/nextjs'
 import { PDFTYPE } from '@qtc-repo/common/constants'
 import { useSystemValues } from '@qtc-repo/common/contexts/SharedContext'
@@ -109,7 +108,7 @@ const Signin = () => {
             </div>
           </div>
           <div className="col-span-6 mx-auto h-full w-full rounded-lg sm:max-w-lg md:mt-0 xl:p-0">
-            <SignIn fallbackRedirectUrl={`/claim`} />
+            <SignIn fallbackRedirectUrl={`/claim`} routing="hash" />
           </div>
         </div>
       </section>

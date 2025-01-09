@@ -1,5 +1,5 @@
 'use client'
-import Logo from '../../components/Logo'
+import Logo from '../components/Logo'
 import { SignUp as ClerkSignup } from '@clerk/nextjs'
 import { PDFTYPE } from '@qtc-repo/common/constants'
 import { useSystemValues } from '@qtc-repo/common/contexts/SharedContext'
@@ -108,7 +108,7 @@ const SignUp = () => {
             </div>
           </div>
           <div className="col-span-6 mx-auto h-full w-full rounded-lg sm:max-w-lg md:mt-0 xl:p-0">
-            <ClerkSignup fallbackRedirectUrl={`/claim`} path="/signup" />
+            <ClerkSignup fallbackRedirectUrl={`/claim`} routing="hash" />
           </div>
         </div>
       </section>

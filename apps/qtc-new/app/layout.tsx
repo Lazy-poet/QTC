@@ -6,6 +6,7 @@ import { Metadata, Viewport } from 'next'
 import ProvidersWrapper from './components/Wrappers/ProvidersWrapper'
 import { Suspense } from 'react'
 import BackdropSpinner from './components/BackdropSpinner'
+import { ClerkProvider } from '@clerk/nextjs'
 
 export function generateSiteMetadata(pathname: string): Metadata {
   const siteConfig = getSiteConfig()
@@ -60,14 +61,16 @@ export const metadata: Metadata = generateSiteMetadata('/')
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body suppressHydrationWarning style={{ minHeight: '100vh' }}>
-        <Suspense fallback={<BackdropSpinner />}>
-          <ProvidersWrapper>
-            <RootClientWrapper>{children}</RootClientWrapper>
-          </ProvidersWrapper>
-        </Suspense>
-      </body>
-    </html>
+    <ClerkProvider afterSignOutUrl={'/?signout=true'}>
+      <html lang="en">
+        <body suppressHydrationWarning style={{ minHeight: '100vh' }}>
+          <Suspense fallback={<BackdropSpinner />}>
+            <ProvidersWrapper>
+              <RootClientWrapper>{children}</RootClientWrapper>
+            </ProvidersWrapper>
+          </Suspense>
+        </body>
+      </html>
+    </ClerkProvider>
   )
 }
