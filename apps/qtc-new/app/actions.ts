@@ -11,7 +11,7 @@ export async function getPageProps(searchParams: { [key: string]: any }, pathnam
   const { userId, getToken } = await auth()
   let qualifiers: Record<string, any> = {}
   let syncStorage = false
-
+  let userFound = false
   if (userId) {
     if (emp_stat || earnings) {
       qualifiers.employment_status = decodeURIComponent(emp_stat as string) || null
@@ -23,6 +23,7 @@ export async function getPageProps(searchParams: { [key: string]: any }, pathnam
       const token = await getToken({ template: 'supabase' })
 
       if (token && user) {
+        userFound = true
         const supabase = await createServerClient(token)
 
         const { data: result, error } = await supabase
@@ -54,13 +55,14 @@ export async function getPageProps(searchParams: { [key: string]: any }, pathnam
   } else {
     console.log('unauthenticated user')
   }
-  const initStep = qrcode
-    ? STEP.REFUNDS
-    : data
-      ? getInitStepFromServerData(data)
-      : pathname.startsWith('/claim')
-        ? STEP.EMPLOYMENT_STATUS
-        : STEP.INIT
+  const initStep =
+    qrcode && userFound
+      ? STEP.REFUNDS
+      : data
+        ? getInitStepFromServerData(data)
+        : pathname.startsWith('/claim')
+          ? STEP.EMPLOYMENT_STATUS
+          : STEP.INIT
   return {
     data,
     syncStorage,
