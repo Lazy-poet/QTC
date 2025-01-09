@@ -108,7 +108,7 @@ const Signin = () => {
             </div>
           </div>
           <div className="col-span-6 mx-auto h-full w-full rounded-lg sm:max-w-lg md:mt-0 xl:p-0">
-            <SignIn fallbackRedirectUrl={`/claim`} />
+            <SignIn fallbackRedirectUrl={`/claim`} path="/signin" />
           </div>
         </div>
       </section>
