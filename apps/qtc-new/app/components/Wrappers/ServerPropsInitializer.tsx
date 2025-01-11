@@ -4,10 +4,10 @@ import { useServerProps } from '@/contexts/ServerPropsContext'
 import { PageProps } from '@qtc-repo/common/constants'
 
 export function ServerPropsInitializer({ initialData, children }: { initialData: PageProps; children: ReactNode }) {
-  const { setPageProps } = useServerProps()
+  const { pageProps, setPageProps } = useServerProps()
 
   useEffect(() => {
-    setPageProps(initialData)
+    if (pageProps.init) setPageProps(initialData)
   }, [initialData, setPageProps])
 
   return <>{children}</>

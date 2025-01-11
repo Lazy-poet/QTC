@@ -1,7 +1,8 @@
 import { nanoid } from 'nanoid'
 import { NextApiRequest, NextApiResponse } from 'next'
 import * as postmark from 'postmark'
-import { upsertCustomer } from './upsert-cust'
+import { upsertCustomer } from '../upsert-cust/route'
+import { NextRequest } from 'next/server'
 
 const MAX_RETRIES = 3
 const RETRY_DELAY = 1000
@@ -34,28 +35,30 @@ async function sendEmail(email: string, name: string, link: string, retryCount =
   }
 }
 
-export default async function handler(
-  req: NextApiRequest,
-  res: NextApiResponse<{ error?: boolean; message: string; data?: Record<string, any> }>
-) {
-  if (req.method !== 'POST') {
-    return res.status(405).json({ message: 'Method Not Allowed' })
-  }
-
-  const { email, name = '' } = req.body
+export async function POST(req: NextRequest) {
+  const { email, name = '' } = await req.json()
 
   if (!email) {
-    return res.status(400).json({ message: 'Email is required' })
+    return new Response(JSON.stringify({ message: 'Email is required' }), {
+      status: 400,
+      headers: { 'Content-Type': 'application/json' },
+    })
   }
 
   try {
     const link_code = nanoid(9)
     const link = `https://${process.env.NEXT_PUBLIC_VERCEL_URL?.replace('https://', '')}/claim?c=${link_code}`
     await sendEmail(email, name, link)
-    const { data } = await upsertCustomer(req, res, { email, link, link_code })
-    res.status(200).json({ message: 'Confirmation email sent successfully', error: false, data })
+    const { data } = await upsertCustomer(req, { email, link, link_code })
+    return new Response(JSON.stringify({ message: 'Confirmation email sent successfully', error: false, data }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    })
   } catch (error: any) {
     console.error('Error sending email:', error)
-    res.status(500).json({ message: error.message, error: true })
+    return new Response(JSON.stringify({ message: error.message, error: true }), {
+      status: 500,
+      headers: { 'Content-Type': 'application/json' },
+    })
   }
 }

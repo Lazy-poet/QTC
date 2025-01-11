@@ -1,5 +1,4 @@
-import { createServerClient, type CookieOptions, serialize } from '@supabase/ssr'
-import { type GetServerSidePropsContext } from 'next'
+import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 
 export async function createClient(token?: string) {

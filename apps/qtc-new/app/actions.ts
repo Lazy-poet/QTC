@@ -1,12 +1,11 @@
 'use server'
-import { createClient as createServerClient } from '@qtc-repo/common/supabase/server-props'
+import { createClient as createServerClient } from '@qtc-repo/common/supabase/server'
 import { auth, clerkClient } from '@clerk/nextjs/server'
 import { PageProps, STEP } from '@qtc-repo/common/constants'
 import { getInitStepFromServerData } from 'lib/utils'
 
 export async function getPageProps(searchParams: { [key: string]: any }, pathname: string = '/'): Promise<PageProps> {
   let { qrcode, signout, emp_stat, earnings, sub = '', sessionToken = '' } = searchParams
-
   let data: PageProps['data'] = null
   const { userId, getToken } = await auth()
   let qualifiers: Record<string, any> = {}
@@ -41,10 +40,7 @@ export async function getPageProps(searchParams: { [key: string]: any }, pathnam
         if (result && result[0]) {
           syncStorage = result[0].employment_status === null
           data = { ...result[0] }
-        } else {
-          console.log('no data found')
         }
-
         if (error) {
           console.log('error found', error)
         }
@@ -52,8 +48,6 @@ export async function getPageProps(searchParams: { [key: string]: any }, pathnam
     } catch (e) {
       console.error('Error: ', e)
     }
-  } else {
-    console.log('unauthenticated user')
   }
   const initStep =
     qrcode && userFound

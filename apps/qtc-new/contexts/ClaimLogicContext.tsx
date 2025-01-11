@@ -268,25 +268,30 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
         const confirmed = localStorage.getItem('summary_confirmed')
         setSummaryConfirmed(confirmed === 'true')
       }
+      if (pageProps.init) return
       const data = pageProps.data
       if (data) {
         setDbData(_ => ({ ...data }))
         setUserEmail(data.email)
         setUserPhone(data.phone)
+        setDetailsChecked(true)
       }
       setDevice(`${mobileVendor} ${mobileModel} (${deviceType})`)
-      const { userIp } = await (await fetch('/api/ip')).json()
-      setUserIp(userIp)
-      if (pageProps.data) {
-        setDetailsChecked(true)
-        await upsertDetails({
-          user_ip: userIp,
-        })
+      try {
+        const { userIp } = await (await fetch('/api/ip')).json()
+        setUserIp(userIp)
+        if (userIp && pageProps.data) {
+          await upsertDetails({
+            user_ip: userIp,
+          })
+        }
+      } catch (e: any) {
+        console.error('IP FETCH ERROR: ', e.message)
       }
       setInit(false)
     })()
     //eslint-disable-next-line
-  }, [isLoaded, user])
+  }, [isLoaded, user, pageProps])
 
   useEffect(() => {
     if (!isLoaded || pageProps.sessionToken) return

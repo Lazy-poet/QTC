@@ -15,6 +15,8 @@ const AuthProvider: FC<{ children: React.ReactNode }> = ({ children }) => {
   const pathname = usePathname()!
   const router = useRouter()
   const hasSignedOut = useRef(false)
+  const signInToken = pageProps.sessionToken
+
   useEffect(() => {
     if (!searchParams) return
     if (searchParams.get('signout') === 'true' && !hasSignedOut.current) {
@@ -34,6 +36,7 @@ const AuthProvider: FC<{ children: React.ReactNode }> = ({ children }) => {
       }
 
       if (params.has('sessionToken')) {
+        if (!signIn || !setActive || !signInToken) return
         params.delete('sessionToken')
         shouldUpdate = true
       }
@@ -41,10 +44,10 @@ const AuthProvider: FC<{ children: React.ReactNode }> = ({ children }) => {
       if (shouldUpdate) {
         const newQuery = params.toString()
         const newPath = newQuery ? `${pathname}?${newQuery}` : pathname
-        router.push(newPath)
+        router.replace(newPath)
       }
     }
-  }, [searchParams, pathname, router])
+  }, [searchParams, pathname, router, signIn, !setActive, signInToken])
 
   useEffect(() => {
     if (!signIn || !setActive || !signInToken || user) {
@@ -76,7 +79,6 @@ const AuthProvider: FC<{ children: React.ReactNode }> = ({ children }) => {
     createSignIn()
   }, [signIn, setActive, pageProps.sessionToken, user])
 
-  const signInToken = pageProps.sessionToken
   return <AuthContext.Provider value={{}}>{children}</AuthContext.Provider>
 }
 

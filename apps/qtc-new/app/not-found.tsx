@@ -1,6 +1,5 @@
-import { redirect } from 'next/navigation'
+import { redirect, RedirectType } from 'next/navigation'
 
 export default function NotFoundPage() {
-  console.log('REQUESTED PAGE NOT FOUND')
-  redirect('/')
+  redirect('/', RedirectType.push)
 }
