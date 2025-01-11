@@ -1,7 +1,6 @@
 import { nanoid } from 'nanoid'
-import { NextApiRequest, NextApiResponse } from 'next'
 import * as postmark from 'postmark'
-import { upsertCustomer } from '../upsert-cust/route'
+import { upsertCustomer } from '../upsert-cust'
 import { NextRequest } from 'next/server'
 
 const MAX_RETRIES = 3

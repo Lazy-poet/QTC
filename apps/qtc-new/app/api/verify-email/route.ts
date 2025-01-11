@@ -1,5 +1,4 @@
-import type { NextApiRequest, NextApiResponse } from 'next'
-import { upsertCustomer } from '../upsert-cust/route'
+import { upsertCustomer } from '../upsert-cust'
 import { NextRequest } from 'next/server'
 
 export async function POST(req: NextRequest) {
