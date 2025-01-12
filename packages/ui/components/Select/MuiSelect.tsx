@@ -1,8 +1,12 @@
 import { SelectChangeEvent } from '@mui/material'
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
-import FormControl from '@mui/material/FormControl'
-import MenuItem from '@mui/material/MenuItem'
-import Select from '@mui/material/Select'
+import {
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  Select,
+} from '@qtc-repo/ui/components/shadcn/select'
 
 export type Props = {
   /**
@@ -51,7 +55,7 @@ export type Props = {
 
 const MuiSelect = (props: Props) => {
   return (
-    <div data-testid="mui-select-main" className={` ${props.success ? 'success' : props.error ? 'error' : ''}`}>
+    <div data-testid="mui-select-main" className={`${props.success ? 'success' : props.error ? 'error' : ''}`}>
       {props.label && (
         <label htmlFor={props.id} className="mb-2.5 block font-bold text-gray-900 dark:text-white">
           {props.label}
@@ -59,33 +63,31 @@ const MuiSelect = (props: Props) => {
       )}
       <div className="icon-input">
         {props.options.length && (
-          <FormControl className="mui-select w-full">
-            <Select
+          <Select onValueChange={value => props.onChange({ target: { value, name: props.name } } as SelectChangeEvent)}>
+            <SelectTrigger
+              onFocus={props.onFocus}
+              onBlur={props.onBlur}
               data-testid="select-dropdown"
               id={props.id}
               name={props.name}
               aria-label={props.name}
-              inputProps={{ 'aria-label': props.name }}
-              className="block rounded-lg border border-gray-300 bg-gray-50 text-lg text-gray-900 focus:border-blue-500 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:focus:border-blue-500 dark:focus:ring-blue-500"
-              value={props.value}
-              onChange={props.onChange}
-              displayEmpty
-              onFocus={props.onFocus}
-              onBlur={props.onBlur}
-              readOnly={props.readOnly}
-              IconComponent={ExpandMoreIcon}
+              className="rounded-lg border border-gray-300 bg-gray-50 text-lg text-gray-900 focus:border-blue-500 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-500 dark:placeholder-opacity-75 dark:focus:border-blue-500 dark:focus:ring-blue-500"
             >
-              <MenuItem sx={{ fontSize: '18px' }} value="" disabled>
-                {props.defaultOption || 'Select...'}
-              </MenuItem>
-              {props.options.map(option => (
-                <MenuItem value={option.value} sx={{ fontSize: '18px' }} key={option.value} disabled={option.disabled}>
-                  {option.label}
-                </MenuItem>
-              ))}
-            </Select>
-            <span className="form-icon"></span>
-          </FormControl>
+              <SelectValue placeholder={props.defaultOption || 'Select...'} />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectItem value="Select" disabled>
+                  {props.defaultOption || 'Select...'}
+                </SelectItem>
+                {props.options.map(option => (
+                  <SelectItem key={option.value} value={option.value} disabled={option.disabled}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
         )}
       </div>
     </div>

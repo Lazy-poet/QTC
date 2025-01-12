@@ -38,12 +38,16 @@ const Checkbox = (props: Props) => {
         checked={checked}
         onCheckedChange={checked => {
           setChecked(checked as boolean)
+          props.onChange && props.onChange(checked as boolean)
         }}
       />
       <label
         htmlFor={props.id}
         className={`-my-0.5 ml-2 w-fit cursor-pointer text-sm font-medium  ${props.error ? 'text-red-600 dark:text-red-500' : 'text-gray-500 dark:text-gray-300'}`}
-        onClick={() => setChecked(!checked)}
+        onClick={() => {
+          setChecked(!checked)
+          props.onChange && props.onChange(!checked)
+        }}
       >
         {props.label}
       </label>

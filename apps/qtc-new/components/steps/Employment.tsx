@@ -56,7 +56,7 @@ const EmploymentRadioInput: React.FC<{
   id: string
   firstEvent: boolean
 }> = ({ status, value, id, firstEvent }) => {
-  const { handleFormChange, nextButtonRef } = useSystemValues()
+  const { handleFormChange } = useSystemValues()
 
   return (
     <Radio
