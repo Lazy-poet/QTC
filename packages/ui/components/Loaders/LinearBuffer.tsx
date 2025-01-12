@@ -1,3 +1,4 @@
+'use client'
 import LinearProgress from '@mui/material/LinearProgress'
 import { useEffect, useRef, useState } from 'react'
 

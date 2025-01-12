@@ -207,7 +207,6 @@ export enum PDFTYPE {
 }
 
 export type PageProps = {
-  link_code: string | null
   data: DBData | null
   initStep: STEP
   joinedWithQR?: boolean
@@ -216,4 +215,5 @@ export type PageProps = {
   sessionToken?: string
   sub?: string
   syncStorage?: boolean
+  init: boolean
 }

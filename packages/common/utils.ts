@@ -265,3 +265,11 @@ export const parseDataAsArray = (data: any) => {
     return []
   }
 }
+
+export const formatInsurance = (value: string) => {
+  return value.split('').reduce((result, val, i) => {
+    if (i % 2 === 1 && i !== value.length - 1) result += val + '-'
+    else result += val
+    return result
+  }, '')
+}

@@ -1,5 +1,7 @@
 import { DBData, Earnings, EmploymentStatus, REFUNDS, STEP } from '@qtc-repo/common/constants'
 import { parseDataAsArray, validateEmail, validateRefund, validateRefundWithoutDocs } from '@qtc-repo/common/utils'
+import getConfig from 'next/config'
+
 const isNino = require('is-national-insurance-number')
 
 export const upsertDetails = async (details: Record<string, any>): Promise<{ data: DBData | null; error: any }> => {
@@ -33,7 +35,7 @@ export const verifyEmail = async (link_code: string): Promise<{ message: string;
 export const getInitStepFromServerData = (record: DBData) => {
   let initStep = record.signatureUrl ? STEP.ALL_DONE : STEP.INIT
   const should_proceed = {
-    [STEP.INIT]: !!record.employment_status,
+    [STEP.INIT]: true,
     [STEP.EMPLOYMENT_STATUS]:
       !!record.employment_status &&
       Object.values(EmploymentStatus).includes(record?.employment_status as EmploymentStatus),
@@ -98,4 +100,14 @@ export const RealtimeApiProxy = {
     ).json()
     return resp
   },
+}
+
+export function getSiteConfig() {
+  if (typeof window === 'undefined') {
+    // Server-side
+    return require('../next.config.js').publicRuntimeConfig.site
+  } else {
+    // Client-side
+    return getConfig().publicRuntimeConfig.site
+  }
 }
