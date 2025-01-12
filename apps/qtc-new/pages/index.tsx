@@ -122,7 +122,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext): Pr
         }
         data = { ...result[0] }
       }
-    } catch (e) {
+    } catch (e: any) {
       console.error('Error: ', e, e.errors)
     }
   } else {
