@@ -20,6 +20,7 @@ import React, {
   Dispatch,
   RefObject,
   SetStateAction,
+  useCallback,
   useContext,
   useEffect,
   useRef,
@@ -29,7 +30,7 @@ import { getElementTop as getTop, scrollToTop, validateRefund, validateRefundWit
 import useViewportSize from '../hooks/useViewportSize'
 import { useUser } from '@clerk/nextjs'
 import { useSearchParams, usePathname, useRouter } from 'next/navigation'
-
+import { debounce } from 'lodash'
 const useValue = (props: PageProps) => {
   const router = useRouter()
 
@@ -234,22 +235,31 @@ const useValue = (props: PageProps) => {
   const openPdf = (path: PDFTYPE) => {
     setFileURL(path)
   }
-  const handleFormChange = (key: string, value: string) => {
-    setUserData(prev => {
-      const newData = {
-        ...prev,
-        [key]: value,
-      }
-      localStorage.setItem('usr_data', JSON.stringify(newData))
-      return newData
-    })
+  const debouncedSaveToLocalStorage = useCallback(
+    debounce((data: any, key: string) => {
+      localStorage.setItem(key, JSON.stringify(data))
+    }, 300),
+    []
+  )
+  const handleFormChange = useCallback(
+    (key: string, value: string) => {
+      setUserData(prev => {
+        const newData = {
+          ...prev,
+          [key]: value,
+        }
+        debouncedSaveToLocalStorage(newData, 'usr_data')
+        return newData
+      })
 
-    setFirstEvents(prev => ({
-      ...prev,
-      [key]: false,
-    }))
-    localStorage.setItem('step_valid', JSON.stringify(stepValid))
-  }
+      setFirstEvents(prev => ({
+        ...prev,
+        [key]: false,
+      }))
+      debouncedSaveToLocalStorage(stepValid, 'step_valid')
+    },
+    [setUserData, setFirstEvents, stepValid]
+  )
   const checkStepCompleteness = (step: STEP) => {
     switch (step) {
       case STEP.INIT:
@@ -272,7 +282,7 @@ const useValue = (props: PageProps) => {
         return false
     }
   }
-  const getNextStep = () => {
+  const getNextStep = useCallback(() => {
     let i = step
     while (i < Object.keys(STEP).length * 0.5) {
       if (i === STEP.EMPLOYMENT_STATUS) {
@@ -294,7 +304,7 @@ const useValue = (props: PageProps) => {
       i++
     }
     return i
-  }
+  }, [step, userData, user, isSignedIn])
 
   return {
     scrollToIncompleteSection,

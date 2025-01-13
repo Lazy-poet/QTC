@@ -16,7 +16,6 @@ const AuthProvider: FC<{ children: React.ReactNode }> = ({ children }) => {
   const router = useRouter()
   const hasSignedOut = useRef(false)
   const signInToken = pageProps.sessionToken
-
   useEffect(() => {
     if (!searchParams) return
     if (searchParams.get('signout') === 'true' && !hasSignedOut.current) {
@@ -66,7 +65,7 @@ const AuthProvider: FC<{ children: React.ReactNode }> = ({ children }) => {
             session: signInAttempt.createdSessionId,
           })
           console.log('SUCCESSFUL SIGNIN ATTEMPT')
-          window.location.reload()
+          setTimeout(() => window.location.reload(), 0)
         } else {
           console.error(JSON.stringify(signInAttempt, null, 2))
         }

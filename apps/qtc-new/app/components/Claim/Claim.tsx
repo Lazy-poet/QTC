@@ -61,55 +61,55 @@ const Claim = () => {
     <ClaimWrapper>
       <div data-testid="claim_steps_container" className="relative w-full">
         <ProgressBar value={getStepProgress(step)} theme={theme} hide={false} />
-        <div className={` ${showBackdrop ? 'block' : 'hidden'} `}>
-          <ClaimSkeleton />
-        </div>
-        {/* load form after init is false */}
-        {!init && (
-          <form
-            style={{
-              height: currentStepHeight,
-            }}
-            className={`relative ${showBackdrop ? 'hidden' : 'flex'} w-full overflow-hidden`}
-            data-testid="claim_steps"
-            onSubmit={e => {
-              e.preventDefault()
-              goToNextStep()
-            }}
-          >
-            <TempDetails />
-            <ClaimStep step={STEP.EMPLOYMENT_STATUS}>
-              <Employment />
-            </ClaimStep>
-            <ClaimStep step={STEP.EARNINGS}>
-              <Income />
-            </ClaimStep>
-            <ClaimStep step={STEP.CONTACT}>
-              <Contact />
-            </ClaimStep>
-            <ClaimStep step={STEP.REFUNDS}>
-              <Refunds />
-            </ClaimStep>
-            <ClaimStep step={STEP.DOB}>
-              <DOB />
-            </ClaimStep>
-            <ClaimStep step={STEP.ADDRESS}>
-              <Address />
-            </ClaimStep>
-            <ClaimStep step={STEP.SIGNATURE}>
-              <Signature />
-            </ClaimStep>
-            <ClaimStep step={STEP.SUMMARY}>
-              <Summary />
-            </ClaimStep>
-            <ClaimStep step={STEP.INSURANCE}>
-              <Insurance />
-            </ClaimStep>
-            <ClaimStep step={STEP.ALL_DONE}>
-              <AllDone />
-            </ClaimStep>
-          </form>
-        )}
+        <form
+          style={{
+            height: currentStepHeight,
+          }}
+          className={`relative ${init ? 'hidden' : 'flex'} w-full overflow-hidden`}
+          data-testid="claim_steps"
+          onSubmit={e => {
+            e.preventDefault()
+            goToNextStep()
+          }}
+        >
+          {showBackdrop ? (
+            <ClaimSkeleton />
+          ) : (
+            <>
+              <TempDetails />
+              <ClaimStep step={STEP.EMPLOYMENT_STATUS}>
+                <Employment />
+              </ClaimStep>
+              <ClaimStep step={STEP.EARNINGS}>
+                <Income />
+              </ClaimStep>
+              <ClaimStep step={STEP.CONTACT}>
+                <Contact />
+              </ClaimStep>
+              <ClaimStep step={STEP.REFUNDS}>
+                <Refunds />
+              </ClaimStep>
+              <ClaimStep step={STEP.DOB}>
+                <DOB />
+              </ClaimStep>
+              <ClaimStep step={STEP.ADDRESS}>
+                <Address />
+              </ClaimStep>
+              <ClaimStep step={STEP.SIGNATURE}>
+                <Signature />
+              </ClaimStep>
+              <ClaimStep step={STEP.SUMMARY}>
+                <Summary />
+              </ClaimStep>
+              <ClaimStep step={STEP.INSURANCE}>
+                <Insurance />
+              </ClaimStep>
+              <ClaimStep step={STEP.ALL_DONE}>
+                <AllDone />
+              </ClaimStep>
+            </>
+          )}
+        </form>
       </div>
     </ClaimWrapper>
   )

@@ -215,7 +215,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
 
   useEffect(() => {
     setReady(startClaim)
-  }, [startClaim, setReady])
+  }, [startClaim])
 
   useEffect(() => {
     if (isLoaded && user && isSignedIn && supabaseClient && !pageProps.init) {
@@ -391,16 +391,19 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
   const [routeLoading, setRouteLoading] = useState(false)
   const [transitionLoading, startTransition] = useTransition()
 
-  const push = async (url: string, options?: any): Promise<void> => {
-    return new Promise(resolve => {
-      setRouteLoading(true)
-      startTransition(() => {
-        router.push(url)
-        setRouteLoading(false)
-        resolve()
+  const push = useCallback(
+    async (url: string, options?: any): Promise<void> => {
+      return new Promise(resolve => {
+        setRouteLoading(true)
+        startTransition(() => {
+          router.push(url)
+          setRouteLoading(false)
+          resolve()
+        })
       })
-    })
-  }
+    },
+    [router, setRouteLoading]
+  )
 
   useEffect(() => {
     if (step > STEP.INIT) {
@@ -507,7 +510,6 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
     }
   }, [userData, editingSummary, setEditingSummary, router, step])
 
-  const INDEXES = ['first', 'second', 'third', 'fourth', 'fifth']
   const base64ToFile = async (base64String: string) =>
     new File([await fetch(base64String).then(res => res.blob())], `${+new Date()}.png`)
 
