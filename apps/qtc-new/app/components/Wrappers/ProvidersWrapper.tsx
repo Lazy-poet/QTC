@@ -22,21 +22,19 @@ const muiTheme = createTheme({
 
 const ProvidersWrapper = ({ children }: Props) => {
   return (
-    <ClerkProvider afterSignOutUrl={'/?signout=true'}>
-      <ServerPropsProvider>
-        <AuthProvider>
-          <ValueProviderWrapper>
-            <RealtimeProvider>
-              <ThemeProvider>
-                <MuiThemeProvider theme={muiTheme}>
-                  <PasswordProtectionWrapper>{children}</PasswordProtectionWrapper>
-                </MuiThemeProvider>
-              </ThemeProvider>
-            </RealtimeProvider>
-          </ValueProviderWrapper>
-        </AuthProvider>
-      </ServerPropsProvider>
-    </ClerkProvider>
+    <ServerPropsProvider>
+      <AuthProvider>
+        <ValueProviderWrapper>
+          <RealtimeProvider>
+            <ThemeProvider>
+              <MuiThemeProvider theme={muiTheme}>
+                <PasswordProtectionWrapper>{children}</PasswordProtectionWrapper>
+              </MuiThemeProvider>
+            </ThemeProvider>
+          </RealtimeProvider>
+        </ValueProviderWrapper>
+      </AuthProvider>
+    </ServerPropsProvider>
   )
 }
 

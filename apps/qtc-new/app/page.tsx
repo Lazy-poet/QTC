@@ -2,7 +2,11 @@ import HomeContent from './components/HomeContent'
 import { ServerPropsInitializer } from './components/Wrappers/ServerPropsInitializer'
 import { STEP } from '@qtc-repo/common/constants'
 
-const Page = () => {
+type Props = {
+  searchParams: Promise<{ [key: string]: string | undefined }>
+}
+const Page = async ({ searchParams }: Props) => {
+  const { sessionToken = '' } = await searchParams
   return (
     <ServerPropsInitializer
       initialData={{
@@ -11,7 +15,7 @@ const Page = () => {
         joinedWithQR: false,
         shouldVerifyEmail: false,
         afterSignout: false,
-        sessionToken: '',
+        sessionToken,
         sub: '',
         syncStorage: false,
         init: true,

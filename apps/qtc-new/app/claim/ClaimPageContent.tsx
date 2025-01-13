@@ -1,19 +1,17 @@
 'use client'
-import { Spinner } from 'flowbite-react'
 import dynamic from 'next/dynamic'
-import { useEffect } from 'react'
-import { STEP } from '@qtc-repo/common/constants'
+import { useEffect, useMemo } from 'react'
 import { useClaimLogicContext } from '@/contexts/ClaimLogicContext'
 import { useSystemValues } from '@/contexts/ValueContext'
 import Modals from '../components/Modals'
 import { useServerProps } from '@/contexts/ServerPropsContext'
+import BackdropSpinner from '../components/BackdropSpinner'
+import PageShell from '@qtc-repo/ui/components/Layout/PageShell'
+import { Spinner } from 'flowbite-react'
+import DebugComponent from '../components/Debug'
 
 const Claim = dynamic(() => import('../components/Claim/Claim'), {
-  loading: () => (
-    <div className="flex h-screen w-screen items-center justify-center bg-white text-gray-600 dark:bg-gray-800 dark:text-white ">
-      <Spinner />
-    </div>
-  ),
+  loading: PageShell,
 })
 const Loading = dynamic(() => import('../components/Loading'), {
   loading: () => (
@@ -23,28 +21,32 @@ const Loading = dynamic(() => import('../components/Loading'), {
   ),
 })
 const ClaimPage = () => {
-  const { step } = useSystemValues()
-  const { showLoadingPage } = useSystemValues()
+  const { showLoadingPage, showBackdrop } = useSystemValues()
   const { setStartClaim, routeLoading } = useClaimLogicContext()
   const { pageProps: props } = useServerProps()
   useEffect(() => {
     setStartClaim(true)
   }, [])
-  if (step === STEP.INIT) return null
+
+  const shouldRenderClaim = useMemo(() => !props.sessionToken && !routeLoading, [props.sessionToken, routeLoading])
+
   return (
     <>
       {/* dont render claim form if sessionToken is present to avoid page jumps since page would be reloaded */}
-      {!props.sessionToken && !routeLoading ? (
+      {shouldRenderClaim ? (
         <>
           <Claim />
           <Modals />
           {showLoadingPage && <Loading />}
         </>
       ) : (
-        <div className="flex h-screen w-screen items-center justify-center bg-white text-gray-600 dark:bg-gray-800 dark:text-white ">
-          <Spinner />
-        </div>
+        <>
+          <PageShell />
+        </>
       )}
+      {(!shouldRenderClaim || showBackdrop) && <BackdropSpinner />}
+      {/* FOR LOGGING CHANGES IN STATE VALUE TO CONSOLE. USE IN DEV MODE ONLY */}
+      {/* <DebugComponent /> */}
     </>
   )
 }

@@ -1,11 +1,11 @@
 import ip from 'ip'
-import type { NextApiRequest, NextApiResponse } from 'next'
+import { NextRequest } from 'next/server'
 
 // start();
 
-export default function handler(req: NextApiRequest, res: NextApiResponse<{}>) {
+export async function GET(req: NextRequest) {
   try {
-    let userIp = req.headers['x-forwarded-for'] || req.connection.remoteAddress
+    let userIp = req.headers.get('x-forwarded-for')
     if (userIp) {
       if (typeof userIp === 'string') {
         userIp = userIp.split(',')[0].trim()
@@ -18,17 +18,27 @@ export default function handler(req: NextApiRequest, res: NextApiResponse<{}>) {
         userIp = 'N/A'
       }
     }
-    res.json({ userIp })
+    // return Response.json({ userIp }).status
+    return new Response(JSON.stringify({ userIp }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    })
   } catch (e: any) {
     // Bugsnag.notify(e, function (event) {
     //   event.severity = "error";
     //   event.context = "calling-ip-api";
     //   event.addMetadata("request", req);
     // });
-    res.status(500).json(
+    return new Response(
       JSON.stringify({
         error: e.message,
-      })
+      }),
+      {
+        status: 500,
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      }
     )
   }
 }

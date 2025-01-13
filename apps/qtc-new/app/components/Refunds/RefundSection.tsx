@@ -11,6 +11,7 @@ import { toast } from 'sonner'
 import dynamic from 'next/dynamic'
 import { calculateTaxDeduction } from '@qtc-repo/common/utils'
 import { DeleteIcon } from '@qtc-repo/ui/components/Icons/Icons'
+import useSupabaseClerkClient from '@/hooks/useSupabaseClerkClient'
 
 const CustomCurrencyField = dynamic(() => import('@qtc-repo/ui/components/CurrencyInput/CustomCurrencyField'), {})
 
@@ -53,7 +54,8 @@ const RefundSection = ({
   const [files, setFiles] = useState<FileObject[]>(
     (refund.documents || []).map(url => ({ id: '', file: null, uploading: false, uploadURL: url, previewURL: url }))
   )
-
+  const supabaseClerkClient = useSupabaseClerkClient()
+  const supabaseClient = supabaseClerkClient?.getClient()
   useEffect(() => {
     let result: FileObject[] = []
 
@@ -72,23 +74,25 @@ const RefundSection = ({
   const handleUploads = async (newFiles: FileObject[]) => {
     const filesMix = [...files, ...newFiles]
     setFiles(filesMix)
-    const documents = await Promise.all(
-      filesMix.map(async (fileObj, index) => {
-        const uploadURL = fileObj.uploadURL || (await handleFileUpload(fileObj, index))
-        setFiles(prevFiles => prevFiles.map(f => (f.id === fileObj.id ? { ...f, uploadURL, uploading: false } : f)))
-        return uploadURL
-      })
-    )
+    const documents = (
+      await Promise.all(
+        filesMix.map(async (fileObj, index) => {
+          const uploadURL = fileObj.uploadURL || (await handleFileUpload(fileObj, index))
+          setFiles(prevFiles => prevFiles.map(f => (f.id === fileObj.id ? { ...f, uploadURL, uploading: false } : f)))
+          return uploadURL
+        })
+      )
+    ).filter(Boolean)
     handleChange('documents', documents)
   }
   const handleFileUpload = async (file: FileObject, index: number): Promise<string> => {
     try {
-      const storage = (await import('@qtc-repo/common/client')).default.storage
+      const storage = supabaseClient?.storage
+      if (!storage) throw 'Supabase seems uninitialized'
       let file_name = file.file?.name.replace('.jpeg', '.jpg') || index
-
       const uniqueFileName = `${Date.now()}_${file_name}`
       const storagePath = `${userData.email || 'unnamed'}/images/${uniqueFileName}`
-      const { data, error } = await storage.from('offer-letters').upload(storagePath, file.file!, {
+      const { data, error } = await supabaseClient!.storage.from('offer-letters').upload(storagePath, file.file!, {
         cacheControl: '3600',
         upsert: false,
       })

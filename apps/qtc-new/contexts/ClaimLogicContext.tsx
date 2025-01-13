@@ -215,7 +215,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
 
   useEffect(() => {
     setReady(startClaim)
-  }, [startClaim, setReady])
+  }, [startClaim])
 
   useEffect(() => {
     if (isLoaded && user && isSignedIn && supabaseClient && !pageProps.init) {
@@ -268,25 +268,30 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
         const confirmed = localStorage.getItem('summary_confirmed')
         setSummaryConfirmed(confirmed === 'true')
       }
+      if (pageProps.init) return
       const data = pageProps.data
       if (data) {
         setDbData(_ => ({ ...data }))
         setUserEmail(data.email)
         setUserPhone(data.phone)
+        setDetailsChecked(true)
       }
       setDevice(`${mobileVendor} ${mobileModel} (${deviceType})`)
-      const { userIp } = await (await fetch('/api/ip')).json()
-      setUserIp(userIp)
-      if (pageProps.data) {
-        setDetailsChecked(true)
-        await upsertDetails({
-          user_ip: userIp,
-        })
+      try {
+        const { userIp } = await (await fetch('/api/ip')).json()
+        setUserIp(userIp)
+        if (userIp && pageProps.data) {
+          await upsertDetails({
+            user_ip: userIp,
+          })
+        }
+      } catch (e: any) {
+        console.error('IP FETCH ERROR: ', e.message)
       }
       setInit(false)
     })()
     //eslint-disable-next-line
-  }, [isLoaded, user])
+  }, [isLoaded, user, pageProps])
 
   useEffect(() => {
     if (!isLoaded || pageProps.sessionToken) return
@@ -386,16 +391,19 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
   const [routeLoading, setRouteLoading] = useState(false)
   const [transitionLoading, startTransition] = useTransition()
 
-  const push = async (url: string, options?: any): Promise<void> => {
-    return new Promise(resolve => {
-      setRouteLoading(true)
-      startTransition(() => {
-        router.push(url)
-        setRouteLoading(false)
-        resolve()
+  const push = useCallback(
+    async (url: string, options?: any): Promise<void> => {
+      return new Promise(resolve => {
+        setRouteLoading(true)
+        startTransition(() => {
+          router.push(url)
+          setRouteLoading(false)
+          resolve()
+        })
       })
-    })
-  }
+    },
+    [router, setRouteLoading]
+  )
 
   useEffect(() => {
     if (step > STEP.INIT) {
@@ -502,7 +510,6 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
     }
   }, [userData, editingSummary, setEditingSummary, router, step])
 
-  const INDEXES = ['first', 'second', 'third', 'fourth', 'fifth']
   const base64ToFile = async (base64String: string) =>
     new File([await fetch(base64String).then(res => res.blob())], `${+new Date()}.png`)
 

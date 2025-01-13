@@ -1,13 +1,13 @@
 'use client'
-import Logo from '../../components/Logo'
-import { SignIn } from '@clerk/nextjs'
+import Logo from '../components/Logo'
+import { SignUp as ClerkSignup } from '@clerk/nextjs'
 import { PDFTYPE } from '@qtc-repo/common/constants'
 import { useSystemValues } from '@qtc-repo/common/contexts/SharedContext'
 import { THEME, useThemeContext } from '@qtc-repo/common/contexts/ThemeContext'
 import FontWrapper from '@qtc-repo/ui/components/FontWrapper'
 import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
 
-const Signin = () => {
+const SignUp = () => {
   const { theme } = useThemeContext()
   const { openPdf } = useSystemValues()
   return (
@@ -108,7 +108,7 @@ const Signin = () => {
             </div>
           </div>
           <div className="col-span-6 mx-auto h-full w-full rounded-lg sm:max-w-lg md:mt-0 xl:p-0">
-            <SignIn fallbackRedirectUrl={`/claim`} />
+            <ClerkSignup fallbackRedirectUrl={`/claim`} routing="hash" />
           </div>
         </div>
       </section>
@@ -116,4 +116,4 @@ const Signin = () => {
   )
 }
 
-export default Signin
+export default SignUp

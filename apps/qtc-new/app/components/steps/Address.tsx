@@ -74,8 +74,8 @@ const Address = ({ offscreen = false }: { offscreen?: boolean }) => {
 
   useEffect(() => {
     if (useManualAddr) {
-      const { addressLine1, townOrCity } = manualAddr
-      if (isValid(data.postCode)) {
+      const { addressLine1, townOrCity, postCode } = manualAddr
+      if (isValid(postCode)) {
         toast.dismiss(ToastError.POSTCODE)
       }
       if (townOrCity) {

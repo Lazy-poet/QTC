@@ -26,10 +26,10 @@ jobs:
           node-version: ${{ matrix.node-version }}
 
       - name: Install dependencies
-        run: npm install
+        run: yarn install
       - name: Lint check
-        run: npm run lint
+        run: yarn lint
       - name: Format check
-        run: npm run format
+        run: yarn format
       - name: Run turbo repo tests
-        run: npm run test
+        run: yarn test

@@ -1,27 +1,44 @@
-import { NextApiRequest, NextApiResponse } from 'next'
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib'
 import axios from 'axios'
-import createClient from '@qtc-repo/common/supabase/api'
+import { createClient } from '@qtc-repo/common/supabase/server'
+import { NextRequest } from 'next/server'
 
 type ImageRequestBody = {
   images: string[]
   email: string
 }
 
-const createPDF = async (req: NextApiRequest, res: NextApiResponse) => {
-  if (req.method !== 'POST') {
-    return res.status(405).json({ message: 'Only POST requests are allowed', error: true })
-  }
-
+const createPDF = async (req: NextRequest) => {
   try {
-    const supabase = createClient(req, res)
-    const { images, email } = req.body as ImageRequestBody
-
+    const supabase = await createClient()
+    const { images, email } = (await req.json()) as ImageRequestBody
     if (!images || !Array.isArray(images) || images.length === 0) {
-      return res.status(400).json({ message: 'No images provided', error: true })
+      return new Response(
+        JSON.stringify({
+          message: 'No images provided',
+          error: true,
+        }),
+        {
+          status: 400,
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        }
+      )
     }
     if (!email) {
-      return res.status(400).json({ message: 'User email is required', error: true })
+      return new Response(
+        JSON.stringify({
+          message: 'User email is required',
+          error: true,
+        }),
+        {
+          status: 400,
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        }
+      )
     }
 
     console.log('Beginning PDF creation')
@@ -97,17 +114,35 @@ const createPDF = async (req: NextApiRequest, res: NextApiResponse) => {
     const { publicUrl } = publicUrlData
     console.log('PDF creation complete')
     // Return the public URL of the uploaded PDF
-    return res.status(200).json({
-      message: 'Pdf successfully generated and uploaded',
-      error: false,
-      data: {
-        url: publicUrl,
-      },
-    })
+    return new Response(
+      JSON.stringify({
+        message: 'Pdf successfully generated and uploaded',
+        error: false,
+        data: {
+          url: publicUrl,
+        },
+      }),
+      {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      }
+    )
   } catch (error) {
     console.error('An error occurred: ', error)
-    return res.status(500).json({ message: 'Error generating or uploading PDF', error: (error as Error).message })
+    return new Response(
+      JSON.stringify({ message: 'Error generating or uploading PDF', error: (error as Error).message }),
+      {
+        status: 500,
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      }
+    )
   }
 }
 
-export default createPDF
+export async function GET(req: NextRequest) {
+  return createPDF(req)
+}

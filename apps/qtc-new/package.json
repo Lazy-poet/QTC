@@ -54,5 +54,6 @@
   "devDependencies": {
     "@next/bundle-analyzer": "^14.1.4",
     "@types/ip": "^1.1.0"
-  }
+  },
+  "packageManager": "yarn@1.22.19"
 }

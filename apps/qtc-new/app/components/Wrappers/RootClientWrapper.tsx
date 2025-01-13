@@ -38,7 +38,8 @@ export default function RootClientWrapper({ children }: { children: React.ReactN
         </>
       )}
       <Main>{children}</Main>
-      {showHeader ? <Footer theme={theme} /> : <SmallFooter />}
+      {pathname === '/' && <Footer theme={theme} />}
+      {pathname === '/claim' && <SmallFooter />}
       <Toaster
         richColors
         position="bottom-right"
