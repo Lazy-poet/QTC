@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { isEqual } from 'lodash' // Lodash for deep comparison
+import isEqual from 'lodash/isEqual' // Lodash for deep comparison
 import { useClaimLogicContext } from '@/contexts/ClaimLogicContext'
 import { useSystemValues } from '@/contexts/ValueContext'
 
