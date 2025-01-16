@@ -5,7 +5,7 @@ export type InputProps = Omit<React.HTMLProps<HTMLInputElement>, 'className' | '
   /**
    * The Input label
    */
-  label: string
+  label?: string
   /**
    * The field name
    */
@@ -57,14 +57,16 @@ export type InputProps = Omit<React.HTMLProps<HTMLInputElement>, 'className' | '
  */
 const TextInput = forwardRef(
   (
-    { sectionid, loading, error, success, icon, helper, placeholder, ...props }: InputProps,
+    { sectionid, loading, error, success, icon, helper, placeholder, label, ...props }: InputProps,
     ref: ForwardedRef<HTMLInputElement>
   ) => {
     return (
       <div className={`form-group ${loading ? '' : error ? 'error' : success ? 'success' : ''}`} id={sectionid}>
-        <label htmlFor={props.id} className="mb-2 inline-block text-lg font-bold text-gray-900 dark:text-white">
-          {props.label}
-        </label>
+        {label && (
+          <label htmlFor={props.id} className="mb-2 inline-block text-lg font-bold text-gray-900 dark:text-white">
+            {label}
+          </label>
+        )}
         <div className="icon-input w-full">
           {icon && <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 ">{icon}</div>}
           <input

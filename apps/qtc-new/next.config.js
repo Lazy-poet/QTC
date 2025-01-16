@@ -10,7 +10,7 @@ const cspHeader = `
     script-src 'self' https: blob: 'unsafe-eval' 'unsafe-inline';
     style-src 'self' 'unsafe-inline';
     connect-src 'self' https: wss: data:;
-    img-src 'self' blob: https: data:;
+    img-src 'self' blob: https: http: data:;
     font-src 'self';
     object-src 'self' data:;
     base-uri 'self';
@@ -38,6 +38,11 @@ const nextConfig = {
   },
   images: {
     remotePatterns: [
+      {
+        protocol: 'http',
+        hostname: 'localhost',
+        pathname: '/**',
+      },
       {
         protocol: 'https',
         hostname: 'flowbite.s3.amazonaws.com',

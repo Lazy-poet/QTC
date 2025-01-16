@@ -51,7 +51,7 @@ export type Props = {
 
 const MuiSelect = (props: Props) => {
   return (
-    <div data-testid="mui-select-main" className={` ${props.success ? 'success' : props.error ? 'error' : ''}`}>
+    <div data-testid="mui-select-main" className={`${props.success ? 'success' : props.error ? 'error' : ''}`}>
       {props.label && (
         <label htmlFor={props.id} className="mb-2.5 block font-bold text-gray-900 dark:text-white">
           {props.label}

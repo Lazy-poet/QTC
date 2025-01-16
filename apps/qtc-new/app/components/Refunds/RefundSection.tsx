@@ -12,6 +12,7 @@ import dynamic from 'next/dynamic'
 import { calculateTaxDeduction } from '@qtc-repo/common/utils'
 import { DeleteIcon } from '@qtc-repo/ui/components/Icons/Icons'
 import useSupabaseClerkClient from '@/hooks/useSupabaseClerkClient'
+import Combobox from '@qtc-repo/ui/components/ComboBox/ComboBox'
 
 const CustomCurrencyField = dynamic(() => import('@qtc-repo/ui/components/CurrencyInput/CustomCurrencyField'), {})
 
@@ -40,6 +41,14 @@ const LENDERS = [
   'Yorkshire Bank',
 ]
 
+const getFilePathFromUrl = (url: string = '') => {
+  return decodeURIComponent(url).split('offer-letters/').reverse()[0]
+}
+
+const constructImageUrl = (url: string) => {
+  return `${process.env.NEXT_PUBLIC_VERCEL_URL}/api/images?path=${getFilePathFromUrl(url)}`
+}
+
 const RefundSection = ({
   refund,
   index,
@@ -52,22 +61,36 @@ const RefundSection = ({
   const lender = refund.lender
   const { refunds, setRefunds, userData, linkCode, firstEvents } = useSystemValues()
   const [files, setFiles] = useState<FileObject[]>(
-    (refund.documents || []).map(url => ({ id: '', file: null, uploading: false, uploadURL: url, previewURL: url }))
+    (refund.documents || []).map(url => ({
+      id: '',
+      file: null,
+      uploading: false,
+      uploadURL: constructImageUrl(url),
+      previewURL: constructImageUrl(url),
+    }))
   )
   const supabaseClerkClient = useSupabaseClerkClient()
   const supabaseClient = supabaseClerkClient?.getClient()
+
   useEffect(() => {
     let result: FileObject[] = []
-
     refund.documents?.forEach((docUrl, index) => {
       const file = files.find(doc => doc.uploadURL === docUrl)
-      result.push(file || { id: docUrl, file: null, uploading: false, uploadURL: docUrl, previewURL: docUrl })
+      result.push(
+        file || {
+          id: docUrl,
+          file: null,
+          uploading: false,
+          uploadURL: constructImageUrl(docUrl),
+          previewURL: constructImageUrl(docUrl),
+        }
+      )
     })
     setFiles(result)
   }, [refund.documents])
 
   const deleteFileFromStorage = async (url: string) => {
-    const path = decodeURIComponent(url).split('offer-letters/').reverse()[0]
+    const path = getFilePathFromUrl(url)
     const storage = (await import('@qtc-repo/common/client')).default.storage
     await storage.from('offer-letters').remove([path])
   }
@@ -100,8 +123,7 @@ const RefundSection = ({
       if (error) {
         throw error
       }
-      const { data: publicUrlData } = storage.from('offer-letters').getPublicUrl(storagePath)
-      return publicUrlData.publicUrl
+      return storagePath
     } catch (error) {
       console.error('Error uploading file:', error)
       return ''
@@ -154,20 +176,21 @@ const RefundSection = ({
 
   return (
     <div className="flex flex-col gap-5" key={lender} id={refund.id}>
-      <MuiSelect
+      <Combobox
         id={`${refund.id}-lender`}
         name={`${refund.id}-lender`}
         value={lender}
-        onChange={e => handleChange('lender', e.target.value)}
+        onChange={val => handleChange('lender', val)}
         error={!refund?.firstEvent?.lender && !lender}
         success={!!lender}
         options={LENDERS.map(key => ({
           label: key,
           value: key,
         }))}
+        placeholder="Select lender..."
         label={
           <div className={'flex items-end justify-between text-lg'}>
-            <span className={'leading-tight'}>Select lender</span>
+            <span className={'leading-tight'}></span>
             {refunds.length > 1 && <DeleteIcon onClick={removeLender} />}
           </div>
         }
@@ -183,11 +206,7 @@ const RefundSection = ({
           label: key,
           value: key,
         }))}
-        label={
-          <div className={'flex items-end justify-between text-lg'}>
-            <span className={'leading-tight'}>Select tax year</span>
-          </div>
-        }
+        defaultOption="Select year..."
       />
       <div className={`grid w-full grid-cols-1 flex-col gap-5 sm:grid-cols-4 sm:flex-row`}>
         <div className="sm:col-span-2">
@@ -195,29 +214,11 @@ const RefundSection = ({
             name={`${refund.id}-amount`}
             id={`${refund.id}-amount`}
             value={refund?.amount + '' || ''}
-            label="Total amount received"
+            label=""
             currencySymbol="￡"
-            placeholder={' '}
+            placeholder={'Total amount received'}
             onChange={(e: ChangeEvent<HTMLInputElement>) => {
               handleChange('amount', e.target.value)
-              if (Number(e.target.value.replace(',', '')) > 0) {
-                handleChange('tax_deduction', calculateTaxDeduction(e.target.value))
-              } else {
-                handleChange('tax_deduction', '')
-                setRefunds(prev =>
-                  prev.map((lendr, idx) =>
-                    idx === index
-                      ? {
-                          ...lendr,
-                          firstEvent: {
-                            ...lendr.firstEvent,
-                            tax_deduction: true,
-                          },
-                        }
-                      : lendr
-                  )
-                )
-              }
             }}
             success={!!refund?.amount && Number(refund.amount.replace(/,/g, '')) > 0}
             error={!(!!refund?.amount && Number(refund.amount.replace(/,/g, '')) > 0) && !refund?.firstEvent?.amount}
@@ -234,8 +235,8 @@ const RefundSection = ({
             name={`${refund.id}-tax`}
             id={`${refund.id}-tax`}
             value={refund?.tax_deduction + '' || ''}
-            label="Tax deduction"
-            placeholder={' '}
+            label=""
+            placeholder={'Tax deduction'}
             currencySymbol="￡"
             onChange={(e: ChangeEvent<HTMLInputElement>) => handleChange('tax_deduction', e.target.value)}
             success={!!refund?.tax_deduction && Number(refund.tax_deduction.replace(/,/g, '')) > 0}
