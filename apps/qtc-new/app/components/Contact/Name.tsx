@@ -48,12 +48,12 @@ const Name = () => {
         name="firstName"
         id="first-name"
         sectionid={SectionIds.NAME}
-        placeholder="e.g. Joe"
+        placeholder="First name(s)"
         onFocus={() => setInputFocused(prev => ({ ...prev, firstName: true }))}
         onBlur={handleInputBlur}
         onChange={handleInputChange}
         value={userData.firstName}
-        label={'First name(s)'}
+        // label={'First name(s)'}
         error={!firstEvents.firstName && !(userData.firstName.length > 1) && !inputFocused.firstName}
         success={userData.firstName.length > 1 && !inputFocused.firstName}
         autoComplete="given-name"
@@ -69,9 +69,9 @@ const Name = () => {
         }
       />
       <TextInput
-        label={'Last name'}
+        // label={'Last name'}
         name="lastName"
-        placeholder="e.g. Bloggs"
+        placeholder="Last name"
         autoComplete="family-name"
         value={userData.lastName}
         error={!firstEvents.lastName && !(userData.lastName.length > 1) && !inputFocused.lastName}

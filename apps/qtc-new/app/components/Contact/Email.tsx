@@ -66,11 +66,11 @@ const Email = ({ offscreen }: { offscreen?: boolean }) => {
             <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
           </svg>
         }
-        label={'Email address'}
+        placeholder={'Email address'}
         type="email"
         name="email"
         id="email"
-        placeholder="e.g. john.doe@example.com"
+        // placeholder="e.g. john.doe@example.com"
         value={data.email}
         onChange={async e => {
           handleInputChange(e)

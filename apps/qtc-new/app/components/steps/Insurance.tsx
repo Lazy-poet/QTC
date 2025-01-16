@@ -26,7 +26,7 @@ const Insurance = () => {
   return (
     <div className="grid gap-5">
       <TextInput
-        label={'National Insurance number'}
+        // label={'National Insurance number'}
         icon={
           <svg
             className={`h-5 w-5 text-gray-500 dark:text-gray-400 ${

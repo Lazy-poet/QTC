@@ -282,7 +282,7 @@ const useValue = (props: PageProps) => {
         return false
     }
   }
-  const getNextStep = useCallback(() => {
+  const getNextStep = () => {
     let i = step
     while (i < Object.keys(STEP).length * 0.5) {
       if (i === STEP.EMPLOYMENT_STATUS) {
@@ -304,7 +304,7 @@ const useValue = (props: PageProps) => {
       i++
     }
     return i
-  }, [step, userData, user, isSignedIn])
+  }
 
   return {
     scrollToIncompleteSection,
