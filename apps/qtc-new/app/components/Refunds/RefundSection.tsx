@@ -4,7 +4,7 @@ import { REFUND_YEARS, REFUNDS } from '@qtc-repo/common/constants'
 import Gallery, { FileObject } from '@qtc-repo/ui/components/FileUploader/Gallery'
 import InputHelper from '@qtc-repo/ui/components/Form/InputHelper'
 import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
-import MuiSelect from '@qtc-repo/ui/components/Select/MuiSelect'
+import Select from '@qtc-repo/ui/components/Select/Select'
 import { ChangeEvent, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 
@@ -174,7 +174,7 @@ const RefundSection = ({
           </div>
         }
       />
-      <MuiSelect
+      <Select
         id={`${refund.id}-year`}
         name={`${refund.id}-year`}
         value={refundYear}

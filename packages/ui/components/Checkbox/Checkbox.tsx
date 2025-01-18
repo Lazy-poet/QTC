@@ -1,5 +1,6 @@
 import { useState, ReactNode } from 'react'
 import './checkbox.css'
+import { Checkbox as ChkBox } from '../shadcn/checkbox'
 export type Props = {
   /**
    *
@@ -33,21 +34,20 @@ const Checkbox = (props: Props) => {
   const [checked, setChecked] = useState<boolean>(props.checked)
   return (
     <div className="flex items-start">
-      <input
-        id={props.id}
-        type="checkbox"
-        checked={props.checked}
-        className={`checkbox-item h-4 w-4 rounded border-gray-300 bg-gray-100 focus:ring-2 dark:border-gray-600 dark:bg-gray-700 ${
-          props.error ? 'error' : 'focus:ring-blue-500 dark:focus:ring-blue-600'
-        } cursor-pointer  text-blue-600 dark:ring-offset-gray-800`}
-        onChange={e => {
-          setChecked(e.target.checked)
-          props.onChange(e.target.checked)
+      <ChkBox
+        checked={checked}
+        onCheckedChange={checked => {
+          setChecked(checked as boolean)
+          props.onChange && props.onChange(checked as boolean)
         }}
       />
       <label
         htmlFor={props.id}
         className={`-my-0.5 ml-2 w-fit cursor-pointer text-sm font-medium  ${props.error ? 'text-red-600 dark:text-red-500' : 'text-gray-500 dark:text-gray-300'}`}
+        onClick={() => {
+          setChecked(!checked)
+          props.onChange && props.onChange(!checked)
+        }}
       >
         {props.label}
       </label>

@@ -3,7 +3,7 @@ import InputHelper from '../Form/InputHelper'
 import { SelectChangeEvent } from '@mui/material/Select'
 import { DatePickerProps } from './type'
 import dynamic from 'next/dynamic'
-import MuiSelect from '../Select/MuiSelect'
+import Select from '../Select/Select'
 
 const MobileDateField = dynamic(() => import('./MobileDateField'))
 
@@ -37,7 +37,7 @@ const DatePicker = ({
     month: false,
     year: false,
   })
-  const handleMUISelectChange = (e: SelectChangeEvent) => {
+  const handleSelectChange = (e: SelectChangeEvent) => {
     onChange(e.target.name as 'day' | 'year' | 'month', e.target.value)
   }
   useEffect(() => {
@@ -61,19 +61,6 @@ const DatePicker = ({
 
   return (
     <>
-      <div
-        className={`mb-2 w-full ${
-          firstEvents?.day || firstEvents?.month || firstEvents?.year
-            ? ''
-            : value?.day && value?.month && valid_year
-              ? 'success'
-              : 'error'
-        }`}
-      >
-        <label htmlFor="birthday" className="block text-lg font-bold text-gray-900 dark:text-white">
-          Date of birth
-        </label>
-      </div>
       <div className={'col-span-2 w-full sm:hidden'}>
         <MobileDateField
           firstEvents={firstEvents}
@@ -88,11 +75,12 @@ const DatePicker = ({
       <div id="birthday" className="hidden gap-5 sm:grid sm:grid-cols-3">
         <div className="grid grid-cols-2 gap-5 sm:col-span-2">
           <div>
-            <MuiSelect
+            <Select
               id="day"
               name="day"
+              label={'Day'}
               value={value?.day}
-              onChange={handleMUISelectChange}
+              onChange={handleSelectChange}
               onFocus={() => setInputFocused(prev => ({ ...prev, day: true }))}
               onBlur={() => setInputFocused({ ...inputFocused, day: false })}
               readOnly={readOnly}
@@ -107,11 +95,12 @@ const DatePicker = ({
             )}
           </div>
           <div>
-            <MuiSelect
+            <Select
               id="month"
               name="month"
+              label={'Month'}
               value={value?.month}
-              onChange={handleMUISelectChange}
+              onChange={handleSelectChange}
               onFocus={() => setInputFocused(prev => ({ ...prev, month: true }))}
               onBlur={() => setInputFocused({ ...inputFocused, month: false })}
               readOnly={readOnly}
@@ -127,11 +116,12 @@ const DatePicker = ({
           </div>
         </div>
         <div>
-          <MuiSelect
+          <Select
             id="year"
             name="year"
+            label={'Year'}
             value={+value?.year < minYear || +value?.year > maxYear ? '' : value?.year}
-            onChange={handleMUISelectChange}
+            onChange={handleSelectChange}
             onFocus={() => setInputFocused(prev => ({ ...prev, year: true }))}
             onBlur={() => setInputFocused({ ...inputFocused, year: false })}
             readOnly={readOnly}

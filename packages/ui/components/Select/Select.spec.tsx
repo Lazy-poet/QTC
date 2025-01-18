@@ -1,8 +1,8 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import '@testing-library/jest-dom'
-import MuiSelect, { Props } from './MuiSelect'
+import Select, { Props } from './Select'
 
-describe('MuiSelect Component', () => {
+describe('Select Component', () => {
   const defaultProps: Props = {
     name: 'test-select',
     id: 'test-select-id',
@@ -17,7 +17,7 @@ describe('MuiSelect Component', () => {
   }
 
   it('should display a label, a select element, and options list when opened', async () => {
-    render(<MuiSelect {...defaultProps} value="" />)
+    render(<Select {...defaultProps} value="" />)
 
     await waitFor(() => {
       expect(screen.getByTestId('select-dropdown')).toBeInTheDocument()
@@ -37,7 +37,7 @@ describe('MuiSelect Component', () => {
   })
 
   it('should display the default selected option if any', async () => {
-    render(<MuiSelect {...defaultProps} value="" />)
+    render(<Select {...defaultProps} value="" />)
 
     await waitFor(() => {
       expect(screen.getByTestId('select-dropdown')).toBeInTheDocument()
