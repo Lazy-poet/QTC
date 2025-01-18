@@ -1,6 +1,6 @@
 import React, { ReactNode, useEffect, useRef, useState } from 'react'
-import { Check, ChevronsUpDown } from 'lucide-react'
-import { Button } from '@qtc-repo/ui/components/Button'
+import { Check, ChevronsUpDown, Plus } from 'lucide-react'
+import { Button } from '../shadcn/button'
 import {
   Command,
   CommandEmpty,
@@ -34,6 +34,7 @@ export type Props = {
    */
   options: { label: string; value: string; disabled?: boolean }[]
   onChange: (value: string) => void
+  onCreate: (query: string) => void
   onFocus?: () => void
   onBlur?: () => void
   readOnly?: boolean
@@ -60,6 +61,7 @@ const ShadcnSelect = ({
   options,
   onChange,
   onFocus,
+  onCreate,
   onBlur,
   readOnly,
   success,
@@ -67,10 +69,10 @@ const ShadcnSelect = ({
   placeholder = 'Select...',
 }: Props) => {
   const [open, setOpen] = React.useState(false)
-
   const selectedOption = options.find(option => option.value === value)
   const comboboxWrapper = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(200)
+  const [query, setQuery] = useState('')
 
   useEffect(() => {
     const handleResize = (entries: ResizeObserverEntry[]) => {
@@ -98,6 +100,12 @@ const ShadcnSelect = ({
       observer.disconnect()
     }
   }, [])
+
+  const createOption = () => {
+    onCreate(query)
+    setQuery('')
+  }
+
   return (
     <div
       data-testid="combobox-select-main"
@@ -109,7 +117,7 @@ const ShadcnSelect = ({
           {label}
         </label>
       )}
-      <Popover open={open} onOpenChange={setOpen}>
+      <Popover onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <Button
             variant="outline_nohover"
@@ -126,7 +134,9 @@ const ShadcnSelect = ({
               'focus:border-blue-500 focus:ring-blue-500',
               'dark:focus:border-blue-500 dark:focus:ring-blue-500'
             )}
-            onClick={() => !readOnly && setOpen(!open)}
+            onClick={e => {
+              if (readOnly) e.preventDefault()
+            }}
             onFocus={onFocus}
             onBlur={onBlur}
           >
@@ -136,31 +146,49 @@ const ShadcnSelect = ({
             <ChevronsUpDown className="ml-2 h-5 w-5 shrink-0 text-[inherit] opacity-100" />
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="max-h-[19rem] min-w-full overflow-y-scroll p-0" style={{ width }}>
+        <PopoverContent className="h-fit min-w-full p-0" style={{ width }}>
           <Command className="w-full">
-            <CommandInput placeholder="Search options..." className="cmdk-input h-12 text-lg" />
-            <CommandEmpty>No options found.</CommandEmpty>
+            <CommandInput
+              placeholder="Search options..."
+              className="cmdk-input my-2 h-12 text-lg "
+              value={query}
+              onValueChange={value => setQuery(!value ? value : value.charAt(0).toUpperCase() + value.slice(1))}
+            />
+            <CommandEmpty
+              onClick={createOption}
+              className="flex cursor-pointer items-center justify-start gap-1 px-4 py-1.5 text-lg leading-10"
+            >
+              <Plus className="mr-2 h-4 w-4" />
+              Create <span className="font-semibold">{query}</span>
+            </CommandEmpty>
             <CommandGroup className="p-0">
-              {options.map(option => (
-                <CommandItem
-                  key={option.value}
-                  value={option.value}
-                  disabled={option.disabled}
-                  onSelect={() => {
-                    onChange(option.value)
-                    setOpen(false)
-                  }}
-                  className={`w-full px-4 py-1.5 text-lg leading-10 `}
-                  style={
-                    {
-                      // backgroundColor: value === option.value ? 'rgba(25, 118, 210, 0.08)' : '',
+              <CommandList className="max-h-[19rem]">
+                {options.map(option => (
+                  <CommandItem
+                    key={option.value}
+                    value={option.value}
+                    disabled={option.disabled}
+                    onSelect={() => {
+                      onChange(option.value)
+                      setOpen(false)
+                    }}
+                    className={`w-full px-4 py-1.5 text-lg leading-10 `}
+                    style={
+                      {
+                        // backgroundColor: value === option.value ? 'rgba(25, 118, 210, 0.08)' : '',
+                      }
                     }
-                  }
-                >
-                  {option.label}
-                  <Check className={cn('ml-auto h-4 w-4', value === option.value ? 'opacity-100' : 'opacity-0')} />
-                </CommandItem>
-              ))}
+                  >
+                    {option.label}
+                    <Check
+                      className={cn(
+                        'ml-auto h-4 w-4 text-green-700 dark:text-green-500',
+                        value === option.value ? 'opacity-100' : 'opacity-0'
+                      )}
+                    />
+                  </CommandItem>
+                ))}
+              </CommandList>
             </CommandGroup>
           </Command>
         </PopoverContent>

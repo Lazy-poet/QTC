@@ -16,31 +16,6 @@ import Combobox from '@qtc-repo/ui/components/ComboBox/ComboBox'
 
 const CustomCurrencyField = dynamic(() => import('@qtc-repo/ui/components/CurrencyInput/CustomCurrencyField'), {})
 
-const LENDERS = [
-  'Abbey National',
-  'Alliance & Leicester',
-  'Barclays',
-  'Bank of Scotland',
-  'Barclaycard',
-  'Black Horse',
-  'Capital One',
-  'Clydesdale Bank',
-  'Egg',
-  'Halifax',
-  'HSBC',
-  'Lloyds Bank',
-  'M&S',
-  'MBNA',
-  'Mint',
-  'Nationwide',
-  'NatWest',
-  'Northern Rock',
-  'RBS',
-  'Santander',
-  'The Co-operative',
-  'Yorkshire Bank',
-]
-
 const getFilePathFromUrl = (url: string = '') => {
   return decodeURIComponent(url).split('offer-letters/').reverse()[0]
 }
@@ -59,7 +34,7 @@ const RefundSection = ({
   setShowModal: (v: boolean) => void
 }) => {
   const lender = refund.lender
-  const { refunds, setRefunds, userData, linkCode, firstEvents } = useSystemValues()
+  const { refunds, setRefunds, userData, lendersOptions, setLendersOptions } = useSystemValues()
   const [files, setFiles] = useState<FileObject[]>(
     (refund.documents || []).map(url => ({
       id: '',
@@ -183,10 +158,14 @@ const RefundSection = ({
         onChange={val => handleChange('lender', val)}
         error={!refund?.firstEvent?.lender && !lender}
         success={!!lender}
-        options={LENDERS.map(key => ({
+        options={lendersOptions.map(key => ({
           label: key,
           value: key,
         }))}
+        onCreate={query => {
+          setLendersOptions(prev => [...prev, query])
+          handleChange('lender', query)
+        }}
         placeholder="Select lender..."
         label={
           <div className={'flex items-end justify-between text-lg'}>

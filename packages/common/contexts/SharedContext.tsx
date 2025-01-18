@@ -158,6 +158,30 @@ const useValue = (props: PageProps) => {
   const [showBackdrop, setShowBackdrop] = useState(true)
   const [submittingClaims, setSubmittingClaims] = useState(false)
   const { user, isSignedIn } = useUser()
+  const [lendersOptions, setLendersOptions] = useState([
+    'Abbey National',
+    'Alliance & Leicester',
+    'Barclays',
+    'Bank of Scotland',
+    'Barclaycard',
+    'Black Horse',
+    'Capital One',
+    'Clydesdale Bank',
+    'Egg',
+    'Halifax',
+    'HSBC',
+    'Lloyds Bank',
+    'M&S',
+    'MBNA',
+    'Mint',
+    'Nationwide',
+    'NatWest',
+    'Northern Rock',
+    'RBS',
+    'Santander',
+    'The Co-operative',
+    'Yorkshire Bank',
+  ])
   const searchParams = useSearchParams()
 
   useEffect(() => {
@@ -396,6 +420,8 @@ const useValue = (props: PageProps) => {
     setShowBackdrop,
     nextBtnClicked,
     setNextBtnClicked,
+    lendersOptions,
+    setLendersOptions,
   }
 }
 
@@ -496,6 +522,8 @@ export interface SharedValue {
   nextBtnClicked: boolean
   setNextBtnClicked: Dispatch<SetStateAction<boolean>>
   pageProps: PageProps
+  lendersOptions: string[]
+  setLendersOptions: Dispatch<SetStateAction<string[]>>
 }
 export const SharedValueContext = createContext({} as SharedValue)
 

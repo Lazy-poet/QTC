@@ -8,16 +8,25 @@ import { nanoid } from 'nanoid'
 import RefundSection from '../Refunds/RefundSection'
 import { normalizeAmount } from '@qtc-repo/common/utils'
 import { REFUND_YEARS } from '@qtc-repo/common/constants'
+import useDeepCompareEffect from '@/hooks/useDeepCompareEffect'
 
 const Checkbox = dynamic(() => import('@qtc-repo/ui/components/Checkbox/Checkbox'))
 
 const Refunds = () => {
-  const { refunds, setRefunds, payoutDone, setPayoutDone, firstEvents } = useSystemValues()
+  const { refunds, setRefunds, payoutDone, setPayoutDone, firstEvents, lendersOptions, setLendersOptions } =
+    useSystemValues()
   const [showModal, setShowModal] = useState(false)
 
-  useEffect(() => {
+  useDeepCompareEffect(() => {
     if (refunds.length && refunds.every(refund => refund.lender)) {
       localStorage.setItem('refunds_data', JSON.stringify(refunds))
+      //populate the options with previously created custom lender values
+      refunds.forEach(refund => {
+        if (!lendersOptions.includes(refund.lender)) {
+          lendersOptions.push(refund.lender)
+        }
+      })
+      setLendersOptions([...lendersOptions])
     } else if (!refunds.length) {
       setRefunds([
         {
