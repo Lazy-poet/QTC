@@ -7,19 +7,12 @@ import Modals from '../components/Modals'
 import { useServerProps } from '@/contexts/ServerPropsContext'
 import BackdropSpinner from '../components/BackdropSpinner'
 import PageShell from '@qtc-repo/ui/components/Layout/PageShell'
-import { Spinner } from 'flowbite-react'
 import DebugComponent from '../components/Debug'
 
 const Claim = dynamic(() => import('../components/Claim/Claim'), {
   loading: PageShell,
 })
-const Loading = dynamic(() => import('../components/Loading'), {
-  loading: () => (
-    <div className="flex h-screen w-screen items-center justify-center bg-white text-gray-600 dark:bg-gray-800 dark:text-white  ">
-      <Spinner />
-    </div>
-  ),
-})
+const Loading = dynamic(() => import('../components/Loading'))
 const ClaimPage = () => {
   const { showLoadingPage, showBackdrop } = useSystemValues()
   const { setStartClaim, routeLoading } = useClaimLogicContext()
