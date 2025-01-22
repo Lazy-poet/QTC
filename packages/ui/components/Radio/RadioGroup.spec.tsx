@@ -1,20 +1,19 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import RadioGroup, { RadioGroupProps } from './RadioGroup'
 
+const options = [
+  { label: 'Option 1', value: 'Option 1' },
+  { label: 'Option 2', value: 'Option 2' },
+  { label: 'Option 3', value: 'Option 3' },
+]
 describe('RadioGroup Component Testing', () => {
-  const radioProps: RadioGroupProps = {
+  const radioProps = {
     label: 'Radio Group Label',
-    children: (
-      <>
-        <input type="radio" id="radio1" name="radiogroup" value="option1" />
-        <label htmlFor="radio1">Option 1</label>
-        <input type="radio" id="radio2" name="radiogroup" value="option2" />
-        <label htmlFor="radio2">Option 2</label>
-      </>
-    ),
-    success: false,
+    options,
     error: false,
     helper: 'Helper text for the radio group',
+    value: '',
+    onChange: () => {},
   }
 
   it('Should renders label correctly', () => {
@@ -30,17 +29,17 @@ describe('RadioGroup Component Testing', () => {
     expect(screen.getByLabelText('Option 2')).toBeInTheDocument()
   })
 
-  it('Should applies success class when success prop is true', () => {
+  it('Should applies success class when a value is selected', () => {
     const successProps: RadioGroupProps = {
       ...radioProps,
-      success: true,
+      value: 'Option 1',
     }
 
     render(<RadioGroup {...successProps} />)
 
-    const labelElement = screen.getByText('Radio Group Label')
+    const selectedElement = screen.getByLabelText('Option1')
 
-    expect(labelElement).toHaveClass('text-green-700')
+    expect(selectedElement).toHaveClass('text-green-700')
   })
 
   it('Should apply error class when error prop is true', () => {
@@ -65,20 +64,12 @@ describe('RadioGroup Component Testing', () => {
   describe('RadioGroup Component', () => {
     const defaultProps: RadioGroupProps = {
       label: 'Choose an option',
-      children: (
-        <>
-          <input type="radio" id="option1" name="options" value="option1" />
-          <label htmlFor="option1">Option 1</label>
-          <input type="radio" id="option2" name="options" value="option2" />
-          <label htmlFor="option2">Option 2</label>
-          <input type="radio" id="option3" name="options" value="option3" />
-          <label htmlFor="option3">Option 3</label>
-        </>
-      ),
+      options,
       id: 'radioGroup1',
-      success: false,
       error: false,
       helper: 'Please select one option',
+      value: '',
+      onChange: () => {},
     }
 
     it('should check that only one radio button can be selected at once in the group', () => {

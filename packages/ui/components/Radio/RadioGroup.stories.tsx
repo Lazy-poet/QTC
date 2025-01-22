@@ -1,8 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import RadioGroup from './RadioGroup'
-import Radio, { Props } from './Radio'
 import { useState } from '@storybook/preview-api'
-import { Default as DefaultRadio } from './Radio.stories'
 import InputHelper from '../Form/InputHelper'
 import { withMaxWidthDecorator } from '../../../../.storybook/decorators'
 
@@ -18,12 +16,6 @@ const meta: Meta<typeof RadioGroup> = {
     error: {
       control: false,
     },
-    success: {
-      control: false,
-    },
-    children: {
-      control: false,
-    },
     helper: {
       control: false,
     },
@@ -37,26 +29,14 @@ export const Default: Story = {
   render: args => {
     const [selected, setSelected] = useState<number | null>(null)
     return (
-      <RadioGroup {...args} success={!!selected}>
-        <Radio
-          {...(DefaultRadio.args as Props)}
-          onChange={() => setSelected(1)}
-          checked={selected === 1}
-          label="Checkbox 1"
-        />
-        <Radio
-          {...(DefaultRadio.args as Props)}
-          onChange={() => setSelected(2)}
-          checked={selected === 2}
-          label="Checkbox 2"
-        />
-        <Radio
-          {...(DefaultRadio.args as Props)}
-          onChange={() => setSelected(3)}
-          checked={selected === 3}
-          label="Checkbox 3"
-        />
-      </RadioGroup>
+      <RadioGroup
+        {...args}
+        options={[
+          { label: 'Checkbox 1', value: 'Checkbox 1' },
+          { label: 'Checkbox 2', value: 'Checkbox 2' },
+          { label: 'Checkbox 3', value: 'Checkbox 3' },
+        ]}
+      />
     )
   },
   args: {
@@ -66,11 +46,15 @@ export const Default: Story = {
 export const Error: Story = {
   render: args => {
     return (
-      <RadioGroup {...args} error>
-        <Radio {...(DefaultRadio.args as Props)} onChange={() => {}} error label="Checkbox 1" />
-        <Radio {...(DefaultRadio.args as Props)} onChange={() => {}} error label="Checkbox 2" />
-        <Radio {...(DefaultRadio.args as Props)} onChange={() => {}} error label="Checkbox 3" />
-      </RadioGroup>
+      <RadioGroup
+        {...args}
+        error
+        options={[
+          { label: 'Checkbox 1', value: 'Checkbox 1' },
+          { label: 'Checkbox 2', value: 'Checkbox 2' },
+          { label: 'Checkbox 3', value: 'Checkbox 3' },
+        ]}
+      />
     )
   },
   args: {

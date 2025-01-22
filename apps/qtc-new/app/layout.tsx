@@ -8,7 +8,7 @@ import { Suspense } from 'react'
 import BackdropSpinner from './components/BackdropSpinner'
 import { ClerkProvider } from '@clerk/nextjs'
 
-export function generateSiteMetadata(pathname: string): Metadata {
+function generateSiteMetadata(pathname: string): Metadata {
   const siteConfig = getSiteConfig()
 
   return {

@@ -1,8 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { withMaxWidthDecorator } from '../../../../.storybook/decorators'
-import Select from './Select'
+import Select, { SelectChangeEvent } from './Select'
 import { useArgs } from '@storybook/preview-api'
-import { SelectChangeEvent } from '@mui/material/Select'
 
 const options = ['Option 1', 'Option 2', 'Option 3'].map(opt => ({
   label: opt,

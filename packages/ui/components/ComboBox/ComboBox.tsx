@@ -162,7 +162,7 @@ const ShadcnSelect = ({
               Create <span className="font-semibold">{query}</span>
             </CommandEmpty>
             <CommandGroup className="p-0">
-              <CommandList className="max-h-[19rem]">
+              <CommandList>
                 {options.map(option => (
                   <CommandItem
                     key={option.value}

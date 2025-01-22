@@ -1,4 +1,3 @@
-import { SelectChangeEvent } from '@mui/material'
 import {
   SelectTrigger,
   SelectValue,
@@ -8,7 +7,12 @@ import {
   Select,
   SelectLabel,
 } from '@qtc-repo/ui/components/shadcn/select'
-
+export type SelectChangeEvent = {
+  target: {
+    value: string
+    name: string
+  }
+}
 export type Props = {
   /**
    * The field name
@@ -59,10 +63,7 @@ const CustomSelect = (props: Props) => {
     <div data-testid="shadcn-select-main" className={`${props.success ? 'success' : props.error ? 'error' : ''}`}>
       <div className="icon-input">
         {props.options.length && (
-          <Select
-            value={props.value}
-            onValueChange={value => props.onChange({ target: { value, name: props.name } } as SelectChangeEvent)}
-          >
+          <Select value={props.value} onValueChange={value => props.onChange({ target: { value, name: props.name } })}>
             <SelectTrigger
               onFocus={props.onFocus}
               onBlur={props.onBlur}
@@ -82,7 +83,7 @@ const CustomSelect = (props: Props) => {
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
-                <SelectLabel>{props.label}</SelectLabel>
+                <SelectLabel className="text-lg">{props.label}</SelectLabel>
                 {props.options.map(option => (
                   <SelectItem
                     key={option.value}

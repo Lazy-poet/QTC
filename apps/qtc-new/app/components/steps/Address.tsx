@@ -1,5 +1,4 @@
 import { ChangeEvent, FocusEvent, useCallback, useEffect, useRef, useState } from 'react'
-import { SelectChangeEvent } from '@mui/material/Select'
 import { useSystemValues } from '@/contexts/ValueContext'
 import { isValid, parse } from 'postcode'
 import { toast } from 'sonner'
@@ -7,6 +6,7 @@ import { ToastError } from '@qtc-repo/common/constants'
 import { scrollToTop } from '@qtc-repo/common/utils'
 import dynamic from 'next/dynamic'
 import { useClaimLogicContext } from '@/contexts/ClaimLogicContext'
+import { SelectChangeEvent } from '@qtc-repo/ui/components/Select/Select'
 
 const TextInput = dynamic(() => import('@qtc-repo/ui/components/TextInput/TextInput'), {})
 const AddressCard = dynamic(() => import('@qtc-repo/ui/components/AddressCard/AddressCard'), {})

@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react'
 import InputHelper from '../Form/InputHelper'
-import { SelectChangeEvent } from '@mui/material/Select'
 import { DatePickerProps } from './type'
 import dynamic from 'next/dynamic'
-import Select from '../Select/Select'
+import Select, { SelectChangeEvent } from '../Select/Select'
 
 const MobileDateField = dynamic(() => import('./MobileDateField'))
 
