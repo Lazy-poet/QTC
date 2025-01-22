@@ -1,5 +1,6 @@
 import Logo from 'qtc-new/app/components/Logo'
 import { THEME } from '@qtc-repo/common/contexts/ThemeContext'
+import { Progress } from '@qtc-repo/ui/components/shadcn/progress-bar'
 import dynamic from 'next/dynamic'
 
 const ClerkAuth = dynamic(() => import('../ClerkAuth/ClerkAuth'))
@@ -31,11 +32,7 @@ const ProgressBar = ({ hide, value, theme }: Props) => {
             {process.env.NODE_ENV !== 'test' && <ClerkAuth />}
           </div>
           <div className="my-4 h-2.5 w-full rounded-full bg-gray-200 dark:bg-gray-700 md:my-5" role="progressbar">
-            <div
-              className="h-2.5 rounded-full bg-green-500 transition-all duration-500"
-              style={{ width: `${clampValue()}%` }}
-              id={'progressbar'}
-            ></div>
+            <Progress value={clampValue()} className="h-2.5" />
           </div>
         </>
       )}

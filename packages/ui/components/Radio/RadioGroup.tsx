@@ -1,22 +1,22 @@
-import { ReactNode, forwardRef, ForwardedRef } from 'react'
+import './radio.css'
+import { cn } from '@qtc-repo/common/utils'
+import { RadioGroup, RadioGroupItem } from '../shadcn/radio-group'
+import { ReactNode, forwardRef, ForwardedRef, useRef } from 'react'
+import { Label } from '../shadcn/label'
 
 export type RadioGroupProps = {
   /**
    * Radio group label
    */
-  label: string
+  label?: string
   /**
    * Radio elements to be grouped
    */
-  children: ReactNode
+  value: string
   /**
    * id for radio group section
    */
   id?: string
-  /**
-   * boolean value indicating success state for radio group
-   */
-  success: boolean
   /**
    * boolean value indicating error state for radio group
    */
@@ -25,22 +25,43 @@ export type RadioGroupProps = {
    * helper text for radio group
    */
   helper: ReactNode
+  onChange: (value: string) => void
+  options: { value: string; label: string; disabled?: boolean }[]
 }
-const RadioGroup = forwardRef((props: RadioGroupProps, ref: ForwardedRef<HTMLDivElement>) => {
+const CustomRadioGroup = forwardRef((props: RadioGroupProps, ref: ForwardedRef<HTMLDivElement>) => {
+  const buttonRef = useRef<HTMLButtonElement>(null)
   return (
     <div className={`form-group sm:col-span-2`} ref={ref} id={props.id}>
-      <label
-        htmlFor="employer"
-        className={`mb-2 block text-lg font-bold text-gray-900 dark:text-white ${
-          props.error ? 'error' : props.success ? 'text-green-700 dark:text-green-700' : ''
-        }`}
-      >
-        {props.label}
-      </label>
-
-      <div className="flex w-full flex-col gap-3 text-gray-500 dark:text-gray-400">{props.children}</div>
+      <RadioGroup onValueChange={props.onChange} value={props.value}>
+        {props.options?.map(option => (
+          <Label
+            key={option.value}
+            htmlFor={`${props.id}-${option.value}-radio`}
+            className={`radio-wrapper icon-input flex cursor-pointer items-center space-x-2 rounded-lg border border-gray-200 p-5 pr-10 dark:border-gray-700
+              ${props.error ? 'error' : props.value === option.value ? 'success' : ''}
+            `}
+          >
+            <RadioGroupItem
+              value={option.value}
+              id={`${props.id}-${option.value}-radio`}
+              disabled={option.disabled}
+              className={cn(
+                '0 h-4 w-4',
+                props.error && 'border-red-500 text-red-500',
+                props.value === option.value && 'border-green-500 text-green-500',
+                props.value !== option.value && 'radio-hover'
+              )}
+            />
+            <span
+              className={cn('h-full w-full text-lg font-normal', option.disabled && 'cursor-not-allowed opacity-50')}
+            >
+              {option.label}
+            </span>
+          </Label>
+        ))}
+      </RadioGroup>
       {props.helper}
     </div>
   )
 })
-export default RadioGroup
+export default CustomRadioGroup

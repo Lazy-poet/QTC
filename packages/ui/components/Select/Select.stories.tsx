@@ -1,16 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { withMaxWidthDecorator } from '../../../../.storybook/decorators'
-import MuiSelect from './MuiSelect'
+import Select, { SelectChangeEvent } from './Select'
 import { useArgs } from '@storybook/preview-api'
-import { SelectChangeEvent } from '@mui/material/Select'
 
 const options = ['Option 1', 'Option 2', 'Option 3'].map(opt => ({
   label: opt,
   value: opt,
 }))
-const meta: Meta<typeof MuiSelect> = {
+const meta: Meta<typeof Select> = {
   title: 'Form/Select/Mui Select',
-  component: MuiSelect,
+  component: Select,
   decorators: [withMaxWidthDecorator],
   tags: ['autodocs'],
   args: {
@@ -21,7 +20,7 @@ const meta: Meta<typeof MuiSelect> = {
   argTypes: {},
 }
 
-type Story = StoryObj<typeof MuiSelect>
+type Story = StoryObj<typeof Select>
 
 export const Default: Story = {
   render: args => {
@@ -31,7 +30,7 @@ export const Default: Story = {
       const { value } = e.target
       updateArgs({ success: value.length, value })
     }
-    return <MuiSelect {...args} onChange={onChange} />
+    return <Select {...args} onChange={onChange} />
   },
 }
 
@@ -44,7 +43,7 @@ export const DisabledOptions: Story = {
       disabled: true,
     }))
 
-    return <MuiSelect {...args} options={disabledOptions} />
+    return <Select {...args} options={disabledOptions} />
   },
 }
 export default meta

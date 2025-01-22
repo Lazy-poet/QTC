@@ -44,6 +44,15 @@
         --ring: 224 71.4% 4.1%;
 
         --radius: 0.5rem;
+
+        --input-success: 163 93% 22%;
+        --input-error: 0 84% 63%;
+
+        --input-success-background: 154 41% 97%;
+        --input-error-background: 0 73% 97%;
+
+        --input-success-border: 160 84% 34%;
+        --input-error-border: 0 84% 63%
     }
 
     .dark {
@@ -74,6 +83,15 @@
         --border: 217 19% 27%;
         --input: 215 27.9% 16.9%;
         --ring: 216 12.2% 83.9%;
+
+        --input-success: 160 84% 34%;
+        --input-error: 0 84% 63%;
+
+        --input-success-background: 217 19% 27%;
+        --input-error-background: 217 19% 27%;
+
+        --input-success-border: 160 84% 34%;
+        --input-error-border: 0 84% 63%
     }
 }
 
@@ -84,6 +102,36 @@
 
     body {
         @apply bg-background text-foreground;
+    }
+}
+
+@layer utilities {
+    .text-success {
+        color: hsl(var(--input-success));
+    }
+
+    .text-error {
+        color: hsl(var(--input-error));
+    }
+
+    .bg-success {
+        background-color: hsl(var(--input-success-background));
+    }
+
+    .text-error {
+        background-color: hsl(var(--input-error-background));
+    }
+
+    .input-success {
+        color: hsl(var(--input-success));
+        background-color: hsl(var(--input-success-background));
+        border: 1px solid hsl(var(--input-success-border)) !important;
+    }
+
+    .input-error {
+        color: hsl(var(--input-error));
+        background-color: hsl(var(--input-error-background));
+        border: 1px solid hsl(var(--input-error-border)) !important;
     }
 }
 
@@ -124,6 +172,7 @@ input:not([type="checkbox"], [type="radio"])::placeholder {
     -webkit-text-fill-color: #f05252 !important;
     opacity: 1 !important;
 }
+
 .cl-formFieldInput {
     border-radius: 2px;
     font-size: 13px;
@@ -134,7 +183,7 @@ input:not([type="checkbox"], [type="radio"])::placeholder {
     -webkit-box-shadow: 0 0 0 40px #374151 inset !important;
 }
 
-input:focus:not([type="checkbox"], [type="radio"], .custom-react-select__input, .cl-formFieldInput),
+input:focus:not([type="checkbox"], [type="radio"], .custom-react-select__input, .cl-formFieldInput, .cmdk-input),
 select:focus,
 .success input:focus:not([type="checkbox"], [type="radio"]),
 .success select:focus,
@@ -195,7 +244,7 @@ select:focus+.form-icon {
     color: #057a55;
 }
 
-.success input:not([type="checkbox"], [type="radio"]),
+.success input:not([type="checkbox"], [type="radio"], .cmdk-input),
 .success input:-webkit-autofill:not([type="checkbox"], [type="radio"]),
 .success select,
 .success .mui-select .MuiInputBase-root {
@@ -219,7 +268,7 @@ select:focus+.form-icon {
     color: #ffffff;
 }
 
-.dark input:focus:not([type="checkbox"], [type="radio"], .custom-react-select__input, .cl-formFieldInput),
+.dark input:focus:not([type="checkbox"], [type="radio"], .custom-react-select__input, .cl-formFieldInput, .cmdk-input),
 .dark select:focus,
 .dark .mui-select .MuiInputBase-root:focus,
 .dark .success input:focus:not([type="checkbox"], [type="radio"]),
@@ -241,7 +290,7 @@ select:focus+.form-icon {
 }
 
 
-.dark .success input:not([type="checkbox"], [type="radio"]),
+.dark .success input:not([type="checkbox"], [type="radio"], .cmdk-input),
 .dark .success select,
 .dark .success .mui-select .MuiInputBase-root {
     background: #374151 !important;
@@ -350,9 +399,11 @@ select:focus+.form-icon {
 .MuiPopover-root .MuiMenu-paper {
     background: #F9FAFB;
 }
+
 .dark .MuiPopover-root .MuiMenu-paper {
     background: #374151 !important;
 }
+
 /* MUI Select Menu List */
 .MuiPopover-root .MuiMenu-list .MuiMenuItem-root {
     white-space: nowrap;

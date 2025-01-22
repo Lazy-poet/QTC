@@ -1,5 +1,4 @@
 import { Meta, StoryObj } from '@storybook/react'
-import { TextInput } from 'flowbite-react'
 import { withMaxWidthDecorator } from '../../../../.storybook/decorators'
 import CurrencyTextField from './CustomCurrencyField'
 const meta: Meta<typeof CurrencyTextField> = {

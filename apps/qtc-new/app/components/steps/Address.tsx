@@ -1,5 +1,4 @@
 import { ChangeEvent, FocusEvent, useCallback, useEffect, useRef, useState } from 'react'
-import { SelectChangeEvent } from '@mui/material/Select'
 import { useSystemValues } from '@/contexts/ValueContext'
 import { isValid, parse } from 'postcode'
 import { toast } from 'sonner'
@@ -7,12 +6,13 @@ import { ToastError } from '@qtc-repo/common/constants'
 import { scrollToTop } from '@qtc-repo/common/utils'
 import dynamic from 'next/dynamic'
 import { useClaimLogicContext } from '@/contexts/ClaimLogicContext'
+import { SelectChangeEvent } from '@qtc-repo/ui/components/Select/Select'
 
 const TextInput = dynamic(() => import('@qtc-repo/ui/components/TextInput/TextInput'), {})
 const AddressCard = dynamic(() => import('@qtc-repo/ui/components/AddressCard/AddressCard'), {})
 const PostcodeInput = dynamic(() => import('@qtc-repo/ui/components/TextInput/PostcodeInput'), {})
 const LinkText = dynamic(() => import('@qtc-repo/ui/components/LinkText/LinkText'), {})
-const MuiSelect = dynamic(() => import('@qtc-repo/ui/components/Select/MuiSelect'), {})
+const Select = dynamic(() => import('@qtc-repo/ui/components/Select/Select'), {})
 const InputHelper = dynamic(() => import('@qtc-repo/ui/components/Form/InputHelper'), {})
 
 const Address = ({ offscreen = false }: { offscreen?: boolean }) => {
@@ -190,7 +190,7 @@ const Address = ({ offscreen = false }: { offscreen?: boolean }) => {
     //eslint-disable-next-line
   }, [data.postCode])
 
-  const handleMUISelectChange = (e: SelectChangeEvent) => {
+  const handleSelectChange = (e: SelectChangeEvent) => {
     const value = e.target.value
     handleFormChange(e.target.name, value)
   }
@@ -286,11 +286,11 @@ const Address = ({ offscreen = false }: { offscreen?: boolean }) => {
           {!useManualAddr && !selectedAddress && data.postCode && addressList?.length > 0 ? (
             <>
               <div className={'sm:col-span-2'}>
-                <MuiSelect
+                <Select
                   label={'Select your address'}
                   id={'address'}
                   value={data.address}
-                  onChange={e => handleMUISelectChange(e)}
+                  onChange={e => handleSelectChange(e)}
                   name="address"
                   defaultOption={`${addressList.length} address${addressList.length > 1 ? 'es' : ''} found`}
                   options={addressList.map((item: any) => ({
