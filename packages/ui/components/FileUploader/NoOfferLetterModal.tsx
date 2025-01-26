@@ -1,8 +1,8 @@
-import BaseModal from '../Modal/BaseModal'
+import { ReactNode } from 'react'
+import { Modal } from '../Modal/Modal'
 
 type Props = {
-  show: boolean
-  onClose: VoidFunction
+  trigger: ReactNode
 }
 const ModalBody = () => {
   return (
@@ -38,13 +38,12 @@ const ModalBody = () => {
 const NoOfferLetterModal = (props: Props) => {
   return (
     <>
-      <BaseModal
+      <Modal
         size={'default'}
         title={"If you don't have a copy of your offer letter or certificate, please follow these steps:"}
         body={<ModalBody />}
-        show={props.show}
         confirmBtnLabel="Close"
-        onClose={props.onClose}
+        trigger={props.trigger}
       />
     </>
   )

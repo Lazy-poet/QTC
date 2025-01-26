@@ -1,28 +1,35 @@
+import { cn } from '@qtc-repo/common/utils'
+
 type Props = {
   text: string
   onClick?: VoidFunction
   href?: string
   hover?: boolean
   disabled?: boolean
+  asTrigger?: boolean
 }
-const LinkText = (props: Props) => {
+const LinkText = ({ href = '#', asTrigger, ...props }: Props) => {
+  const Comp = asTrigger ? 'span' : 'a'
   return (
-    <a
-      href={props.href || '#'}
-      target={'__blank'}
-      className={`${
+    <Comp
+      {...(!asTrigger && { href, target: '__blank', rel: 'noopener noreferrer' })}
+      className={cn(
         props.hover
           ? 'hover:text-blue-600 hover:underline dark:hover:text-blue-500'
-          : `text-blue-600 underline dark:text-blue-500`
-      } ${props.disabled ? 'cursor-not-allowed opacity-70' : ''}`}
+          : `text-blue-600 underline dark:text-blue-500`,
+        props.disabled && 'cursor-not-allowed opacity-70',
+        asTrigger && 'cursor-pointer'
+      )}
       onClick={e => {
-        if (!props.href) e.preventDefault()
+        if (!asTrigger && !href) {
+          e.preventDefault()
+        }
         if (props.disabled) return
         props.onClick?.()
       }}
     >
       {props.text}
-    </a>
+    </Comp>
   )
 }
 

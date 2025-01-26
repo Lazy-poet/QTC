@@ -82,6 +82,16 @@ const Gallery = ({ files, handleUploads, onFileDelete, error, id }: Props) => {
       ) : (
         <div className="w-full">
           <div className="relative h-[60px] w-full">
+            <UploadModal
+              onConfirm={() => {
+                setShowUploadModal(false)
+                setTimeout(() => {
+                  clickDomBtn(emptyUploaderId)
+                }, 100)
+              }}
+              open={showUploadModal}
+              onOpenChange={val => setShowUploadModal(val)}
+            />
             <FileUploader
               ref={fileUploaderRef}
               id={emptyUploaderId}
@@ -92,7 +102,7 @@ const Gallery = ({ files, handleUploads, onFileDelete, error, id }: Props) => {
             />
           </div>
           <InputHelper>
-            <LinkText text=" Don't have your offer letter?" onClick={() => setShowNoOfferLetterModal(true)} />
+            <NoOfferLetterModal trigger={<LinkText text=" Don't have your offer letter?" asTrigger />} />
           </InputHelper>
         </div>
       )}
@@ -129,30 +139,18 @@ const Gallery = ({ files, handleUploads, onFileDelete, error, id }: Props) => {
               <h5 className="mb-2 text-xl font-bold tracking-tight text-gray-900 dark:text-white">
                 Continue on your phone
               </h5>
-              <p className="mb-3 text-lg font-normal text-gray-700 dark:text-gray-400 lg:mb-0">
+              <div className="mb-3 text-lg font-normal text-gray-700 dark:text-gray-400 lg:mb-0">
                 For a fast and easy way to take the best photos scan the QR code. Your claim will automatically resume
                 on your phone.{' '}
                 <span className="mt-2 block font-bold">
-                  <LinkText text={'Not working?'} onClick={() => setShowNotWorkingModal(true)} />
+                  <NotWorkingModal QRLink={QRLink} trigger={<LinkText text={'Not working?'} asTrigger />} />
                 </span>
-              </p>
+              </div>
             </div>
             <QrCode value={QRLink} />
           </div>
         </div>
       </div>
-      <NotWorkingModal show={showNotWorkingModal} onClose={() => setShowNotWorkingModal(false)} QRLink={QRLink} />
-      <NoOfferLetterModal show={showNoOfferLetterModal} onClose={() => setShowNoOfferLetterModal(false)} />
-      <UploadModal
-        show={showUploadModal}
-        onClose={() => setShowUploadModal(false)}
-        onConfirm={() => {
-          setShowUploadModal(false)
-          setTimeout(() => {
-            clickDomBtn(emptyUploaderId)
-          }, 100)
-        }}
-      />
     </div>
   )
 }

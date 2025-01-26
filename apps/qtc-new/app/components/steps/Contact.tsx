@@ -1,12 +1,12 @@
 import { useEffect } from 'react'
 import { useSystemValues } from '@/contexts/ValueContext'
-import { PDFTYPE, SectionIds, STEP, ToastError } from '@qtc-repo/common/constants'
+import { SectionIds, STEP, ToastError } from '@qtc-repo/common/constants'
 import { toast } from 'sonner'
 import { Email, Phone } from '../Contact'
-import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
 import dynamic from 'next/dynamic'
 import { getElementTop, scrollToTop } from '@qtc-repo/common/utils'
 import Name from '../Contact/Name'
+import PrivacyModal from '../Modals/PrivacyModal'
 
 const Checkbox = dynamic(() => import('@qtc-repo/ui/components/Checkbox/Checkbox'), {})
 
@@ -55,7 +55,9 @@ const Details = ({ offscreen }: { offscreen?: boolean }) => {
               label={
                 <>
                   By clicking continue, you confirm that you have read and agree to the{' '}
-                  <LinkText text={'Privacy Policy'} onClick={() => openPdf(PDFTYPE.PRIVACY_POLICY)} />
+                  <span className="text-blue-600 underline dark:text-blue-500">
+                    <PrivacyModal />
+                  </span>
                 </>
               }
             />

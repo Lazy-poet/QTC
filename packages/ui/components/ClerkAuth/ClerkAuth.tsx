@@ -18,7 +18,7 @@ const ClerkAuth = () => {
           </Button>
         ) : (
           <div className="font-medium">
-            <LinkText text="Sign in" onClick={() => router.push('/sign-in')} />
+            <LinkText text="Sign in" onClick={() => router.push('/sign-in')} asTrigger />
           </div>
         )}
       </SignedOut>

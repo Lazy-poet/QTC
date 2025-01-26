@@ -111,7 +111,6 @@ const Refunds = () => {
         }}
         label={<span className="text-base">I did not receive another refund</span>}
       />
-      <TaxDeductionModal show={showModal} onClose={() => setShowModal(false)} />
     </div>
   )
 }

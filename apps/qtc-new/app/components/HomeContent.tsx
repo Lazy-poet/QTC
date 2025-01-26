@@ -1,5 +1,4 @@
 import dynamic from 'next/dynamic'
-import Modals from './Modals'
 
 const questions = [
   {
@@ -48,7 +47,6 @@ const HeroSection = dynamic(() => import('./HeroSection'), {
 export default function Home() {
   return (
     <>
-      <Modals />
       <div>
         <HeroSection />
         <Faq questions={questions} />

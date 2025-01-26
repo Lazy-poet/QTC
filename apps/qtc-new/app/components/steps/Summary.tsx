@@ -1,7 +1,7 @@
 import { useSystemValues } from '@/contexts/ValueContext'
 import { useEffect, useRef } from 'react'
 import { getElementTop, isObjectFilled, scrollToTop } from '@qtc-repo/common/utils'
-import { EmploymentStatus, PDFTYPE, SectionIds, STEP, ToastError, UserData } from '@qtc-repo/common/constants'
+import { EmploymentStatus, SectionIds, STEP, ToastError, UserData } from '@qtc-repo/common/constants'
 import { toast } from 'sonner'
 import UserDetailsTable from '@qtc-repo/ui/components/Tables/UserDetailsTable'
 import ClaimTable from '@qtc-repo/ui/components/Tables/ClaimTable'
@@ -9,6 +9,7 @@ import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
 import Checkbox from '@qtc-repo/ui/components/Checkbox/Checkbox'
 import { FileText, AlertCircle } from 'lucide-react'
 import { nanoid } from 'nanoid'
+import TermsModal from '../Modals/TermsModal'
 const isNino = require('is-national-insurance-number')
 
 const USER_DETAILS = (details: UserData) => {
@@ -241,11 +242,13 @@ const Summary = () => {
               <p className={'text-sm font-medium'}>
                 The information I&apos;ve provided is true and complete to the best of my knowledge. I understand I can
                 submit my claim directly to HMRC for free, but I choose to authorise Quick Tax Claims Limited or its{' '}
-                <LinkText text={'representative'} /> as my nominee to request a recalculation of the entire tax year(s)
-                and claim any outstanding rebates. If my claim is successful, a commission of 48% will be charged on all
-                rebates. I have read and agree to the{' '}
-                <LinkText text={'Terms of Engagement'} onClick={() => openPdf(PDFTYPE.TERMS_OF_ENGAGEMENT)} />. You can
-                cancel this agreement free of charge within the 14 day cooling off period.
+                <LinkText text={'representative'} asTrigger /> as my nominee to request a recalculation of the entire
+                tax year(s) and claim any outstanding rebates. If my claim is successful, a commission of 48% will be
+                charged on all rebates. I have read and agree to the {''}
+                <span className="text-blue-600 underline dark:text-blue-500">
+                  <TermsModal />
+                </span>
+                . You can cancel this agreement free of charge within the 14 day cooling off period.
               </p>
             </>
           }

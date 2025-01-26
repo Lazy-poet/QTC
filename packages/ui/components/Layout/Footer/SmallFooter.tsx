@@ -1,6 +1,6 @@
 import { useSystemValues } from '@qtc-repo/common/contexts/SharedContext'
-import LinkText from '../../LinkText/LinkText'
-import { PDFTYPE } from '@qtc-repo/common/constants'
+import PrivacyModal from 'qtc-new/app/components/Modals/PrivacyModal'
+import TermsModal from 'qtc-new/app/components/Modals/TermsModal'
 
 const Footer = () => {
   const { openPdf } = useSystemValues()
@@ -12,10 +12,10 @@ const Footer = () => {
         </span>
         <ul className="mt-3 flex flex-wrap items-center text-sm font-medium text-gray-500 dark:text-gray-400 sm:mt-0">
           <li className={'me-4 md:me-6'}>
-            <LinkText hover text={'Terms of Engagement'} onClick={() => openPdf(PDFTYPE.TERMS_OF_ENGAGEMENT)} />
+            <TermsModal />
           </li>
           <li className={'me-4'}>
-            <LinkText hover text={'Privacy Policy'} onClick={() => openPdf(PDFTYPE.PRIVACY_POLICY)} />
+            <PrivacyModal />
           </li>
         </ul>
       </div>

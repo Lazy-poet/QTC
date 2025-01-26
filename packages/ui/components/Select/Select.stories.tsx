@@ -8,7 +8,7 @@ const options = ['Option 1', 'Option 2', 'Option 3'].map(opt => ({
   value: opt,
 }))
 const meta: Meta<typeof Select> = {
-  title: 'Form/Select/Mui Select',
+  title: 'Form/Select/Select',
   component: Select,
   decorators: [withMaxWidthDecorator],
   tags: ['autodocs'],

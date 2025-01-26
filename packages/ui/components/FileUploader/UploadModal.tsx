@@ -1,11 +1,11 @@
-import BaseModal from '../Modal/BaseModal'
+import { Modal } from '../Modal/Modal'
 import SampleImg from '@qtc-repo/assets/images/sample-doc.png'
 import Image from 'next/image'
 
 type Props = {
-  show: boolean
-  onClose: VoidFunction
   onConfirm: VoidFunction
+  open: boolean
+  onOpenChange: (val: boolean) => void
 }
 const ModalBody = () => {
   return (
@@ -84,15 +84,15 @@ const ModalBody = () => {
 const UploadModal = (props: Props) => {
   return (
     <>
-      <BaseModal
+      <Modal
         size={'default'}
         title={'Add Photos'}
         body={<ModalBody />}
-        show={props.show}
-        confirmBtnClass="w-full py-6 font-semibold text-base"
+        open={props.open}
+        onOpenChange={props.onOpenChange}
+        confirmBtnClass="w-full py-3 h-fit font-semibold text-base"
         confirmBtnLabel="Click to upload or take photos"
         onConfirm={props.onConfirm}
-        onClose={props.onClose}
       />
     </>
   )

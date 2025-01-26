@@ -1,13 +1,9 @@
-import BaseModal from '@qtc-repo/ui/components/Modal/BaseModal'
+import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
+import { Modal } from '@qtc-repo/ui/components/Modal/Modal'
 
-type Props = {
-  show: boolean
-  onClose: () => void
-}
-
-const TaxDeductionModal = (props: Props) => {
+const TaxDeductionModal = () => {
   return (
-    <BaseModal
+    <Modal
       title={'Tax deductions'}
       body={
         <>
@@ -27,7 +23,7 @@ const TaxDeductionModal = (props: Props) => {
           have access to your ‘Offer Letter’, you must contact your bank or lender directly to request this information.
         </>
       }
-      {...props}
+      trigger={<LinkText text={'Tell me more'} asTrigger />}
     />
   )
 }

@@ -1,15 +1,13 @@
 'use client'
 import Logo from '../components/Logo'
 import { SignUp as ClerkSignup } from '@clerk/nextjs'
-import { PDFTYPE } from '@qtc-repo/common/constants'
-import { useSystemValues } from '@qtc-repo/common/contexts/SharedContext'
 import { THEME, useThemeContext } from '@qtc-repo/common/contexts/ThemeContext'
 import FontWrapper from '@qtc-repo/ui/components/FontWrapper'
-import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
+import PrivacyModal from 'app/components/Modals/PrivacyModal'
+import TermsModal from 'app/components/Modals/TermsModal'
 
 const SignUp = () => {
   const { theme } = useThemeContext()
-  const { openPdf } = useSystemValues()
   return (
     <div className="flex min-h-screen items-center justify-center bg-zinc-50 dark:bg-zinc-950">
       <FontWrapper />
@@ -93,10 +91,10 @@ const SignUp = () => {
               </span>
               <ul className="mt-3 flex flex-wrap items-center text-sm font-medium text-gray-500 dark:text-gray-400 sm:mt-0">
                 <li className={'me-4 md:me-6'}>
-                  <LinkText hover text={'Terms of Engagement'} onClick={() => openPdf(PDFTYPE.TERMS_OF_ENGAGEMENT)} />
+                  <TermsModal />
                 </li>
                 <li className={'me-4'}>
-                  <LinkText hover text={'Privacy Policy'} onClick={() => openPdf(PDFTYPE.PRIVACY_POLICY)} />
+                  <PrivacyModal />
                 </li>
               </ul>
               <ul className="flex space-x-4"></ul>
