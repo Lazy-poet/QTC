@@ -1,7 +1,3 @@
-import { useSystemValues } from '@/contexts/ValueContext'
-import { useRouter } from 'next/router'
-import BaseModal from '@qtc-repo/ui/components/Modal/BaseModal'
-import { PDFTYPE } from '@qtc-repo/common/constants'
 import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
 import {
   Table,
@@ -13,6 +9,7 @@ import {
   TableRow,
 } from '@qtc-repo/ui/components/shadcn/table'
 import { Card, CardContent } from '@qtc-repo/ui/components/shadcn/card'
+import { Modal } from '@qtc-repo/ui/components/Modal/Modal'
 
 const PurposeDetailsData = [
   {
@@ -73,7 +70,7 @@ const PurposeDetailsData = [
 
 const PurposeDetailsTable = () => {
   return (
-    <Card>
+    <Card className="m-0 max-w-full p-0">
       <CardContent>
         <Table>
           <TableCaption className={'text-left italic'}>
@@ -427,17 +424,12 @@ const ModalBody = (
 )
 
 const PrivacyModal = () => {
-  const { fileURL, setFileURL } = useSystemValues()
-  const router = useRouter()
   return (
-    <BaseModal
+    <Modal
       size={'lg'}
       title={'ABOUT US'}
       body={ModalBody}
-      show={fileURL === PDFTYPE.PRIVACY_POLICY}
-      onClose={() => {
-        setFileURL(null)
-      }}
+      trigger={<LinkText text={'Privacy Policy'} hover asTrigger />}
     />
   )
 }

@@ -1,7 +1,9 @@
 import { useSystemValues } from './contexts/SharedContext'
 import Callout from '@qtc-repo/ui/components/Callout/Callout'
 import PdfDownload from '@qtc-repo/ui/components/PdfDownload/PdfDownload'
-import { PDFTYPE, STEP, UserData } from './constants'
+import { STEP, UserData } from './constants'
+import R40Modal from 'qtc-new/app/components/Modals/R40Modal'
+import AuthorizeAgentModal from 'qtc-new/app/components/Modals/648Modal'
 
 export const getTitle = (step: STEP, name?: string) => {
   switch (step) {
@@ -120,12 +122,12 @@ export const getSubtitle = (step: STEP, onClick: any, user?: UserData) => {
       return (
         <span>
           Your signature will be applied to an{' '}
-          <span className="cursor-pointer font-bold underline" onClick={() => onClick(PDFTYPE.R40)}>
-            R40
+          <span className="cursor-pointer font-bold underline">
+            <R40Modal />
           </span>{' '}
           and{' '}
-          <span className="cursor-pointer font-bold underline" onClick={() => onClick(PDFTYPE.AUTHORIZE_AGENT_648)}>
-            64-8
+          <span className="cursor-pointer font-bold underline">
+            <AuthorizeAgentModal />
           </span>{' '}
           form and used to submit your claim to HMRC.
         </span>

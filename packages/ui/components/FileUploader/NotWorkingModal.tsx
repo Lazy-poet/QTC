@@ -1,10 +1,9 @@
-import { useRef } from 'react'
-import BaseModal from '../Modal/BaseModal'
+import { ReactNode, useRef } from 'react'
+import { Modal } from '../Modal/Modal'
 import QrCode from '../QrCode/QrCode'
 
 type Props = {
-  show: boolean
-  onClose: VoidFunction
+  trigger: ReactNode
   QRLink: string
 }
 const ModalBody = (props: { QRLink: string }) => {
@@ -27,13 +26,12 @@ const ModalBody = (props: { QRLink: string }) => {
 const NotWorkingModal = (props: Props) => {
   return (
     <div className="hidden lg:block">
-      <BaseModal
+      <Modal
         size={'default'}
         title={'Not working?'}
         body={<ModalBody QRLink={props.QRLink} />}
-        show={props.show}
         confirmBtnLabel="Close"
-        onClose={props.onClose}
+        trigger={props.trigger}
       />
     </div>
   )

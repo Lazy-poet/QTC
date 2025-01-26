@@ -1,7 +1,4 @@
-import BaseModal from '@qtc-repo/ui/components/Modal/BaseModal'
-import { useSystemValues } from '@/contexts/ValueContext'
-import { useRouter } from 'next/router'
-import { PDFTYPE } from '@qtc-repo/common/constants'
+import { Modal } from '@qtc-repo/ui/components/Modal/Modal'
 import Image from 'next/image'
 import Page1 from '@/public/images/r40_1.png'
 import Page2 from '@/public/images/r40_2.png'
@@ -17,17 +14,12 @@ const ModalBody = (
   </div>
 )
 const R40Modal = () => {
-  const { fileURL, setFileURL } = useSystemValues()
-  const router = useRouter()
   return (
-    <BaseModal
+    <Modal
       size={'lg'}
       title={''}
       body={ModalBody}
-      show={fileURL === PDFTYPE.R40}
-      onClose={() => {
-        setFileURL(null)
-      }}
+      trigger={<span className="cursor-pointer hover:underline">R40</span>}
     />
   )
 }

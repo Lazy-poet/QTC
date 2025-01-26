@@ -52,7 +52,7 @@ function generateSiteMetadata(pathname: string): Metadata {
   }
 }
 
-export const viewort: Viewport = {
+export const viepwort: Viewport = {
   width: 'device-width',
   initialScale: 1,
 }

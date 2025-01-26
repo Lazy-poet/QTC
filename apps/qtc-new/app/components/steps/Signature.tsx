@@ -1,10 +1,12 @@
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 import { useThemeContext } from '@qtc-repo/common/contexts/ThemeContext'
 import { useSystemValues } from '@/contexts/ValueContext'
 import InputHelper from '@qtc-repo/ui/components/Form/InputHelper'
 import { toast } from 'sonner'
-import { PDFTYPE, ToastError } from '@qtc-repo/common/constants'
+import { ToastError } from '@qtc-repo/common/constants'
 import SignatureBox from '@qtc-repo/ui/components/SignatureBox/SignatureBox'
+import AuthorizeAgentModal from '../Modals/648Modal'
+import R40Modal from '../Modals/R40Modal'
 
 const Signature = () => {
   const { theme } = useThemeContext()
@@ -43,20 +45,13 @@ const Signature = () => {
         <ul className="list-inside list-disc space-y-5 text-gray-500 dark:text-gray-400">
           <li>
             <span className="inline font-semibold">
-              <span className="cursor-pointer hover:underline" onClick={() => openPdf(PDFTYPE.AUTHORIZE_AGENT_648)}>
-                64-8
-              </span>{' '}
-              Authorising Agent Form:{' '}
+              <AuthorizeAgentModal /> Authorising Agent Form:{' '}
             </span>
             Allows HMRC to discuss and disclose information with us relating to your claim and tax records
           </li>
           <li>
             <span className="inline font-semibold">
-              {' '}
-              <span className="cursor-pointer hover:underline" onClick={() => openPdf(PDFTYPE.R40)}>
-                R40
-              </span>{' '}
-              claims a repayment of tax deducted from interest:{' '}
+              <R40Modal /> claims a repayment of tax deducted from interest:{' '}
             </span>
             This is the claim form that will be submitted on your behalf and includes your appointment of nominee
           </li>

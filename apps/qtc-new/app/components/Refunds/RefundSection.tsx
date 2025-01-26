@@ -3,16 +3,15 @@ import { useSystemValues } from '@/contexts/ValueContext'
 import { REFUND_YEARS, REFUNDS } from '@qtc-repo/common/constants'
 import Gallery, { FileObject } from '@qtc-repo/ui/components/FileUploader/Gallery'
 import InputHelper from '@qtc-repo/ui/components/Form/InputHelper'
-import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
 import Select from '@qtc-repo/ui/components/Select/Select'
 import { ChangeEvent, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 
 import dynamic from 'next/dynamic'
-import { calculateTaxDeduction } from '@qtc-repo/common/utils'
 import { DeleteIcon } from '@qtc-repo/ui/components/Icons/Icons'
 import useSupabaseClerkClient from '@/hooks/useSupabaseClerkClient'
 import Combobox from '@qtc-repo/ui/components/ComboBox/ComboBox'
+import TaxDeductionModal from '../Modals/TaxDeductionModal'
 
 const CustomCurrencyField = dynamic(() => import('@qtc-repo/ui/components/CurrencyInput/CustomCurrencyField'), {})
 
@@ -228,8 +227,7 @@ const RefundSection = ({
                 {!(refund?.firstEvent?.tax_deduction || refund?.tax_deduction) && (
                   <InputHelper error={!refund?.firstEvent?.tax_deduction && !refund?.tax_deduction}>
                     <span>
-                      Please enter the tax deduction amount.{' '}
-                      <LinkText text={'Tell me more'} onClick={() => setShowModal(true)} />
+                      Please enter the tax deduction amount. <TaxDeductionModal />
                     </span>
                   </InputHelper>
                 )}
@@ -237,8 +235,7 @@ const RefundSection = ({
                   {(refund?.firstEvent?.tax_deduction || refund?.tax_deduction) && (
                     <span className=" whitespace-pre-line ">
                       We have estimated the amount of tax deducted based on average values. If this amount is incorrect,
-                      you can click to update and enter manually.{' '}
-                      <LinkText text={'Tell me more'} onClick={() => setShowModal(true)} />
+                      you can click to update and enter manually. <TaxDeductionModal />
                     </span>
                   )}
                 </InputHelper>

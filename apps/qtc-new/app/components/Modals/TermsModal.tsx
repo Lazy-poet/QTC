@@ -1,4 +1,4 @@
-import BaseModal from '@qtc-repo/ui/components/Modal/BaseModal'
+import { Modal } from '@qtc-repo/ui/components/Modal/Modal'
 import { useSystemValues } from '@/contexts/ValueContext'
 import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
 import { PDFTYPE } from '@qtc-repo/common/constants'
@@ -325,16 +325,12 @@ const ModalBody = (
   </div>
 )
 const TermsModal = () => {
-  const { fileURL, setFileURL } = useSystemValues()
   return (
-    <BaseModal
-      size={'lg'}
+    <Modal
+      trigger={<LinkText text={'Terms of Engagement'} hover asTrigger />}
       title={'Terms of Engagement'}
+      size={'lg'}
       body={ModalBody}
-      show={fileURL === PDFTYPE.TERMS_OF_ENGAGEMENT}
-      onClose={() => {
-        setFileURL(null)
-      }}
     />
   )
 }

@@ -1,18 +1,17 @@
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import '@testing-library/jest-dom'
-import BaseModal from './BaseModal'
-import { disableScroll, enableScroll } from '@qtc-repo/common/utils'
-import { Button } from '../Button'
+import { Modal } from './Modal'
+import { disableScroll } from '@qtc-repo/common/utils'
 
 jest.mock('@qtc-repo/common/utils', () => ({
   disableScroll: jest.fn(),
   enableScroll: jest.fn(),
 }))
 
-describe('BaseModal Testing Component', () => {
+describe('Modal Testing Component', () => {
   it('Should hide modal content when show prop is false', () => {
     render(
-      <BaseModal show={false} onClose={() => {}} title="Modal Title" body={<p>Modal Body Content</p>} size="default" />
+      <Modal open={false} onOpenChange={() => {}} title="Modal Title" body={<p>Modal Body Content</p>} size="default" />
     )
 
     expect(screen.queryByText('Modal Title')).not.toBeInTheDocument()
@@ -20,7 +19,7 @@ describe('BaseModal Testing Component', () => {
   })
 
   it('Should not call disableScroll if show is false', () => {
-    render(<BaseModal show={false} onClose={() => {}} title="Modal Title" body="Modal Body Content" />)
+    render(<Modal open={false} onOpenChange={() => {}} title="Modal Title" body="Modal Body Content" />)
 
     expect(disableScroll).not.toHaveBeenCalled()
   })

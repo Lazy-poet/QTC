@@ -3,7 +3,6 @@ import dynamic from 'next/dynamic'
 import { useEffect, useMemo } from 'react'
 import { useClaimLogicContext } from '@/contexts/ClaimLogicContext'
 import { useSystemValues } from '@/contexts/ValueContext'
-import Modals from '../components/Modals'
 import { useServerProps } from '@/contexts/ServerPropsContext'
 import BackdropSpinner from '../components/BackdropSpinner'
 import PageShell from '@qtc-repo/ui/components/Layout/PageShell'
@@ -29,7 +28,6 @@ const ClaimPage = () => {
       {shouldRenderClaim ? (
         <>
           <Claim />
-          <Modals />
           {showLoadingPage && <Loading />}
         </>
       ) : (

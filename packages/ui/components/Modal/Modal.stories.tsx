@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react'
-import BaseModal from './BaseModal'
+import { Modal } from './Modal'
 import { useArgs } from '@storybook/preview-api'
 
-const meta: Meta<typeof BaseModal> = {
+const meta: Meta<typeof Modal> = {
   title: 'Components/Modal',
-  component: BaseModal,
+  component: Modal,
   tags: ['autodocs'],
   argTypes: {
     body: {
@@ -13,7 +13,7 @@ const meta: Meta<typeof BaseModal> = {
   },
 }
 
-export const Base: StoryObj<typeof BaseModal> = {
+export const Base: StoryObj<typeof Modal> = {
   render: args => {
     const [, updateArgs] = useArgs()
     return (
@@ -21,12 +21,12 @@ export const Base: StoryObj<typeof BaseModal> = {
         <button
           className="w-fit rounded bg-gray-600 p-2 text-white"
           onClick={() => {
-            updateArgs({ show: true })
+            updateArgs({ open: true })
           }}
         >
           Show Modal
         </button>
-        <BaseModal {...args} onClose={() => updateArgs({ show: false })} />
+        <Modal {...args} onOpenChange={() => updateArgs({ open: false })} />
       </>
     )
   },
@@ -49,7 +49,7 @@ export const Base: StoryObj<typeof BaseModal> = {
         numquam consequatur itaque facilis cupiditate quasi.
       </>
     ),
-    onClose: () => {},
+    onOpenChange: () => {},
   },
 }
 
