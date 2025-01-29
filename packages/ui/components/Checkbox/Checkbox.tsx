@@ -40,6 +40,7 @@ const Checkbox = (props: Props) => {
           setChecked(checked as boolean)
           props.onChange && props.onChange(checked as boolean)
         }}
+        className="border-gray-300 bg-gray-100 data-[state=checked]:bg-blue-600 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:data-[state=checked]:bg-blue-600"
       />
       <label
         htmlFor={props.id}
