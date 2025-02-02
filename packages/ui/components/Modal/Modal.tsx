@@ -49,6 +49,10 @@ interface ModalProps {
    * footer button label
    */
   confirmBtnLabel?: string
+
+  noFooter?: boolean
+
+  showIcon?: boolean
 }
 
 export function Modal({
@@ -62,6 +66,8 @@ export function Modal({
   confirmBtnClass,
   confirmBtnLabel,
   open,
+  showIcon = true,
+  noFooter,
 }: ModalProps) {
   const sizes = {
     sm: 'max-w-[min(calc(100vw-32px),calc(28rem-40px))]',
@@ -83,28 +89,32 @@ export function Modal({
           '[&>button]:hidden'
         )}
       >
-        <DialogHeader className={cn('relative p-5 dark:border-gray-600', title && 'border-b')}>
+        <DialogHeader className={cn('relative dark:border-gray-600', title && 'border-b p-5')}>
           <DialogTitle className="mr-10 text-xl text-gray-900 dark:text-white">{title}</DialogTitle>
           {description && <DialogDescription>{description}</DialogDescription>}
-          <DialogClose className="absolute right-5 top-5 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
-            <X className="h-5 w-5" />
-            <span className="sr-only">Close</span>
-          </DialogClose>
+          {showIcon && (
+            <DialogClose className="absolute right-5 top-5 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
+              <X className="h-5 w-5" />
+              <span className="sr-only">Close</span>
+            </DialogClose>
+          )}
         </DialogHeader>
         <div className="max-w-full p-5">{body}</div>
-        <DialogFooter className="block flex-row border-t border-gray-200 p-5 dark:border-gray-600 sm:justify-start">
-          <DialogClose onClick={onConfirm} className="flex w-full justify-start">
-            <Button
-              className={cn(
-                'inline focus:outline-none focus:ring-4 focus:ring-gray-300 active:outline-none active:ring-4 active:ring-gray-300 dark:border-gray-500 dark:focus:ring-gray-500 dark:active:ring-gray-500',
-                confirmBtnClass
-              )}
-              type="button"
-            >
-              {confirmBtnLabel ?? 'Close'}
-            </Button>
-          </DialogClose>
-        </DialogFooter>
+        {!noFooter && (
+          <DialogFooter className="block flex-row border-t border-gray-200 p-5 dark:border-gray-600 sm:justify-start">
+            <DialogClose onClick={onConfirm} className="flex w-full justify-start">
+              <Button
+                className={cn(
+                  'inline focus:outline-none focus:ring-4 focus:ring-gray-300 active:outline-none active:ring-4 active:ring-gray-300 dark:border-gray-500 dark:focus:ring-gray-500 dark:active:ring-gray-500',
+                  confirmBtnClass
+                )}
+                type="button"
+              >
+                {confirmBtnLabel ?? 'Close'}
+              </Button>
+            </DialogClose>
+          </DialogFooter>
+        )}
       </DialogContent>
     </Dialog>
   )

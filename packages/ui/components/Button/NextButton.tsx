@@ -2,6 +2,7 @@ import { Button } from '../shadcn/button'
 import InputHelper from '../Form/InputHelper'
 import SslSecure from '../Form/SslSecure'
 import { MouseEvent, MutableRefObject } from 'react'
+import { cn } from '@qtc-repo/common/utils'
 
 export type Props = {
   /**
@@ -41,6 +42,7 @@ export type Props = {
 
   disabled?: boolean
   loadingText?: string
+  btnClass?: string
 }
 
 const NextButton = ({
@@ -55,6 +57,7 @@ const NextButton = ({
   id = 'btnNext',
   disabled,
   loadingText = 'Loading...',
+  btnClass = '',
 }: Props) => {
   return (
     <div className="w-full text-gray-500">
@@ -66,10 +69,11 @@ const NextButton = ({
               {...(buttonRef && { ref: buttonRef })}
               id={id}
               type={'submit'}
-              className={`relative inline-flex h-fit w-full items-center justify-between rounded-lg bg-[#00A400] p-5 font-medium text-white ring-[#00A400] hover:bg-[#00A100] focus:outline-none focus:ring-4 focus:ring-green-300 active:outline-none active:ring-4 active:ring-green-300 dark:bg-[#00A400] dark:hover:bg-[#00A100] dark:focus:ring-green-800 dark:active:ring-green-800 ${
-                disabled ? 'cursor-not-allowed opacity-60' : ''
-              }
-              `}
+              className={cn(
+                'relative inline-flex h-fit w-full items-center justify-between rounded-lg bg-[#00A400] p-5 font-medium text-white ring-[#00A400] hover:bg-[#00A100] focus:outline-none focus:ring-4 focus:ring-green-300 active:outline-none active:ring-4 active:ring-green-300 dark:bg-[#00A400] dark:hover:bg-[#00A100] dark:focus:ring-green-800 dark:active:ring-green-800',
+                disabled ? 'cursor-not-allowed opacity-60' : '',
+                btnClass
+              )}
               disabled={disabled}
               onClick={e => {
                 onClick?.(e)

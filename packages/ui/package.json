@@ -15,9 +15,9 @@
     "*.css"
   ],
   "dependencies": {
+    "@qtc-repo/assets": "*",
     "@qtc-repo/eslint-config-custom": "*",
-    "@qtc-repo/tsconfig": "*",
-    "@qtc-repo/assets": "*"
+    "@qtc-repo/tsconfig": "*"
   },
   "devDependencies": {
     "config-tsconfig": "*"
