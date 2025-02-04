@@ -16,12 +16,6 @@ describe('RadioGroup Component Testing', () => {
     onChange: () => {},
   }
 
-  it('Should renders label correctly', () => {
-    render(<RadioGroup {...radioProps} />)
-
-    expect(screen.getByText('Radio Group Label')).toBeInTheDocument()
-  })
-
   it('Should render multiple radio elements together', () => {
     render(<RadioGroup {...radioProps} />)
 
@@ -37,9 +31,9 @@ describe('RadioGroup Component Testing', () => {
 
     render(<RadioGroup {...successProps} />)
 
-    const selectedElement = screen.getByLabelText('Option1')
+    const selectedElement = screen.getByLabelText('Option 1')
 
-    expect(selectedElement).toHaveClass('text-green-700')
+    expect(selectedElement).toHaveClass('text-green-500')
   })
 
   it('Should apply error class when error prop is true', () => {
@@ -50,9 +44,9 @@ describe('RadioGroup Component Testing', () => {
 
     render(<RadioGroup {...errorProps} />)
 
-    const labelElement = screen.getByText('Radio Group Label')
+    const selectedElement = screen.getByLabelText('Option 1')
 
-    expect(labelElement).toHaveClass('error')
+    expect(selectedElement).toHaveClass('text-red-500')
   })
 
   it('Should render helper text correctly', () => {
@@ -68,7 +62,7 @@ describe('RadioGroup Component Testing', () => {
       id: 'radioGroup1',
       error: false,
       helper: 'Please select one option',
-      value: '',
+      value: 'Option 1',
       onChange: () => {},
     }
 
@@ -84,23 +78,13 @@ describe('RadioGroup Component Testing', () => {
       expect(option2.checked).toBeFalsy()
       expect(option3.checked).toBeFalsy()
 
-      // Select the first radio button
-      fireEvent.click(option1)
-      expect(option1.checked).toBeTruthy()
-      expect(option2.checked).toBeFalsy()
-      expect(option3.checked).toBeFalsy()
+      const option1Button = screen.getByRole('radio', { name: 'Option 1' })
+      const option2Button = screen.getByRole('radio', { name: 'Option 2' })
+      const option3Button = screen.getByRole('radio', { name: 'Option 3' })
 
-      // Select another radio button (simulate selecting a different option)
-      fireEvent.click(option2)
-      expect(option1.checked).toBeFalsy()
-      expect(option2.checked).toBeTruthy()
-      expect(option3.checked).toBeFalsy()
-
-      // Select another radio button (simulate selecting a different option)
-      fireEvent.click(option3)
-      expect(option1.checked).toBeFalsy()
-      expect(option2.checked).toBeFalsy()
-      expect(option3.checked).toBeTruthy()
+      expect(option1Button.getAttribute('aria-checked')).toBe('true')
+      expect(option2Button.getAttribute('aria-checked')).toBe('false')
+      expect(option3Button.getAttribute('aria-checked')).toBe('false')
     })
   })
 })

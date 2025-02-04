@@ -12,11 +12,15 @@ describe('Checkbox Component Testing', () => {
     }
 
     render(<Checkbox {...props} />)
-    const checkboxElement = screen.getByLabelText('Checkbox Label') as HTMLInputElement
 
-    expect(checkboxElement).toBeInTheDocument()
-    expect(checkboxElement.checked).toBe(false)
-    expect(checkboxElement.id).toBe('checkbox1')
+    const checboxButton = screen.getByRole('checkbox')
+    expect(checboxButton).toBeInTheDocument()
+
+    const labelElement = screen.getByText('Checkbox Label')
+    expect(labelElement).toBeInTheDocument()
+
+    expect(checboxButton.getAttribute('aria-checked')).toBe('false')
+    expect(checboxButton.getAttribute('role')).toBe('checkbox')
   })
 
   it('Should triggers onChange function when checkbox is clicked', () => {
@@ -30,9 +34,10 @@ describe('Checkbox Component Testing', () => {
     }
 
     render(<Checkbox {...props} />)
-    const checkboxElement = screen.getByLabelText('Checkbox Label') as HTMLInputElement
 
-    fireEvent.click(checkboxElement)
+    const checboxButton = screen.getByRole('checkbox')
+
+    fireEvent.click(checboxButton)
 
     expect(onChangeMock).toHaveBeenCalledTimes(1)
     expect(onChangeMock).toHaveBeenCalledWith(true)
@@ -48,9 +53,9 @@ describe('Checkbox Component Testing', () => {
     }
 
     render(<Checkbox {...props} />)
-    const checkboxElement = screen.getByLabelText('Checkbox Label')
+    const labelElement = screen.getByText('Checkbox Label')
 
-    expect(checkboxElement).toHaveClass('error')
+    expect(labelElement).toHaveClass('text-red-600 dark:text-red-500')
   })
 
   it('Should displays correct label styling when error prop is false', () => {
@@ -79,10 +84,12 @@ describe('Checkbox Component Testing', () => {
     }
 
     render(<Checkbox {...props} />)
-    const checkboxElement = screen.getByLabelText('Checkbox Label') as HTMLInputElement
+    const checboxButton = screen.getByRole('checkbox')
+    expect(checboxButton).toBeInTheDocument()
 
-    expect(checkboxElement.checked).toBe(true)
+    expect(checboxButton.getAttribute('aria-checked')).toBe('true')
   })
+
   it('Should display a checkbox with the provided label', () => {
     const props: Props = {
       onChange: jest.fn(),
@@ -93,8 +100,8 @@ describe('Checkbox Component Testing', () => {
     }
 
     render(<Checkbox {...props} />)
-    const checkboxElement = screen.getByLabelText('Custom Checkbox Label') as HTMLInputElement
+    const labelElement = screen.getByText('Custom Checkbox Label')
 
-    expect(checkboxElement).toBeInTheDocument()
+    expect(labelElement).toBeInTheDocument()
   })
 })

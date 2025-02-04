@@ -1,11 +1,12 @@
 import { render, screen } from '@testing-library/react'
 import '@testing-library/jest-dom'
 import { Modal } from './Modal'
-import { disableScroll } from '@qtc-repo/common/utils'
+import { disableScroll, cn } from '@qtc-repo/common/utils'
 
 jest.mock('@qtc-repo/common/utils', () => ({
   disableScroll: jest.fn(),
   enableScroll: jest.fn(),
+  cn: jest.fn().mockReturnValue('mock-class-name'),
 }))
 
 describe('Modal Testing Component', () => {

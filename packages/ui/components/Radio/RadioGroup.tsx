@@ -32,7 +32,7 @@ const CustomRadioGroup = forwardRef((props: RadioGroupProps, ref: ForwardedRef<H
   const buttonRef = useRef<HTMLButtonElement>(null)
   return (
     <div className={`form-group sm:col-span-2`} ref={ref} id={props.id}>
-      <RadioGroup onValueChange={props.onChange} value={props.value}>
+      <RadioGroup data-testid="custom-radio-group" onValueChange={props.onChange} value={props.value}>
         {props.options?.map(option => (
           <Label
             key={option.value}
