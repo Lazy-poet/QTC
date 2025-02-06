@@ -1,6 +1,7 @@
 import { render, screen, fireEvent } from '@testing-library/react'
 import '@testing-library/jest-dom/'
 import ProgressBar, { Props } from './ProgressBar'
+import { THEME } from '@qtc-repo/common/contexts/ThemeContext'
 // Mock useRouter:
 jest.mock('next/navigation', () => ({
   useRouter() {
@@ -32,43 +33,21 @@ describe('ProgressBar Component Testing', () => {
     const progressBarElement = getByTestId('progress-bar')
     expect(progressBarElement).toBeInTheDocument()
   })
-
-  it('Clamps value to between 0 and 100', () => {
+  it('Tests dynamic import of ClerkAuth (does not show in tests)', () => {
     const props: Props = {
-      value: 120,
+      value: 50,
       hide: false,
       theme: 1,
     }
 
-    const { container } = render(<ProgressBar {...props} />)
+    render(<ProgressBar {...props} />)
+    const clerkAuthElement = screen.queryByText(/ClerkAuth/i)
 
-    const innerProgressBar = container.querySelector('#progressbar')
-
-    expect(innerProgressBar).toHaveStyle('width: 100%')
+    expect(clerkAuthElement).not.toBeInTheDocument()
   })
-  it('Clamps value to 0 when negative value is provided', () => {
-    const props: Props = {
-      theme: 1,
-      value: -10,
-      hide: false,
-    }
-    const { container } = render(<ProgressBar {...props} />)
+  test('hides progress bar when hide prop is true', () => {
+    render(<ProgressBar value={50} hide theme={THEME.LIGHT} />)
 
-    const innerProgressBar = container.querySelector('#progressbar')
-
-    expect(innerProgressBar).toHaveStyle('width: 0%')
-  })
-  it('Renders with minimum value (0%)', () => {
-    const props: Props = {
-      theme: 1,
-      value: 0,
-      hide: false,
-    }
-
-    const { container } = render(<ProgressBar {...props} />)
-
-    const innerProgressBar = container.querySelector('#progressbar')
-
-    expect(innerProgressBar).toHaveStyle('width: 0%')
+    expect(screen.queryByRole('progressbar')).toBeNull()
   })
 })

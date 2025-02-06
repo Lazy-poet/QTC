@@ -105,7 +105,7 @@ describe('CardContent Component Testing', () => {
     render(<CardContent>Content Content</CardContent>)
     const content = screen.getByText('Content Content')
     expect(content).toBeInTheDocument()
-    expect(content).toHaveClass('p-6 pt-0')
+    expect(content).toHaveClass('px-1.5 pt-0 sm:p-6')
   })
 
   it('should apply custom className', () => {

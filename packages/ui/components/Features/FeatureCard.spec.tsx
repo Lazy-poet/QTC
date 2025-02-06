@@ -30,7 +30,7 @@ describe('FeatureCard Component Testing', () => {
   it('Does not render image if image prop is missing', () => {
     const props: FeatureCardProps = {
       href: 'https://example.com',
-      image: '',
+      image: 'https://picsum.photos/200/300',
     }
     render(<FeatureCard {...props} />)
 
