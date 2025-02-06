@@ -1,10 +1,8 @@
 'use client'
-import { font, STEP } from '@qtc-repo/common/constants'
-import React, { useEffect } from 'react'
+import { useEffect } from 'react'
+import { font } from '@qtc-repo/common/constants'
 
-type Props = {}
-
-const FontWrapper = (props: Props) => {
+const FontWrapper = () => {
   useEffect(() => {
     document.documentElement.style.fontFamily = font.style.fontFamily
   }, [])

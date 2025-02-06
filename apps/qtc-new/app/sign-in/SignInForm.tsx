@@ -1,6 +1,6 @@
 'use client'
 import { useSignIn, useSignUp } from '@clerk/nextjs'
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { VerifyEmailModal } from '../components/Modals/VerifyEmailModal'
 import { Button, NextButton } from '@qtc-repo/ui/components/Button'
 import TextInput from '@qtc-repo/ui/components/TextInput/TextInput'
@@ -21,19 +21,27 @@ export const SignInForm = () => {
   const [resendCountdown, setResendCountdown] = useState<number>(0)
   const [loadingProvider, setLoadingProvider] = useState<'oauth_google' | 'oauth_microsoft' | null>(null)
   const authMethod = isSignUp ? signUp : signIn
+  const countdownRef = useRef<number>()
 
+  const clearCountDown = () => {
+    countdownRef.current && window.clearInterval(countdownRef.current)
+  }
   const startResendCountdown = () => {
+    clearCountDown()
     setResendCountdown(60)
-    const timer = setInterval(() => {
+    countdownRef.current = window.setInterval(() => {
       setResendCountdown(prev => {
         if (prev <= 1) {
-          clearInterval(timer)
+          clearCountDown()
           return 0
         }
         return prev - 1
       })
     }, 1000)
   }
+  useEffect(() => {
+    return clearCountDown
+  }, [])
   const authWith = (strategy: OAuthStrategy, method?: typeof signIn | typeof signUp) => {
     return (method || authMethod)!.authenticateWithRedirect({
       strategy,
@@ -249,7 +257,6 @@ export const SignInForm = () => {
               </div>
             </div>
           </div>
-          {/* </Card> */}
         </div>
       </div>
 
@@ -257,7 +264,6 @@ export const SignInForm = () => {
         isOpen={showVerifyModal}
         email={emailAddress}
         onResend={handleResend}
-        onOpenChange={() => setShowVerifyModal(false)}
         onUseAnotherMethod={() => setShowVerifyModal(false)}
         resendCountdown={resendCountdown}
       />

@@ -8,7 +8,7 @@ interface VerifyEmailModalProps {
   email: string
   onResend: VoidFunction
   onUseAnotherMethod: VoidFunction
-  onOpenChange: VoidFunction
+  onOpenChange?: VoidFunction
   resendCountdown?: number
 }
 

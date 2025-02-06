@@ -76,7 +76,9 @@ const CustomSelect = (props: Props) => {
                   ? 'input-success'
                   : props.error
                     ? 'input-error'
-                    : 'border-gray-300 bg-gray-50 text-gray-500 text-opacity-25 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:text-opacity-100'
+                    : props.value
+                      ? ''
+                      : 'text-gray-500 text-opacity-25 dark:text-gray-500 dark:text-opacity-75'
               }`}
             >
               <SelectValue placeholder={props.defaultOption || 'Select...'} />

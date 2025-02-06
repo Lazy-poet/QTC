@@ -18,11 +18,11 @@ const Refunds = () => {
   const [showModal, setShowModal] = useState(false)
 
   useDeepCompareEffect(() => {
-    if (refunds.length && refunds.every(refund => refund.lender)) {
+    if (refunds.length) {
       localStorage.setItem('refunds_data', JSON.stringify(refunds))
       //populate the options with previously created custom lender values
       refunds.forEach(refund => {
-        if (!lendersOptions.includes(refund.lender)) {
+        if (refund.lender && !lendersOptions.includes(refund.lender)) {
           lendersOptions.push(refund.lender)
         }
       })
