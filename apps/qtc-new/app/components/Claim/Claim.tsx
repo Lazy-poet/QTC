@@ -12,6 +12,7 @@ import { scrollToTop } from '@qtc-repo/common/utils'
 import { useClaimLogicContext } from '@/contexts/ClaimLogicContext'
 import TempDetails from '../TempDetails'
 import { useThemeContext } from '@qtc-repo/common/contexts/ThemeContext'
+import { SignInForm } from 'app/sign-in/SignInForm'
 
 const Contact = dynamic(() => import('../steps/Contact'), {
   loading: () => <ClaimFormSkeleton />,
@@ -49,7 +50,7 @@ const AllDone = dynamic(() => import('../steps/AllDone'), {
 
 const Claim = () => {
   const { step, currentStepHeight, showBackdrop } = useSystemValues()
-  const { goToNextStep, init } = useClaimLogicContext()
+  const { goToNextStep, init, goToPrevStep } = useClaimLogicContext()
   const { theme } = useThemeContext()
   useEffect(() => {
     // always scroll to top on step change
@@ -60,7 +61,7 @@ const Claim = () => {
   return (
     <ClaimWrapper>
       <div data-testid="claim_steps_container" className="relative w-full">
-        <ProgressBar value={getStepProgress(step)} theme={theme} hide={false} />
+        <ProgressBar value={getStepProgress(step)} theme={theme} hide={false} goBack={goToPrevStep} />
         <form
           style={{
             height: currentStepHeight,
@@ -86,11 +87,16 @@ const Claim = () => {
               <ClaimStep step={STEP.CONTACT}>
                 <Contact />
               </ClaimStep>
-              <ClaimStep step={STEP.REFUNDS}>
-                <Refunds />
-              </ClaimStep>
               <ClaimStep step={STEP.DOB}>
                 <DOB />
+              </ClaimStep>
+              <ClaimStep step={STEP.AUTH} showTitle={false}>
+                <div className="-mt-10">
+                  <SignInForm />
+                </div>
+              </ClaimStep>
+              <ClaimStep step={STEP.REFUNDS}>
+                <Refunds />
               </ClaimStep>
               <ClaimStep step={STEP.ADDRESS}>
                 <Address />

@@ -31,6 +31,7 @@ import useViewportSize from '../hooks/useViewportSize'
 import { useUser } from '@clerk/nextjs'
 import { useSearchParams, usePathname, useRouter } from 'next/navigation'
 import { debounce } from 'lodash'
+
 const useValue = (props: PageProps) => {
   const router = useRouter()
 
@@ -65,6 +66,7 @@ const useValue = (props: PageProps) => {
   const [summaryConfirmed, setSummaryConfirmed] = useState(false)
   const [stepLoading, setStepLoading] = useState(false)
   const [nextBtnClicked, setNextBtnClicked] = useState(false)
+  const [showAuthPage, setShowAuthPage] = useState(false)
   const [refunds, setRefunds] = useState<REFUNDS>([
     {
       lender: '',
@@ -321,9 +323,8 @@ const useValue = (props: PageProps) => {
         break
       }
 
-      if (i + 1 === STEP.REFUNDS && (!user || !isSignedIn)) {
-        router.push('/sign-in')
-        break
+      if (i + 1 === STEP.AUTH && (user || isSignedIn)) {
+        i++
       }
       i++
     }
@@ -422,6 +423,8 @@ const useValue = (props: PageProps) => {
     setNextBtnClicked,
     lendersOptions,
     setLendersOptions,
+    showAuthPage,
+    setShowAuthPage,
   }
 }
 
@@ -521,6 +524,8 @@ export interface SharedValue {
   setSubmittingClaims: Dispatch<SetStateAction<boolean>>
   nextBtnClicked: boolean
   setNextBtnClicked: Dispatch<SetStateAction<boolean>>
+  showAuthPage: boolean
+  setShowAuthPage: Dispatch<SetStateAction<boolean>>
   pageProps: PageProps
   lendersOptions: string[]
   setLendersOptions: Dispatch<SetStateAction<string[]>>

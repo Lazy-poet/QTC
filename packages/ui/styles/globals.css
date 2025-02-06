@@ -123,14 +123,14 @@
     }
 
     .input-success {
-        color: hsl(var(--input-success));
-        background-color: hsl(var(--input-success-background));
+        color: hsl(var(--input-success)) !important;
+        background-color: hsl(var(--input-success-background)) !important;
         border: 1px solid hsl(var(--input-success-border)) !important;
     }
 
     .input-error {
-        color: hsl(var(--input-error));
-        background-color: hsl(var(--input-error-background));
+        color: hsl(var(--input-error)) !important;
+        background-color: hsl(var(--input-error-background)) !important;
         border: 1px solid hsl(var(--input-error-border)) !important;
     }
 }
@@ -185,10 +185,10 @@ input:not([type="checkbox"], [type="radio"])::placeholder {
 
 input:focus:not([type="checkbox"], [type="radio"], .custom-react-select__input, .cl-formFieldInput, .cmdk-input),
 select:focus,
-.success input:focus:not([type="checkbox"], [type="radio"]),
+.success input:focus:not([type="checkbox"], [type="radio"], .cmdk-input),
 .success select:focus,
 .success .mui-select .MuiInputBase-root:focus,
-.error input:focus:not([type="checkbox"], [type="radio"]),
+.error input:focus:not([type="checkbox"], [type="radio"], .cmdk-input),
 .error select:focus,
 .error .mui-select .MuiInputBase-root:focus,
 .custom-datefield-focused {
@@ -245,7 +245,7 @@ select:focus+.form-icon {
 }
 
 .success input:not([type="checkbox"], [type="radio"], .cmdk-input),
-.success input:-webkit-autofill:not([type="checkbox"], [type="radio"]),
+.success input:-webkit-autofill:not([type="checkbox"], [type="radio"], .cmdk-input),
 .success select,
 .success .mui-select .MuiInputBase-root {
     background-color: #f3faf7 !important;
@@ -271,11 +271,11 @@ select:focus+.form-icon {
 .dark input:focus:not([type="checkbox"], [type="radio"], .custom-react-select__input, .cl-formFieldInput, .cmdk-input),
 .dark select:focus,
 .dark .mui-select .MuiInputBase-root:focus,
-.dark .success input:focus:not([type="checkbox"], [type="radio"]),
+.dark .success input:focus:not([type="checkbox"], [type="radio"], .cmdk-input),
 .dark .success select:focus,
 .dark .success .mui-select .MuiInputBase-root:focus,
-.dark .error input:focus:not([type="checkbox"], [type="radio"]),
-.dark .error input:active:not([type="checkbox"], [type="radio"]),
+.dark .error input:focus:not([type="checkbox"], [type="radio"], .cmdk-input),
+.dark .error input:active:not([type="checkbox"], [type="radio"], .cmdk-input),
 .dark .error select:focus,
 .dark .error .mui-select .MuiInputBase-root:focus,
 .dark .custom-datefield-focused {

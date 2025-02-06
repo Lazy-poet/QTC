@@ -120,6 +120,8 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
     manualAddr,
     summaryConfirmed,
     selectedAddress,
+    showAuthPage,
+    setShowAuthPage,
   } = useSystemValues()
 
   const { ValidateEmail } = useEmailValidator()
@@ -206,12 +208,26 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
   useEffect(() => {
     if (!pageProps || pageProps.init || isNaN(pageProps.initStep)) return
 
-    pageProps.initStep === STEP.INIT
-      ? (() => {
-          router.push('/')
-        })()
-      : setStep(pageProps.initStep)
+    if (showAuthPage) {
+      setStep(STEP.AUTH)
+    } else {
+      pageProps.initStep === STEP.INIT
+        ? (() => {
+            router.push('/')
+          })()
+        : setStep(pageProps.initStep)
+    }
   }, [pageProps])
+
+  // RESET THE VARIABLE ONCE NAVIGATION IS DETECTED
+  useEffect(() => {
+    if (showAuthPage && step !== STEP.AUTH) {
+      setShowAuthPage(false)
+    }
+    return () => {
+      setShowAuthPage(false)
+    }
+  }, [step])
 
   useEffect(() => {
     setReady(startClaim)
@@ -224,7 +240,6 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
       })
     }
   }, [isLoaded, user, isSignedIn, supabaseClient, pageProps])
-
   useEffect(() => {
     if (!isLoaded) return
     ;(async () => {
@@ -305,7 +320,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
     setTimeout(() => {
       buildQRLink()
       if (!pageProps.joinedWithQR) {
-        const nextStep = getNextStep()
+        const nextStep = pageProps.initStep === STEP.AUTH ? STEP.AUTH : getNextStep()
         setStep(nextStep)
         setStartClaim(nextStep > STEP.INIT)
       }
@@ -504,6 +519,10 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
           (!userData.employment_status || userData.employment_status === EmploymentStatus.UNEMPLOYED)
         ) {
           newStep = STEP.EMPLOYMENT_STATUS
+        }
+        //skip auth page if user is signed in
+        if (newStep === STEP.AUTH && user) {
+          newStep--
         }
         return newStep
       })
@@ -714,7 +733,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
           field_toasts()
         }
         break
-      case STEP.LOGIN:
+      case STEP.AUTH:
         break
       case STEP.REFUNDS:
         setFirstEvents({ ...firstEvents, refunds: false })

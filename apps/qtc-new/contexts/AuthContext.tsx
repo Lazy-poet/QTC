@@ -26,18 +26,14 @@ const AuthProvider: FC<{ children: React.ReactNode }> = ({ children }) => {
       window.location.href = '/'
     } else {
       const params = new URLSearchParams(searchParams.toString())
+      const paramsToDelete = ['emp_stat', 'earnings', 'sessionToken']
       let shouldUpdate = false
 
-      if (params.has('emp_stat') || params.has('earnings')) {
-        params.delete('emp_stat')
-        params.delete('earnings')
-        shouldUpdate = true
-      }
-
-      if (params.has('sessionToken')) {
-        if (!signIn || !setActive || !signInToken) return
-        params.delete('sessionToken')
-        shouldUpdate = true
+      for (const param of paramsToDelete) {
+        if (params.has(param)) {
+          params.delete(param)
+          shouldUpdate = true
+        }
       }
 
       if (shouldUpdate) {

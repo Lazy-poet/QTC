@@ -7,7 +7,6 @@ import { useServerProps } from '@/contexts/ServerPropsContext'
 import BackdropSpinner from '../components/BackdropSpinner'
 import PageShell from '@qtc-repo/ui/components/Layout/PageShell'
 import DebugComponent from '../components/Debug'
-
 const Claim = dynamic(() => import('../components/Claim/Claim'), {
   loading: PageShell,
 })

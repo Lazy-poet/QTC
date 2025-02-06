@@ -71,35 +71,7 @@ const ShadcnSelect = ({
   const [open, setOpen] = React.useState(false)
   const selectedOption = options.find(option => option.value === value)
   const comboboxWrapper = useRef<HTMLDivElement>(null)
-  const [width, setWidth] = useState(200)
   const [query, setQuery] = useState('')
-
-  useEffect(() => {
-    const handleResize = (entries: ResizeObserverEntry[]) => {
-      for (let entry of entries) {
-        if (entry.contentBoxSize) {
-          // Use contentBoxSize if supported
-          setWidth(entry.contentBoxSize[0].inlineSize)
-        } else {
-          // Fallback to boundingClientRect
-          setWidth(entry.contentRect.width)
-        }
-      }
-    }
-
-    const observer = new ResizeObserver(handleResize)
-
-    if (comboboxWrapper.current) {
-      observer.observe(comboboxWrapper.current) // Start observing the div
-    }
-
-    return () => {
-      if (comboboxWrapper.current) {
-        observer.unobserve(comboboxWrapper.current)
-      }
-      observer.disconnect()
-    }
-  }, [])
 
   const createOption = () => {
     onCreate(query)
@@ -130,7 +102,7 @@ const ShadcnSelect = ({
                 ? 'input-success'
                 : error
                   ? 'input-error'
-                  : 'border-gray-300 bg-gray-50 text-gray-500 text-opacity-25 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:text-opacity-100',
+                  : 'border-gray-300 bg-gray-50 text-gray-500 text-opacity-25 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-500 dark:text-opacity-75',
               'focus:border-blue-500 focus:ring-blue-500',
               'dark:focus:border-blue-500 dark:focus:ring-blue-500'
             )}
@@ -146,11 +118,15 @@ const ShadcnSelect = ({
             <ChevronsUpDown className="ml-2 h-5 w-5 shrink-0 text-[inherit] opacity-100" />
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="h-fit min-w-full p-0" style={{ width }}>
+        <PopoverContent
+          className="h-fit max-h-[var(--radix-popover-content-available-height)] w-[var(--radix-popover-trigger-width)]  min-w-full p-0"
+          sideOffset={5}
+          align="start"
+        >
           <Command className="w-full">
             <CommandInput
               placeholder="Search options..."
-              className="cmdk-input my-2 h-12 text-lg "
+              className="cmdk-input my-2 h-12 px-3 text-lg "
               value={query}
               onValueChange={value => setQuery(!value ? value : value.charAt(0).toUpperCase() + value.slice(1))}
             />

@@ -147,7 +147,6 @@ const RefundSection = ({
     )
     await deleteFileFromStorage(url)
   }
-
   return (
     <div className="flex flex-col gap-5" key={lender} id={refund.id}>
       <Combobox

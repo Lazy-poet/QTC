@@ -17,6 +17,8 @@ export const getTitle = (step: STEP, name?: string) => {
       return `Your Details`
     case STEP.DOB:
       return `Your date of birth`
+    case STEP.AUTH:
+      return `Sign in to your account`
     case STEP.ADDRESS:
       return 'Home Address'
     case STEP.INSURANCE:
@@ -112,6 +114,8 @@ export const getSubtitle = (step: STEP, onClick: any, user?: UserData) => {
           <span className="hidden sm:block">Please select your date of birth </span>
         </>
       )
+    case STEP.AUTH:
+      return <>To continue with your claim, please sign in to your account</>
     case STEP.ADDRESS:
       return 'Please enter your current address'
     case STEP.INSURANCE:
@@ -170,6 +174,8 @@ export const getNextButtonLabels = (step: STEP, name?: string) => {
   switch (step) {
     case STEP.SIGNATURE:
       return 'Submit'
+    case STEP.AUTH:
+      return 'Continue'
     default:
       return 'Save and continue'
   }
@@ -191,7 +197,10 @@ export const getNextButtonTimers = (step: STEP) => {
       secsRemaining = 38
       break
     case STEP.DOB:
-      secsRemaining = 32
+      secsRemaining = 34
+      break
+    case STEP.AUTH:
+      secsRemaining = 30
       break
     case STEP.ADDRESS:
       secsRemaining = 24
@@ -211,40 +220,6 @@ export const getNextButtonTimers = (step: STEP) => {
   return secsRemaining ? `${secsRemaining} seconds remaining...` : ''
 }
 
-export const QTC_NEXT_BUTTON_TIMERS = [
-  '52 seconds remaining...',
-  '47 seconds remaining...',
-  '40 seconds remaining...',
-  '',
-  '34 seconds remaining...',
-  '30 seconds remaining...',
-  '26 seconds remaining...',
-  '22 seconds remaining...',
-  '17 seconds remaining...',
-  '13 seconds remaining...',
-  '8 seconds remaining...',
-  '4 seconds remaining...',
-  '0 seconds remaining...',
-]
-export const QTC_PERCENTS = [14, 21, 43, '', 50, 57, 64, 71, 79, 86, 90, 93, 100]
-
-export const ACG_NEXT_BUTTON_TIMERS = [
-  '48 seconds remaining...',
-  '40 seconds remaining...',
-  '36 seconds remaining...',
-  '30 seconds remaining...',
-  '',
-  '',
-  '',
-  '',
-  '24 seconds remaining...',
-  '12 seconds remaining...',
-  '8 seconds remaining...',
-  '4 seconds remaining...',
-  '0 seconds remaining...',
-]
-export const ACG_PERCENTS = [20, 33, 40, 60, '', '', '', '', 80, 87, 90, 93, 100]
-
 export const getStepProgress = (step: STEP) => {
   let progress = 0
   switch (step) {
@@ -257,10 +232,13 @@ export const getStepProgress = (step: STEP) => {
     case STEP.CONTACT:
       progress = 30
       break
-    case STEP.REFUNDS:
+    case STEP.DOB:
       progress = 40
       break
-    case STEP.DOB:
+    case STEP.AUTH:
+      progress = 50
+      break
+    case STEP.REFUNDS:
       progress = 60
       break
     case STEP.ADDRESS:

@@ -93,13 +93,13 @@ export enum STEP {
   EARNINGS,
   CONTACT,
   DOB,
+  AUTH,
   REFUNDS,
   ADDRESS,
   INSURANCE,
   SUMMARY,
   SIGNATURE,
   ALL_DONE,
-  LOGIN,
 }
 
 export enum ToastError {
