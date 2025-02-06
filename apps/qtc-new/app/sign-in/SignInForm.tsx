@@ -51,7 +51,6 @@ export const SignInForm = () => {
   }
 
   const handleOAuthSignIn = async (provider: 'oauth_google' | 'oauth_microsoft') => {
-    // Make sure both sign‑in and sign‑up flows are loaded before proceeding.
     if (!isSignInLoaded || !isSignUpLoaded) return
     try {
       setLoadingProvider(provider)
@@ -59,33 +58,23 @@ export const SignInForm = () => {
 
       // Attempt OAuth authentication.
       await authWith(provider)
-      // console.log('OAuth response:', { signIn, signUp })
 
       // Extract verification statuses and any errors.
       const { status: signUpStatus, error: signUpError } = signUp.verifications.externalAccount
       const { status: signInStatus, error: signInError } = signIn.firstFactorVerification
-      // console.log(`Sign-up status: ${signUpStatus}, Sign-in status: ${signInStatus}`)
-      // console.log('Verification errors:', signUpError, signInError)
 
       // Case 1: User is trying to sign up with a provider that’s already linked.
       if (signUpStatus === 'transferable' && signUpError?.code === 'external_account_exists') {
-        // console.log('Detected existing OAuth account during sign-up; initiating account transfer...')
         await authWith(provider, signIn)
         return
       }
 
       // Case 2: The sign-in verification indicates the flow should transfer (e.g. new user trying to sign in instead of sign up).
       if (signInStatus === 'transferable') {
-        // console.log('Detected transferable sign-in state; handling as a sign-in conflict...')
         await authWith(provider, signUp)
         return
       }
-
-      // Case 3: Neither condition applies—this is a normal successful auth.
-      // console.log('No transfer necessary. Proceeding with normal authentication flow.')
-      // Proceed with any additional steps (e.g. redirecting the user, saving tokens, etc.)
     } catch (err: any) {
-      // Set a user-friendly error message (adjust as necessary).
       setError(err.errors?.[0]?.message || err.message || 'Authentication failed')
       console.error('OAuth error:', err)
     } finally {
