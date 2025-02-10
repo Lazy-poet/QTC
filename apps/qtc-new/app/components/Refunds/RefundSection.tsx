@@ -6,98 +6,72 @@ import InputHelper from '@qtc-repo/ui/components/Form/InputHelper'
 import Select from '@qtc-repo/ui/components/Select/Select'
 import { ChangeEvent, useEffect, useState } from 'react'
 import { toast } from 'sonner'
-
 import dynamic from 'next/dynamic'
 import { DeleteIcon } from '@qtc-repo/ui/components/Icons/Icons'
 import useSupabaseClerkClient from '@/hooks/useSupabaseClerkClient'
 import Combobox from '@qtc-repo/ui/components/ComboBox/ComboBox'
 import TaxDeductionModal from '../Modals/TaxDeductionModal'
+import { FileService } from 'lib/FileService'
 
 const CustomCurrencyField = dynamic(() => import('@qtc-repo/ui/components/CurrencyInput/CustomCurrencyField'), {})
 
-const getFilePathFromUrl = (url: string = '') => {
-  return decodeURIComponent(url).split('offer-letters/').reverse()[0]
-}
-
-const constructImageUrl = (url: string) => {
-  return `${process.env.NEXT_PUBLIC_VERCEL_URL}/api/images?path=${getFilePathFromUrl(url)}`
-}
-
-const RefundSection = ({
-  refund,
-  index,
-  setShowModal,
-}: {
-  refund: REFUNDS[number]
-  index: number
-  setShowModal: (v: boolean) => void
-}) => {
+const RefundSection = ({ refund, index }: { refund: REFUNDS[number]; index: number }) => {
   const lender = refund.lender
+
   const { refunds, setRefunds, userData, lendersOptions, setLendersOptions } = useSystemValues()
-  const [files, setFiles] = useState<FileObject[]>(
-    (refund.documents || []).map(url => ({
-      id: '',
-      file: null,
-      uploading: false,
-      uploadURL: constructImageUrl(url),
-      previewURL: constructImageUrl(url),
-    }))
-  )
+  const [files, setFiles] = useState<FileObject[]>([])
   const supabaseClerkClient = useSupabaseClerkClient()
   const supabaseClient = supabaseClerkClient?.getClient()
+  const fileService = new FileService(supabaseClient!, 'offer-letters')
 
   useEffect(() => {
-    let result: FileObject[] = []
-    refund.documents?.forEach((docUrl, index) => {
-      const file = files.find(doc => doc.uploadURL === docUrl)
-      result.push(
-        file || {
-          id: docUrl,
-          file: null,
-          uploading: false,
-          uploadURL: constructImageUrl(docUrl),
-          previewURL: constructImageUrl(docUrl),
-        }
+    const initializeFiles = async () => {
+      const newFiles = await Promise.all(
+        (refund.documents || []).map(async documentPath => {
+          let existingFile = files.find(file => file.id === documentPath)
+          const shouldUpdateFile = !existingFile || (!existingFile.previewURL && !existingFile.uploadPath)
+          if (!shouldUpdateFile) return existingFile
+          const previewURL = await fileService.constructImageUrl(documentPath)
+          return {
+            id: documentPath,
+            file: null,
+            uploading: false,
+            uploadPath: documentPath,
+            previewURL,
+          }
+        })
       )
-    })
-    setFiles(result)
-  }, [refund.documents])
+      setFiles(newFiles)
+    }
 
-  const deleteFileFromStorage = async (url: string) => {
-    const path = getFilePathFromUrl(url)
-    const storage = (await import('@qtc-repo/common/client')).default.storage
-    await storage.from('offer-letters').remove([path])
-  }
+    if (supabaseClient) {
+      initializeFiles()
+    }
+  }, [refund.documents, supabaseClient])
+
   const handleUploads = async (newFiles: FileObject[]) => {
     const filesMix = [...files, ...newFiles]
     setFiles(filesMix)
-    const documents = (
+    const newDocuments = (
       await Promise.all(
-        filesMix.map(async (fileObj, index) => {
-          const uploadURL = fileObj.uploadURL || (await handleFileUpload(fileObj, index))
-          setFiles(prevFiles => prevFiles.map(f => (f.id === fileObj.id ? { ...f, uploadURL, uploading: false } : f)))
-          return uploadURL
+        newFiles.map(async (fileObj, index) => {
+          const uploadPath = await handleFileUpload(fileObj, index)
+          setFiles(prevFiles =>
+            prevFiles.map(f => (f.id === fileObj.id ? { ...f, id: uploadPath, uploading: false } : f))
+          )
+          return uploadPath
         })
       )
     ).filter(Boolean)
-    handleChange('documents', documents)
+    handleChange('documents', [...(refund.documents || []), ...newDocuments])
   }
+
   const handleFileUpload = async (file: FileObject, index: number): Promise<string> => {
     try {
-      const storage = supabaseClient?.storage
-      if (!storage) throw 'Supabase seems uninitialized'
       let file_name = file.file?.name.replace('.jpeg', '.jpg') || index
       const uniqueFileName = `${Date.now()}_${file_name}`
       const storagePath = `${userData.email || 'unnamed'}/images/${uniqueFileName}`
-      const { data, error } = await supabaseClient!.storage.from('offer-letters').upload(storagePath, file.file!, {
-        cacheControl: '3600',
-        upsert: false,
-      })
-
-      if (error) {
-        throw error
-      }
-      return storagePath
+      return fileService.uploadFile(file.file!, storagePath)
     } catch (error) {
       console.error('Error uploading file:', error)
       return ''
@@ -141,11 +115,13 @@ const RefundSection = ({
     )
   }
 
-  const handleDelete = async (url: string) => {
+  const handleDelete = async (path: string) => {
     setRefunds(refs =>
-      refs.map(ref => (ref.id === refund.id ? { ...ref, documents: ref.documents?.filter(doc => doc !== url) } : ref))
+      refs.map(ref =>
+        ref.id === refund.id ? { ...ref, documents: ref.documents?.filter(doc => !doc.endsWith(path)) } : ref
+      )
     )
-    await deleteFileFromStorage(url)
+    await fileService.deleteFile(path)
   }
   return (
     <div className="flex flex-col gap-5" key={lender} id={refund.id}>

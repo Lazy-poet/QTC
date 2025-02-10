@@ -1,43 +1,25 @@
-import { clerkClient, getAuth } from '@clerk/nextjs/server'
-import { createClient } from '@qtc-repo/common/supabase/server'
-import { cookies } from 'next/headers'
-import { NextRequest, NextResponse } from 'next/server'
+import { createClient } from '@supabase/supabase-js'
 
-export async function GET(req: NextRequest) {
-  const url = new URL(req.url)
-  const imagePath = url.searchParams.get('path')
-  console.log('image path: ' + imagePath)
-  if (!imagePath) {
-    return new NextResponse('Invalid image path', { status: 400 })
+const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_SERVICE_KEY!)
+
+export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url)
+  const path = searchParams.get('path')
+
+  if (!path) {
+    return new Response('Path is required', { status: 400 })
   }
 
   try {
-    const { getToken, userId } = getAuth(req)
-    // const userToken = await getToken({ template: 'supabase' })
-    const userToken = url.searchParams.get('token')
-    // const user = await (await clerkClient()).users.getUser(userId!)
+    const { data, error } = await supabase.storage.from('offer-letters').createSignedUrl(path, 3600)
 
-    if (!userToken) {
-      // console.log('user token not found', userId)
-      return new NextResponse(JSON.stringify({ message: 'UNAUTHORIZED', error: true }), { status: 401 })
-    }
+    if (error) throw error
 
-    const supabase = await createClient(userToken)
-    // Download the file from private storage
-    const { data, error } = await supabase.storage.from('offer-letters').download(imagePath)
-
-    if (error) {
-      console.error('Error fetching image:', error)
-      return new NextResponse('Not Found', { status: 404 })
-    }
-
-    const headers = new Headers()
-    headers.set('Content-Type', data.type)
-    headers.set('Cache-Control', 'public, max-age=3600')
-
-    return new NextResponse(data, { headers })
+    return new Response(JSON.stringify({ url: data.signedUrl }), {
+      headers: { 'Content-Type': 'application/json' },
+    })
   } catch (error) {
-    console.error('Error in image API route:', error)
-    return new NextResponse('Internal Server Error', { status: 500 })
+    console.error('Error generating signed URL:', error)
+    return new Response('Error generating signed URL', { status: 500 })
   }
 }

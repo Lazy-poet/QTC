@@ -113,7 +113,7 @@ export const disableScroll = () => {
 }
 
 export const enableScroll = () => {
-  window.onscroll = () => {}
+  window.onscroll = () => { }
   document.body.style.overflow = 'auto'
 }
 
@@ -267,9 +267,10 @@ export const parseDataAsArray = (data: any) => {
 }
 
 export const formatInsurance = (value: string) => {
-  return value.split('').reduce((result, val, i) => {
-    if (i % 2 === 1 && i !== value.length - 1) result += val + '-'
-    else result += val
-    return result
-  }, '')
+  return (
+    value
+      .replace(/-/g, '')
+      .match(/.{1,2}/g)
+      ?.join('-') || ''
+  )
 }

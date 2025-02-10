@@ -23,13 +23,11 @@ export type FileObject = {
   id?: string
   file: File | null
   uploading: boolean
-  uploadURL: string
+  uploadPath: string
   previewURL: string
 }
 
 const Gallery = ({ files, handleUploads, onFileDelete, error, id }: Props) => {
-  const [showNotWorkingModal, setShowNotWorkingModal] = useState(false)
-  const [showNoOfferLetterModal, setShowNoOfferLetterModal] = useState(false)
   const [showUploadModal, setShowUploadModal] = useState(false)
   const fileUploaderRef = useRef<HTMLInputElement>(null)
   const { QRLink } = useClaimLogicContext()
@@ -43,7 +41,7 @@ const Gallery = ({ files, handleUploads, onFileDelete, error, id }: Props) => {
           file,
           uploading: true,
           previewURL,
-          uploadURL: '',
+          uploadPath: '',
         }
       })
       handleUploads([...newFileObjs])
@@ -52,8 +50,8 @@ const Gallery = ({ files, handleUploads, onFileDelete, error, id }: Props) => {
   )
 
   const handleDelete = (file: FileObject) => {
-    if (!file.uploadURL) URL.revokeObjectURL(file.previewURL)
-    onFileDelete(file.uploadURL || file.previewURL)
+    if (!file.uploadPath) URL.revokeObjectURL(file.previewURL)
+    onFileDelete(file.uploadPath)
   }
   const emptyUploaderId = id + '-filepicker-empty-uploader'
   const nonEmptyUploaderId = id + '-filepicker-nonempty-uploader'

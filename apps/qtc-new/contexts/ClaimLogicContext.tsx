@@ -48,6 +48,7 @@ import useSupabaseClerkClient from '../hooks/useSupabaseClerkClient'
 import { useUser } from '@clerk/nextjs'
 import { debounce } from 'lodash'
 import { useServerProps } from './ServerPropsContext'
+import { FileService } from 'lib/FileService'
 
 const deviceType = isMobile ? 'mobile' : isTablet ? 'tablet' : 'desktop'
 
@@ -450,7 +451,9 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
     }
     let signatureData = data.signatureData || ''
     if (data?.signatureUrl) {
-      signatureData = await getBase64Image(data.signatureUrl)
+      const fileService = new FileService(supabaseClient!, 'signatures')
+      const signatureUrl = await fileService.constructImageUrl(data.signatureUrl)
+      signatureData = await getBase64Image(signatureUrl)
     }
 
     if (data?.refunds_breakdown) {
@@ -529,8 +532,12 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
     }
   }, [userData, editingSummary, setEditingSummary, router, step])
 
-  const base64ToFile = async (base64String: string) =>
-    new File([await fetch(base64String).then(res => res.blob())], `${+new Date()}.png`)
+  const base64ToFile = async (base64String: string) => {
+    const base64Data = base64String.replace(/^data:image\/\w+;base64,/, '')
+    const binaryData = Buffer.from(base64Data, 'base64')
+    const blob = new Blob([binaryData], { type: 'image/png' })
+    return new File([blob], `signature_${Date.now()}.png`, { type: 'image/png' })
+  }
 
   // FUNCTION TO BE REVIEWED AND TESTED
   const setUserDataFromDB = (data: DBData) => {
@@ -853,6 +860,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
         } else {
           // toast(ToastError.INSURANCE)
         }
+        //insurance not compulsory at this step
         proceed = true
         break
       case STEP.SUMMARY:
@@ -942,16 +950,16 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
           signatureData: false,
           signatureTermsChecked: false,
         })
+
         if (stepValid[STEP.SIGNATURE]) {
-          const signatureUrlPrefix = 'https://zkfqakvzqywbqfuvgyzt.supabase.co/storage/v1/object/public/signatures/'
-          const storage = (await import('@qtc-repo/common/client')).default.storage
-          const { data: sigData } = await storage
-            .from('signatures')
-            .upload(`claim-form/${+new Date()}.png`, await base64ToFile(userData.signatureData))
+          const filenameRes = await fetch(`/api/signatures/get-name`)
+          const { filename } = await filenameRes.json()
+          const fileService = new FileService(supabaseClient!, 'signatures')
+          const signatureUrl = await fileService.uploadFile(await base64ToFile(userData.signatureData), filename)
 
           const { data, error } = await upsertDetails({
             email: userData.email,
-            signatureUrl: signatureUrlPrefix + sigData?.path,
+            signatureUrl,
             completed: true,
             brand: Brands[brand!],
           })

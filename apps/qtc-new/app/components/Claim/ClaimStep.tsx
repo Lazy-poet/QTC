@@ -132,7 +132,7 @@ const ClaimStep = ({ children, step, shell, showTitle = true }: Props) => {
                     id={`btnNext-${step}`}
                     showArrow
                     onClick={e => {
-                      if (e.isTrusted) {
+                      if (e.isTrusted && currStep < STEP.SIGNATURE) {
                         clickButton(`btnNext-${step}`)
                       }
                     }}

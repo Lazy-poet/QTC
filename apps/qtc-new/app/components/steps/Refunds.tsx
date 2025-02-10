@@ -72,7 +72,7 @@ const Refunds = () => {
     <div className="grid gap-5">
       {refunds.map((refund, index) => (
         <div key={refund.id} className={'flex flex-col gap-5'}>
-          <RefundSection refund={refund} index={index} setShowModal={setShowModal} />
+          <RefundSection refund={refund} index={index} />
 
           <div className={'my-5 border-b-2 border-dashed border-gray-200 dark:border-gray-700'} />
         </div>
