@@ -9,6 +9,7 @@ import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
 import InputHelper from '@qtc-repo/ui/components/Form/InputHelper'
 import { cn, validateEmail } from '@qtc-repo/common/utils'
 import { OAuthStrategy } from '@clerk/types'
+import Image from 'next/image'
 
 export const SignInForm = () => {
   const { isLoaded: isSignInLoaded, signIn } = useSignIn()
@@ -168,12 +169,15 @@ export const SignInForm = () => {
                 className="relative h-[42px] w-full hover:bg-gray-50 dark:hover:bg-gray-800"
               >
                 <div className={cn('flex items-center justify-center')}>
-                  <img
+                  <Image
                     src="https://img.clerk.com/static/google.svg"
                     alt="Google"
-                    className={`h-5 w-5 ${loadingProvider === 'oauth_google' ? 'opacity-50' : ''}`}
+                    width={20}
+                    height={20}
+                    className={`${loadingProvider === 'oauth_google' ? 'opacity-50' : ''}`}
                   />
                 </div>
+
                 <span className="text-sm">{loadingProvider === 'oauth_google' ? 'Connecting...' : 'Google'}</span>
               </Button>
 
@@ -184,10 +188,12 @@ export const SignInForm = () => {
                 className="relative h-[42px] w-full gap-2 hover:bg-gray-50 dark:hover:bg-gray-800"
               >
                 <div className={cn('flex items-center justify-center')}>
-                  <img
+                  <Image
                     src="https://img.clerk.com/static/microsoft.svg"
                     alt="Microsoft"
-                    className={`h-5 w-5 ${loadingProvider === 'oauth_microsoft' ? 'opacity-50' : ''}`}
+                    width={20}
+                    height={20}
+                    className={`${loadingProvider === 'oauth_microsoft' ? 'opacity-50' : ''}`}
                   />
                 </div>
                 <span className="text-sm">{loadingProvider === 'oauth_microsoft' ? 'Connecting...' : 'Microsoft'}</span>

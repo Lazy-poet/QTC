@@ -48,7 +48,7 @@ import useSupabaseClerkClient from '../hooks/useSupabaseClerkClient'
 import { useUser } from '@clerk/nextjs'
 import { debounce } from 'lodash'
 import { useServerProps } from './ServerPropsContext'
-import { FileService } from 'lib/FileService'
+import { FileService } from '../lib/FileService'
 
 const deviceType = isMobile ? 'mobile' : isTablet ? 'tablet' : 'desktop'
 
@@ -225,11 +225,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
     if (showAuthPage && step !== STEP.AUTH) {
       setShowAuthPage(false)
     }
-    return () => {
-      setShowAuthPage(false)
-    }
   }, [step])
-
   useEffect(() => {
     setReady(startClaim)
   }, [startClaim])

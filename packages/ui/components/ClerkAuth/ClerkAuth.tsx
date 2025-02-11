@@ -11,8 +11,10 @@ const ClerkAuth = () => {
   const router = useRouter()
   const goToSignIn = () => {
     setShowAuthPage(true)
-    router.push('/claim')
-    setStep(STEP.AUTH)
+    setTimeout(() => {
+      router.push('/claim')
+      setStep(STEP.AUTH)
+    })
   }
   return (
     <div className="inline-flex items-center justify-center">

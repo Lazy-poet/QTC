@@ -206,6 +206,9 @@ const useValue = (props: PageProps) => {
 
   const isMobile = useViewportSize().width < 480
 
+  useEffect(() => {
+    step === STEP.INIT && setShowAuthPage(false)
+  }, [step])
   const scrollToIncompleteSection = (opts?: { defaultStep?: STEP; validateWithDocs?: boolean }) => {
     const getElementTop = (id: string) => {
       return getTop(id) - (isMobile ? 120 : 0)
@@ -261,12 +264,9 @@ const useValue = (props: PageProps) => {
   const openPdf = (path: PDFTYPE) => {
     setFileURL(path)
   }
-  const debouncedSaveToLocalStorage = useCallback(
-    debounce((data: any, key: string) => {
-      localStorage.setItem(key, JSON.stringify(data))
-    }, 300),
-    []
-  )
+  const debouncedSaveToLocalStorage = debounce((data: any, key: string) => {
+    localStorage.setItem(key, JSON.stringify(data))
+  }, 300)
   const handleFormChange = useCallback(
     (key: string, value: string) => {
       setUserData(prev => {
@@ -274,7 +274,7 @@ const useValue = (props: PageProps) => {
           ...prev,
           [key]: value,
         }
-        debouncedSaveToLocalStorage(newData, 'usr_data')
+        localStorage.setItem('usr_data', JSON.stringify(newData))
         return newData
       })
 
@@ -283,8 +283,11 @@ const useValue = (props: PageProps) => {
         [key]: false,
       }))
       debouncedSaveToLocalStorage(stepValid, 'step_valid')
+      return () => {
+        debouncedSaveToLocalStorage.cancel()
+      }
     },
-    [setUserData, setFirstEvents, stepValid]
+    [debouncedSaveToLocalStorage, stepValid]
   )
   const checkStepCompleteness = (step: STEP) => {
     switch (step) {

@@ -113,7 +113,7 @@ export const disableScroll = () => {
 }
 
 export const enableScroll = () => {
-  window.onscroll = () => { }
+  window.onscroll = () => {}
   document.body.style.overflow = 'auto'
 }
 
