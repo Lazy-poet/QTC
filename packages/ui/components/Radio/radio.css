@@ -1,4 +1,3 @@
-
 /* RADIO BUTTONS */
 
 .radio-wrapper.success {
@@ -33,7 +32,6 @@
 }
 
 .radio-wrapper:has(.radio-hover):hover {
-    border: 1px solid #1c64f2 !important;
     background: #f3f4f6 !important;
 }
 
