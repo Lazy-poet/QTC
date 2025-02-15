@@ -237,8 +237,8 @@ const useValue = (props: PageProps) => {
         const { firstName, lastName, email, phone, address, day, month, year } = userData
         if (!firstName || !lastName) {
           if (brand === Brands.QTC) scrollToTop(getElementTop(SectionIds.NAME))
-        } else if (!phone) {
-          scrollToTop(getElementTop(SectionIds.PHONE))
+          // } else if (!phone) {
+          //   scrollToTop(getElementTop(SectionIds.PHONE))
         } else if (!address) {
           scrollToTop(getElementTop(SectionIds.ADDRESS))
         } else if (!detailsChecked) {

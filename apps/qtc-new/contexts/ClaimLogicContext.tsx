@@ -714,17 +714,11 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
               }
             }
           }
-          // if (!emailVerificationSent) {
-          //   await sendConfirmationEmail()
-          // }
           proceed = true
         } else {
           const field_toasts = () => {
             if (!detailsChecked) {
               toast(ToastError.DETAILS_CONFIRMATION)
-            }
-            if (!fieldValid[FieldValidation.PHONE]) {
-              toast(ToastError.TELEPHONE)
             }
             if (!fieldValid[FieldValidation.LAST_NAME]) {
               toast(ToastError.LAST_NAME)

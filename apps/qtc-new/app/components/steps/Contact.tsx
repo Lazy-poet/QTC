@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { useSystemValues } from '@/contexts/ValueContext'
 import { SectionIds, STEP, ToastError } from '@qtc-repo/common/constants'
 import { toast } from 'sonner'
-import { Email, Phone } from '../Contact'
+import { Email } from '../Contact'
 import dynamic from 'next/dynamic'
 import { getElementTop, scrollToTop } from '@qtc-repo/common/utils'
 import Name from '../Contact/Name'
@@ -36,7 +36,6 @@ const Details = ({ offscreen }: { offscreen?: boolean }) => {
         <span className="absolute max-h-0 overflow-hidden">
           <Email offscreen={offscreen} />
         </span>
-        <Phone offscreen={offscreen} />
 
         {!offscreen && (
           <div id={SectionIds.CONTACT_CONFIRM} className="mt-5 sm:col-span-2">

@@ -25,11 +25,7 @@ const useStepValidation = () => {
   const should_proceed = {
     [STEP.EMPLOYMENT_STATUS]: !!userData.employment_status,
     [STEP.EARNINGS]: !!userData.earnings?.length && userData.earnings !== Earnings.MoreThan150000,
-    [STEP.CONTACT]:
-      fieldValid[FieldValidation.FIRST_NAME] &&
-      fieldValid[FieldValidation.LAST_NAME] &&
-      fieldValid[FieldValidation.PHONE] &&
-      detailsChecked,
+    [STEP.CONTACT]: fieldValid[FieldValidation.FIRST_NAME] && fieldValid[FieldValidation.LAST_NAME] && detailsChecked,
     [STEP.REFUNDS]: refunds.every(refund => validateRefundWithoutDocs(refund)) && payoutDone,
     [STEP.ADDRESS]:
       !!selectedAddress ||

@@ -47,8 +47,9 @@ export const getInitStepFromServerData = (record: DBData) => {
     [STEP.CONTACT]:
       record.firstName?.length > 1 &&
       record.lastName?.length > 1 &&
-      record.phone?.length === 11 &&
-      record.phone?.startsWith('07') &&
+      // disable phone number check
+      // record.phone?.length === 11 &&
+      // record.phone?.startsWith('07') &&
       !!record.email &&
       validateEmail(record.email),
     [STEP.REFUNDS]:
