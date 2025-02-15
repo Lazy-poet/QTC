@@ -45,7 +45,8 @@ const USER_DETAILS = (details: UserData) => {
           insurance
         ) : (
           <div className="inline-flex items-center gap-2 font-medium text-red-600 dark:text-red-500">
-            <AlertCircle className="h-4 w-4 text-red-600 dark:text-red-500" /> NIN missing
+            <AlertCircle className="h-4 w-4 text-red-600 dark:text-red-500" />{' '}
+            {insurance ? 'Invalid NIN' : 'NIN missing'}
           </div>
         ),
       error: !insurance,

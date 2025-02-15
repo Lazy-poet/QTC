@@ -980,6 +980,8 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
     document.getElementById('btnNext')?.blur()
     if (proceed) {
       let nextStep = editingSummary ? STEP.SUMMARY : getNextStep()
+      //proceed on insurance page
+      step === nextStep && nextStep === STEP.INSURANCE && nextStep++
       setStep(nextStep)
     } else {
       scrollToIncompleteSection()
