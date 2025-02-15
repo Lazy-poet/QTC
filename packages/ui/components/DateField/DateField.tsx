@@ -86,12 +86,8 @@ const DatePicker = ({
               error={!firstEvents.day && !inputFocused.day && !value?.day}
               success={!inputFocused.day && !!value?.day}
               options={dates.map(date => ({ label: date, value: date }))}
+              defaultOption="Select day"
             />
-            {!value?.day && !firstEvents?.day && !inputFocused?.day ? (
-              <InputHelper text="Select day" error />
-            ) : (
-              <InputHelper text="Day" />
-            )}
           </div>
           <div>
             <Select
@@ -106,12 +102,8 @@ const DatePicker = ({
               error={!firstEvents.month && !inputFocused.month && !value?.month}
               success={!inputFocused.month && !!value?.month}
               options={Months.map((month, index) => ({ label: month, value: ('0' + (index + 1)).slice(-2) }))}
+              defaultOption="Select month"
             />
-            {!value?.month && !firstEvents?.month && !inputFocused?.month ? (
-              <InputHelper text="Select month" error />
-            ) : (
-              <InputHelper text="Month" />
-            )}
           </div>
         </div>
         <div>
@@ -127,12 +119,8 @@ const DatePicker = ({
             error={!firstEvents.year && !inputFocused.year && !valid_year}
             success={!inputFocused.year && valid_year}
             options={years.map(year => ({ label: year, value: year }))}
+            defaultOption="Select year"
           />
-          {!value?.year && !firstEvents?.year && !inputFocused?.year ? (
-            <InputHelper text="Select year" error />
-          ) : (
-            <InputHelper text="Year" />
-          )}
         </div>
       </div>
     </>

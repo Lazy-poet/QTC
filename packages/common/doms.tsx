@@ -108,12 +108,7 @@ export const getSubtitle = (step: STEP, onClick: any, user?: UserData) => {
         </span>
       )
     case STEP.DOB:
-      return (
-        <>
-          <span className="sm:hidden ">Please enter your date of birth </span>
-          <span className="hidden sm:block">Please select your date of birth </span>
-        </>
-      )
+      return <></>
     case STEP.AUTH:
       return <>To continue with your claim, please sign in to your account</>
     case STEP.ADDRESS:
