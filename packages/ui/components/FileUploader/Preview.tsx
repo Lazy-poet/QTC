@@ -28,7 +28,7 @@ const Preview = (props: Props) => {
           </div>
         </div>
       ) : (
-        <span className={`absolute bottom-0 right-0 h-fit w-fit translate-x-1/2 translate-y-1/2`}>
+        <span className={`absolute top-0 right-0 h-fit w-fit translate-x-1/2 -translate-y-1/2`}>
           <DeleteIcon onClick={() => props.onDelete(props.url)} />
         </span>
       )}
