@@ -273,6 +273,7 @@ const Address = ({ offscreen = false }: { offscreen?: boolean }) => {
                     or{' '}
                     <LinkText
                       text={'enter your address manually instead'}
+                      asTrigger
                       onClick={() => {
                         setUseManualAddr(true)
                         setFirstEvents(prev => ({ ...prev, postCode: true }))
@@ -468,6 +469,7 @@ const ManualAddress = ({ cleanup, offscreen }: { cleanup: () => void; offscreen:
           <span className={'text-base'}>
             <LinkText
               text={' Try the lookup again'}
+              asTrigger
               onClick={() => {
                 cleanup()
                 setUseManualAddr(false)
