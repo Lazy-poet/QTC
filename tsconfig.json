@@ -1,3 +1,6 @@
 {
-  "extends": "@qtc-repo/tsconfig/base"
+  "extends": "@qtc-repo/tsconfig/base",
+  "exclude": [
+    "node_modules"
+  ]
 }

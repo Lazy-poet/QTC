@@ -1,9 +1,8 @@
 /** @type {import('tailwindcss').Config} */
-const baseConfig = require('@qtc-repo/tailwind-config/base')
-module.exports = {
+import baseConfig from '@qtc-repo/tailwind-config/base'
+export default {
   presets: [baseConfig],
   content: [
-    './pages/**/*.{ts,tsx}',
     './components/**/*.{ts,tsx,mdx}',
     './app/**/*.{ts,tsx,mdx}',
     './libs/**/*.{ts,tsx}',

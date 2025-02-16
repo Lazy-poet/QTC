@@ -3,6 +3,23 @@
   "compilerOptions": {
     "baseUrl": "."
   },
-  "include": [".", ".eslintrc.js", "../../next-env.d.ts", "../../**/*.ts", "../../**/*.tsx", "../../babelconfig"],
-  "exclude": ["node_modules", ".next", ".turbo", "coverage", "dist", "compiled", "build", "build-storybook"]
+  "include": [
+    ".",
+    ".eslintrc.js",
+    "../../next-env.d.ts",
+    "../../**/*.ts",
+    "../../**/*.tsx",
+    "../../babelconfig",
+    "../../apps/qtc-new/next.config.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    ".next",
+    ".turbo",
+    "coverage",
+    "dist",
+    "compiled",
+    "build",
+    "build-storybook"
+  ]
 }

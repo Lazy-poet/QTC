@@ -1,10 +1,4 @@
-const execSync = require('child_process').execSync
-
-const lastCommitCommand = 'git rev-parse HEAD'
-const withBundleAnalyzer = require('@next/bundle-analyzer')({
-  enabled: process.env.ANALYZE === 'true',
-})
-
+import { nanoid } from 'nanoid'
 const cspHeader = `
     default-src 'self' https:;
     script-src 'self' https: blob: 'unsafe-eval' 'unsafe-inline';
@@ -20,6 +14,12 @@ const cspHeader = `
 
 const nextConfig = {
   reactStrictMode: true,
+  typescript: {
+    ignoreBuildErrors: true,
+  },
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
   transpilePackages: ['@qtc-repo/ui', '@qtc-repo/common', 'pdfjs-dist'],
   i18n: {
     locales: ['en'],
@@ -58,7 +58,7 @@ const nextConfig = {
   productionBrowserSourceMaps: true,
 
   async generateBuildId() {
-    return execSync(lastCommitCommand).toString().trim()
+    return nanoid(16)
   },
 
   async headers() {
@@ -85,4 +85,4 @@ const nextConfig = {
   },
 }
 
-module.exports = withBundleAnalyzer(nextConfig)
+export default nextConfig

@@ -1,6 +1,6 @@
-const baseConfig = require('@qtc-repo/tailwind-config/base')
+import baseConfig from '@qtc-repo/tailwind-config/base'
 
-module.exports = {
+export default {
   ...baseConfig,
   content: ['./**/*.{ts,tsx,mdx}', './node_modules/flowbite-react/**/*.js'],
 }

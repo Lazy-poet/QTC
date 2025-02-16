@@ -4,7 +4,7 @@ import { ChangeEvent, useState } from 'react'
 import TextInput from '@qtc-repo/ui/components/TextInput/TextInput'
 import { formatInsurance } from '@qtc-repo/common/utils'
 
-const isNino = require('is-national-insurance-number')
+import isNino from 'is-national-insurance-number'
 
 const Insurance = () => {
   const { setStepValid, step, userData, firstEvents, handleFormChange } = useSystemValues()

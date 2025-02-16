@@ -2,12 +2,13 @@
   "name": "@qtc-repo/ui",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "test": "jest --verbose",
     "test:watch": "jest --verbose --watch",
     "test:coverage": "jest --coverage --verbose",
-    "lint": "npx eslint --ext .jsx,.js,.ts,.tsx ./",
-    "lint:fix": "next lint --fix",
+    "lint": "npx eslint ./",
+    "lint:fix": "npx eslint ./ --fix",
     "format": "prettier --check \"**/*.{js,jsx,ts,tsx}\"",
     "format:fix": "prettier --write --list-different \"**/*.{js,jsx,ts,tsx}\" "
   },

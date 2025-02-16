@@ -2,9 +2,10 @@
   "name": "qtc-new",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "rm -rf .next && next build",
     "start": "next start",
     "lint": "next lint",
     "lint:fix": "next lint --fix",
@@ -30,8 +31,6 @@
     "clsx": "^2.1.1",
     "core-js": "^3.30.0",
     "dayjs": "^1.11.10",
-    "eslint": "8.29.0",
-    "eslint-config-next": "^12.0.4",
     "ip": "^1.1.8",
     "is-national-insurance-number": "^1.0.0",
     "lucide-react": "^0.379.0",
@@ -53,7 +52,9 @@
   },
   "devDependencies": {
     "@next/bundle-analyzer": "^14.1.4",
-    "@types/ip": "^1.1.0"
+    "@next/eslint-plugin-next": "^15.1.6",
+    "@types/ip": "^1.1.0",
+    "eslint": "^9.20.0"
   },
   "packageManager": "yarn@1.22.19"
 }

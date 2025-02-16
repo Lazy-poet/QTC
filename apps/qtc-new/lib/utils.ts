@@ -1,6 +1,7 @@
 import { DBData, Earnings, EmploymentStatus, REFUNDS, STEP } from '@qtc-repo/common/constants'
 import { parseDataAsArray, validateEmail, validateRefund, validateRefundWithoutDocs } from '@qtc-repo/common/utils'
 import getConfig from 'next/config'
+import nextConfig from '../next.config'
 
 const isNino = require('is-national-insurance-number')
 
@@ -106,9 +107,9 @@ export const RealtimeApiProxy = {
 export function getSiteConfig() {
   if (typeof window === 'undefined') {
     // Server-side
-    return require('../next.config.js').publicRuntimeConfig.site
+    return nextConfig?.publicRuntimeConfig?.site
   } else {
     // Client-side
-    return getConfig().publicRuntimeConfig.site
+    return getConfig()?.publicRuntimeConfig?.site
   }
 }

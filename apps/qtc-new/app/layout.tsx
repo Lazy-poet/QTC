@@ -7,7 +7,6 @@ import ProvidersWrapper from './components/Wrappers/ProvidersWrapper'
 import { Suspense } from 'react'
 import BackdropSpinner from './components/BackdropSpinner'
 import { ClerkProvider } from '@clerk/nextjs'
-
 function generateSiteMetadata(pathname: string): Metadata {
   const siteConfig = getSiteConfig()
 

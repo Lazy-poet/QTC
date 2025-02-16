@@ -2,10 +2,11 @@
   "name": "@qtc-repo/common",
   "version": "1.0.0",
   "description": "",
+  "type": "module",
   "scripts": {
     "format": "prettier --check \"**/*.{js,jsx,ts,tsx}\"",
     "format:fix": "prettier --write --list-different \"**/*.{js,jsx,ts,tsx}\" ",
-    "lint": "npx eslint --ext .jsx,.js,.ts,.tsx ./"
+    "lint": "npx eslint  \"**/*.{js,jsx,ts,tsx}\" ./"
   },
   "exports": {
     "./*": "./*"
