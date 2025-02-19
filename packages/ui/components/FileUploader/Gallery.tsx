@@ -64,7 +64,7 @@ const Gallery = ({ files, handleUploads, onFileDelete, error, id }: Props) => {
               id={nonEmptyUploaderId}
               handleUpload={handleUpload}
               showUploadModal={() => setShowUploadModal(true)}
-              label="Click to upload more files"
+              label="Click to upload more"
             />
           </div>
           {files.map(file => (
@@ -95,6 +95,7 @@ const Gallery = ({ files, handleUploads, onFileDelete, error, id }: Props) => {
               handleUpload={handleUpload}
               showUploadModal={() => setShowUploadModal(true)}
               showGuide
+              label="Click to upload your offer letter"
               error={error}
             />
           </div>

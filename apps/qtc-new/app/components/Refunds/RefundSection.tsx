@@ -84,7 +84,6 @@ const RefundSection = ({ refund, index }: { refund: REFUNDS[number]; index: numb
     setRefunds(refunds.filter((r, idx) => refund.id !== r.id))
     toast.dismiss(`${refund.id}-refund-lender-toast`)
     toast.dismiss(`${refund.id}-refund-tax-toast`)
-    toast.dismiss(`${refund.id}-refund-amount-toast`)
     toast.dismiss(`${refund.id}-refund-year-toast`)
     toast.dismiss(`${lender}-refund-documents-toast`)
   }
@@ -93,10 +92,7 @@ const RefundSection = ({ refund, index }: { refund: REFUNDS[number]; index: numb
     return refunds
   }
 
-  const handleChange = (
-    field: 'lender' | 'year' | 'amount' | 'tax_deduction' | 'documents',
-    value: string | string[]
-  ) => {
+  const handleChange = (field: 'lender' | 'year' | 'tax_deduction' | 'documents', value: string | string[]) => {
     setRefunds(prev =>
       sortRefunds(
         prev.map((lendr, idx) =>
@@ -161,71 +157,43 @@ const RefundSection = ({ refund, index }: { refund: REFUNDS[number]; index: numb
         }))}
         defaultOption="Select year..."
       />
-      <div className={`grid w-full grid-cols-1 flex-col gap-5 sm:grid-cols-4 sm:flex-row`}>
-        <div className="sm:col-span-2">
-          <CustomCurrencyField
-            name={`${refund.id}-amount`}
-            id={`${refund.id}-amount`}
-            value={refund?.amount + '' || ''}
-            label=""
-            currencySymbol="￡"
-            placeholder={'Total amount received'}
-            onChange={(e: ChangeEvent<HTMLInputElement>) => {
-              handleChange('amount', e.target.value)
-            }}
-            success={!!refund?.amount && Number(refund.amount.replace(/,/g, '')) > 0}
-            error={!(!!refund?.amount && Number(refund.amount.replace(/,/g, '')) > 0) && !refund?.firstEvent?.amount}
-            helper={
-              !refund?.firstEvent?.amount && !refund?.amount ? (
-                <InputHelper text="Please enter the total PPI refund amount." error />
-              ) : null
-            }
-          />
-        </div>
 
-        <div className="sm:col-span-2">
-          <CustomCurrencyField
-            name={`${refund.id}-tax`}
-            id={`${refund.id}-tax`}
-            value={refund?.tax_deduction + '' || ''}
-            label=""
-            placeholder={'Tax deduction'}
-            currencySymbol="￡"
-            onChange={(e: ChangeEvent<HTMLInputElement>) => handleChange('tax_deduction', e.target.value)}
-            success={!!refund?.tax_deduction && Number(refund.tax_deduction.replace(/,/g, '')) > 0}
-            error={
-              !(!!refund?.tax_deduction && Number(refund.tax_deduction.replace(/,/g, '')) > 0) &&
-              !refund?.firstEvent?.tax_deduction
-            }
-            helper={
-              <>
-                {!(refund?.firstEvent?.tax_deduction || refund?.tax_deduction) && (
-                  <InputHelper error={!refund?.firstEvent?.tax_deduction && !refund?.tax_deduction}>
-                    <span>
-                      Please enter the tax deduction amount. <TaxDeductionModal />
-                    </span>
-                  </InputHelper>
-                )}
-                <InputHelper noIcon={!refund?.firstEvent?.tax_deduction && !refund?.tax_deduction}>
-                  {(refund?.firstEvent?.tax_deduction || refund?.tax_deduction) && (
-                    <span className=" whitespace-pre-line ">
-                      We have estimated the amount of tax deducted based on average values. If this amount is incorrect,
-                      you can click to update and enter manually. <TaxDeductionModal />
-                    </span>
-                  )}
+      <div className="sm:col-span-2">
+        <CustomCurrencyField
+          name={`${refund.id}-tax`}
+          id={`${refund.id}-tax`}
+          value={refund?.tax_deduction + '' || ''}
+          label=""
+          placeholder={'Tax deduction'}
+          currencySymbol="￡"
+          onChange={(e: ChangeEvent<HTMLInputElement>) => handleChange('tax_deduction', e.target.value)}
+          success={!!refund?.tax_deduction && Number(refund.tax_deduction.replace(/,/g, '')) > 0}
+          error={
+            !(!!refund?.tax_deduction && Number(refund.tax_deduction.replace(/,/g, '')) > 0) &&
+            !refund?.firstEvent?.tax_deduction
+          }
+          helper={
+            <>
+              {!(refund?.firstEvent?.tax_deduction || refund?.tax_deduction) && (
+                <InputHelper error={!refund?.firstEvent?.tax_deduction && !refund?.tax_deduction}>
+                  <span>
+                    Please enter the tax deduction amount. <TaxDeductionModal />
+                  </span>
                 </InputHelper>
-              </>
-            }
-          />
-        </div>
+              )}
+              <InputHelper noIcon={!refund?.firstEvent?.tax_deduction && !refund?.tax_deduction}>
+                {(refund?.firstEvent?.tax_deduction || refund?.tax_deduction) && (
+                  <span className=" whitespace-pre-line ">
+                    <TaxDeductionModal />
+                  </span>
+                )}
+              </InputHelper>
+            </>
+          }
+        />
       </div>
 
       <div className={`w-full`}>
-        <p
-          className={`mb-2 inline-block text-lg font-bold ${!refund?.firstEvent?.documents && !refund.documents?.length ? 'text-red-600 dark:text-red-500' : 'text-gray-900 dark:text-white'}`}
-        >
-          Upload Offer Letter(s)
-        </p>
         <Gallery
           files={files}
           handleUploads={handleUploads}

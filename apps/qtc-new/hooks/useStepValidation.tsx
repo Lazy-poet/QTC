@@ -8,25 +8,15 @@ import { toast } from 'sonner'
 const isNino = require('is-national-insurance-number')
 
 const useStepValidation = () => {
-  const {
-    setStepValid,
-    setFieldValid,
-    userData,
-    detailsChecked,
-    fieldValid,
-    refunds,
-    payoutDone,
-    selectedAddress,
-    useManualAddr,
-    manualAddr,
-  } = useSystemValues()
+  const { setStepValid, setFieldValid, userData, fieldValid, refunds, selectedAddress, useManualAddr, manualAddr } =
+    useSystemValues()
   const postCode = useManualAddr ? manualAddr.postCode : userData.postCode
 
   const should_proceed = {
     [STEP.EMPLOYMENT_STATUS]: !!userData.employment_status,
     [STEP.EARNINGS]: !!userData.earnings?.length && userData.earnings !== Earnings.MoreThan150000,
-    [STEP.CONTACT]: fieldValid[FieldValidation.FIRST_NAME] && fieldValid[FieldValidation.LAST_NAME] && detailsChecked,
-    [STEP.REFUNDS]: refunds.every(refund => validateRefundWithoutDocs(refund)) && payoutDone,
+    [STEP.CONTACT]: fieldValid[FieldValidation.FIRST_NAME] && fieldValid[FieldValidation.LAST_NAME],
+    [STEP.REFUNDS]: refunds.every(refund => validateRefundWithoutDocs(refund)),
     [STEP.ADDRESS]:
       !!selectedAddress ||
       (!!postCode &&
@@ -93,12 +83,6 @@ const useStepValidation = () => {
     }))
     //eslint-disable-next-line
   }, [should_proceed[STEP.REFUNDS]])
-  useEffect(() => {
-    if (payoutDone) {
-      toast.dismiss(`payout-done-toast`)
-    }
-    localStorage.setItem('payout_done', JSON.stringify(payoutDone))
-  }, [payoutDone])
 
   return { handleDOBFieldError }
 }

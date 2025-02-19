@@ -28,7 +28,6 @@ export type FirstEvents = {
 } & { [key in keyof ManualAddr]: boolean } & {
   lendersData: boolean
   otherLender: boolean
-  amount: boolean
   refunds: boolean
   signatureTermsChecked: boolean
   summary: boolean
@@ -38,7 +37,6 @@ export type FirstEvents = {
 export type REFUNDS = {
   lender: string
   year: string
-  amount: string
   tax_deduction: string
   id: string
   documents?: string[]
@@ -111,7 +109,7 @@ export enum ToastError {
   SELECTED_ADDRESS = 'selected-address-toast',
   ADDRESS_LINE_1 = 'address-line-1-toast',
   TOWN = 'town-toast',
-  DETAILS_CONFIRMATION = 'details-confirmation-toast',
+  PRIVACY_CONSENT = 'privacy-consent-toast',
   SUMMARY_TERMS = 'summary-terms-toast',
   LENDER = 'lender-toast',
   FIRST_NAME = 'first-name-toast',
@@ -182,12 +180,10 @@ export type DBData = {
   refunds_summary: {
     [x: string]: {
       year: string
-      amount: number
     }
   }
   refunds_breakdown: REFUNDS
   email_verified: boolean
-  payoutDone: boolean
   summaryConfirmed: boolean
 }
 

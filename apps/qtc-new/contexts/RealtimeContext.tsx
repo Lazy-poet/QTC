@@ -43,7 +43,7 @@ export const RealtimeContext = createContext<RealtimeContextType | undefined>(un
 
 export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
   const clientId = useRef(nanoid(7))
-  const { setRefunds, setPayoutDone, refunds, pageProps, userEmail, setSummaryConfirmed } = useSystemValues()
+  const { setRefunds, refunds, pageProps, userEmail, setSummaryConfirmed } = useSystemValues()
   const [isEmitting, setIsEmitting] = useState(false)
   const refundsRef = useRef(refunds)
   const [channel, setChannel] = useState<RealtimeChannel | null>(null)
@@ -99,9 +99,6 @@ export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
               if (!isEqual(normalizedData, normalizedRefunds)) {
                 setRefunds([...normalizedData])
               }
-            } else if (payload.dataType === RealtimeDataType.REFUNDS_CHECKBOX) {
-              setPayoutDone(payload.data === true)
-              setIsEmitting(false)
             } else if (payload.dataType === RealtimeDataType.SUMMARY_CHECKBOX) {
               setSummaryConfirmed(true)
               setIsEmitting(false)
@@ -166,7 +163,6 @@ export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
   const normalizeRefundsAmount = (refunds: REFUNDS = []) =>
     refunds.map(refund => ({
       ...refund,
-      amount: refund.amount ? normalizeAmount(refund.amount) : refund.amount,
       tax_deduction: refund.tax_deduction ? normalizeAmount(refund.tax_deduction) : refund.tax_deduction,
     }))
   return (

@@ -86,7 +86,6 @@ const Summary = () => {
     setRefunds,
     firstEvents,
     setSummaryConfirmed,
-    setPayoutDone,
   } = useSystemValues()
 
   const scrollToRefundSection = (id: string) => {
@@ -163,19 +162,16 @@ const Summary = () => {
                     {
                       lender: '',
                       year: '',
-                      amount: '',
                       tax_deduction: '',
                       id: newId,
                       firstEvent: {
                         year: true,
-                        amount: true,
                         tax_deduction: true,
                         lender: true,
                         documents: true,
                       },
                     },
                   ])
-                  setPayoutDone(false)
                   setTimeout(() => {
                     scrollToRefundSection(newId)
                   }, 200)
@@ -202,18 +198,15 @@ const Summary = () => {
               onAdd={() => {
                 setEditingSummary(true)
                 setStep(STEP.REFUNDS)
-                setPayoutDone(false)
                 setRefunds(r => [
                   ...r,
                   {
                     lender: '',
                     year: '',
-                    amount: '',
                     tax_deduction: '',
                     id: nanoid(12),
                     firstEvent: {
                       year: true,
-                      amount: true,
                       tax_deduction: true,
                       lender: true,
                       documents: true,

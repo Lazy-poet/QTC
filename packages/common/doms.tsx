@@ -12,7 +12,7 @@ export const getTitle = (step: STEP, name?: string) => {
     case STEP.EMPLOYMENT_STATUS:
       return 'Your employment status'
     case STEP.REFUNDS:
-      return 'Your PPI refund(s)'
+      return 'Your tax refund'
     case STEP.CONTACT:
       return `Your Details`
     case STEP.DOB:
@@ -100,7 +100,7 @@ export const getSubtitle = (step: STEP, onClick: any, user?: UserData) => {
     case STEP.EMPLOYMENT_STATUS:
       return 'Tell us about your employment status when you received your PPI refund(s)'
     case STEP.REFUNDS:
-      return 'Select the year for each refund, then enter the total amount and tax deducted'
+      return 'Please provide the following details to process your tax refund from your PPI payout'
     case STEP.CONTACT:
       return (
         <span>

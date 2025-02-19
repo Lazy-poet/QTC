@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { useSystemValues } from '@/contexts/ValueContext'
 import { toast } from 'sonner'
 import AddMore from '@qtc-repo/ui/components/AddMore/AddMore'
-import dynamic from 'next/dynamic'
 import { nanoid } from 'nanoid'
 import RefundSection from '../Refunds/RefundSection'
 import { normalizeAmount } from '@qtc-repo/common/utils'
@@ -12,11 +11,10 @@ import NotWorkingModal from '@qtc-repo/ui/components/FileUploader/NotWorkingModa
 import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
 import { useClaimLogicContext } from '@/contexts/ClaimLogicContext'
 import QrCode from '@qtc-repo/ui/components/QrCode/QrCode'
-const Checkbox = dynamic(() => import('@qtc-repo/ui/components/Checkbox/Checkbox'))
+import Divider from '@qtc-repo/ui/components/Divider/Divider'
 
 const Refunds = () => {
-  const { refunds, setRefunds, payoutDone, setPayoutDone, firstEvents, lendersOptions, setLendersOptions } =
-    useSystemValues()
+  const { refunds, setRefunds, lendersOptions, setLendersOptions } = useSystemValues()
   const { QRLink } = useClaimLogicContext()
 
   useDeepCompareEffect(() => {
@@ -34,14 +32,13 @@ const Refunds = () => {
         {
           lender: '',
           year: '',
-          amount: '',
           tax_deduction: '',
           id: nanoid(12),
           firstEvent: {
             year: true,
-            amount: true,
             tax_deduction: true,
             lender: true,
+            documents: true,
           },
         },
       ])
@@ -56,9 +53,6 @@ const Refunds = () => {
       }
       if (+normalizeAmount(refund?.tax_deduction) > 0) {
         toast.dismiss(`${refund.id}-refund-tax-toast`)
-      }
-      if (+normalizeAmount(refund?.amount) > 0) {
-        toast.dismiss(`${refund.id}-refund-amount-toast`)
       }
       if (refund?.year && REFUND_YEARS.includes(refund.year)) {
         toast.dismiss(`${refund.id}-refund-year-toast`)
@@ -76,44 +70,14 @@ const Refunds = () => {
         <div key={refund.id} className={'flex flex-col gap-5'}>
           <RefundSection refund={refund} index={index} />
 
-          <div className={'my-5 border-b-2 border-dashed border-gray-200 dark:border-gray-700'} />
+          {index !== refunds.length - 1 ? (
+            <div className={'my-5 border-b-2 border-dashed border-gray-200 dark:border-gray-700'} />
+          ) : (
+            <Divider>or</Divider>
+          )}
         </div>
       ))}
-      <div className={'w-fit'}>
-        <AddMore
-          label={<>Add another</>}
-          onClick={() => {
-            setPayoutDone(false)
-            setRefunds(r => [
-              ...r,
-              {
-                lender: '',
-                year: '',
-                amount: '',
-                tax_deduction: '',
-                id: nanoid(12),
-                firstEvent: {
-                  year: true,
-                  amount: true,
-                  tax_deduction: true,
-                  lender: true,
-                  documents: true,
-                },
-              },
-            ])
-          }}
-        />
-      </div>
-      <Checkbox
-        id={`payout-done`}
-        error={!firstEvents.refunds && !payoutDone}
-        checked={payoutDone}
-        onChange={checked => {
-          setPayoutDone(checked)
-        }}
-        label={<span className="text-base">I did not receive another refund</span>}
-      />
-      <div className="mt-5 hidden flex-col gap-6 lg:flex ">
+      <div className="hidden flex-col gap-6 lg:flex ">
         <div className="flex flex-col rounded-lg border border-gray-200 bg-gray-50 p-5 shadow dark:border-gray-700 dark:bg-gray-700">
           <span className="mb-3 block text-base text-green-500 sm:text-lg">
             <span className="mr-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-green-600 p-1">
@@ -151,6 +115,28 @@ const Refunds = () => {
             <QrCode value={QRLink} />
           </div>
         </div>
+      </div>
+      <div className={'w-fit'}>
+        <AddMore
+          label={<>Add another</>}
+          onClick={() => {
+            setRefunds(r => [
+              ...r,
+              {
+                lender: '',
+                year: '',
+                tax_deduction: '',
+                id: nanoid(12),
+                firstEvent: {
+                  year: true,
+                  tax_deduction: true,
+                  lender: true,
+                  documents: true,
+                },
+              },
+            ])
+          }}
+        />
       </div>
     </div>
   )

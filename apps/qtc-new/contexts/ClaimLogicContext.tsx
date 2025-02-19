@@ -49,6 +49,7 @@ import { useUser } from '@clerk/nextjs'
 import { debounce } from 'lodash'
 import { useServerProps } from './ServerPropsContext'
 import { FileService } from '../lib/FileService'
+import { nanoid } from 'nanoid'
 
 const deviceType = isMobile ? 'mobile' : isTablet ? 'tablet' : 'desktop'
 
@@ -87,15 +88,12 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
     setStep,
     getNextStep,
     setRefunds,
-    setPayoutDone,
-    setDetailsChecked,
     stepValid,
     setStepValid,
     setSummaryConfirmed,
     setShowBackdrop,
     refunds,
     linkCode,
-    payoutDone,
     editingSummary,
     setEditingSummary,
     userData,
@@ -109,7 +107,6 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
     brand,
     userEmail,
     dbData,
-    detailsChecked,
     fieldValid,
     emailValidation,
     setEmailValidation,
@@ -195,9 +192,6 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
       } as DBData & { signatureData: string }
       user_data = await getPrevData(updatedData)
       const newStep = getInitStepFromServerData(updatedData)
-      if (newStep > STEP.CONTACT) {
-        setDetailsChecked(true)
-      }
       if (pageProps.syncStorage) {
         setStep(newStep)
         void upsertDetails(updatedData)
@@ -270,13 +264,6 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
             setRefunds(data)
           }
         }
-        const payoutDone = localStorage.getItem('payout_done')
-        if (payoutDone) {
-          const data = JSON.parse(payoutDone) as string
-          setPayoutDone(data === 'true')
-        }
-        const checked = localStorage.getItem('details_checked')
-        setDetailsChecked(checked === 'true')
         const confirmed = localStorage.getItem('summary_confirmed')
         setSummaryConfirmed(confirmed === 'true')
       }
@@ -286,7 +273,6 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
         setDbData(_ => ({ ...data }))
         setUserEmail(data.email)
         setUserPhone(data.phone)
-        setDetailsChecked(true)
       }
       setDevice(`${mobileVendor} ${mobileModel} (${deviceType})`)
       try {
@@ -345,26 +331,6 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
       void upsertDetails({ email: userEmail, refunds_breakdown: refunds })
     }
   }, [refunds, user, isLoaded, supabaseClient])
-
-  useEffect(() => {
-    if (!user || !userEmail || init) return
-
-    const debouncedSendData = debounce(() => {
-      sendData(RealtimeDataType.REFUNDS_CHECKBOX, payoutDone)
-    }, 500)
-
-    const debouncedUpsertDetails = debounce(async () => {
-      await upsertDetails({ payoutDone, email: userEmail })
-    }, 500)
-
-    debouncedSendData()
-    debouncedUpsertDetails()
-
-    return () => {
-      debouncedSendData.cancel()
-      debouncedUpsertDetails.cancel()
-    }
-  }, [payoutDone, userEmail, user])
 
   useEffect(() => {
     if (!userEmail || init) return
@@ -455,9 +421,6 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
     if (data?.refunds_breakdown) {
       const refunds = parseDataAsArray(data.refunds_breakdown)
       setRefunds(refunds)
-    }
-    if (data.payoutDone) {
-      setPayoutDone(data.payoutDone)
     }
     if (data.summaryConfirmed) {
       setSummaryConfirmed(data.summaryConfirmed)
@@ -572,9 +535,6 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
     setStepLoading(true)
     setNextBtnClicked(true)
     let refund_toast = (withDocs?: boolean) => {
-      if (!payoutDone) {
-        toast(ToastError.CUSTOM, `Please confirm you did not receive another payout`, `payout-done-toast`)
-      }
       for (let index = refunds.length - 1; index >= 0; index--) {
         const refund = refunds[index]
         const lender = refund.lender
@@ -592,13 +552,6 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
               ToastError.CUSTOM,
               `Please enter the tax deduction amount for "${lender}"`,
               `${refund.id}-refund-tax-toast`
-            )
-          }
-          if (!(+refund?.amount.replace(/,/g, '') > 0)) {
-            toast(
-              ToastError.CUSTOM,
-              `Please enter the total PPI amount you received from "${lender}"`,
-              `${refund.id}-refund-amount-toast`
             )
           }
           if (!refund.year || !REFUND_YEARS.includes(refund.year)) {
@@ -717,9 +670,6 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
           proceed = true
         } else {
           const field_toasts = () => {
-            if (!detailsChecked) {
-              toast(ToastError.DETAILS_CONFIRMATION)
-            }
             if (!fieldValid[FieldValidation.LAST_NAME]) {
               toast(ToastError.LAST_NAME)
             }
@@ -739,7 +689,6 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
             ...refund,
             firstEvent: {
               year: false,
-              amount: false,
               tax_deduction: false,
             },
           }))
@@ -747,11 +696,14 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
         if (stepValid[STEP.REFUNDS]) {
           localStorage.setItem('refunds_data', JSON.stringify(refunds))
           if (hasObjectValueChanged(refunds, dbData.refunds_breakdown || {})) {
+            const refunds_breakdown = refunds.map(({ firstEvent, id: ID, ...others }) => {
+              const id = ID || nanoid(12)
+              return { ...others, id }
+            })
             const { data, error } = await upsertDetails({
-              refunds_breakdown: refunds.map(({ firstEvent, ...others }) => ({ ...others })),
+              refunds_breakdown,
               brand: Brands[brand!],
               email: userData.email,
-              payoutDone: true,
             })
             if (data) {
               setDbData(data)
@@ -872,7 +824,6 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
         if (summaryConfirmed) {
           const refunds_summary = {} as {
             [year: string]: {
-              amount: string
               tax_deduction: string
               gross: string
               net: string
@@ -883,10 +834,8 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
           for (const refund of refunds) {
             const lender_year = refund.year
             const prev_data = refunds_summary[lender_year] || {
-              amount: 0,
               tax_deduction: 0,
             }
-            const amount = (+prev_data['amount'] + +normalizeAmount(refund.amount)).toFixed(2)
             const tax_deduction = (+prev_data['tax_deduction'] + +normalizeAmount(refund.tax_deduction)).toFixed(2)
             const gross = (+tax_deduction / 0.2).toFixed(2)
             const net = (+gross - +tax_deduction).toFixed(2)
@@ -904,7 +853,6 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
               pdf_url = pdfResp.data.url
             }
             refunds_summary[lender_year] = {
-              amount,
               tax_deduction,
               gross,
               net,

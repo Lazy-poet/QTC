@@ -23,7 +23,7 @@ const TaxDeductionModal = () => {
           have access to your ‘Offer Letter’, you must contact your bank or lender directly to request this information.
         </>
       }
-      trigger={<LinkText text={'Tell me more'} asTrigger />}
+      trigger={<LinkText text={"Don't know your tax deduction?"} asTrigger />}
     />
   )
 }

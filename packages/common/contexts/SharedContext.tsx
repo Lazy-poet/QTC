@@ -29,12 +29,11 @@ import React, {
 import { getElementTop as getTop, scrollToTop, validateRefund, validateRefundWithoutDocs } from '../utils'
 import useViewportSize from '../hooks/useViewportSize'
 import { useUser } from '@clerk/nextjs'
-import { useSearchParams, usePathname, useRouter } from 'next/navigation'
+import { useSearchParams } from 'next/navigation'
 import { debounce } from 'lodash'
+import { nanoid } from 'nanoid'
 
 const useValue = (props: PageProps) => {
-  const router = useRouter()
-
   const [checkedYears, setCheckedYears] = useState<string[]>([])
   const [claimValue, setClaimValue] = useState<number>(0)
   const [showPulse, setShowPulse] = useState<boolean>(false)
@@ -71,16 +70,13 @@ const useValue = (props: PageProps) => {
     {
       lender: '',
       year: '',
-      amount: '',
       tax_deduction: '',
-      id: '',
+      id: nanoid(12),
       firstEvent: {
         lender: true,
         year: true,
-        amount: true,
         tax_deduction: true,
         documents: true,
-        id: true,
       },
     },
   ])
@@ -108,7 +104,6 @@ const useValue = (props: PageProps) => {
     signatureData: '',
     earnings: '' as Earnings,
     insurance: '',
-    amount: '',
     email_verified: false,
     employment_status: '' as EmploymentStatus,
   } as UserData)
@@ -125,7 +120,6 @@ const useValue = (props: PageProps) => {
     earnings: true,
     signatureData: true,
     insurance: true,
-    amount: true,
     signatureTermsChecked: true,
     addressLine1: true,
     townOrCity: true,
@@ -142,7 +136,7 @@ const useValue = (props: PageProps) => {
     townOrCity: '',
     postCode: '',
   } as ManualAddr)
-  const [detailsChecked, setDetailsChecked] = useState(false)
+  const [privacyConsent, setPrivacyConsent] = useState(false)
   const [stepValid, setStepValid] = useState({} as Record<STEP, boolean>)
   const [fieldValid, setFieldValid] = useState({} as Record<FieldValidation, boolean>)
   const [useManualAddr, setUseManualAddr] = useState(false)
@@ -156,7 +150,6 @@ const useValue = (props: PageProps) => {
     tax_years: {},
   })
   const [editingSummary, setEditingSummary] = useState(false)
-  const [payoutDone, setPayoutDone] = useState(false)
   const [showBackdrop, setShowBackdrop] = useState(true)
   const [submittingClaims, setSubmittingClaims] = useState(false)
   const { user, isSignedIn } = useUser()
@@ -234,15 +227,9 @@ const useValue = (props: PageProps) => {
         }
         break
       case STEP.CONTACT:
-        const { firstName, lastName, email, phone, address, day, month, year } = userData
+        const { firstName, lastName } = userData
         if (!firstName || !lastName) {
-          if (brand === Brands.QTC) scrollToTop(getElementTop(SectionIds.NAME))
-          // } else if (!phone) {
-          //   scrollToTop(getElementTop(SectionIds.PHONE))
-        } else if (!address) {
-          scrollToTop(getElementTop(SectionIds.ADDRESS))
-        } else if (!detailsChecked) {
-          scrollToTop(getElementTop(SectionIds.CONTACT_CONFIRM))
+          scrollToTop(getElementTop(SectionIds.NAME))
         }
         break
       case STEP.SUMMARY:
@@ -406,8 +393,8 @@ const useValue = (props: PageProps) => {
     setSummaryConfirmed,
     brand,
     setBrand,
-    detailsChecked,
-    setDetailsChecked,
+    privacyConsent,
+    setPrivacyConsent,
     stepValid,
     setStepValid,
     fieldValid,
@@ -416,8 +403,6 @@ const useValue = (props: PageProps) => {
     setEditingSummary,
     tableMenuPosition,
     setTableMenuPosition,
-    payoutDone,
-    setPayoutDone,
     submittingClaims,
     setSubmittingClaims,
     showBackdrop,
@@ -509,8 +494,8 @@ export interface SharedValue {
   setSummaryConfirmed: Dispatch<SetStateAction<boolean>>
   setBrand: Dispatch<SetStateAction<Brands | null>>
   brand: Brands | null
-  setDetailsChecked: Dispatch<SetStateAction<boolean>>
-  detailsChecked: boolean
+  setPrivacyConsent: Dispatch<SetStateAction<boolean>>
+  privacyConsent: boolean
   stepValid: Record<STEP, boolean>
   setStepValid: Dispatch<SetStateAction<Record<STEP, boolean>>>
   fieldValid: Record<FieldValidation, boolean>
@@ -519,8 +504,6 @@ export interface SharedValue {
   setEditingSummary: Dispatch<SetStateAction<boolean>>
   tableMenuPosition: { x: number; y: number; show: boolean; id: string }
   setTableMenuPosition: Dispatch<SetStateAction<{ x: number; y: number; show: boolean; id: string }>>
-  payoutDone: boolean
-  setPayoutDone: Dispatch<SetStateAction<boolean>>
   showBackdrop: boolean
   setShowBackdrop: Dispatch<SetStateAction<boolean>>
   submittingClaims: boolean

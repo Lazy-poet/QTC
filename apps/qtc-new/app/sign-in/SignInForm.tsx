@@ -7,23 +7,29 @@ import TextInput from '@qtc-repo/ui/components/TextInput/TextInput'
 import Divider from '@qtc-repo/ui/components/Divider/Divider'
 import LinkText from '@qtc-repo/ui/components/LinkText/LinkText'
 import InputHelper from '@qtc-repo/ui/components/Form/InputHelper'
-import { cn, validateEmail } from '@qtc-repo/common/utils'
+import { cn, validateEmail, toast as customToast } from '@qtc-repo/common/utils'
 import { OAuthStrategy } from '@clerk/types'
 import Image from 'next/image'
-
+import { ToastError } from '@qtc-repo/common/constants'
+import PrivacyModal from 'app/components/Modals/PrivacyModal'
+import { useSystemValues } from '@/contexts/ValueContext'
+import { toast } from 'sonner'
+import Checkbox from '@qtc-repo/ui/components/Checkbox/Checkbox'
 export const SignInForm = () => {
   const { isLoaded: isSignInLoaded, signIn } = useSignIn()
   const { isLoaded: isSignUpLoaded, signUp, setActive } = useSignUp()
   const [emailAddress, setEmailAddress] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-  const [isSignUp, setIsSignUp] = useState(false)
+  const [isSignUp, setIsSignUp] = useState(true)
   const [showVerifyModal, setShowVerifyModal] = useState(false)
   const [resendCountdown, setResendCountdown] = useState<number>(0)
+  const [checkboxError, setCheckboxError] = useState(false)
   const [loadingProvider, setLoadingProvider] = useState<'oauth_google' | 'oauth_microsoft' | null>(null)
   const authMethod = isSignUp ? signUp : signIn
   const countdownRef = useRef<number>()
 
+  const { privacyConsent: checked, setPrivacyConsent: setChecked, step } = useSystemValues()
   const clearCountDown = () => {
     countdownRef.current && window.clearInterval(countdownRef.current)
   }
@@ -53,6 +59,11 @@ export const SignInForm = () => {
 
   const handleOAuthSignIn = async (provider: 'oauth_google' | 'oauth_microsoft') => {
     if (!isSignInLoaded || !isSignUpLoaded) return
+    if (!checked) {
+      setCheckboxError(true)
+      show_toast()
+      return
+    }
     try {
       setLoadingProvider(provider)
       setError('')
@@ -83,9 +94,16 @@ export const SignInForm = () => {
     }
   }
 
+  const show_toast = () => customToast(ToastError.PRIVACY_CONSENT)
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!isSignInLoaded || !isSignUpLoaded) return
+    if (!checked) {
+      setCheckboxError(true)
+      show_toast()
+      return
+    }
     try {
       const emailValid = validateEmail(emailAddress)
       if (!emailValid) {
@@ -209,7 +227,9 @@ export const SignInForm = () => {
                   name="signin-email"
                   type="email"
                   value={emailAddress}
-                  onChange={e => setEmailAddress(e.target.value)}
+                  onChange={e => {
+                    setEmailAddress(e.target.value)
+                  }}
                   onBlur={e => {
                     const errorText = 'Please enter a valid email address'
                     if (!validateEmail(e.target.value)) {
@@ -222,6 +242,28 @@ export const SignInForm = () => {
                   label=""
                   error={!!error}
                   helper={error && <InputHelper error text={error} />}
+                />
+              </div>
+              <div className="my-5 sm:col-span-2">
+                <Checkbox
+                  id="privacy-consent"
+                  error={checkboxError}
+                  checked={checked}
+                  onChange={chk => {
+                    setChecked(chk)
+                    if (chk) {
+                      setCheckboxError(false)
+                      toast.dismiss(ToastError.PRIVACY_CONSENT)
+                    }
+                  }}
+                  label={
+                    <>
+                      By clicking continue, you confirm that you have read and agree to the{' '}
+                      <span className="text-blue-600 underline dark:text-blue-500">
+                        <PrivacyModal />
+                      </span>
+                    </>
+                  }
                 />
               </div>
               <div className="space-y-2">

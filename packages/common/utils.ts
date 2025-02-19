@@ -52,7 +52,7 @@ export const excludeEmptyFields = (obj: Record<string, any>) => {
 }
 
 export const formatUserDetails = (details: Record<string, any>): Record<string, any> & { birthdate_str: string } => {
-  const { day, month, year, signatureData, amount, email_verified, ...others } = details
+  const { day, month, year, signatureData, email_verified, ...others } = details
   return {
     ...others,
     birthdate_str: day && month && year ? `${day}/${month}/${year}` : '',
@@ -132,9 +132,7 @@ export const getElementTop = (id: string) => {
 export const validateRefundWithoutDocs = (refund: REFUNDS[number]) => {
   if (!refund) return false
   return (
-    refund?.amount &&
     refund.tax_deduction &&
-    Number(refund.amount?.replace(/,/g, '')) > 0 &&
     Number(refund.tax_deduction?.replace(/,/g, '')) > 0 &&
     refund.year &&
     REFUND_YEARS.includes(refund.year)
@@ -159,7 +157,7 @@ export const toast = (
     case ToastError.LENDER:
       message = 'Please select at least one lender'
       break
-    case ToastError.DETAILS_CONFIRMATION:
+    case ToastError.PRIVACY_CONSENT:
       message = 'Please confirm that you have read and understood the Privacy Policy'
       break
     case ToastError.INSURANCE:

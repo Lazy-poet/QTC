@@ -45,17 +45,10 @@ export const getInitStepFromServerData = (record: DBData) => {
       (!!record.earnings?.length &&
         Object.values(Earnings).includes(record?.earnings as Earnings) &&
         record.earnings !== Earnings.MoreThan150000),
-    [STEP.CONTACT]:
-      record.firstName?.length > 1 &&
-      record.lastName?.length > 1 &&
-      // disable phone number check
-      // record.phone?.length === 11 &&
-      // record.phone?.startsWith('07') &&
-      !!record.email &&
-      validateEmail(record.email),
-    [STEP.REFUNDS]:
-      record.payoutDone &&
-      parseDataAsArray(record.refunds_breakdown)?.every((refund: REFUNDS[number]) => validateRefundWithoutDocs(refund)),
+    [STEP.CONTACT]: record.firstName?.length > 1 && record.lastName?.length > 1,
+    [STEP.REFUNDS]: parseDataAsArray(record.refunds_breakdown)?.every((refund: REFUNDS[number]) =>
+      validateRefundWithoutDocs(refund)
+    ),
     [STEP.ADDRESS]: !!record.address,
     [STEP.INSURANCE]: !!(record.insurance && isNino(record.insurance?.replace(/-/g, ''))),
     [STEP.SIGNATURE]: !!record.signatureUrl,

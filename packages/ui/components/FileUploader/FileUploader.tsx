@@ -39,7 +39,7 @@ const FileUploader = forwardRef<HTMLInputElement, Props>((props, ref) => {
       >
         <div
           className="flex items-center justify-center gap-2 p-4"
-          style={{ flexDirection: props.label ? 'column' : 'row' }}
+          style={{ flexDirection: props.showGuide ? 'row' : 'column' }}
         >
           <svg
             className="h-7 w-7 text-gray-500 dark:text-gray-400"
