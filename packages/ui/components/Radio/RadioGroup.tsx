@@ -47,9 +47,9 @@ const CustomRadioGroup = forwardRef((props: RadioGroupProps, ref: ForwardedRef<H
               disabled={option.disabled}
               className={cn(
                 '0 h-4 w-4',
-                props.error && 'border-red-500 text-red-500',
                 props.value === option.value && 'border-green-500 text-green-500',
-                props.value !== option.value && 'radio-hover'
+                props.value !== option.value && 'radio-hover',
+                props.error && 'border-red-500 text-red-500'
               )}
             />
             <span

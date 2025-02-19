@@ -17,15 +17,10 @@ export type UserData = {
   email_verified: boolean
 }
 
-export type ManualAddr = {
-  addressLine1: string
-  addressLine2?: string
-  townOrCity: string
-  postCode: string
-}
-export type FirstEvents = {
-  [key in keyof Omit<UserData, 'email_verified'>]: boolean
-} & { [key in keyof ManualAddr]: boolean } & {
+export type ManualAddr = { addressLine1: string; addressLine2?: string; townOrCity: string; postCode: string }
+export type FirstEvents = { [key in keyof Omit<UserData, 'email_verified'>]: boolean } & {
+  [key in keyof ManualAddr]: boolean
+} & {
   lendersData: boolean
   otherLender: boolean
   refunds: boolean
@@ -40,9 +35,7 @@ export type REFUNDS = {
   tax_deduction: string
   id: string
   documents?: string[]
-  firstEvent: {
-    [key: string]: boolean
-  }
+  firstEvent: { [key: string]: boolean }
 }[]
 
 export const REFUND_YEARS = [
@@ -52,16 +45,9 @@ export const REFUND_YEARS = [
   '6 April 2023 to 5 April 2024',
   '6 April 2024 to 5 April 2025',
 ]
-export type LendersData = {
-  selectedLenders: string[]
-  firstEvent: boolean
-}
+export type LendersData = { selectedLenders: string[]; firstEvent: boolean }
 
-export const font = Inter({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-inter',
-})
+export const font = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' })
 
 export enum TAX_TYPE {
   NONE,
@@ -90,10 +76,10 @@ export enum STEP {
   EMPLOYMENT_STATUS,
   EARNINGS,
   CONTACT,
+  ADDRESS,
   DOB,
   AUTH,
   REFUNDS,
-  ADDRESS,
   INSURANCE,
   SUMMARY,
   SIGNATURE,
@@ -177,11 +163,7 @@ export type DBData = {
   brand: Brands
   domain: string
   employment_status: EmploymentStatus
-  refunds_summary: {
-    [x: string]: {
-      year: string
-    }
-  }
+  refunds_summary: { [x: string]: { year: string } }
   refunds_breakdown: REFUNDS
   email_verified: boolean
   summaryConfirmed: boolean

@@ -99,15 +99,15 @@ export const SignInForm = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!isSignInLoaded || !isSignUpLoaded) return
-    if (!checked) {
-      setCheckboxError(true)
-      show_toast()
-      return
-    }
     try {
       const emailValid = validateEmail(emailAddress)
       if (!emailValid) {
         setError('Please enter a valid email address')
+        return
+      }
+      if (!checked) {
+        setCheckboxError(true)
+        show_toast()
         return
       }
       setLoading(true)
