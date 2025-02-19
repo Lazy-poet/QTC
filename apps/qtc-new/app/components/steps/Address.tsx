@@ -42,19 +42,8 @@ const Address = ({ offscreen = false }: { offscreen?: boolean }) => {
   const [postCodeFocus, setPostCodeFocus] = useState(false)
   const [fetchingAddresses, setFetchingAddresses] = useState(false)
   const manualAddrCleanup = () => {
-    setFirstEvents(prev => ({
-      ...prev,
-      addressLine1: true,
-      addressLine2: true,
-      townOrCity: true,
-      postCode: true,
-    }))
-    setManualAddr({
-      addressLine1: '',
-      addressLine2: '',
-      townOrCity: '',
-      postCode: '',
-    })
+    setFirstEvents(prev => ({ ...prev, addressLine1: true, addressLine2: true, townOrCity: true, postCode: true }))
+    setManualAddr({ addressLine1: '', addressLine2: '', townOrCity: '', postCode: '' })
     setUserData(prev => ({ ...prev, postCode: '', address: '' }))
     setShowPulse(false)
     currentAddressListPostCode!.current = ''
@@ -260,13 +249,12 @@ const Address = ({ offscreen = false }: { offscreen?: boolean }) => {
               error={!postCodeFocus && !firstEvents.postCode && !isValid(data.postCode || '')}
               success={!postCodeFocus && isValid(data.postCode || '')}
               showPulse={showPulse}
-              label={'Postcode'}
               value={isValid(data.postCode) ? (parse(data.postCode).postcode as string) : data.postCode}
               onChange={handleInputChange}
               onFocus={() => setPostCodeFocus(true)}
               onBlur={() => setPostCodeFocus(false)}
               loading={fetchingAddresses}
-              placeholder="e.g. CH5 3UZ"
+              placeholder="Enter postcode"
               helper={
                 <InputHelper noIcon>
                   <span className={'text-base font-medium'}>
@@ -369,15 +357,9 @@ const ManualAddress = ({ cleanup, offscreen }: { cleanup: () => void; offscreen:
         value = parse(value.trim()).postcode!
       }
     }
-    setManualAddr(prev => ({
-      ...prev,
-      [key]: value,
-    }))
+    setManualAddr(prev => ({ ...prev, [key]: value }))
 
-    setFirstEvents(prev => ({
-      ...prev,
-      [key]: false,
-    }))
+    setFirstEvents(prev => ({ ...prev, [key]: false }))
     if (offscreen) {
       setUseAutoComplete(true)
     }
@@ -400,7 +382,7 @@ const ManualAddress = ({ cleanup, offscreen }: { cleanup: () => void; offscreen:
         }`}
       >
         <TextInput
-          label={'Address line 1'}
+          placeholder={'Address line 1'}
           type="text"
           id={`${idPrefix}addressLine1`}
           name={`addressLine1`}
@@ -419,7 +401,7 @@ const ManualAddress = ({ cleanup, offscreen }: { cleanup: () => void; offscreen:
         }`}
       >
         <TextInput
-          label={'Address line 2'}
+          placeholder={'Address line 2'}
           id={`${idPrefix}addressLine2`}
           name={`addressLine2`}
           autoComplete="address-line2"
@@ -435,7 +417,7 @@ const ManualAddress = ({ cleanup, offscreen }: { cleanup: () => void; offscreen:
         }`}
       >
         <TextInput
-          label={'Town or city'}
+          placeholder={'Town or city'}
           id={`${idPrefix}townOrCity`}
           name={`townOrCity`}
           autoComplete="address-level2"
@@ -455,11 +437,10 @@ const ManualAddress = ({ cleanup, offscreen }: { cleanup: () => void; offscreen:
         }`}
       >
         <TextInput
-          label={'Postcode'}
+          placeholder={'Postcode'}
           id={`${idPrefix}postCode`}
           name={`postCode`}
           autoComplete="postal-code"
-          placeholder="e.g. CH5 3UZ"
           value={manualAddr.postCode}
           onChange={e => handleInputChange(e)}
           onFocus={handleInputFocus}
@@ -468,7 +449,7 @@ const ManualAddress = ({ cleanup, offscreen }: { cleanup: () => void; offscreen:
         <InputHelper noIcon>
           <span className={'text-base'}>
             <LinkText
-              text={' Try the lookup again'}
+              text={'Try the lookup again'}
               asTrigger
               onClick={() => {
                 cleanup()

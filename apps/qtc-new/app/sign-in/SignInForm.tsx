@@ -114,9 +114,7 @@ export const SignInForm = () => {
       setError('')
 
       if (isSignUp) {
-        await signUp.create({
-          emailAddress,
-        })
+        await signUp.create({ emailAddress })
         await signUp.prepareEmailAddressVerification({
           strategy: 'email_link',
           redirectUrl: `${window.location.origin}/claim`,
@@ -241,7 +239,13 @@ export const SignInForm = () => {
                   placeholder="Enter your email address"
                   label=""
                   error={!!error}
-                  helper={error && <InputHelper error text={error} />}
+                  helper={
+                    <InputHelper
+                      error={!!error}
+                      text={error || ' 🔒Your information is secure, and only used to for claim updates'}
+                      noIcon
+                    />
+                  }
                 />
               </div>
               <div className="my-5 sm:col-span-2">

@@ -37,11 +37,11 @@ const EarningsSection = () => {
         ref={earningsInputRef}
         id={SectionIds.EARNINGS}
         value={userData.earnings}
-        error={!firstEvents.earnings && !userData.earnings}
+        error={!firstEvents.earnings && (!userData.earnings || userData.earnings === Earnings.MoreThan150000)}
         label="How much do you earn?"
         helper={
           userData.earnings === Earnings.MoreThan150000 ? (
-            <InputHelper text={'Sorry you are not eligible'} error />
+            <InputHelper text={'Sorry, you’re not eligible for our service'} error />
           ) : !(firstEvents.earnings || !!userData.earnings) ? (
             <InputHelper text={'Please select your annual income'} error />
           ) : null
