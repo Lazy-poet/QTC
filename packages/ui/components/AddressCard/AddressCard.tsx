@@ -16,7 +16,7 @@ const AddressCard = (props: Props) => {
   return (
     <div className="sm:col-span-2">
       <label className="mb-2 block text-lg font-bold text-green-600">Current address</label>
-      <blockquote className="relative block rounded-lg border border-gray-200 bg-white p-6 text-gray-700 shadow hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700">
+      <blockquote className="input-success relative block rounded-lg p-6 shadow">
         <span
           onClick={props.onClear}
           className="absolute right-2.5 top-2.5 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-blue-100 text-sm font-semibold text-blue-800 hover:opacity-90  dark:bg-gray-900 dark:text-blue-400"
