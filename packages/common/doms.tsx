@@ -14,7 +14,7 @@ export const getTitle = (step: STEP, name?: string) => {
     case STEP.REFUNDS:
       return 'Your tax refund'
     case STEP.CONTACT:
-      return `Your Details`
+      return `Your name`
     case STEP.DOB:
       return `Your date of birth`
     case STEP.AUTH:
@@ -37,9 +37,7 @@ export const getTitle = (step: STEP, name?: string) => {
 const AllDone = () => {
   const { refunds, step } = useSystemValues()
   if (step < STEP.ALL_DONE) return null
-  let GBP = new Intl.NumberFormat('en-GB', {
-    currency: 'GBP',
-  })
+  let GBP = new Intl.NumberFormat('en-GB', { currency: 'GBP' })
   const deduction_value = GBP.format(
     Math.round(
       refunds.reduce((total, refund) => {
@@ -96,17 +94,13 @@ const AllDone = () => {
 export const getSubtitle = (step: STEP, onClick: any, user?: UserData) => {
   switch (step) {
     case STEP.EARNINGS:
-      return 'Tell us about your income when you received your PPI refund(s)'
+      return ''
     case STEP.EMPLOYMENT_STATUS:
-      return 'Tell us about your employment status when you received your PPI refund(s)'
+      return ''
     case STEP.REFUNDS:
       return 'Please provide the following details to process your tax refund from your PPI payout'
     case STEP.CONTACT:
-      return (
-        <span>
-          Complete your details to see if you&apos;re entitled to a refund for tax deducted from your compensation
-        </span>
-      )
+      return ''
     case STEP.DOB:
       return <></>
     case STEP.AUTH:
@@ -188,7 +182,7 @@ export const getNextButtonTimers = (step: STEP) => {
     case STEP.CONTACT:
       secsRemaining = 44
       break
-    case STEP.REFUNDS:
+    case STEP.ADDRESS:
       secsRemaining = 38
       break
     case STEP.DOB:
@@ -197,7 +191,7 @@ export const getNextButtonTimers = (step: STEP) => {
     case STEP.AUTH:
       secsRemaining = 30
       break
-    case STEP.ADDRESS:
+    case STEP.REFUNDS:
       secsRemaining = 24
       break
     case STEP.INSURANCE:
@@ -227,16 +221,16 @@ export const getStepProgress = (step: STEP) => {
     case STEP.CONTACT:
       progress = 30
       break
-    case STEP.DOB:
+    case STEP.ADDRESS:
       progress = 40
       break
-    case STEP.AUTH:
+    case STEP.DOB:
       progress = 50
       break
-    case STEP.REFUNDS:
+    case STEP.AUTH:
       progress = 60
       break
-    case STEP.ADDRESS:
+    case STEP.REFUNDS:
       progress = 80
       break
     case STEP.INSURANCE:
