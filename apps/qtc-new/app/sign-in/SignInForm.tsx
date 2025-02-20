@@ -18,10 +18,11 @@ import Checkbox from '@qtc-repo/ui/components/Checkbox/Checkbox'
 export const SignInForm = () => {
   const { isLoaded: isSignInLoaded, signIn } = useSignIn()
   const { isLoaded: isSignUpLoaded, signUp, setActive } = useSignUp()
+  const { privacyConsent: checked, setPrivacyConsent: setChecked, step, showAuthPage } = useSystemValues()
   const [emailAddress, setEmailAddress] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-  const [isSignUp, setIsSignUp] = useState(true)
+  const [isSignUp, setIsSignUp] = useState(!showAuthPage)
   const [showVerifyModal, setShowVerifyModal] = useState(false)
   const [resendCountdown, setResendCountdown] = useState<number>(0)
   const [checkboxError, setCheckboxError] = useState(false)
@@ -29,10 +30,14 @@ export const SignInForm = () => {
   const authMethod = isSignUp ? signUp : signIn
   const countdownRef = useRef<number>()
 
-  const { privacyConsent: checked, setPrivacyConsent: setChecked, step } = useSystemValues()
   const clearCountDown = () => {
     countdownRef.current && window.clearInterval(countdownRef.current)
   }
+
+  useEffect(() => {
+    setIsSignUp(!showAuthPage)
+  }, [showAuthPage])
+
   const startResendCountdown = () => {
     clearCountDown()
     setResendCountdown(60)
