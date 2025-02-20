@@ -15,7 +15,6 @@ export type Props = {
 const AddressCard = (props: Props) => {
   return (
     <div className="sm:col-span-2">
-      <label className="mb-2 block text-lg font-bold text-green-600">Current address</label>
       <blockquote className="input-success relative block rounded-lg p-6 shadow">
         <span
           onClick={props.onClear}
