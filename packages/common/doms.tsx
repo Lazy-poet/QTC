@@ -20,7 +20,7 @@ export const getTitle = (step: STEP, name?: string) => {
     case STEP.AUTH:
       return `Sign in to your account`
     case STEP.ADDRESS:
-      return 'Home Address'
+      return 'Your Address'
     case STEP.INSURANCE:
       return 'Confirm your identity'
     case STEP.SUMMARY:
@@ -100,13 +100,17 @@ export const getSubtitle = (step: STEP, onClick: any, user?: UserData) => {
     case STEP.REFUNDS:
       return 'Please provide the following details to process your tax refund from your PPI payout'
     case STEP.CONTACT:
-      return ''
+      return (
+        <span>
+          Complete your details to see if you&apos;re entitled to a refund for tax deducted from your compensation
+        </span>
+      )
     case STEP.DOB:
       return <></>
     case STEP.AUTH:
       return <>To continue with your claim, please sign in to your account</>
     case STEP.ADDRESS:
-      return 'Please enter your current address'
+      return ''
     case STEP.INSURANCE:
       return <span>Enter your National Insurance (NI) number to verify your identity</span>
     case STEP.SUMMARY:
