@@ -45,7 +45,7 @@ export const getInitStepFromServerData = (record: DBData) => {
       (!!record.earnings?.length &&
         Object.values(Earnings).includes(record?.earnings as Earnings) &&
         record.earnings !== Earnings.MoreThan150000),
-    [STEP.CONTACT]: record.firstName?.length > 1 && record.lastName?.length > 1,
+    [STEP.NAME]: record.firstName?.length > 1 && record.lastName?.length > 1,
     [STEP.REFUNDS]: parseDataAsArray(record.refunds_breakdown)?.every((refund: REFUNDS[number]) =>
       validateRefundWithoutDocs(refund)
     ),

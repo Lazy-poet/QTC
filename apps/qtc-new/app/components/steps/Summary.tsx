@@ -18,11 +18,11 @@ const USER_DETAILS = (details: UserData) => {
   const initial_obj = {
     'Full name': {
       value: `${firstName} ${lastName}`,
-      step: STEP.CONTACT,
+      step: STEP.NAME,
       error: false,
     },
     'Date of birth': {
-      step: STEP.CONTACT,
+      step: STEP.DOB,
       value: `${day}/${month}/${year}`,
       error: false,
     },
@@ -54,7 +54,7 @@ const USER_DETAILS = (details: UserData) => {
 
     Phone: {
       value: phone,
-      step: STEP.CONTACT,
+      step: STEP.NAME,
       error: false,
     },
     Address: {

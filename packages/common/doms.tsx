@@ -13,7 +13,7 @@ export const getTitle = (step: STEP, name?: string) => {
       return 'Your employment status'
     case STEP.REFUNDS:
       return 'Your tax refund'
-    case STEP.CONTACT:
+    case STEP.NAME:
       return `Your name`
     case STEP.DOB:
       return `Your date of birth`
@@ -99,7 +99,7 @@ export const getSubtitle = (step: STEP, onClick: any, user?: UserData) => {
       return ''
     case STEP.REFUNDS:
       return 'Please provide the following details to process your tax refund from your PPI payout'
-    case STEP.CONTACT:
+    case STEP.NAME:
       return (
         <span>
           Complete your details to see if you&apos;re entitled to a refund for tax deducted from your compensation
@@ -183,7 +183,7 @@ export const getNextButtonTimers = (step: STEP) => {
     case STEP.EARNINGS:
       secsRemaining = 46
       break
-    case STEP.CONTACT:
+    case STEP.NAME:
       secsRemaining = 44
       break
     case STEP.ADDRESS:
@@ -222,7 +222,7 @@ export const getStepProgress = (step: STEP) => {
     case STEP.EARNINGS:
       progress = 21
       break
-    case STEP.CONTACT:
+    case STEP.NAME:
       progress = 30
       break
     case STEP.ADDRESS:

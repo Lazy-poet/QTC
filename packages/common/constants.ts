@@ -75,7 +75,7 @@ export enum STEP {
   INIT = -1,
   EMPLOYMENT_STATUS,
   EARNINGS,
-  CONTACT,
+  NAME,
   ADDRESS,
   DOB,
   AUTH,

@@ -15,7 +15,7 @@ const useStepValidation = () => {
   const should_proceed = {
     [STEP.EMPLOYMENT_STATUS]: !!userData.employment_status,
     [STEP.EARNINGS]: !!userData.earnings?.length && userData.earnings !== Earnings.MoreThan150000,
-    [STEP.CONTACT]: fieldValid[FieldValidation.FIRST_NAME] && fieldValid[FieldValidation.LAST_NAME],
+    [STEP.NAME]: fieldValid[FieldValidation.FIRST_NAME] && fieldValid[FieldValidation.LAST_NAME],
     [STEP.REFUNDS]: refunds.every(refund => validateRefundWithoutDocs(refund)),
     [STEP.ADDRESS]:
       !!selectedAddress ||
@@ -71,9 +71,9 @@ const useStepValidation = () => {
   }, [should_proceed[STEP.EARNINGS]])
 
   useEffect(() => {
-    setStepValid(prev => ({ ...prev, [STEP.CONTACT]: should_proceed[STEP.CONTACT] }))
+    setStepValid(prev => ({ ...prev, [STEP.NAME]: should_proceed[STEP.NAME] }))
     //eslint-disable-next-line
-  }, [should_proceed[STEP.CONTACT]])
+  }, [should_proceed[STEP.NAME]])
 
   useEffect(() => {
     setStepValid(prevState => ({

@@ -8,7 +8,7 @@ const Details = () => {
 
   useEffect(() => {
     if (!titleRef.current) return
-    if (step === STEP.CONTACT) {
+    if (step === STEP.NAME) {
       setTimeout(() => titleRef.current?.classList.add('flash'), 0)
     } else {
       titleRef.current?.classList.remove('flash')

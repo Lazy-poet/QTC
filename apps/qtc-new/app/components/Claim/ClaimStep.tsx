@@ -80,7 +80,7 @@ const ClaimStep = ({ children, step, shell, showTitle = true }: Props) => {
 
   //SIMULATE CLICKING THE NEXT BUTTON WHEN MAIL VALIDATION IS DONE
   useEffect(() => {
-    if (currStep !== STEP.CONTACT || !emailValidation.proceed) return
+    if (currStep !== STEP.NAME || !emailValidation.proceed) return
     if (!emailValidation.loading && emailValidation.proceed) {
       setTimeout(() => {
         goToNextStep()

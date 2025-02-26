@@ -226,7 +226,7 @@ const useValue = (props: PageProps) => {
           }
         }
         break
-      case STEP.CONTACT:
+      case STEP.NAME:
         const { firstName, lastName } = userData
         if (!firstName || !lastName) {
           scrollToTop(getElementTop(SectionIds.NAME))
@@ -284,8 +284,8 @@ const useValue = (props: PageProps) => {
         return stepValid[STEP.EARNINGS] || userData.employment_status === EmploymentStatus.UNEMPLOYED
       case STEP.EMPLOYMENT_STATUS:
         return stepValid[STEP.EMPLOYMENT_STATUS]
-      case STEP.CONTACT:
-        return stepValid[STEP.CONTACT]
+      case STEP.NAME:
+        return stepValid[STEP.NAME]
       case STEP.REFUNDS:
         return stepValid[STEP.REFUNDS]
       case STEP.ADDRESS:

@@ -623,7 +623,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
           if (!userData.earnings) toast(ToastError.EARNINGS)
         }
         break
-      case STEP.CONTACT:
+      case STEP.NAME:
         setFirstEvents({
           ...firstEvents,
           phone: false,
@@ -637,7 +637,7 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
           return
         }
 
-        if (stepValid[STEP.CONTACT]) {
+        if (stepValid[STEP.NAME]) {
           const formattedDetails = formatUserDetails(details)
           if (details.email && hasObjectValueChanged(formattedDetails, dbData)) {
             // if email has changed, copy current data to new row, otherwise only update changed fields

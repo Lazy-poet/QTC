@@ -5,8 +5,8 @@ import { STEP } from '@qtc-repo/common/constants'
 
 describe('UserDetailsTable Component Testing', () => {
   const rows = [
-    { key: 'Name', value: 'John Doe', step: STEP.CONTACT },
-    { key: 'Email', value: 'john.doe@example.com', step: STEP.CONTACT },
+    { key: 'Name', value: 'John Doe', step: STEP.NAME },
+    { key: 'Email', value: 'john.doe@example.com', step: STEP.NAME },
   ]
   const onEdit = jest.fn()
 

@@ -11,7 +11,7 @@ const Title = ({ step }: Props) => {
   return (
     <div className="mx-auto w-full pt-4 text-center lg:pt-8">
       <h1
-        {...(step === STEP.CONTACT && { ref: titleRef })}
+        {...(step === STEP.NAME && { ref: titleRef })}
         className="mx-auto mb-4 max-w-screen-xl text-left text-4xl font-extrabold leading-none tracking-tight text-gray-900 dark:text-white md:text-5xl"
       >
         {step === STEP.STORYBOOK_SHELL ? (

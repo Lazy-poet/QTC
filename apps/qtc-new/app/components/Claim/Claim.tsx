@@ -14,7 +14,7 @@ import TempDetails from '../TempDetails'
 import { useThemeContext } from '@qtc-repo/common/contexts/ThemeContext'
 import { SignInForm } from 'app/sign-in/SignInForm'
 
-const Contact = dynamic(() => import('../steps/Contact'), {
+const Name = dynamic(() => import('../steps/Name'), {
   loading: () => <ClaimFormSkeleton />,
 })
 const Address = dynamic(() => import('../steps/Address'), {
@@ -84,8 +84,8 @@ const Claim = () => {
               <ClaimStep step={STEP.EARNINGS}>
                 <Income />
               </ClaimStep>
-              <ClaimStep step={STEP.CONTACT}>
-                <Contact />
+              <ClaimStep step={STEP.NAME}>
+                <Name />
               </ClaimStep>
               <ClaimStep step={STEP.DOB}>
                 <DOB />
