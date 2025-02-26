@@ -28,7 +28,7 @@ export async function getPageProps(searchParams: { [key: string]: any }, pathnam
         const { data: result, error } = await supabase
           .from(process.env.NEXT_PUBLIC_TABLE_NAME!)
           .upsert(
-            { email: user.emailAddresses[0].emailAddress, ...qualifiers },
+            { email: user.emailAddresses?.[0]?.emailAddress, ...qualifiers },
             {
               onConflict: 'email',
               ignoreDuplicates: false,

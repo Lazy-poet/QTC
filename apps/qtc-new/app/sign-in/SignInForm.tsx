@@ -15,6 +15,7 @@ import PrivacyModal from 'app/components/Modals/PrivacyModal'
 import { useSystemValues } from '@/contexts/ValueContext'
 import { toast } from 'sonner'
 import Checkbox from '@qtc-repo/ui/components/Checkbox/Checkbox'
+
 export const SignInForm = () => {
   const { isLoaded: isSignInLoaded, signIn } = useSignIn()
   const { isLoaded: isSignUpLoaded, signUp, setActive } = useSignUp()
@@ -54,10 +55,10 @@ export const SignInForm = () => {
   useEffect(() => {
     return clearCountDown
   }, [])
-  const authWith = (strategy: OAuthStrategy, method?: typeof signIn | typeof signUp) => {
+  const authWith = async (strategy: OAuthStrategy, method?: typeof signIn | typeof signUp) => {
     return (method || authMethod)!.authenticateWithRedirect({
       strategy,
-      redirectUrl: '/sign-up/sso-callback',
+      redirectUrl: '/sso-callback',
       redirectUrlComplete: '/claim',
     })
   }
@@ -69,30 +70,12 @@ export const SignInForm = () => {
       show_toast()
       return
     }
+
     try {
       setLoadingProvider(provider)
       setError('')
-
-      // Attempt OAuth authentication.
       await authWith(provider)
-
-      // Extract verification statuses and any errors.
-      const { status: signUpStatus, error: signUpError } = signUp.verifications.externalAccount
-      const { status: signInStatus, error: signInError } = signIn.firstFactorVerification
-
-      // Case 1: User is trying to sign up with a provider that’s already linked.
-      if (signUpStatus === 'transferable' && signUpError?.code === 'external_account_exists') {
-        await authWith(provider, signIn)
-        return
-      }
-
-      // Case 2: The sign-in verification indicates the flow should transfer (e.g. new user trying to sign in instead of sign up).
-      if (signInStatus === 'transferable') {
-        await authWith(provider, signUp)
-        return
-      }
     } catch (err: any) {
-      setError(err.errors?.[0]?.message || err.message || 'Authentication failed')
       console.error('OAuth error:', err)
     } finally {
       setLoadingProvider(null)

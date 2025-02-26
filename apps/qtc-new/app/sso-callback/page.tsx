@@ -1,5 +1,11 @@
 import { AuthenticateWithRedirectCallback } from '@clerk/nextjs'
+import BackdropSpinner from 'app/components/BackdropSpinner'
 
 export default function SSOCallback() {
-  return <AuthenticateWithRedirectCallback />
+  return (
+    <>
+      <BackdropSpinner helper="Authenticating, please wait..." />
+      <AuthenticateWithRedirectCallback />
+    </>
+  )
 }

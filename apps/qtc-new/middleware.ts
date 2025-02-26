@@ -1,7 +1,7 @@
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
 import { NextRequest, NextResponse } from 'next/server'
 
-const allowedRoutes = createRouteMatcher(['/', '/(api|trpc)(.*)', '/claim', '/sign-in', '/sign-up'])
+const allowedRoutes = createRouteMatcher(['/', '/(api|trpc)(.*)', '/claim', '/sign-in', '/sign-up', '/sso-callback'])
 export default function middleware(req: NextRequest, ev: any) {
   try {
     const { pathname } = req.nextUrl
