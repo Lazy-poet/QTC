@@ -255,15 +255,6 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
           const data = JSON.parse(step_valid) as Record<STEP, boolean>
           setStepValid(data)
         }
-        const refundsData = localStorage.getItem('refunds_data')
-        if (refundsData) {
-          const data = JSON.parse(refundsData) as REFUNDS
-          if (!Array.isArray(data)) {
-            localStorage.removeItem('refunds_data')
-          } else {
-            setRefunds(data)
-          }
-        }
         const confirmed = localStorage.getItem('summary_confirmed')
         setSummaryConfirmed(confirmed === 'true')
       }
@@ -694,7 +685,6 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
           }))
         )
         if (stepValid[STEP.REFUNDS]) {
-          localStorage.setItem('refunds_data', JSON.stringify(refunds))
           if (hasObjectValueChanged(refunds, dbData.refunds_breakdown || {})) {
             const refunds_breakdown = refunds.map(({ firstEvent, id: ID, ...others }) => {
               const id = ID || nanoid(12)
@@ -840,18 +830,19 @@ export const ClaimLogicProvider: FC<{ children: React.ReactNode }> = ({ children
             const gross = (+tax_deduction / 0.2).toFixed(2)
             const net = (+gross - +tax_deduction).toFixed(2)
             let pdf_url = ''
-            const pdfResp = await (
-              await fetch('/api/generate-pdf', {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ email: userData.email, images: refund.documents }),
-              })
-            ).json()
-            if (!pdfResp.error && pdfResp.data) {
-              pdf_url = pdfResp.data.url
-            }
+            //disable pdf generation till background run is implemented
+            // const pdfResp = await (
+            //   await fetch('/api/generate-pdf', {
+            //     method: 'POST',
+            //     headers: {
+            //       'Content-Type': 'application/json',
+            //     },
+            //     body: JSON.stringify({ email: userData.email, images: refund.documents }),
+            //   })
+            // ).json()
+            // if (!pdfResp.error && pdfResp.data) {
+            //   pdf_url = pdfResp.data.url
+            // }
             refunds_summary[lender_year] = {
               tax_deduction,
               gross,

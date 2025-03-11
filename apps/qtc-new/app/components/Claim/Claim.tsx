@@ -12,7 +12,7 @@ import { scrollToTop } from '@qtc-repo/common/utils'
 import { useClaimLogicContext } from '@/contexts/ClaimLogicContext'
 import TempDetails from '../TempDetails'
 import { useThemeContext } from '@qtc-repo/common/contexts/ThemeContext'
-import { SignInForm } from 'app/sign-in/SignInForm'
+import { AuthForm } from 'app/auth/AuthForm'
 
 const Name = dynamic(() => import('../steps/Name'), {
   loading: () => <ClaimFormSkeleton />,
@@ -92,7 +92,7 @@ const Claim = () => {
               </ClaimStep>
               <ClaimStep step={STEP.AUTH} showTitle={false}>
                 <div className="-mt-10">
-                  <SignInForm />
+                  <AuthForm />
                 </div>
               </ClaimStep>
               <ClaimStep step={STEP.REFUNDS}>

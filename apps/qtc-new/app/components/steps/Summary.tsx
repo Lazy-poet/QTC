@@ -51,12 +51,6 @@ const USER_DETAILS = (details: UserData) => {
         ),
       error: !insurance,
     },
-
-    Phone: {
-      value: phone,
-      step: STEP.NAME,
-      error: false,
-    },
     Address: {
       value: `${address.split(', ')[0]}, ${postCode}`,
       step: STEP.ADDRESS,

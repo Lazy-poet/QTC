@@ -143,6 +143,6 @@ const createPDF = async (req: NextRequest) => {
   }
 }
 
-export async function GET(req: NextRequest) {
+export async function POST(req: NextRequest) {
   return createPDF(req)
 }

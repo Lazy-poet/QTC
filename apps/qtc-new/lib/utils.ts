@@ -1,5 +1,5 @@
 import { DBData, Earnings, EmploymentStatus, REFUNDS, STEP } from '@qtc-repo/common/constants'
-import { parseDataAsArray, validateEmail, validateRefund, validateRefundWithoutDocs } from '@qtc-repo/common/utils'
+import { parseDataAsArray, validateRefund } from '@qtc-repo/common/utils'
 import getConfig from 'next/config'
 import nextConfig from '../next.config'
 
@@ -47,7 +47,7 @@ export const getInitStepFromServerData = (record: DBData) => {
         record.earnings !== Earnings.MoreThan150000),
     [STEP.NAME]: record.firstName?.length > 1 && record.lastName?.length > 1,
     [STEP.REFUNDS]: parseDataAsArray(record.refunds_breakdown)?.every((refund: REFUNDS[number]) =>
-      validateRefundWithoutDocs(refund)
+      validateRefund(refund)
     ),
     [STEP.ADDRESS]: !!record.address,
     [STEP.INSURANCE]: !!(record.insurance && isNino(record.insurance?.replace(/-/g, ''))),

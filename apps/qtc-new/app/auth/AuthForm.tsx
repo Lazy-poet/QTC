@@ -16,7 +16,7 @@ import { useSystemValues } from '@/contexts/ValueContext'
 import { toast } from 'sonner'
 import Checkbox from '@qtc-repo/ui/components/Checkbox/Checkbox'
 
-export const SignInForm = () => {
+export const AuthForm = () => {
   const { isLoaded: isSignInLoaded, signIn } = useSignIn()
   const { isLoaded: isSignUpLoaded, signUp, setActive } = useSignUp()
   const { privacyConsent: checked, setPrivacyConsent: setChecked, step, showAuthPage } = useSystemValues()
