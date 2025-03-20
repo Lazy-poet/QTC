@@ -34,7 +34,7 @@ export async function GET(req: NextRequest) {
     ).json()
     return new Response(null, {
       status: 302,
-      headers: { Location: data.token ? `/claim?sessionToken=${data.token}&qrcode=true` : '/sign-in' },
+      headers: { Location: data.token ? `/claim?sessionToken=${data.token}&qrcode=true` : '/claim' },
     })
   } catch (error: any) {
     console.error('Error fetching session', error)

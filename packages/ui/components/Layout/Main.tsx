@@ -4,7 +4,7 @@ const Main = ({ children, className = '' }: { children: ReactNode; className?: s
   return (
     <div
       className={
-        'flex min-h-[100%] w-full flex-grow flex-col items-center justify-center bg-gradient-to-b from-gray-50 to-transparent dark:from-gray-900 dark:to-gray-900 ' +
+        'flex min-h-[100%] w-full flex-grow flex-col items-center justify-start bg-gradient-to-b from-gray-50 to-transparent dark:from-gray-900 dark:to-gray-900 ' +
         className
       }
     >

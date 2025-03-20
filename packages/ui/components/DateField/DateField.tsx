@@ -37,7 +37,8 @@ const DatePicker = ({
     year: false,
   })
   const handleSelectChange = (e: SelectChangeEvent) => {
-    onChange(e.target.name as 'day' | 'year' | 'month', e.target.value)
+    // only call function on non-mobile devices
+    window.innerWidth >= 480 && onChange(e.target.name as 'day' | 'year' | 'month', e.target.value)
   }
   useEffect(() => {
     const _dates = []
