@@ -39,7 +39,20 @@ export enum RealtimeDataType {
   SUMMARY_CHECKBOX,
 }
 
-export const RealtimeContext = createContext<RealtimeContextType | undefined>(undefined)
+
+const defaultContext: RealtimeContextType = {
+  channel: null,
+  receivedData: null,
+  sendData: () => {},
+  joinRoom: () => {},
+  clickButton: () => {},
+  isEmitting: false,
+  setIsEmitting: () => {},
+  onQRScanned: () => {},
+  removeChannel: () => {},
+}
+
+export const RealtimeContext = createContext<RealtimeContextType>(defaultContext)
 
 export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
   const clientId = useRef(nanoid(7))
@@ -180,14 +193,11 @@ export const RealtimeProvider: FC<{ children: ReactNode }> = ({ children }) => {
       }}
     >
       {children}
-    </RealtimeContext.Provider>
-  )
-}
-
-export const useRealtimeContext = () => {
-  const context = useContext(RealtimeContext)
-  if (!context) {
-    throw new Error('useRealtimeContext must be used within a SocketProvider')
+      </RealtimeContext.Provider>
+    )
   }
-  return context
+
+  export const useRealtimeContext = () => {
+    const context = useContext(RealtimeContext)
+    return context
 }

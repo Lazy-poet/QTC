@@ -41,6 +41,9 @@ const preview: Preview = {
     docs: {
       toc: true,
     },
+    nextjs: {
+      appDirectory: true,
+    },
     options: {
       storySort: {
         method: "alphabetical",

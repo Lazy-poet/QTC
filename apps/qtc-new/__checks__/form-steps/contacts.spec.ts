@@ -19,8 +19,8 @@ async function scrollToBottom(page: Page) {
   })
 }
 
-test('QTC Form Step - Great News!', async ({ page }) => {
-  const targetUrl = process.env.ENVIRONMENT_URL || APP_URL
+test('QTC Form Step - Great News Muhammad !', async ({ page }) => {
+  const targetUrl = APP_URL
   // Navigate to the target URL
   const response = await page.goto(targetUrl)
 
