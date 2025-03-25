@@ -5,9 +5,8 @@ import { withThemeByClassName } from '@storybook/addon-themes'
 import { ClerkProvider } from '@clerk/nextjs'
 
 export const withProvidersDecorator: Decorator = (Story, context) => {
-  const publishableKey = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
   return (
-    <ClerkProvider afterSignOutUrl={'/?signout=true'} publishableKey={publishableKey}>
+    <ClerkProvider afterSignOutUrl={'/?signout=true'} publishableKey={process.env.STORYBOOK_NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}>
       <ValueProviderWrapper>
         <div
           className={`bg-white dark:bg-gray-900`}
