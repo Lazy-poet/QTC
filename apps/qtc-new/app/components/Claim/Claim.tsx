@@ -61,7 +61,7 @@ const Claim = () => {
   return (
     <ClaimWrapper>
       <div data-testid="claim_steps_container" className="relative w-full">
-        <ProgressBar value={getStepProgress(step)} theme={theme} hide={false} goBack={goToPrevStep} />
+        <ProgressBar value={getStepProgress(step)} theme={theme} hide={step === STEP.ALL_DONE} goBack={goToPrevStep} />
         <form
           style={{
             height: currentStepHeight,

@@ -24,12 +24,12 @@ const ProgressBar = ({ hide, value, theme, goBack }: Props) => {
   }
   return (
     <div className="mx-auto mt-5 w-full text-center lg:mt-10" data-testid="progress-bar">
+      <div className="flex items-center justify-between">
+        <Logo dark={theme === THEME.LIGHT} imgClass="w-[200px] sm:w-[200px]" />
+        {process.env.NODE_ENV !== 'test' && <ClerkAuth />}
+      </div>
       {!hide && (
         <>
-          <div className="flex items-center justify-between">
-            <Logo dark={theme === THEME.LIGHT} imgClass="w-[200px] sm:w-[200px]" />
-            {process.env.NODE_ENV !== 'test' && <ClerkAuth />}
-          </div>
           <div className="mb-1 mt-5 flex items-center justify-between">
             <button
               className="inline-flex items-center text-sm font-medium text-gray-900 underline dark:text-white"
